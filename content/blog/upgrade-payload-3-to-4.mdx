@@ -33,13 +33,17 @@ search, redirects and form plugins, and Next.js on the front end.
 
 ## Before you start
 
-Payload 4 raises three floors. Check them first, because nothing else installs cleanly below them:
+Payload 4 raises four floors. Check them first, because nothing else installs cleanly below them:
 
-| Tool       | Payload 4 needs                   | Website template uses |
-| ---------- | --------------------------------- | --------------------- |
-| Node.js    | `^24.22.3 \|\| >=26.13.1`         | the same range        |
-| Next.js    | `16.4.5` or newer, below 17       | `16.5.0`              |
-| TypeScript | `6.0.3` or newer                  | `6.0.3`               |
+| Tool                | Payload 4 needs                   | Website template uses |
+| ------------------- | --------------------------------- | --------------------- |
+| Node.js             | `^24.22.3 \|\| >=26.13.1`         | the same range        |
+| Next.js             | `16.4.5` or newer, below 17       | `16.5.0`              |
+| React and React DOM | `^19.3.1`                         | `19.3.1`              |
+| TypeScript          | `6.0.3` or newer                  | `6.0.3`               |
+
+The 3.95 template pins React and React DOM to `19.2.9`, so upgrade both packages together with
+Next.js.
 
 Two more checks before you touch code:
 
@@ -104,13 +108,29 @@ media and documents. If you would rather keep Payload 3 behaviour everywhere, se
 
 Every collection and global now gets versions unless it opts out. The template opts out the `Header`
 and `Footer` globals and the `Users` collection with `versions: false`. Pages and Posts already used
-drafts, so nothing changes there.
+drafts, but their version history needs a lock. Without a `readVersions` rule, Payload 4 lets versions
+inherit the collection's `read` rule. The template's Pages and Posts read rule is
+`authenticatedOrPublished`, so an anonymous visitor can list earlier published versions, including
+text you have since removed, from `/api/pages/versions`. The beta.13 template does not add a rule, so
+add one to both collections yourself:
+
+```ts
+access: {
+  // ...the existing rules
+  readVersions: ({ req: { user } }) => Boolean(user),
+},
+```
+
+Payload Components' base Pages collection ships this rule, after our Payload 4 smoke test read
+`/api/pages/versions` as an anonymous visitor.
 
 Every collection and global also gets `createdBy` and `updatedBy` fields, stamped from the request's
 user. The redirects and form-builder plugins keep authorship on for their own collections. Both
-changes add tables or columns, so they need a migration on SQL databases (see below). If you want zero
-schema change, the `migrate-versions-default` and `migrate-authorship-default` codemod transforms
-add explicit opt-outs to every config that does not set them.
+changes add tables or columns, so they need a migration on SQL databases (see below). The
+`migrate-versions-default` and `migrate-authorship-default` codemod transforms add explicit opt-outs to
+your own configs, but they cannot reach plugin-injected collections. Redirects, forms and form
+submissions keep authorship unless you set `authorship: false` through each plugin's collection
+override, so a SQL migration is still needed for them.
 
 ## Media: Sharp, variants, and one migration you must not generate
 
@@ -139,7 +159,9 @@ migration, not a generated one:
 <RunnableCommand command="pnpm payload migrate:create --file @payloadcms/db-postgres/sizes-to-variants" label="Copy the Postgres sizes-to-variants migration command" />
 
 Swap `db-postgres` for `db-mongodb` (the template's default adapter), `db-sqlite`,
-`db-vercel-postgres` or `db-d1-sqlite` to match your project. On SQL databases the predefined migration renames the `sizes_*` columns in place. A
+`db-vercel-postgres` or `db-d1-sqlite` to match your project. That command only creates the
+migration file. Run it with `pnpm payload migrate` before you start the upgraded app, on every
+adapter. On SQL databases the predefined migration renames the `sizes_*` columns in place. A
 plain `payload migrate:create` would drop them and add new `variants_*` columns, losing every stored
 image size. On MongoDB it runs `$rename`. Upload collections also keep originals and file history now,
 so expect more files in storage after the upgrade.
@@ -170,7 +192,9 @@ pnpm payload migrate
 ```
 
 In development the schema is pushed automatically. MongoDB needs no migration for new fields, but it
-still needs the `sizes-to-variants` migration above.
+still needs the `sizes-to-variants` migration above, applied with `pnpm payload migrate` before the
+upgraded app starts. Until then, existing media documents keep `sizes` while the new code reads
+`variants`.
 
 ## What about Payload Components blocks?
 
@@ -212,7 +236,8 @@ Next.js or Node.js is below the versions the newest beta needs:
   </Step>
   <Step>
     Open a page as an anonymous visitor, then as a signed-in editor in draft preview. Empty sections
-    usually mean an access default or a missing `depth`.
+    usually mean an access default or a missing `depth`. Signed out, `/api/pages/versions` and
+    `/api/posts/versions` should refuse the request.
   </Step>
   <Step>
     Check images, including the `og` variant in social cards, and publish one page from the admin
