@@ -4,8 +4,9 @@ import path from 'node:path'
 /**
  * Reads every source file a component installs, as text, for the docs preview's "Code"
  * tab — the Payload block `config.ts` (the schema), the frontend `Component.tsx`,
- * any shared `*Fields.ts`, and the generated drawer `thumbnail.ts`. Resolved through `payload-components/registry.json` (the
- * source of truth for each component's files) so it never drifts from what installs.
+ * any shared `*Fields.ts`, and the generated drawer `thumbnail.ts`. Resolved through
+ * `payload-components/registry.json` (the source of truth for each component's files) so it
+ * never drifts from what installs.
  *
  * Reads the target code as a string to *display* it — it never imports or executes
  * it, so the "don't run Payload target code in the site" boundary holds. Runs
