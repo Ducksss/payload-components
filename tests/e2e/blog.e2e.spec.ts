@@ -146,7 +146,7 @@ test.describe('Blog editorial library', () => {
 
   test('every committed blog image responds successfully', async ({ request }) => {
     const assets = posts.flatMap((post) => [post.cover, ...post.figures])
-    expect(new Set(assets).size).toBe(69)
+    expect(new Set(assets).size).toBe(71)
 
     for (const asset of assets) {
       const response = await request.get(`${baseURL}${asset}`)
