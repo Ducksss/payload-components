@@ -92,7 +92,7 @@ export async function getPayloadCompatibility(
 /* "3.25.0" reads as "3.25"; a patch that matters ("16.4.5") stays. */
 const shortVersion = (version: string) => version.replace(/\.0$/, '')
 
-/* "v3 (3.25 or newer)", "v4 (experimental)". */
+/* "v3 (3.79 or newer)", "v4 (experimental)". */
 export const formatPayloadMajor = ({
   experimental,
   minimumVersions,

@@ -202,6 +202,7 @@ describe('installed file tree', () => {
     ])
     expect(tree.directories[0].directories[1].files).toEqual([
       'src/blocks/FaqAccordion/config.ts',
+      'src/blocks/FaqAccordion/thumbnail.ts',
       'src/blocks/FaqAccordion/Component.tsx',
     ])
   })
