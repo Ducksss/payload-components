@@ -1,0 +1,232 @@
+---
+title: Upgrade a Payload 3 Website to Payload 4
+description: What the official website template changed between Payload 3.95 and 4.0.0-beta.13, in the order to apply it to your own project.
+author: Ducksss
+date: 2026-12-10
+series: production-guides
+publicationOrder: 34
+cover:
+  src: /blog/upgrade-payload-3-to-4/cover.webp
+  alt: The CollectionQuery block's Local API query with an explicit depth and overrideAccess beside the Payload codemod upgrade command.
+tags:
+  - Payload 4
+  - Upgrades
+  - Payload CMS
+---
+
+Payload 4 is in beta. At the time of writing the newest build is `4.0.0-beta.13`, and Payload has not
+announced a release date. If your site started from the official website template, you can try the
+upgrade today on a branch. Payload 3 keeps getting releases in the meantime, so there is no rush to
+ship it.
+
+Payload publishes a [full migration guide](https://payloadcms.com/docs/beta/migration-guide/v4). It
+lists every breaking change, which makes it long. This post takes a narrower route. It reads what the
+template itself changed between `3.95.0` and `4.0.0-beta.13` (73 files) and turns that diff into an
+order of operations for a project shaped like it: Pages and Posts collections, layout blocks, the SEO,
+search, redirects and form plugins, and Next.js on the front end.
+
+<BlogFigure
+  src="/blog/upgrade-payload-3-to-4/figure-01-upgrade-path.svg"
+  alt="A seven-step upgrade path from runtime floors and a database backup, through the codemod, access and depth, new defaults, media variants, migrations, and verification"
+  caption="Raise the floors first, let the codemod do the mechanical rewrites, then make the decisions it cannot make for you."
+/>
+
+## Before you start
+
+Payload 4 raises three floors. Check them first, because nothing else installs cleanly below them:
+
+| Tool       | Payload 4 needs                   | Website template uses |
+| ---------- | --------------------------------- | --------------------- |
+| Node.js    | `^24.22.3 \|\| >=26.13.1`         | the same range        |
+| Next.js    | `16.4.5` or newer, below 17       | `16.5.0`              |
+| TypeScript | `6.0.3` or newer                  | `6.0.3`               |
+
+Two more checks before you touch code:
+
+- **Still on Slate?** Payload 4 removes the Slate editor. Stay on 3.x and finish the
+  [Slate to Lexical migration](https://payloadcms.com/docs/rich-text/migration) first.
+- **Back up the database.** Payload 4 adds tables and columns, and one media migration renames data
+  in place. Work on a branch with a copy of production data you can throw away.
+
+## Let the codemod go first
+
+Payload ships the upgrade as a codemod. Its `latest` tag already points at the beta:
+
+<RunnableCommand command="npx @payloadcms/codemod upgrade" label="Copy the Payload codemod upgrade command" />
+
+It previews the package changes, then either runs the mechanical steps itself or hands the
+project-specific steps to a coding agent you have installed (`--agent claude` or `--agent codex`).
+`--dry` previews without writing anything. The codemod is idempotent, so you can run it again on a
+half-migrated project. Its mechanical steps do **not** upgrade Next.js for you.
+
+Most of the template diff is the codemod's work. The transforms that touch a website-template
+project are:
+
+- `migrate-payload-request-creation`: `createLocalReq` becomes `createPayloadRequest` in the seed route.
+- `add-override-access-true`: adds `overrideAccess: true` to Local API calls that omit it (more on
+  that below).
+- `migrate-slug-field`: rewrites the removed `slugField()` helper into the new
+  `{ name: 'slug', type: 'slug', useAsSlug: 'title' }` field. A call that uses `overrides` is left in
+  place with a note.
+- `migrate-sharp-to-transformer`: moves Sharp and your image sizes into `@payloadcms/transformer-sharp`.
+- `migrate-build-script`: changes `next build` to `payload build`, which generates the import map and
+  types before the Next.js build.
+- `migrate-next-generate-viewport-export`: adds `generatePayloadViewport` to `(payload)/layout.tsx`.
+
+Run a typecheck afterwards. What it reports is the list of things the codemod could not decide.
+
+## Review what the codemod cannot decide
+
+### Access control on Local API reads
+
+In Payload 3, a Local API call skipped access control unless you asked otherwise. In Payload 4,
+`overrideAccess` defaults to `false`, so an omitted option now enforces access control. Nothing fails
+to compile: a page that used to load can quietly come back empty for anonymous visitors.
+
+The codemod restores the old behaviour by writing `overrideAccess: true` everywhere, which is safe but
+blunt. The template shows where `true` belongs: trusted server-side reads that never act for a user.
+That covers `getDocument`, `getGlobals`, `getRedirects`, the search page, the archive block, the seed
+endpoint, the Posts `populateAuthors` hook, and the search plugin's `beforeSync`. A read made on behalf
+of a signed-in user, such as a draft preview, should pass `user` and keep `overrideAccess: false`.
+
+The codemod cannot see three patterns: spread arguments (`payload.find({ ...args })`), aliased
+receivers (`const db = payload`), and options built elsewhere (`payload.find(options)`). Search for
+those by hand.
+
+### Query depth
+
+Queries that omit `depth` now populate one level of relationships instead of two. The template adds
+`depth: 2` to `queryPageBySlug` and `queryPostBySlug`, where layout blocks and heroes read related
+media and documents. If you would rather keep Payload 3 behaviour everywhere, set `defaultDepth: 2` in
+`buildConfig`.
+
+### Versions and authorship are on by default
+
+Every collection and global now gets versions unless it opts out. The template opts out the `Header`
+and `Footer` globals and the `Users` collection with `versions: false`. Pages and Posts already used
+drafts, so nothing changes there.
+
+Every collection and global also gets `createdBy` and `updatedBy` fields, stamped from the request's
+user. The redirects and form-builder plugins keep authorship on for their own collections. Both
+changes add tables or columns, so they need a migration on SQL databases (see below). If you want zero
+schema change, the `migrate-versions-default` and `migrate-authorship-default` codemod transforms
+add explicit opt-outs to every config that does not set them.
+
+## Media: Sharp, variants, and one migration you must not generate
+
+Image resizing has moved out of core. The template now registers Sharp as a transformer and keeps the
+size list next to the Media collection, renamed from `imageSizes` to `variants`:
+
+```ts
+import { sharpTransformer } from '@payloadcms/transformer-sharp'
+
+export default buildConfig({
+  // ...
+  upload: {
+    transformers: [sharpTransformer({ collections: { media: mediaSharpOptions } })],
+  },
+})
+```
+
+`mediaSharpOptions` holds `focalPoint: true` and the same seven sizes the template always had
+(`thumbnail` through `og`). The generated data moves too: `media.sizes` becomes `media.variants`. The
+template's only reader was `generateMeta`, which now reads `image.variants?.og?.url`. Search your own
+front end for `.sizes`.
+
+Existing documents have to be migrated, and here the order matters. Use Payload's predefined
+migration, not a generated one:
+
+<RunnableCommand command="pnpm payload migrate:create --file @payloadcms/db-postgres/sizes-to-variants" label="Copy the Postgres sizes-to-variants migration command" />
+
+Swap `db-postgres` for `db-mongodb` (the template's default adapter), `db-sqlite`,
+`db-vercel-postgres` or `db-d1-sqlite` to match your project. On SQL databases the predefined migration renames the `sizes_*` columns in place. A
+plain `payload migrate:create` would drop them and add new `variants_*` columns, losing every stored
+image size. On MongoDB it runs `$rename`. Upload collections also keep originals and file history now,
+so expect more files in storage after the upgrade.
+
+## Smaller template edits
+
+These are quick, but easy to miss when you compare your project with the template:
+
+- **`baseUrl` is gone from `tsconfig.json`** for TypeScript 6, so imports such as `src/payload-types`
+  become `@/payload-types`.
+- **The admin panel no longer ships SCSS.** Rename custom admin `.scss` files to `.css`, replace
+  `--theme-*` variables with the semantic `--color-*` tokens, and drop the `sassOptions` workaround
+  from `next.config.ts`.
+- **Rich text types are stricter.** The template replaces `DefaultTypedEditorState` with
+  `SerializedEditorState`, and builds its converter node union with `WithDefaultNodes`.
+- **`CollectionConfig<'pages'>` loses its slug generic** in the template, as a workaround for a
+  TypeScript 6 regression. The comment there says to restore it once the core types are fixed.
+- **The admin dashboard moves to widgets.** The template replaces its `BeforeDashboard` component with
+  a `getting-started` dashboard widget. `beforeDashboard` still exists, so this one is optional.
+
+## Run the migrations
+
+On Postgres, SQLite or D1, generate one migration after the upgrade, read it, and run it:
+
+```bash
+pnpm payload migrate:create
+pnpm payload migrate
+```
+
+In development the schema is pushed automatically. MongoDB needs no migration for new fields, but it
+still needs the `sizes-to-variants` migration above.
+
+## What about Payload Components blocks?
+
+If you installed blocks with Payload Components, they need no source changes. The CLI has supported
+Payload 4 experimentally since 1.7, and every night CI installs the whole catalog into a fresh Payload
+4 website project on the newest published build, then builds and renders it. The template keeps the
+same `RenderBlocks.tsx` map and Pages `layout` field, so `add` wires blocks exactly as it does on
+Payload 3.
+
+The one block that queries the Local API, `collection-query`, already names its depth and its access
+mode instead of inheriting defaults, so Payload 4's new defaults do not change what it returns:
+
+```ts
+payload.find({
+  collection: 'posts',
+  depth: 1,
+  draft,
+  limit,
+  locale: options.locale,
+  overrideAccess: false,
+  user,
+```
+
+Blocks also set their own `interfaceName`, so Payload 4's new auto-generated block interfaces do not
+rename the types you import. After the upgrade, run the doctor. On a Payload 4 project it warns when
+Next.js or Node.js is below the versions the newest beta needs:
+
+<RunnableCommand command="npx payload-components doctor" label="Copy the doctor command" />
+
+## Verify before you merge
+
+<Steps>
+  <Step>
+    Regenerate types and the import map: `pnpm payload generate:types`, then
+    `pnpm payload generate:importmap` (or let `payload build` do both).
+  </Step>
+  <Step>
+    Build the site with `pnpm build` and start it.
+  </Step>
+  <Step>
+    Open a page as an anonymous visitor, then as a signed-in editor in draft preview. Empty sections
+    usually mean an access default or a missing `depth`.
+  </Step>
+  <Step>
+    Check images, including the `og` variant in social cards, and publish one page from the admin
+    panel.
+  </Step>
+</Steps>
+
+<Callout type="info">
+  Payload 4 is still a beta, so details can change between builds. Pin the exact version you tested
+  (for example `4.0.0-beta.13`) rather than the `beta` tag. If the codemod or a block misbehaves on
+  your project, open an issue with the diff. That evidence is what makes this guide better.
+</Callout>
+
+For background on the generated files this guide keeps mentioning, see
+[Payload types and the import map](/blog/payload-types-and-import-map). The
+[installation requirements](/docs/installation#requirements) list which Payload and Next.js versions
+the CLI accepts.
