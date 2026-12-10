@@ -512,9 +512,10 @@ project is fine but a recorded install has drifted.
 
 On a Payload v4 project, `doctor` also checks the minimums detection cannot see, because it
 works in majors: it warns when the Node.js running it is older than 24.22.3, or when the
-installed (or exactly pinned) `next` is older than 16.4.5. Those are `runtime` warnings, so
-they do not change the exit code. A Payload v4 project on Next.js 15 is refused outright,
-as a project error.
+installed (or exactly pinned) `next` is older than 16.4.5. Those minimums come from the newest
+Payload v4 beta, so an older beta can get these warnings even where its own Payload accepts
+lower versions. They are `runtime` warnings, so they do not change the exit code. A Payload v4
+project on Next.js 15 is refused outright, as a project error.
 
 ## Supported project shapes
 

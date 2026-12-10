@@ -39,8 +39,11 @@ when the installed version is older.
 
 Payload v4 dropped Next.js 15, so the installer refuses a Payload v4 project on Next.js 15.
 It checks majors only: run `npx payload-components doctor` to see whether a Payload v4 project
-also meets the Next.js 16.4.5 and Node.js 24.22.3 minimums. Payload v4 support tracks Payload's
-prereleases, so expect rough edges; Payload v3 stays the fully supported path.
+also meets the Next.js 16.4.5 and Node.js 24.22.3 minimums. Those minimums are a support
+baseline taken from the newest Payload v4 beta, the one the nightly smoke tests, so a project on an
+older beta can get these warnings even though its own Payload accepts lower versions; upgrading
+to the newest beta clears them. Payload v4 support tracks Payload's prereleases, so expect rough
+edges; Payload v3 stays the fully supported path.
 
 …and it must already contain the website-style block layout the installer patches into:
 
