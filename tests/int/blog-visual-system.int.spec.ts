@@ -1687,8 +1687,8 @@ describe('Field Journal deterministic diagram assets', () => {
   it('covers the exact catalog SVG set with one accessible journal document each', async () => {
     const diagrams = await getDiagramVisuals()
 
-    expect(diagrams).toHaveLength(27)
-    expect(new Set(diagrams.map(({ figure }) => figure.path)).size).toBe(27)
+    expect(diagrams).toHaveLength(28)
+    expect(new Set(diagrams.map(({ figure }) => figure.path)).size).toBe(28)
 
     for (const { entry, figure, source } of diagrams) {
       const context = `${entry.slug}: ${figure.path}`
@@ -1788,7 +1788,7 @@ describe('Field Journal diagram renderer', () => {
       .map((figure) => figure.path)
 
     expect(diagramDefinitions.map((definition) => definition.path)).toEqual(catalogPaths)
-    expect(new Set(diagramDefinitions.map((definition) => definition.path)).size).toBe(27)
+    expect(new Set(diagramDefinitions.map((definition) => definition.path)).size).toBe(28)
 
     for (const definition of diagramDefinitions) {
       const nodeIds = definition.rows.flat().map((node) => node.id)
@@ -1801,7 +1801,7 @@ describe('Field Journal diagram renderer', () => {
       await import('../../tools/blog/visual-system/diagram-data')
     const hydrated = await hydrateDiagramDefinitions()
 
-    expect(hydrated).toHaveLength(27)
+    expect(hydrated).toHaveLength(28)
 
     for (const diagram of hydrated) {
       const entry = blogVisualCatalog.find((candidate) => candidate.slug === diagram.slug)
@@ -2626,11 +2626,11 @@ describe('Field Journal diagram renderer', () => {
           `${figurePath}: committed bytes`,
         ).toBe(svg)
       }
-      expect(logs).toHaveLength(28)
+      expect(logs).toHaveLength(29)
       expect(logs.slice(0, -1)).toEqual(
         first.map(({ bytes, path: figurePath }) => `Generated ${figurePath} (${bytes} bytes).`),
       )
-      expect(logs.at(-1)).toBe('Generated 27 deterministic Field Journal blog figures.')
+      expect(logs.at(-1)).toBe('Generated 28 deterministic Field Journal blog figures.')
     } finally {
       await rm(outputRoot, { force: true, recursive: true })
     }
@@ -2763,8 +2763,8 @@ describe('Field Journal reproduction tooling', () => {
     })
 
     const inputs = contactSheets.getContactSheetInputs()
-    expect(inputs.covers).toHaveLength(33)
-    expect(inputs.figures).toHaveLength(36)
+    expect(inputs.covers).toHaveLength(34)
+    expect(inputs.figures).toHaveLength(37)
     expect(inputs.covers.map(({ label }) => label)).toEqual(
       blogVisualCatalog.map((entry) => `${String(entry.order).padStart(2, '0')} · ${entry.slug}`),
     )
@@ -2797,8 +2797,8 @@ describe('Field Journal reproduction tooling', () => {
       })
 
       expect(results).toEqual([
-        expect.objectContaining({ count: 33, kind: 'covers', width: 1800 }),
-        expect.objectContaining({ count: 36, kind: 'figures', width: 1800 }),
+        expect.objectContaining({ count: 34, kind: 'covers', width: 1800 }),
+        expect.objectContaining({ count: 37, kind: 'figures', width: 1800 }),
       ])
       for (const result of results) {
         const metadata = await sharp(result.outputPath).metadata()
@@ -2832,9 +2832,9 @@ describe('Field Journal reproduction tooling', () => {
 
       expect(await pixelHash()).toBe(await pixelHash())
       await expect(validateBlogVisualAssets()).resolves.toEqual({
-        covers: 33,
-        figures: 36,
-        total: 69,
+        covers: 34,
+        figures: 37,
+        total: 71,
       })
     } finally {
       await browser.close()
@@ -2849,11 +2849,11 @@ describe('Community Field Journal visual catalog', () => {
     const slugs = blogVisualCatalog.map((entry) => entry.slug)
     const orders = blogVisualCatalog.map((entry) => entry.order)
 
-    expect(blogVisualCatalog).toHaveLength(33)
-    expect(new Set(slugs).size).toBe(33)
-    expect(new Set(orders).size).toBe(33)
+    expect(blogVisualCatalog).toHaveLength(34)
+    expect(new Set(slugs).size).toBe(34)
+    expect(new Set(orders).size).toBe(34)
     expect([...orders].sort((left, right) => left - right)).toEqual(
-      Array.from({ length: 33 }, (_, index) => index + 1),
+      Array.from({ length: 34 }, (_, index) => index + 1),
     )
     expect(
       blogVisualCatalog
@@ -2884,9 +2884,9 @@ describe('Community Field Journal visual catalog', () => {
       return counts
     }, {})
 
-    expect(catalogFigurePaths).toHaveLength(36)
+    expect(catalogFigurePaths).toHaveLength(37)
     expect([...catalogFigurePaths].sort()).toEqual([...mdxFigurePaths].sort())
-    expect(modeCounts).toEqual({ inspect: 7, join: 3, see: 9, trace: 17 })
+    expect(modeCounts).toEqual({ inspect: 7, join: 3, see: 9, trace: 18 })
   })
 
   it('preserves source-anchor-backed diff evidence for diagram hydration', async () => {
