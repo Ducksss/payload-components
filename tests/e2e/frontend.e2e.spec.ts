@@ -909,8 +909,12 @@ test.describe('Light shadcn frontend', () => {
       { label: 'About', path: '/about' },
     ]) {
       await page.goto(`${baseURL}${route.path}`)
+      // Scoped to the header: the docs table of contents is a navigation landmark too.
       await expect(
-        page.getByRole('navigation').getByRole('link', { name: route.label }),
+        page
+          .getByRole('banner')
+          .getByRole('navigation')
+          .getByRole('link', { name: route.label, exact: true }),
       ).toHaveClass(/bg-secondary/)
     }
   })
