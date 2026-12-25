@@ -1385,6 +1385,66 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       { from: 'release', to: 'install' },
     ],
   },
+  {
+    path: '/blog/upgrade-payload-3-to-4/figure-01-upgrade-path.svg',
+    kicker: 'PAYLOAD 3 → 4 UPGRADE',
+    title: 'Raise the floors, run the codemod, then make the calls it leaves to you',
+    description:
+      'The order follows what the official website template changed between 3.95.0 and 4.0.0-beta.13: runtime floors first, mechanical rewrites next, then access, depth, media and migrations.',
+    evidenceLines: 8,
+    rows: [
+      [
+        {
+          id: 'floors',
+          title: 'Floors + backup',
+          body: 'Node 24.22.3 · Next 16.4.5\nTypeScript 6.0.3 · copy the DB',
+        },
+        {
+          id: 'codemod',
+          title: 'Codemod',
+          body: 'npx @payloadcms/codemod upgrade\nmechanical rewrites',
+          kind: 'terminal',
+        },
+      ],
+      [
+        {
+          id: 'access',
+          title: 'Access + depth',
+          body: 'overrideAccess only on trusted reads\ndepth: 2 where blocks need it',
+        },
+        {
+          id: 'defaults',
+          title: 'New defaults',
+          body: 'versions + authorship\nopt out or migrate',
+        },
+        {
+          id: 'media',
+          title: 'Media',
+          body: 'sharpTransformer · variants\npredefined sizes-to-variants',
+        },
+      ],
+      [
+        {
+          id: 'migrate',
+          title: 'Migrate + build',
+          body: 'migrate:create → migrate\npayload build',
+        },
+        {
+          id: 'verify',
+          title: 'Verify',
+          body: 'anonymous + draft reads\nimages · doctor',
+        },
+      ],
+    ],
+    edges: [
+      { from: 'floors', to: 'codemod' },
+      { from: 'codemod', to: 'access' },
+      { from: 'access', to: 'defaults' },
+      { from: 'defaults', to: 'media' },
+      { from: 'media', to: 'migrate' },
+      { from: 'migrate', to: 'verify' },
+    ],
+  },
 ] as const
 
 const catalogDiagramBindings = () =>

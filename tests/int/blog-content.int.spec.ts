@@ -40,6 +40,7 @@ const expectedSlugs = [
   'open-source-provenance',
   'community-driven-roadmap',
   'templates-are-here',
+  'upgrade-payload-3-to-4',
 ] as const
 
 const allowedSeries = new Set([

@@ -78,9 +78,9 @@ export const validateBlogVisualAssets = async ({
     .map((candidate) => path.relative(assetRoot, candidate))
     .sort()
 
-  if (covers.length !== 33 || figures.length !== 36 || expected.size !== 69) {
+  if (covers.length !== 34 || figures.length !== 37 || expected.size !== 71) {
     throw new Error(
-      `Catalog asset inventory is ${covers.length} covers, ${figures.length} figures, and ${expected.size} total; expected 33, 36, and 69.`,
+      `Catalog asset inventory is ${covers.length} covers, ${figures.length} figures, and ${expected.size} total; expected 34, 37, and 71.`,
     )
   }
   if (JSON.stringify(actual) !== JSON.stringify([...expected].sort())) {

@@ -859,6 +859,31 @@ const catalogEntries: readonly BlogVisualEntry[] = [
       },
     ],
   },
+  {
+    slug: 'upgrade-payload-3-to-4',
+    order: 34,
+    series: 'production-guides',
+    thesis: 'Floors first, codemod next, then the calls it leaves to you.',
+    prompt: 'Try it on a branch, then report what the codemod missed.',
+    primary: {
+      kind: 'source',
+      label: 'Explicit depth and access',
+      path: 'payload-components/source/blocks/CollectionQuery/query.ts',
+      anchor: '    payload.find({',
+      take: 8,
+    },
+    secondary: {
+      kind: 'command',
+      label: 'Payload upgrade codemod',
+      command: 'npx @payloadcms/codemod upgrade',
+    },
+    figures: [
+      {
+        path: '/blog/upgrade-payload-3-to-4/figure-01-upgrade-path.svg',
+        mode: 'trace',
+      },
+    ],
+  },
 ]
 
 export const blogVisualCatalog = catalogEntries satisfies readonly BlogVisualEntry[]
