@@ -158,13 +158,16 @@ export const templateThumbnailRecipe: ThumbnailRecipe = stack(
 )
 
 export const blockThumbnailRecipes: Record<string, ThumbnailRecipe> = {
-  'call-to-action-boxed': narrow(
-    0.82,
-    card([heading(1, { width: 0.66 }), text(2, { width: 0.7 }), buttons(2)], {
-      align: 'center',
-      gap: 12,
-      pad: 24,
-    }),
+  'call-to-action-boxed': place(
+    'center',
+    narrow(
+      0.82,
+      card([heading(1, { width: 0.66 }), text(2, { width: 0.7 }), buttons(2)], {
+        align: 'center',
+        gap: 12,
+        pad: 24,
+      }),
+    ),
   ),
   'call-to-action-centered': centred([
     heading(1, { size: 'lg', width: 0.7 }),
@@ -1009,9 +1012,14 @@ export const blockThumbnailRecipes: Record<string, ThumbnailRecipe> = {
     ],
     { gap: 16 },
   ),
-  'testimonials-quote': narrow(
-    0.72,
-    quoted(stack([heading(3, { size: 'sm', width: 0.95 }), person(12)], { gap: 14 })),
+  'testimonials-quote': place(
+    'center',
+    narrow(
+      0.72,
+      quoted(
+        stack([heading(3, { size: 'sm', width: 0.95 }), person(12)], { align: 'start', gap: 14 }),
+      ),
+    ),
   ),
   'testimonials-rating': stack(
     [

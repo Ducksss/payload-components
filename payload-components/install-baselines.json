@@ -263,7 +263,7 @@
           "localized": "3ddc7a38ee0b4842537e2a9ca5424b11115f90a8640de8eaa6ec842c7cf39709"
         },
         "src/blocks/CallToActionBoxed/thumbnail.ts": {
-          "default": "79feac09c57d324087529494c6f303ba552f42375d0e278fb7d6526477ae4658"
+          "default": "6c53989d59a6900c10eff6f5d99fc2f6b9723cff5ffdebf69576f6fa70211d73"
         },
         "src/blocks/CallToActionBoxed/Component.tsx": {
           "default": "7ef0bad8dadd460eee05dbe598c0a489101041b39e0c5ef45becdbc93d956ca9"
@@ -4225,7 +4225,7 @@
           "localized": "0544247f604262cac6d97bd26845e25104bb23f92a15e6e8b4ced8ab309eeae9"
         },
         "src/blocks/TestimonialsQuote/thumbnail.ts": {
-          "default": "334b238245f3ec0aabf1d89963132df69458c9eb5767c8fab830fa52bb434709"
+          "default": "b554b6c90226a239e9d835979a1342dc0c607bdd681e91ba384674e0b5601e4c"
         },
         "src/blocks/TestimonialsQuote/Component.tsx": {
           "default": "37384af54c56d02267c2ef7a994d087a9cf6563b58d95010ea6153fbbbda11d2"
