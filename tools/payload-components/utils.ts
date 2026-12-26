@@ -78,12 +78,18 @@ export type CommandResult = {
 const PROCESS_TERMINATION_GRACE_MS = 2_000
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
+/* Returns whether the signal reached everything the command started. */
 const signalProcessTree = (child: ChildProcess, signal: NodeJS.Signals) => {
   if (!child.pid) {
-    return
+    return true
   }
 
   if (process.platform === 'win32') {
+    /* Once the child has exited, Windows may give its pid to another program. */
+    if (child.exitCode !== null || child.signalCode !== null) {
+      return false
+    }
+
     /* The child is usually cmd.exe running a package manager's .cmd shim, and
        killing that alone leaves the real process writing to the project.
        taskkill ends the whole tree. The full path keeps Windows from running a
@@ -94,11 +100,12 @@ const signalProcessTree = (child: ChildProcess, signal: NodeJS.Signals) => {
       windowsHide: true,
     })
 
-    if (result.error || result.status !== 0) {
-      child.kill(signal)
+    if (!result.error && result.status === 0) {
+      return true
     }
 
-    return
+    child.kill(signal)
+    return false
   }
 
   try {
@@ -113,6 +120,8 @@ const signalProcessTree = (child: ChildProcess, signal: NodeJS.Signals) => {
       throw error
     }
   }
+
+  return true
 }
 
 const isProcessTreeAlive = (child: ChildProcess) => {
@@ -138,11 +147,12 @@ const isProcessTreeAlive = (child: ChildProcess) => {
   }
 }
 
+/* Resolves to false when something the command started may still be running. */
 export const terminateProcessTree = async (
   child: ChildProcess,
   graceMs = PROCESS_TERMINATION_GRACE_MS,
 ) => {
-  signalProcessTree(child, 'SIGTERM')
+  let reachedAll = signalProcessTree(child, 'SIGTERM')
   const deadline = Date.now() + graceMs
 
   while (Date.now() < deadline && isProcessTreeAlive(child)) {
@@ -150,7 +160,7 @@ export const terminateProcessTree = async (
   }
 
   if (isProcessTreeAlive(child)) {
-    signalProcessTree(child, 'SIGKILL')
+    reachedAll = signalProcessTree(child, 'SIGKILL') || reachedAll
   }
 
   await Promise.race([
@@ -159,6 +169,8 @@ export const terminateProcessTree = async (
       : new Promise<void>((resolve) => child.once('close', () => resolve())),
     sleep(graceMs),
   ])
+
+  return reachedAll
 }
 
 const abortError = (command: string, args: string[]) => {
@@ -568,7 +580,11 @@ export const runCommand = async ({
       terminating = true
 
       try {
-        await terminateProcessTree(child)
+        if (!(await terminateProcessTree(child))) {
+          error.message +=
+            '\nPart of it may still be running. Make sure it has stopped before you try again.'
+        }
+
         finish(error)
       } catch (terminationError) {
         finish(

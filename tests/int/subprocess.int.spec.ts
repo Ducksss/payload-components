@@ -74,7 +74,7 @@ describe('CLI subprocess cleanup', () => {
         throw Object.assign(new Error('operation not permitted'), { code: 'EPERM' })
       })
 
-      await expect(terminateProcessTree(child, 0)).resolves.toBeUndefined()
+      await expect(terminateProcessTree(child, 0)).resolves.toBe(true)
     },
   )
 

@@ -94,7 +94,14 @@ describe('running commands on Windows', () => {
       const systemRoot = await mkdtemp(path.join(os.tmpdir(), 'payload-components-windows-'))
       const taskkill = path.join(systemRoot, 'System32', 'taskkill.exe')
       const log = path.join(systemRoot, 'taskkill.log')
-      const child = { exitCode: 1, kill: vi.fn(), pid: 4242, signalCode: null }
+      const child = {
+        exitCode: null as number | null,
+        kill: vi.fn(),
+        once: vi.fn(),
+        pid: 4242,
+        signalCode: null,
+      }
+      const stop = () => terminateProcessTree(child as unknown as ChildProcess, 0)
 
       tempDirs.push(systemRoot)
       await mkdir(path.dirname(taskkill))
@@ -103,18 +110,46 @@ describe('running commands on Windows', () => {
       vi.stubEnv('SystemRoot', systemRoot)
       Object.defineProperty(process, 'platform', { value: 'win32' })
 
-      await terminateProcessTree(child as unknown as ChildProcess, 0)
-
-      expect((await readFile(log, 'utf8')).trim()).toBe('/pid 4242 /T /F')
+      expect(await stop()).toBe(true)
+      expect(new Set((await readFile(log, 'utf8')).trim().split('\n'))).toEqual(
+        new Set(['/pid 4242 /T /F']),
+      )
       expect(child.kill).not.toHaveBeenCalled()
 
-      /* Without taskkill, stopping the wrapper is still better than nothing. */
-      await rm(taskkill)
-      await terminateProcessTree(child as unknown as ChildProcess, 0)
+      /* An exited child's pid may belong to another program by now. */
+      await rm(log)
+      child.exitCode = 1
+      expect(await stop()).toBe(false)
+      await expect(readFile(log, 'utf8')).rejects.toThrow('ENOENT')
+      expect(child.kill).not.toHaveBeenCalled()
 
+      /* Without taskkill, stopping the wrapper is still better than nothing,
+         but the caller has to know that the rest may still be running. */
+      child.exitCode = null
+      await rm(taskkill)
+      expect(await stop()).toBe(false)
       expect(child.kill).toHaveBeenCalledWith('SIGTERM')
     },
   )
+
+  it('says so when a timed-out command could not be fully stopped', async () => {
+    /* No taskkill in there, so only the command itself can be stopped. The
+       command keeps the real folder, which Windows programs need to start. */
+    const env = { ...process.env }
+    vi.stubEnv('SystemRoot', path.join(os.tmpdir(), 'payload-components-no-windows'))
+    Object.defineProperty(process, 'platform', { value: 'win32' })
+
+    await expect(
+      runCommand({
+        args: ['--eval', 'setInterval(() => {}, 1000)'],
+        captureOutput: true,
+        command: process.execPath,
+        cwd: process.cwd(),
+        env,
+        timeoutMs: 250,
+      }),
+    ).rejects.toThrow(/timed out after 250ms[\s\S]*may still be running/)
+  }, 10_000)
 })
 
 describe('handing a block to shadcn on Windows', () => {

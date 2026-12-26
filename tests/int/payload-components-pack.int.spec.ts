@@ -109,6 +109,24 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
       expect(filesBefore, `${asset} must ship in the package`).toContain(asset)
     }
 
+    /* Libraries copied into the CLI have to carry their license text along. */
+    const licenses = await readFile(
+      path.join(installedPackageDir, 'dist', 'THIRD-PARTY-LICENSES.txt'),
+      'utf8',
+    )
+    for (const library of [
+      'cross-spawn',
+      'isexe',
+      'path-key',
+      'shebang-command',
+      'shebang-regex',
+      'which',
+    ]) {
+      expect(licenses, `${library} is bundled without its license`).toMatch(
+        new RegExp(`^${library} \\d`, 'm'),
+      )
+    }
+
     const { fixtureDir, manifest } = await createInstallFixture('hero-basic')
     tempDirs.push(fixtureDir)
 

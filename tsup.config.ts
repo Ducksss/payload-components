@@ -16,10 +16,15 @@ const { devDependencies } = JSON.parse(readFileSync('package.json', 'utf8')) as 
 const writeBundledLicenses = () => {
   const bundle = readFileSync('dist/cli.js', 'utf8')
   const folders = new Set(
-    [...bundle.matchAll(/^\s*\/\/ (node_modules\/.*node_modules\/(?:@[^/]+\/)?[^/]+)\//gm)].map(
+    [...bundle.matchAll(/^\s*\/\/ (\S*node_modules\/(?:@[^/\s]+\/)?[^/\s]+)\/\S+$/gm)].map(
       ([, folder]) => folder,
     ),
   )
+
+  if (!folders.size) {
+    throw new Error('Found no bundled libraries in dist/cli.js, so their licenses would be lost.')
+  }
+
   const sections = [...folders].sort().map((folder) => {
     const { name, version } = JSON.parse(
       readFileSync(path.join(folder, 'package.json'), 'utf8'),
