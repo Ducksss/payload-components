@@ -4,7 +4,7 @@ import { Reveal, RevealItem, RevealStagger } from '@/components/site/motion/Reve
 import { Section, SectionHeading } from '@/components/site/section'
 import { WiringLedger } from '@/components/site/WiringLedger'
 import { WiringFlow } from '@/components/site/graphics/WiringFlow'
-import { landingSections, receipts, wiringLedger, wiringMapCaption } from '@/lib/site'
+import { previousLandingSections, receipts, wiringLedger, wiringMapCaption } from '@/lib/site'
 
 /* The install boundary — the page's single "copying isn't the hard part"
  * beat. The node map shows the shape (one file a paste covers, four
@@ -14,7 +14,7 @@ export function WiringSection() {
   const t = useTranslations('Landing.wiring')
 
   return (
-    <Section id={landingSections.wiring.id}>
+    <Section id={previousLandingSections.wiring.id}>
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <SectionHeading
           accentWord="wired"

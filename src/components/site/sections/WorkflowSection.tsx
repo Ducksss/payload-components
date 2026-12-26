@@ -5,7 +5,7 @@ import { HeroInstallReplay } from '@/components/site/HeroInstallReplay'
 import { HeroProductFrame } from '@/components/site/HeroProductFrame'
 import { Reveal, RevealItem, RevealStagger } from '@/components/site/motion/Reveal'
 import { Section, SectionHeading } from '@/components/site/section'
-import { landingSections, workflowSteps } from '@/lib/site'
+import { previousLandingSections, workflowSteps } from '@/lib/site'
 
 /* How it works — a vertical numbered timeline beside the live result: three
  * moves on the left, a source-mirrored visual specimen on the right, then the
@@ -35,7 +35,7 @@ export function WorkflowSection() {
   ]
 
   return (
-    <Section id={landingSections.workflow.id} className="bg-muted/40">
+    <Section id={previousLandingSections.workflow.id} className="bg-muted/40">
       <SectionHeading
         accentWord="commit"
         eyebrow={t('eyebrow')}

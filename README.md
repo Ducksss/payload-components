@@ -32,7 +32,7 @@
     <a href="https://www.payload-components.xyz">
       <img
         src="https://www.payload-components.xyz/opengraph-image"
-        alt="Payload Components social card: Install Payload blocks wired, not pasted."
+        alt="Payload Components: Payload CMS blocks, ready to use"
         width="960"
       />
     </a>

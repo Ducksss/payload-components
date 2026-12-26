@@ -1,23 +1,27 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { Host_Grotesk } from 'next/font/google'
 
 import { JsonLd } from '@/components/seo/JsonLd'
-import { ParallaxController } from '@/components/site/ParallaxController'
-import { CatalogSection } from '@/components/site/sections/CatalogSection'
-import { CommunityCta } from '@/components/site/sections/CommunityCta'
-import { FaqSection } from '@/components/site/sections/FaqSection'
-import { HeroSection } from '@/components/site/sections/HeroSection'
-import { StackBand } from '@/components/site/sections/StackBand'
-import { WiringSection } from '@/components/site/sections/WiringSection'
-import { WorkflowSection } from '@/components/site/sections/WorkflowSection'
-import { SiteFooter } from '@/components/site/SiteFooter'
-import { SiteHeader } from '@/components/site/SiteHeader'
+import { LandingFooter } from '@/components/site/landing/LandingFooter'
+import { LandingHeader } from '@/components/site/landing/LandingHeader'
+import { LandingPage } from '@/components/site/landing/LandingPage'
 import { TranslationNotice } from '@/components/site/TranslationNotice'
 import { localeDetails } from '@/i18n/config'
 import { getPublication, publicationContentAttributes, publicationRobots } from '@/i18n/publication'
 import { getSiteLocale } from '@/lib/i18n'
-import { componentEntries, feedMetadataAlternates } from '@/lib/site'
+import { feedMetadataAlternates, landingFaq, siteShareImage } from '@/lib/site'
 import { faqNode, graph, softwareApplicationNode } from '@/lib/structured-data'
+
+import '@/components/site/landing/landing.css'
+
+/* The landing's text face. Loaded here, not in the root layout, so only this
+   route preloads it; .lp (landing.css) reads the variable off the wrapper. */
+const hostGrotesk = Host_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-host-grotesk',
+  display: 'swap',
+})
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getSiteLocale()
@@ -33,6 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t('description'),
     openGraph: {
       description: t('description'),
+      images: siteShareImage,
       locale: localeDetails[locale].openGraphLocale,
       siteName: 'Payload Components',
       title: t('title'),
@@ -50,44 +55,27 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /* SoftwareApplication answers "what is Payload Components" for AI engines; FAQPage
-   mirrors the on-page FAQ (both read from faqEntries) for rich results. */
-/* Landing arc: claim → stack → the install boundary (problem + proof) → how it
- * works → the catalog live → questions → open-source close. */
+   mirrors the on-page FAQ (both read landingFaq) for rich results. */
 export default async function HomePage() {
   const locale = await getSiteLocale()
   const publication = getPublication('/', locale)
-  const faqT = await getTranslations({ locale, namespace: 'FaqContent' })
-  const entries = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'].map((key) => ({
-    answer: faqT(`entries.${key}.answer`, { count: componentEntries.length }),
-    question: faqT(`entries.${key}.question`),
+  const entries = landingFaq.map(({ answer, question }) => ({
+    answer: answer.replaceAll('`', ''),
+    question,
   }))
   const homeStructuredData = graph(softwareApplicationNode(), faqNode({ entries, locale }))
 
   return (
-    <>
+    <div className={`lp ${hostGrotesk.variable}`}>
       <JsonLd data={homeStructuredData} />
-      <ParallaxController />
-      <SiteHeader />
+      <LandingHeader />
       <TranslationNotice pathname="/" />
 
-      {/* data-brand: the landing wears the Datasheet brand; every demo twin in
-          it renders inside .preview-scope (globals.css section 4). */}
-      <main
-        {...publicationContentAttributes(publication)}
-        data-brand="datasheet"
-        id="main"
-        className="flex-1"
-      >
-        <HeroSection />
-        <StackBand />
-        <WiringSection />
-        <WorkflowSection />
-        <CatalogSection />
-        <FaqSection />
-        <CommunityCta />
+      <main {...publicationContentAttributes(publication)} id="main">
+        <LandingPage />
       </main>
 
-      <SiteFooter />
-    </>
+      <LandingFooter />
+    </div>
   )
 }

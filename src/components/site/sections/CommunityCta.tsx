@@ -9,7 +9,12 @@ import { MaintainerNote } from '@/components/site/MaintainerNote'
 import { Reveal } from '@/components/site/motion/Reveal'
 import { Eyebrow, HeadingAccent, Section } from '@/components/site/section'
 import { localizeHref, normalizeSiteLocale } from '@/i18n/config'
-import { communityInvite, communityLinks, landingSections, primaryInstallCommand } from '@/lib/site'
+import {
+  communityInvite,
+  communityLinks,
+  previousLandingSections,
+  primaryInstallCommand,
+} from '@/lib/site'
 
 /* Open-source close — asymmetric: the pitch beside the one real voice. The
  * honest CTA in place of a waitlist: read it, run it, open an issue. */
@@ -18,7 +23,7 @@ export function CommunityCta() {
   const t = useTranslations('Landing.community')
 
   return (
-    <Section id={landingSections.community.id} className="relative overflow-hidden">
+    <Section id={previousLandingSections.community.id} className="relative overflow-hidden">
       <div
         aria-hidden="true"
         data-parallax="0.1"

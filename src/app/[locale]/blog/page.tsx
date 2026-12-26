@@ -11,7 +11,12 @@ import { getPublication, publicationContentAttributes, publicationRobots } from 
 import { sortBlogPages } from '@/lib/blog'
 import { blogSource } from '@/lib/blog-source'
 import { getSiteLocale } from '@/lib/i18n'
-import { componentEntries, feedMetadataAlternates, siteOpenGraphDefaults } from '@/lib/site'
+import {
+  componentEntries,
+  feedMetadataAlternates,
+  siteOpenGraphDefaults,
+  siteShareImage,
+} from '@/lib/site'
 import { blogNode, breadcrumbNode, graph } from '@/lib/structured-data'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,6 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       ...siteOpenGraphDefaults,
       title: t('metadataTitle'),
       description: t('metadataDescription'),
+      images: siteShareImage,
       locale: localeDetails[publication.contentLocale].openGraphLocale,
       url: publication.canonical,
       type: 'website',

@@ -12,7 +12,7 @@ import Link from '@/i18n/Link'
 import { localeDetails, localizeHref } from '@/i18n/config'
 import { getPublication, publicationContentAttributes, publicationRobots } from '@/i18n/publication'
 import { getSiteLocale } from '@/lib/i18n'
-import { siteOpenGraphDefaults, upcomingComponents } from '@/lib/site'
+import { siteOpenGraphDefaults, siteShareImage, upcomingComponents } from '@/lib/site'
 import { breadcrumbNode, graph } from '@/lib/structured-data'
 
 const roadmapBenefits = [
@@ -41,6 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       ...siteOpenGraphDefaults,
       description: t('metadataDescription'),
+      images: siteShareImage,
       locale: localeDetails[publication.contentLocale].openGraphLocale,
       title: t('metadataTitle'),
       type: 'website',

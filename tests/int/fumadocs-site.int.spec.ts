@@ -237,7 +237,7 @@ describe('Fumadocs site shell', () => {
     expect(copyButton).toContain('data-[copied=true]:text-brand-foreground')
     expect(copyButton).toContain('motion-reduce:transform-none')
     expect(heroSubheadline).toBe(
-      'For Payload CMS developers, one command installs the block, wires it into Payload, and lands a reviewable git diff.',
+      'Heroes, pricing tables, forms and footers. Add one with a single command, and your editors can start filling it in.',
     )
   })
 
@@ -663,7 +663,7 @@ describe('Fumadocs site shell', () => {
     expect(searchRoute).toContain('createFromSource')
     expect(llmsFullRoute).toContain('getLLMText')
     expect(pageMarkdownRoute).toContain('text/markdown')
-    expect(docsImageRoute).toContain('ImageResponse')
+    expect(docsImageRoute).toContain('shareCardResponse')
     expect(proxy).toContain('isMarkdownPreferred')
     expect(proxy).toContain('rewritePath')
   })
