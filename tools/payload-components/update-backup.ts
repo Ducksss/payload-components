@@ -24,7 +24,7 @@ const readOptional = async (cwd: string, filePath: string, encoding: BufferEncod
 export const assertNoPendingUpdate = async (cwd: string) => {
   if ((await readOptional(cwd, backupPath)) !== null) {
     throw new Error(
-      'An interrupted update has a backup at .payload-components/update-backup.json. Preserve any edits made since that update, then run "payload-components update --recover" to restore the saved files before retrying.',
+      'An interrupted update has a backup at .payload-components/update-backup.json. Stop any remaining update processes and preserve any edits made since that update, then run "payload-components update --recover" to restore the saved files before retrying.',
     )
   }
 }

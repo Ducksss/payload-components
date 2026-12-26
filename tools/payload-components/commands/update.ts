@@ -18,7 +18,7 @@ import { readSafeProjectFile } from '../safe-path'
 import { getStatePath, loadState } from '../state'
 
 import type { ChangelogEntry } from '../types'
-import { commitFileChanges, printHeader, type FileChange } from '../utils'
+import { commitFileChanges, IncompleteCleanupError, printHeader, type FileChange } from '../utils'
 
 import { addCommand } from './add'
 
@@ -552,6 +552,12 @@ export const updateCommand = async ({
 
     await discardUpdateBackup(cwd)
   } catch (error) {
+    if (error instanceof IncompleteCleanupError) {
+      throw new Error(
+        `Update failed: ${error.message}\nRollback deferred. Backup retained at .payload-components/update-backup.json. Stop any remaining processes and preserve subsequent edits before running "payload-components update --recover".`,
+        { cause: error },
+      )
+    }
     try {
       await restoreUpdateBackup(cwd)
     } catch (restoreError) {

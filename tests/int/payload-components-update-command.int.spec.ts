@@ -588,6 +588,49 @@ describe('update recovery', () => {
     )
   })
 
+  it('defers rollback until recovery when a timed-out generator might still write files', async () => {
+    const { fixtureDir } = await installFixture({
+      componentNames: ['hero-basic'],
+      recordedVersion: '0.0.1',
+    })
+    const { updateCommand, addCommand } = await setup()
+    const { runCommand } = await import('../../tools/payload-components/utils')
+    const { assertNoPendingUpdate } = await import('../../tools/payload-components/update-backup')
+    const types = path.join(fixtureDir, 'src/payload-types.ts')
+    await writeFile(types, 'original types')
+    addCommand.mockImplementation(async () => {
+      await writeFile(types, 'partial types')
+      // Simulate taskkill being unavailable, preserving the real child environment.
+      const platform = process.platform
+      const env = { ...process.env }
+      vi.stubEnv('SystemRoot', path.join(fixtureDir, 'missing-windows'))
+      Object.defineProperty(process, 'platform', { value: 'win32' })
+      try {
+        await runCommand({
+          args: ['--eval', 'setTimeout(() => {}, 5000)'],
+          captureOutput: true,
+          command: process.execPath,
+          cwd: fixtureDir,
+          env,
+          timeoutMs: 250,
+        })
+      } finally {
+        Object.defineProperty(process, 'platform', { value: platform })
+        vi.unstubAllEnvs()
+      }
+    })
+
+    await expect(updateCommand({ cwd: fixtureDir })).rejects.toThrow(
+      /may still be running[\s\S]*update --recover/,
+    )
+    expect(await readFile(types, 'utf8')).toBe('partial types')
+    await expect(assertNoPendingUpdate(fixtureDir)).rejects.toThrow('update --recover')
+    await writeFile(types, 'late generator write')
+    await updateCommand({ cwd: fixtureDir, recover: true })
+    expect(await readFile(types, 'utf8')).toBe('original types')
+    await expect(assertNoPendingUpdate(fixtureDir)).resolves.toBeUndefined()
+  }, 10_000)
+
   it('keeps a durable backup across interruption and restores binary bytes on explicit recovery', async () => {
     const { fixtureDir } = await installFixture({ componentNames: ['hero-basic'] })
     const { createUpdateBackup, assertNoPendingUpdate, restoreUpdateBackup } =
