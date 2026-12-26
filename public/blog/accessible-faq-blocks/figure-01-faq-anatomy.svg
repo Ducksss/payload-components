@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="diagram-title diagram-description" class="diagram diagram--trace" data-mode="trace" data-series="production-guides" data-issue="23">
-  <title id="diagram-title">The block delegates disclosure behavior to the accordion primitive</title>
-  <desc id="diagram-description">FaqAccordionBlock composes the installed accordion primitive; keyboard, expanded state, focus, and panel semantics remain behaviors to verify.</desc>
+  <title id="diagram-title">The block delegates disclosure behavior to the browser</title>
+  <desc id="diagram-description">FaqAccordionBlock is built on the details element; keyboard, expanded state, focus, and panel semantics remain behaviors to verify.</desc>
   <defs>
     <pattern id="journal-grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e4e4e7" stroke-width="1" />
@@ -186,78 +186,77 @@
     <text class="folio-label" x="1152" y="47" text-anchor="end">FIELD NOTE 23 / 32</text>
   </g>
   <text class="kicker" x="48" y="86">ACCESSIBLE DISCLOSURE</text>
-  <text class="headline" x="48" y="119">The block delegates disclosure behavior to the accordion</text>
-<text class="headline" x="48" y="150">primitive</text>
+  <text class="headline" x="48" y="119">The block delegates disclosure behavior to the browser</text>
   <path class="accent-path" d="M 941 96 C 1004 83, 1054 105, 1138 81" />
   <circle class="registration" cx="1139" cy="81" r="8" />
   <g data-diagram-layer="edges">
     <g class="edge">
-  <path class="edge-path" data-edge-from="block" data-edge-to="accordion" data-edge-axis="horizontal" d="M 404.6666666666667 224.3121212121212 C 411.16666666666663 224.3121212121212, 411.16666666666663 224.3121212121212, 417.66666666666663 224.3121212121212" marker-end="url(#journal-arrow)" />
+  <path class="edge-path" data-edge-from="block" data-edge-to="group" data-edge-axis="horizontal" d="M 404.6666666666667 197.35151515151514 C 411.16666666666663 197.35151515151514, 411.16666666666663 197.35151515151514, 417.66666666666663 197.35151515151514" marker-end="url(#journal-arrow)" />
 
 </g>
 <g class="edge">
-  <path class="edge-path" data-edge-from="accordion" data-edge-to="item" data-edge-axis="horizontal" d="M 777.3333333333334 224.3121212121212 C 783.8333333333334 224.3121212121212, 783.8333333333334 224.3121212121212, 790.3333333333334 224.3121212121212" marker-end="url(#journal-arrow)" />
+  <path class="edge-path" data-edge-from="group" data-edge-to="item" data-edge-axis="horizontal" d="M 777.3333333333334 197.35151515151514 C 783.8333333333334 197.35151515151514, 783.8333333333334 197.35151515151514, 790.3333333333334 197.35151515151514" marker-end="url(#journal-arrow)" />
 
 </g>
 <g class="edge">
-  <path class="edge-path" data-edge-from="item" data-edge-to="trigger" data-edge-axis="vertical" d="M 972.6666666666667 276.6242424242424 C 972.6666666666667 280.1242424242424, 320.5 280.1242424242424, 320.5 283.6242424242424" marker-end="url(#journal-arrow)" />
+  <path class="edge-path" data-edge-from="item" data-edge-to="trigger" data-edge-axis="vertical" d="M 972.6666666666667 253.7030303030303 C 972.6666666666667 257.2030303030303, 320.5 257.2030303030303, 320.5 260.7030303030303" marker-end="url(#journal-arrow)" />
 
 </g>
 <g class="edge">
-  <path class="edge-path" data-edge-from="item" data-edge-to="panel" data-edge-axis="vertical" d="M 972.6666666666667 276.6242424242424 C 972.6666666666667 280.1242424242424, 879.5 280.1242424242424, 879.5 283.6242424242424" marker-end="url(#journal-arrow)" />
+  <path class="edge-path" data-edge-from="item" data-edge-to="panel" data-edge-axis="vertical" d="M 972.6666666666667 253.7030303030303 C 972.6666666666667 257.2030303030303, 879.5 257.2030303030303, 879.5 260.7030303030303" marker-end="url(#journal-arrow)" />
 
 </g>
 <g class="edge">
-  <path class="edge-path" data-edge-from="trigger" data-edge-to="verify" data-edge-axis="vertical" d="M 320.5 393.24848484848485 C 320.5 396.74848484848485, 600 396.74848484848485, 600 400.24848484848485" marker-end="url(#journal-arrow)" />
+  <path class="edge-path" data-edge-from="trigger" data-edge-to="verify" data-edge-axis="vertical" d="M 320.5 378.40606060606063 C 320.5 381.9060606060606, 600 381.9060606060606, 600 385.4060606060606" marker-end="url(#journal-arrow)" />
 
 </g>
 <g class="edge">
-  <path class="edge-path" data-edge-from="panel" data-edge-to="verify" data-edge-axis="vertical" d="M 879.5 393.24848484848485 C 879.5 396.74848484848485, 600 396.74848484848485, 600 400.24848484848485" marker-end="url(#journal-arrow)" />
+  <path class="edge-path" data-edge-from="panel" data-edge-to="verify" data-edge-axis="vertical" d="M 879.5 378.40606060606063 C 879.5 381.9060606060606, 600 381.9060606060606, 600 385.4060606060606" marker-end="url(#journal-arrow)" />
 
 </g>
   </g>
   <g data-diagram-layer="nodes">
     <g class="node node--code" data-node-id="block" data-node-kind="code">
-  <rect class="node-card" x="52" y="174" width="350.6666666666667" height="100.62424242424242" rx="2" />
-  <path class="node-rule" d="M 52 179 H 402.6666666666667" />
-  <text class="node-index" x="68" y="200">01</text>
-  <text class="node-title node-title--mono" x="95" y="201">FaqAccordionBlock</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="68" y="231">Maps editor items into one accordion</text>
+  <rect class="node-card" x="52" y="143" width="350.6666666666667" height="108.7030303030303" rx="2" />
+  <path class="node-rule" d="M 52 148 H 402.6666666666667" />
+  <text class="node-index" x="68" y="169">01</text>
+  <text class="node-title node-title--mono" x="95" y="170">FaqAccordionBlock</text>
+  <text class="node-body node-body--mono" data-role="body-line" x="68" y="200">Maps editor items into one accordion</text>
 </g>
-<g class="node node--code" data-node-id="accordion" data-node-kind="code">
-  <rect class="node-card" x="424.6666666666667" y="174" width="350.6666666666667" height="100.62424242424242" rx="2" />
-  <path class="node-rule" d="M 424.6666666666667 179 H 775.3333333333334" />
-  <text class="node-index" x="440.6666666666667" y="200">02</text>
-  <text class="node-title node-title--mono" x="467.6666666666667" y="201">Accordion</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="440.6666666666667" y="231">type=&quot;single&quot; · collapsible</text>
+<g class="node node--code" data-node-id="group" data-node-kind="code">
+  <rect class="node-card" x="424.6666666666667" y="143" width="350.6666666666667" height="108.7030303030303" rx="2" />
+  <path class="node-rule" d="M 424.6666666666667 148 H 775.3333333333334" />
+  <text class="node-index" x="440.6666666666667" y="169">02</text>
+  <text class="node-title node-title--mono" x="467.6666666666667" y="170">Shared row name</text>
+  <text class="node-body node-body--mono" data-role="body-line" x="440.6666666666667" y="200">useId() · one row open at a time</text>
 </g>
 <g class="node node--code" data-node-id="item" data-node-kind="code">
-  <rect class="node-card" x="797.3333333333334" y="174" width="350.6666666666667" height="100.62424242424242" rx="2" />
-  <path class="node-rule" d="M 797.3333333333334 179 H 1148" />
-  <text class="node-index" x="813.3333333333334" y="200">03</text>
-  <text class="node-title node-title--mono" x="840.3333333333334" y="201">AccordionItem</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="813.3333333333334" y="231">value = item.id ?? item-N</text>
+  <rect class="node-card" x="797.3333333333334" y="143" width="350.6666666666667" height="108.7030303030303" rx="2" />
+  <path class="node-rule" d="M 797.3333333333334 148 H 1148" />
+  <text class="node-index" x="813.3333333333334" y="169">03</text>
+  <text class="node-title node-title--mono" x="840.3333333333334" y="170">AccordionItem</text>
+  <text class="node-body node-body--mono" data-role="body-line" x="813.3333333333334" y="200">&lt;details name={accordionName}&gt;</text>
 </g>
 <g class="node node--code" data-node-id="trigger" data-node-kind="code">
-  <rect class="node-card" x="52" y="290.6242424242424" width="537" height="100.62424242424242" rx="2" />
-  <path class="node-rule" d="M 52 295.6242424242424 H 589" />
-  <text class="node-index" x="68" y="316.6242424242424">04</text>
-  <text class="node-title node-title--mono" x="95" y="317.6242424242424">AccordionTrigger</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="68" y="347.6242424242424">Question control delegates state + keyboard</text>
+  <rect class="node-card" x="52" y="267.7030303030303" width="537" height="108.7030303030303" rx="2" />
+  <path class="node-rule" d="M 52 272.7030303030303 H 589" />
+  <text class="node-index" x="68" y="293.7030303030303">04</text>
+  <text class="node-title node-title--mono" x="95" y="294.7030303030303">AccordionTrigger</text>
+  <text class="node-body node-body--mono" data-role="body-line" x="68" y="324.7030303030303">&lt;summary&gt; handles state + keyboard</text>
 </g>
 <g class="node node--code" data-node-id="panel" data-node-kind="code">
-  <rect class="node-card" x="611" y="290.6242424242424" width="537" height="100.62424242424242" rx="2" />
-  <path class="node-rule" d="M 611 295.6242424242424 H 1148" />
-  <text class="node-index" x="627" y="316.6242424242424">05</text>
-  <text class="node-title node-title--mono" x="654" y="317.6242424242424">AccordionContent</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="627" y="347.6242424242424">Answer panel · Region only when useful</text>
+  <rect class="node-card" x="611" y="267.7030303030303" width="537" height="108.7030303030303" rx="2" />
+  <path class="node-rule" d="M 611 272.7030303030303 H 1148" />
+  <text class="node-index" x="627" y="293.7030303030303">05</text>
+  <text class="node-title node-title--mono" x="654" y="294.7030303030303">AccordionContent</text>
+  <text class="node-body node-body--mono" data-role="body-line" x="627" y="324.7030303030303">Answer panel · Region only when useful</text>
 </g>
 <g class="node node--standard" data-node-id="verify" data-node-kind="standard">
-  <rect class="node-card" x="180" y="407.24848484848485" width="840" height="123.75151515151515" rx="2" />
-  <path class="node-rule" d="M 180 412.24848484848485 H 1020" />
-  <text class="node-index" x="196" y="433.24848484848485">06</text>
-  <text class="node-title" x="223" y="434.24848484848485">Consumer verification</text>
-  <text class="node-body" data-role="body-line" x="196" y="464.24848484848485">Keyboard · expanded state · focus · reduced motion</text>
+  <rect class="node-card" x="180" y="392.4060606060606" width="840" height="138.5939393939394" rx="2" />
+  <path class="node-rule" d="M 180 397.4060606060606 H 1020" />
+  <text class="node-index" x="196" y="418.4060606060606">06</text>
+  <text class="node-title" x="223" y="419.4060606060606">Consumer verification</text>
+  <text class="node-body" data-role="body-line" x="196" y="449.4060606060606">Keyboard · expanded state · focus · reduced motion</text>
 </g>
   </g>
   <rect class="footer-paper" x="36" y="546" width="1128" height="105" rx="2" />
@@ -265,17 +264,17 @@
     <text class="footer-label" x="48" y="571">PROVENANCE</text>
     <text class="provenance-line" x="48" y="590">payload-components/source/blocks/FaqAccordion/Component.tsx</text>
   </g>
-  <g data-journal-part="evidence" data-evidence-excerpt="&lt;Accordion type=&quot;single&quot; collapsible className=&quot;w-full&quot;&gt;
-              {items.map((item, index) =&gt; (
-                &lt;AccordionItem
+  <g data-journal-part="evidence" data-evidence-excerpt="&lt;AccordionItem
                   key={item.id ?? `${item.question}-${index}`}
-                  value={item.id ?? `item-${index}`}
+                  name={accordionName}
                   className=&quot;border-border/70&quot;
                 &gt;
-                  &lt;AccordionTrigger className=&quot;text-start text-base tracking-title hover:no-underline&quot;&gt;" data-evidence-truncated="true">
+                  &lt;AccordionTrigger className=&quot;text-start text-base tracking-title&quot;&gt;
+                    {item.question}
+                  &lt;/AccordionTrigger&gt;" data-evidence-truncated="true">
   <text class="footer-label" x="48" y="607">EVIDENCE EXCERPT</text>
-  <text class="evidence-line" x="48" y="626">&lt;Accordion type=&quot;single&quot; collapsible className=&quot;w-full&quot;&gt; ·</text>
-<text class="evidence-line" x="48" y="641">{items.map((item, index) =&gt; ( · &lt;AccordionItem · key={item.id ?? …</text>
+  <text class="evidence-line" x="48" y="626">&lt;AccordionItem · key={item.id ?? `${item.question}-${index}`} ·</text>
+<text class="evidence-line" x="48" y="641">name={accordionName} · className=&quot;border-border/70&quot; · &gt; · …</text>
 </g>
   <g data-journal-part="prompt" data-prompt="Test it with a keyboard before you call it accessible.">
     <text class="footer-label" x="744" y="571">QUESTION FOR THE NEXT BUILDER</text>

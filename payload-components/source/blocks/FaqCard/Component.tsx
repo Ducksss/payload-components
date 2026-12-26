@@ -1,14 +1,9 @@
-import React from 'react'
+import React, { useId } from 'react'
 
 import type { FaqCardBlock as FaqCardBlockData } from '@/payload-types'
 
+import { AccordionContent, AccordionItem, AccordionTrigger } from '@/blocks/shared/Accordion'
 import { CMSLink } from '@/components/Link'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { cn } from '@/utilities/ui'
@@ -29,6 +24,8 @@ export const FaqCardBlock: React.FC<Props> = ({
   links,
   title,
 }) => {
+  const accordionName = useId()
+
   return (
     <section className={cn('container', className)} id={id ? `block-${id}` : undefined}>
       <div className="overflow-hidden rounded-frame border border-border/70 bg-card/35 px-6 py-10 sm:px-8 lg:px-12 lg:py-14">
@@ -53,14 +50,14 @@ export const FaqCardBlock: React.FC<Props> = ({
 
           {items && items.length > 0 ? (
             <Card className="border-border/70 bg-background/85 p-2 shadow-none">
-              <Accordion type="single" collapsible className="w-full">
+              <div className="w-full">
                 {items.map((item, index) => (
                   <AccordionItem
                     key={item.id ?? `${item.question}-${index}`}
-                    value={item.id ?? `item-${index}`}
+                    name={accordionName}
                     className="border-border/70 px-4"
                   >
-                    <AccordionTrigger className="text-start text-base tracking-title hover:no-underline">
+                    <AccordionTrigger className="text-start text-base tracking-title">
                       {item.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-sm leading-7 text-muted-foreground">
@@ -68,7 +65,7 @@ export const FaqCardBlock: React.FC<Props> = ({
                     </AccordionContent>
                   </AccordionItem>
                 ))}
-              </Accordion>
+              </div>
             </Card>
           ) : null}
 

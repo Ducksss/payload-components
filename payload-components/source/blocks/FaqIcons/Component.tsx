@@ -1,14 +1,9 @@
-import React from 'react'
+import React, { useId } from 'react'
 
 import type { FaqIconsBlock as FaqIconsBlockData } from '@/payload-types'
 
+import { AccordionContent, AccordionItem, AccordionTrigger } from '@/blocks/shared/Accordion'
 import { faqIcons } from '@/blocks/shared/faqIcons'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/utilities/ui'
 
@@ -27,6 +22,8 @@ export const FaqIconsBlock: React.FC<Props> = ({
   items,
   title,
 }) => {
+  const accordionName = useId()
+
   return (
     <section className={cn('container', className)} id={id ? `block-${id}` : undefined}>
       <div className="overflow-hidden rounded-frame border border-border/70 bg-card/35 px-6 py-10 sm:px-8 lg:px-12 lg:py-14">
@@ -50,17 +47,17 @@ export const FaqIconsBlock: React.FC<Props> = ({
           </div>
 
           {items && items.length > 0 ? (
-            <Accordion type="single" collapsible className="w-full">
+            <div className="w-full">
               {items.map((item, index) => {
                 const Icon = item.icon ? faqIcons[item.icon] : null
 
                 return (
                   <AccordionItem
                     key={item.id ?? `${item.question}-${index}`}
-                    value={item.id ?? `item-${index}`}
+                    name={accordionName}
                     className="border-border/70"
                   >
-                    <AccordionTrigger className="text-start text-base tracking-title hover:no-underline">
+                    <AccordionTrigger className="text-start text-base tracking-title">
                       <span className="flex items-center gap-3">
                         {Icon ? <Icon className="size-4 text-muted-foreground" /> : null}
                         {item.question}
@@ -72,7 +69,7 @@ export const FaqIconsBlock: React.FC<Props> = ({
                   </AccordionItem>
                 )
               })}
-            </Accordion>
+            </div>
           ) : null}
         </div>
       </div>

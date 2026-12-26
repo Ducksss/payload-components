@@ -1107,8 +1107,24 @@ const packLocalPackage = async (tempRoot: string, timeoutMs: number) => {
 
 /* Blocks chosen to exercise every consumer primitive the base bundle supplies:
  * hero-basic pulls in cn + CMSLink + linkGroup, and content-image-lead adds
- * Media. A block that only used cn would let three of the four ship unproven. */
-export const BARE_SMOKE_COMPONENTS = ['hero-basic', 'content-image-lead'] as const
+ * Media. A block that only used cn would let three of the four ship unproven.
+ *
+ * This is also the one scenario on Base UI, shadcn's default library since July
+ * 2026 (the website template still pins the older Radix style). So the rest of
+ * the list covers every shadcn component the registry installs (badge, card,
+ * button, input, textarea) plus the expandable rows, which broke there once. */
+export const BARE_SMOKE_COMPONENTS = [
+  'hero-basic',
+  'content-image-lead',
+  'faq-accordion',
+  'faq-card',
+  'faq-grouped',
+  'faq-icons',
+  'faq-split',
+  'feature-accordion',
+  'call-to-action-signup',
+  'contact-routing-form',
+] as const
 
 /* Blocks import their generated types from @/payload-types, which only exists
  * after `generate:types` runs against a config that has the Pages collection —

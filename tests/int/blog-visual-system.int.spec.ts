@@ -1950,7 +1950,7 @@ describe('Field Journal diagram renderer', () => {
       candidate.path.endsWith('accessible-faq-blocks/figure-01-faq-anatomy.svg'),
     )
     expect(faqDefinition?.rows.map((row) => row.map((node) => node.id))).toEqual([
-      ['block', 'accordion', 'item'],
+      ['block', 'group', 'item'],
       ['trigger', 'panel'],
       ['verify'],
     ])
@@ -3131,7 +3131,7 @@ describe('Community Field Journal visual catalog', () => {
     )
   })
 
-  it('labels answer-panel and reduced-motion checks as guidance around the accordion primitive', async () => {
+  it('labels answer-panel and reduced-motion checks as guidance around the FAQ blocks', async () => {
     const faq = blogVisualCatalog.find((entry) => entry.slug === 'accessible-faq-blocks')
 
     expect(faq?.secondary).toMatchObject({

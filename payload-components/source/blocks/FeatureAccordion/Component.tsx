@@ -1,19 +1,14 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useId, useState } from 'react'
 
 import type { FeatureAccordionBlock as FeatureAccordionBlockData } from '@/payload-types'
 import type { FeatureIconName } from '@/blocks/shared/featureIcons'
 
+import { AccordionContent, AccordionItem, AccordionTrigger } from '@/blocks/shared/Accordion'
 import { featureIcons } from '@/blocks/shared/featureIcons'
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/utilities/ui'
 
@@ -35,12 +30,9 @@ export const FeatureAccordionBlock: React.FC<Props> = ({
   links,
   title,
 }) => {
-  const [activeValue, setActiveValue] = useState('0')
-  const parsedIndex = Number.parseInt(activeValue, 10)
-  const activeIndex =
-    items && Number.isInteger(parsedIndex) && parsedIndex >= 0 && parsedIndex < items.length
-      ? parsedIndex
-      : 0
+  const accordionName = useId()
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const activeIndex = items && selectedIndex < items.length ? selectedIndex : 0
   const activeItem = items?.[activeIndex]
   const ActiveIcon =
     activeItem?.icon && activeItem.icon in featureIcons
@@ -71,20 +63,24 @@ export const FeatureAccordionBlock: React.FC<Props> = ({
 
           {items && items.length > 0 ? (
             <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-              <Accordion
-                type="single"
-                collapsible={false}
-                className="w-full"
-                value={activeValue}
-                onValueChange={setActiveValue}
-              >
+              <div className="w-full">
                 {items.map((item, index) => (
                   <AccordionItem
                     key={item.id ?? `${item.title}-${index}`}
-                    value={`${index}`}
+                    name={accordionName}
                     className="border-border/70"
+                    open={index === activeIndex}
+                    onToggle={(event) => {
+                      if (event.currentTarget.open) setSelectedIndex(index)
+                    }}
                   >
-                    <AccordionTrigger className="text-start text-lg tracking-title hover:no-underline">
+                    <AccordionTrigger
+                      className="text-start text-lg tracking-title"
+                      onClick={(event) => {
+                        // One row always stays open, so the panel beside it is never empty.
+                        if (index === activeIndex) event.preventDefault()
+                      }}
+                    >
                       {item.title}
                     </AccordionTrigger>
                     <AccordionContent className="text-sm leading-7 text-muted-foreground">
@@ -92,7 +88,7 @@ export const FeatureAccordionBlock: React.FC<Props> = ({
                     </AccordionContent>
                   </AccordionItem>
                 ))}
-              </Accordion>
+              </div>
 
               <div className="relative aspect-[4/3] overflow-hidden rounded-panel border border-border/70 bg-muted">
                 {activeItem?.image ? (

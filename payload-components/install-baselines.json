@@ -215,6 +215,24 @@
         "src/blocks/CallToActionSignup/Component.tsx": {
           "default": "ec410ea5832acd404be0347ceafa77cd4a05631393d49adfa69681251113fa03"
         }
+      },
+      "0.3.1": {
+        "src/blocks/shared/callToActionFields.ts": {
+          "default": "1de97e3ab8559d2b593668fa39e4f36fc879a0eeec7bef8cc8092b013a8eeead"
+        },
+        "src/blocks/shared/safeUrls.ts": {
+          "default": "71f887ac1a7f5aaf09ecef00cbd96ef7119e399da6af81ed0939ee2ac0d002c8"
+        },
+        "src/blocks/CallToActionSignup/config.ts": {
+          "default": "2a2290e7a33dffaaeb386fc981c56a1403730bc9f8f37a58f7af35a92d9aac17",
+          "localized": "930cd6a2defd00d4bc55702e603b336e215383c83d863e28472b239960fabcac"
+        },
+        "src/blocks/CallToActionSignup/thumbnail.ts": {
+          "default": "e2e083d2a294a3986e74bf65e38eb9809c4453892250cf5aa2697835db1a55b3"
+        },
+        "src/blocks/CallToActionSignup/Component.tsx": {
+          "default": "1af036dc3bd6858d004e6a286c9712c24d6c228d1ea447c8c63e07d4b13224cf"
+        }
       }
     },
     "call-to-action-boxed": {
@@ -686,6 +704,27 @@
         },
         "src/blocks/ContactRoutingForm/Component.tsx": {
           "default": "e31cab2a58a466853942b75051c9cebd68305383efa88d09f66380c741b73511"
+        }
+      },
+      "0.4.1": {
+        "src/blocks/shared/safeUrls.ts": {
+          "default": "71f887ac1a7f5aaf09ecef00cbd96ef7119e399da6af81ed0939ee2ac0d002c8"
+        },
+        "src/blocks/shared/contactUrls.ts": {
+          "default": "cda60620a4728ccbc98d2ecd73303dda503df5e1504e84edea2a37c288cba4c5"
+        },
+        "src/blocks/shared/contactFields.ts": {
+          "default": "ee7606c6813207420c6a259ba26803c49a4c1a6c8ff38ae5dde9f2d53206182b"
+        },
+        "src/blocks/ContactRoutingForm/config.ts": {
+          "default": "4a5cd8885a7f5f0520191eaefc2ec3ff26c176d107132632360cc93ff1dab8fd",
+          "localized": "83a97ce5a85da88da05dbffa0cd9d8376bbd94baeba9c82280a33608b35c246c"
+        },
+        "src/blocks/ContactRoutingForm/thumbnail.ts": {
+          "default": "5fdff6ebbb7c1a0c11b0f9f14d2bc3c91ed9f01dd9c1083c28fae3dc7340376e"
+        },
+        "src/blocks/ContactRoutingForm/Component.tsx": {
+          "default": "c576d03e832c0c188934a2dac4eb8355d522564093fae093f5b3dac24152955b"
         }
       }
     },
@@ -1506,6 +1545,24 @@
         "src/blocks/FaqAccordion/Component.tsx": {
           "default": "fbefb95c49ca911f1394120ed9173e49fc3d870906398f9a59bf308b268196dd"
         }
+      },
+      "0.4.0": {
+        "src/blocks/shared/faqFields.ts": {
+          "default": "4e1768159b1ebc2a56bc989bab249310d341997e868ab1bf6e13dae930890776"
+        },
+        "src/blocks/shared/Accordion.tsx": {
+          "default": "c63a86eefe65c1af97493bd675dee755aa2f30f6ed29a20bed74515b93dbd770"
+        },
+        "src/blocks/FaqAccordion/config.ts": {
+          "default": "f6862d9c23e8a5c7c5486083356419e8e583301af141a34c1db5054c75c302af",
+          "localized": "b7f55a68a613d9d593786a51124b814e434facf1dd608dc03180554653ff5ab9"
+        },
+        "src/blocks/FaqAccordion/thumbnail.ts": {
+          "default": "7412396884364bf6af2b9cf61c2698c9eb34243ab0911d763911a22152210a51"
+        },
+        "src/blocks/FaqAccordion/Component.tsx": {
+          "default": "ec00bc686fbaec6a342b7d3ac0bc0eaf3112922cc4b444e62478cbdc6b63910b"
+        }
       }
     },
     "faq-card": {
@@ -1558,6 +1615,24 @@
         },
         "src/blocks/FaqCard/Component.tsx": {
           "default": "0a58e86c9df2d2115c8f8df4fb8c2745733e30730093cd8c10a98dac7a59bd0b"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/faqFields.ts": {
+          "default": "4e1768159b1ebc2a56bc989bab249310d341997e868ab1bf6e13dae930890776"
+        },
+        "src/blocks/shared/Accordion.tsx": {
+          "default": "c63a86eefe65c1af97493bd675dee755aa2f30f6ed29a20bed74515b93dbd770"
+        },
+        "src/blocks/FaqCard/config.ts": {
+          "default": "f2c53a02fda4879f0af990cb3a2bb07daeae7a26f7d802490a6db9f573bab5d6",
+          "localized": "500d05b2eccf4960766125a7644cb6b2aa58e4334a520dafa9c16694f90afdf7"
+        },
+        "src/blocks/FaqCard/thumbnail.ts": {
+          "default": "6e528385b6ffede661eca5eace14a5a733da9ded249832ac50c09849e4e2e727"
+        },
+        "src/blocks/FaqCard/Component.tsx": {
+          "default": "eeadf1e954611871b0185fa7dda3fbc0e86f55965e2a78d1ecf0edff821be9e5"
         }
       }
     },
@@ -1677,6 +1752,27 @@
         "src/blocks/FaqGrouped/Component.tsx": {
           "default": "37567e9d5622adfd2f9ff1745346dc9e3019db24179d04e85d85541c6a712301"
         }
+      },
+      "0.4.0": {
+        "src/blocks/shared/faqFields.ts": {
+          "default": "4e1768159b1ebc2a56bc989bab249310d341997e868ab1bf6e13dae930890776"
+        },
+        "src/blocks/shared/faqIcons.ts": {
+          "default": "91f7463efb54bc92720aaa23b67dee5691943e6697c0b589edbdaf329a73b8e7"
+        },
+        "src/blocks/shared/Accordion.tsx": {
+          "default": "c63a86eefe65c1af97493bd675dee755aa2f30f6ed29a20bed74515b93dbd770"
+        },
+        "src/blocks/FaqGrouped/config.ts": {
+          "default": "2933be52e9f1e04c836dbf4fb8b043d14797e07fbc000cf8d3e6560b5123b2d9",
+          "localized": "a6a5f1d402b002ea6f45954240c4e7ec3d974afcf2a2ecf55a039509a28e8589"
+        },
+        "src/blocks/FaqGrouped/thumbnail.ts": {
+          "default": "06bc8bbe25a3be0f21d9a9590428a6ecb7cf1d9113c6e99193b73075dad119a3"
+        },
+        "src/blocks/FaqGrouped/Component.tsx": {
+          "default": "0b1d53fd58aa328f749b247bd4c766480854369d7f7d681b290cc9e6899ea9c7"
+        }
       }
     },
     "faq-icons": {
@@ -1742,6 +1838,27 @@
         "src/blocks/FaqIcons/Component.tsx": {
           "default": "a2c6a5315f731229c87c34f5ae8ae5b2982c4d2ca309a8e379cc4ce0bcbe0997"
         }
+      },
+      "0.4.0": {
+        "src/blocks/shared/faqFields.ts": {
+          "default": "4e1768159b1ebc2a56bc989bab249310d341997e868ab1bf6e13dae930890776"
+        },
+        "src/blocks/shared/faqIcons.ts": {
+          "default": "91f7463efb54bc92720aaa23b67dee5691943e6697c0b589edbdaf329a73b8e7"
+        },
+        "src/blocks/shared/Accordion.tsx": {
+          "default": "c63a86eefe65c1af97493bd675dee755aa2f30f6ed29a20bed74515b93dbd770"
+        },
+        "src/blocks/FaqIcons/config.ts": {
+          "default": "2b94cea45afad01ba62b075cc91c8c5af608cd69bd20134cff0dbd70084f76a5",
+          "localized": "94e1d5fb090a5e861e053144416431f5b22bf897ec70b6cbf9e2b584e21848b7"
+        },
+        "src/blocks/FaqIcons/thumbnail.ts": {
+          "default": "4ee0e6b61aa242f38de5df77758ff5553bc8f41170199c96ae2c6cd80fb2a42a"
+        },
+        "src/blocks/FaqIcons/Component.tsx": {
+          "default": "dfb7bf2957cd95ee780f483ff66877feff5ea37b11718724812cfef816fb219a"
+        }
       }
     },
     "faq-split": {
@@ -1794,6 +1911,24 @@
         },
         "src/blocks/FaqSplit/Component.tsx": {
           "default": "5fc0f8c5a3127901247d8e3e85c98dc855a665ea7cf8b97e12f1889c3562449d"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/faqFields.ts": {
+          "default": "4e1768159b1ebc2a56bc989bab249310d341997e868ab1bf6e13dae930890776"
+        },
+        "src/blocks/shared/Accordion.tsx": {
+          "default": "c63a86eefe65c1af97493bd675dee755aa2f30f6ed29a20bed74515b93dbd770"
+        },
+        "src/blocks/FaqSplit/config.ts": {
+          "default": "b8509f4a41dd8270775afad1950b58094aec3052ffca741972d960bad972773f",
+          "localized": "43385b4267a8d1af77896042ab55be6ec3f7f3e96818a7f1ba1a9046adcb5259"
+        },
+        "src/blocks/FaqSplit/thumbnail.ts": {
+          "default": "458011f566b3d13df851ecf9131e896dbeffb7f1fd747ef0f3658ffc9cd4541f"
+        },
+        "src/blocks/FaqSplit/Component.tsx": {
+          "default": "1d41409b64513e45a7514b253d6ba692b893a4971e181a033beeb560724fcaa3"
         }
       }
     },
@@ -1859,6 +1994,27 @@
         },
         "src/blocks/FeatureAccordion/Component.tsx": {
           "default": "7ab161ee2110c77cd10307ad92db9413b4165b63f893a3d3225ac98f471a0e18"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/featureFields.ts": {
+          "default": "ff4dd2e95bb3b03f61ef08c7d461f23e3d5b0710adfb85e28a3fca9a11392fc6"
+        },
+        "src/blocks/shared/featureIcons.ts": {
+          "default": "ee9005056145fbf7b8adfc6f4a46dd28d8af368613aebf2de8ec947d8ebac809"
+        },
+        "src/blocks/shared/Accordion.tsx": {
+          "default": "c63a86eefe65c1af97493bd675dee755aa2f30f6ed29a20bed74515b93dbd770"
+        },
+        "src/blocks/FeatureAccordion/config.ts": {
+          "default": "95998091efd3661af641f055214ddbe3e8dafa1f392ffef18fa7a8b237d4d73f",
+          "localized": "dcbeb0ed9726ef65a2c02ba2123b63d868c3d2075a8ce3428c41c67b2720f131"
+        },
+        "src/blocks/FeatureAccordion/thumbnail.ts": {
+          "default": "03b948751d318276d38770dfaf127e8b18a4251356fd15d351adc9f7b8039488"
+        },
+        "src/blocks/FeatureAccordion/Component.tsx": {
+          "default": "e9ac04192a28187a6c66c9547199e7bd43f213653749e3f6fda1b5cf15ee07c1"
         }
       }
     },

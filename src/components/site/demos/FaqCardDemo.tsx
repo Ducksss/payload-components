@@ -9,7 +9,7 @@ import { DemoLink } from './DemoLink'
  * source, in source order. Deliberate substitutions — nothing else may diverge:
  *   <section className={cn('container', …)}>  → <div> root (no landmark)
  *   <h2>                                      → <div> (the catalog owns its outline)
- *   shadcn <Accordion>/<AccordionItem>/…      → static <div>s rendered open
+ *   <AccordionItem> and friends (<details>)   → static <div>s rendered open
  *   CMSLink                                   → <DemoLink> (@/components/Link is consumer-only)
  *   FaqCardBlockData                          → FaqDemoContent (@/payload-types is consumer-only)
  * Badge + Card are the same shadcn primitives the component installs — imported real.
@@ -52,9 +52,7 @@ export function FaqCardDemo({
               <div className="w-full">
                 {items.map((item, index) => (
                   <div className="border-border/70 border-b px-4 py-4" key={index}>
-                    <div className="text-start text-base tracking-title hover:no-underline">
-                      {item.question}
-                    </div>
+                    <div className="text-start text-base tracking-title">{item.question}</div>
                     <div className="mt-3 text-sm leading-7 text-muted-foreground">
                       {item.answer}
                     </div>

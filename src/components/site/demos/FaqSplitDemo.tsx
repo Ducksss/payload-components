@@ -8,7 +8,7 @@ import { DemoLink } from './DemoLink'
  * source, in source order. Deliberate substitutions — nothing else may diverge:
  *   <section className={cn('container', …)}>  → <div> root (no landmark)
  *   <h2>                                      → <div> (the catalog owns its outline)
- *   shadcn <Accordion>/<AccordionItem>/…      → static <div>s rendered open
+ *   <AccordionItem> and friends (<details>)   → static <div>s rendered open
  *   CMSLink                                   → <DemoLink> (@/components/Link is consumer-only)
  *   FaqSplitBlockData                         → FaqDemoContent (@/payload-types is consumer-only)
  * Badge is the same shadcn primitive the component installs — imported real.
@@ -56,9 +56,7 @@ export function FaqSplitDemo({
             <div className="w-full md:col-span-3">
               {items.map((item, index) => (
                 <div className="border-border/70 border-b py-4" key={index}>
-                  <div className="text-start text-base tracking-title hover:no-underline">
-                    {item.question}
-                  </div>
+                  <div className="text-start text-base tracking-title">{item.question}</div>
                   <div className="mt-3 text-sm leading-7 text-muted-foreground">{item.answer}</div>
                 </div>
               ))}

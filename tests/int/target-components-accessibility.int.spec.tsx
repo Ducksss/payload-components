@@ -46,6 +46,7 @@ describe('installable target-component accessibility', () => {
     expect(button).not.toBeNull()
     expect(button?.[1]).not.toContain('aria-label=')
     expect(button?.[1]).not.toContain('disabled')
+    expect(html).not.toMatch(/<fieldset[^>]*disabled/)
     expect(button?.[2]).toContain('Join the list')
     expect(html).toMatch(/<form[^>]*action="\/api\/newsletter"/)
   })
@@ -56,7 +57,8 @@ describe('installable target-component accessibility', () => {
 
       expect(html).not.toContain('<form')
       expect(html).toMatch(/<input[^>]*disabled=""/)
-      expect(html).toMatch(/<button[^>]*disabled=""/)
+      // A disabled fieldset disables the button in it, whichever library renders it.
+      expect(html).toMatch(/<fieldset[^>]*disabled=""[^>]*><button[^>]*type="submit"/)
       expect(html).toContain('role="status"')
       expect(html).toContain('Signup unavailable.')
     }

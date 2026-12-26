@@ -42,7 +42,7 @@
     },
     {
       "slug": "feature-accordion",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "feature-cards-media",
@@ -178,11 +178,11 @@
     },
     {
       "slug": "call-to-action-signup",
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     {
       "slug": "contact-routing-form",
-      "version": "0.4.0"
+      "version": "0.4.1"
     },
     {
       "slug": "contact-channels",
@@ -202,23 +202,23 @@
     },
     {
       "slug": "faq-accordion",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "faq-split",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "faq-card",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "faq-icons",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "faq-grouped",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "faq-grid",
