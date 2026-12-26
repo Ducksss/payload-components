@@ -591,7 +591,8 @@ export const runCommand = async ({
 
     if (stdin && child.stdin) {
       child.stdin.on('error', (error: NodeJS.ErrnoException) => {
-        if (error.code !== 'EPIPE') {
+        // A command may stop reading early. Windows reports that as EOF.
+        if (error.code !== 'EPIPE' && error.code !== 'EOF') {
           finish(error)
         }
       })
