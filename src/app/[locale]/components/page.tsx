@@ -22,6 +22,7 @@ import {
   githubRepoUrl,
   upcomingComponents,
   siteOpenGraphDefaults,
+  siteShareImage,
 } from '@/lib/site'
 import { breadcrumbNode, catalogCollectionPageNode, graph } from '@/lib/structured-data'
 
@@ -41,6 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       ...siteOpenGraphDefaults,
       description: t('metadataDescription'),
+      images: siteShareImage,
       locale: localeDetails[locale].openGraphLocale,
       title: t('metadataTitle', { count: componentEntries.length }),
       type: 'website',

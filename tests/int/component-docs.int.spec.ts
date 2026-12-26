@@ -3,6 +3,8 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import { componentEntries } from '../../src/lib/component-catalog'
+
 const repoRoot = process.cwd()
 const componentDocsDir = path.join(repoRoot, 'content', 'docs', 'components')
 const provenancePath = path.join(repoRoot, 'payload-components', 'PROVENANCE.md')
@@ -35,6 +37,30 @@ describe('component documentation install commands', () => {
 
     expect(apexHostMatches).toEqual([])
     expect(missingManualCommands).toEqual([])
+  })
+})
+
+describe('component names', () => {
+  /* Payload's admin shows the manifest title, so the docs page and the catalog
+     have to use the same words ("FAQ Split", not "Faq Split"). */
+  it('match between the admin, the docs page, and the catalog', async () => {
+    const mismatches: string[] = []
+
+    for (const { slug, title } of componentEntries) {
+      const manifest = JSON.parse(
+        await readFile(path.join(manifestsDir, `${slug}.json`), 'utf8'),
+      ) as { title: string }
+      const doc = await readFile(path.join(componentDocsDir, `${slug}.mdx`), 'utf8')
+      const docTitle = /^title: (.+)$/m.exec(doc)?.[1]
+
+      if (docTitle !== manifest.title || title !== manifest.title) {
+        mismatches.push(
+          `${slug}: admin "${manifest.title}", docs "${docTitle}", catalog "${title}"`,
+        )
+      }
+    }
+
+    expect(mismatches).toEqual([])
   })
 })
 

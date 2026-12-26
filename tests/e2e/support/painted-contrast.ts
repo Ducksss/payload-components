@@ -2,6 +2,8 @@ import type { Page } from '@playwright/test'
 
 import sharp from 'sharp'
 
+import { settleDeferredImages } from './deferred-images'
+
 /* Painted-pixel contrast sampling — the check axe cannot make.
  *
  * axe-core resolves an element's background by walking the DOM for a solid
@@ -266,37 +268,6 @@ async function collectCandidates(
   )
 }
 
-/* The two captures must differ ONLY in ink, so every deferred image has to be
-   loaded before the first one. A full-page capture expands the viewport to the
-   document height, which itself triggers loading="lazy" images — left alone,
-   those land between the captures, move the layout, and the "glyph" diff
-   becomes a shifted page. */
-async function settleDeferredImages(page: Page) {
-  await page.evaluate(async () => {
-    const images = Array.from(document.images)
-    for (const image of images) image.loading = 'eager'
-
-    const loaded = Promise.all(
-      images.map(
-        (image) =>
-          new Promise<void>((resolve) => {
-            if (image.complete) {
-              resolve()
-              return
-            }
-            image.addEventListener('load', () => resolve(), { once: true })
-            image.addEventListener('error', () => resolve(), { once: true })
-          }),
-      ),
-    )
-
-    // A never-loading asset must not hang the run; the dimension guard below
-    // still catches a page that moves.
-    await Promise.race([loaded, new Promise((resolve) => setTimeout(resolve, 5000))])
-    await Promise.all(images.map((image) => image.decode().catch(() => undefined)))
-  })
-}
-
 const INK_PROPERTIES = [
   'color',
   '-webkit-text-fill-color',
@@ -517,6 +488,7 @@ export async function measurePaintedTextContrast(
 
   if (selectors.length === 0) return report
 
+  // The two captures must differ ONLY in ink.
   await settleDeferredImages(page)
 
   // Hidden before anything is measured, and for both captures. `fixed` chrome

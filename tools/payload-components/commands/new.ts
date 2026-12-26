@@ -56,6 +56,13 @@ export type ComponentNames = {
   title: string
 }
 
+/* Slug words that are abbreviations, so "faq-split" is titled "FAQ Split". Code
+   names keep ordinary casing (FaqSplit). */
+const ABBREVIATIONS = new Set(['cta', 'faq'])
+
+const titleWord = (word: string) =>
+  ABBREVIATIONS.has(word) ? word.toUpperCase() : word[0].toUpperCase() + word.slice(1)
+
 export const deriveComponentNames = (slug: string): ComponentNames => {
   if (!SLUG_PATTERN.test(slug)) {
     throw new Error(
@@ -78,7 +85,7 @@ export const deriveComponentNames = (slug: string): ComponentNames => {
     interfaceName: `${pascal}Block`,
     pascal,
     slug,
-    title: words.map((word) => word[0].toUpperCase() + word.slice(1)).join(' '),
+    title: words.map(titleWord).join(' '),
   }
 }
 
@@ -507,7 +514,8 @@ const formatCuratedSteps = (
     '',
     `7. tools/payload-components/block-thumbnail-recipes.ts → the '${names.slug}' recipe was`,
     `   copied from ${thumbnailSibling ? `'${thumbnailSibling}'` : 'the template recipe'}. Redraw it to match the demo twin, then run`,
-    '   pnpm thumbnails:build to regenerate its thumbnail.ts (the Blocks Drawer picture).',
+    '   pnpm thumbnails:build to regenerate its thumbnail.ts (the Blocks Drawer picture)',
+    '   and its public/block-pictures SVG (the same picture on the site landing).',
     '',
     '8. Visual baselines cannot be generated here — run',
     `   pnpm test:e2e components-visual --update-snapshots for darwin, and the`,

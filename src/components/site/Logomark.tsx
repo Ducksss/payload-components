@@ -10,11 +10,10 @@ import { cn } from '@/utilities/ui'
    Datasheet brand scope deliberately does not remap) with a
    `--brand-foreground` glyph via currentColor — never recolored or
    gradiented. Decorative: the wordmark text
-   carries the accessible name, so this is aria-hidden. Five copies of this
-   geometry must stay in sync: public/favicon.svg, public/favicon.ico (three
-   BMP entries, regenerated from the SVG), and the inline MARK_SVG in
-   src/app/opengraph-image.tsx, src/app/templates/opengraph-image.tsx, and
-   src/app/templates/[slug]/opengraph-image.tsx. */
+   carries the accessible name, so this is aria-hidden. Three copies of this
+   geometry must stay in sync: this one, public/favicon.svg (which every share
+   picture also draws, through src/lib/share-card.tsx), and public/favicon.ico
+   (three BMP entries, regenerated from the SVG). */
 export function Logomark({ className }: { className?: string }) {
   return (
     <span

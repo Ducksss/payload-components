@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { blockThumbnailRecipes, templateThumbnailRecipe } from './block-thumbnail-recipes'
-import { blockThumbnailModule } from './block-thumbnails'
+import { blockThumbnailModule, renderThumbnailSvg } from './block-thumbnails'
 import { deriveComponentNames } from './commands/new'
 import type { ComponentManifest } from './types'
 import { readJsonFile, repoRoot, writeTextFile } from './utils'
@@ -11,6 +11,7 @@ import { readJsonFile, repoRoot, writeTextFile } from './utils'
 const sourceBlocksDir = path.join(repoRoot, 'payload-components', 'source', 'blocks')
 const manifestsDir = path.join(repoRoot, 'payload-components', 'manifests')
 const templateDir = path.join(repoRoot, 'payload-components', 'component-template')
+const sitePicturesDir = path.join(repoRoot, 'public', 'block-pictures')
 
 /* Every block's thumbnail.ts, rendered from its recipe, plus the scaffold's copy
  * in component-template/. The int suite compares this against the committed
@@ -44,11 +45,23 @@ export const createBlockThumbnails = async () => {
   ]
 }
 
+/* The same pictures as files the site can serve. The landing shows editors'
+ * view of the catalog with them, and the site must not import the thumbnail.ts
+ * modules themselves: those are source for a consumer's Payload project. */
+export const createSiteBlockPictures = () =>
+  Object.entries(blockThumbnailRecipes).map(([slug, recipe]) => ({
+    content: `${renderThumbnailSvg(recipe).join('\n')}\n`,
+    filePath: path.join(sitePicturesDir, `${slug}.svg`),
+  }))
+
 export const buildBlockThumbnails = async () => {
   const thumbnails = await createBlockThumbnails()
+  const pictures = createSiteBlockPictures()
 
-  await Promise.all(thumbnails.map(({ content, filePath }) => writeTextFile(filePath, content)))
-  return thumbnails
+  await Promise.all(
+    [...thumbnails, ...pictures].map(({ content, filePath }) => writeTextFile(filePath, content)),
+  )
+  return { pictures, thumbnails }
 }
 
 const isDirectRun = (() => {
@@ -63,8 +76,10 @@ const isDirectRun = (() => {
 
 if (isDirectRun) {
   buildBlockThumbnails()
-    .then((thumbnails) => {
-      process.stdout.write(`payload-components: wrote ${thumbnails.length} thumbnail modules.\n`)
+    .then(({ pictures, thumbnails }) => {
+      process.stdout.write(
+        `payload-components: wrote ${thumbnails.length} thumbnail modules and ${pictures.length} site pictures.\n`,
+      )
     })
     .catch((error) => {
       process.stderr.write(

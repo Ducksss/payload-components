@@ -208,6 +208,14 @@ describe('deriveComponentNames', () => {
     })
   })
 
+  it('writes abbreviations in capitals in the title only', () => {
+    expect(deriveComponentNames('faq-split')).toMatchObject({
+      interfaceName: 'FaqSplitBlock',
+      title: 'FAQ Split',
+    })
+    expect(deriveComponentNames('pricing-cards-cta').title).toBe('Pricing Cards CTA')
+  })
+
   it('rejects a slug that is not kebab-case', () => {
     for (const slug of ['HeroSplit', 'hero_split', 'hero--split', '-hero', 'hero-']) {
       expect(() => deriveComponentNames(slug)).toThrow('not a valid component slug')

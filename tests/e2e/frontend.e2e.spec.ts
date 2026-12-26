@@ -15,25 +15,29 @@ import {
   catalogMetadataDescription,
   catalogMetadataTitle,
   catalogTitle,
-  githubRepoUrl,
   heroHeadline,
-  heroGuideLink,
-  heroTertiaryLinks,
   homeMetadataDescription,
   homeMetadataTitle,
   componentEntries,
+  landingFaq,
+  landingFooter,
   landingSections,
+  landingSteps,
   primaryInstallCommand,
-  terminalDemoLines,
   upcomingComponents,
 } from '../../src/lib/site'
 
+import { settleDeferredImages } from './support/deferred-images'
 import { expectNoHorizontalOverflow } from './support/horizontal-overflow'
 
 const baseURL = `http://localhost:${process.env.E2E_PORT ?? '3100'}`
 const isProductionE2E = process.env.PLAYWRIGHT_SERVER_MODE === 'production'
 const googleTagId = 'G-EMGRZ0H9R9'
 const copiedAlertText = 'Copied to clipboard.'
+/* The block the landing starts on: both of its commands name it until a
+   visitor picks another. */
+const landingBlock = componentEntries.find(({ slug }) => slug === 'pricing-split')!
+const landingCopyButton = '.lp-hero button[data-copy-command]'
 
 type PostHogTestEvent = {
   event: string
@@ -179,7 +183,7 @@ test.describe('Light shadcn frontend', () => {
       )
     })
 
-    await page.locator('.hero-shell button[data-copy-command]').click()
+    await page.locator(landingCopyButton).click()
     await page.locator('a[href="https://github.com/Ducksss/payload-components"]').first().click()
 
     const entryPage = '/docs/installation'
@@ -189,8 +193,8 @@ test.describe('Light shadcn frontend', () => {
           'event',
           'copy_install_command',
           {
-            command: primaryInstallCommand,
-            component: 'hero-basic',
+            command: landingBlock.command,
+            component: landingBlock.slug,
             source_path: '/',
             entry_page: entryPage,
           },
@@ -212,8 +216,8 @@ test.describe('Light shadcn frontend', () => {
         {
           event: 'copy_install_command',
           properties: {
-            command: primaryInstallCommand,
-            component: 'hero-basic',
+            command: landingBlock.command,
+            component: landingBlock.slug,
             source_path: '/',
             entry_page: entryPage,
           },
@@ -240,27 +244,29 @@ test.describe('Light shadcn frontend', () => {
     })
     await waitForCopyController(page)
     await stubGtagEvents(page)
-    await page.locator('.hero-shell button[data-copy-command]').click()
+    await page.locator(landingCopyButton).click()
 
     expect(
       await page.evaluate(() => window.sessionStorage.getItem('pc_organic_entry_page')),
     ).toBeNull()
-    expect(await getGtagEvents(page)).toContainEqual([
-      'event',
-      'copy_install_command',
-      {
-        command: primaryInstallCommand,
-        component: 'hero-basic',
-        source_path: '/',
-      },
-    ])
+    await expect
+      .poll(() => getGtagEvents(page))
+      .toContainEqual([
+        'event',
+        'copy_install_command',
+        {
+          command: landingBlock.command,
+          component: landingBlock.slug,
+          source_path: '/',
+        },
+      ])
     expect(await getPostHogEvents(page)).toEqual(
       expect.arrayContaining([
         {
           event: 'copy_install_command',
           properties: {
-            command: primaryInstallCommand,
-            component: 'hero-basic',
+            command: landingBlock.command,
+            component: landingBlock.slug,
             source_path: '/',
           },
         },
@@ -290,178 +296,176 @@ test.describe('Light shadcn frontend', () => {
     expect(JSON.stringify(await getPostHogEvents(page))).not.toContain('verification_run=1')
   })
 
-  test('keeps the landing hero action hierarchy focused', async ({ page }) => {
-    await page.goto(baseURL)
-
-    const hero = page.locator('.hero-shell')
-    await expect(hero.locator('[data-cta-level="primary"]')).toHaveCount(1)
-    await expect(
-      hero.getByRole('button', { name: 'Copy install command', exact: true }),
-    ).toBeVisible()
-    await expect(hero.getByRole('link', { name: heroGuideLink.label, exact: true })).toBeVisible()
-    await expect(hero.locator(`a[href="${githubRepoUrl}"]`)).toHaveAccessibleName('Star on GitHub')
-    await expect(
-      hero.getByRole('link', { name: heroTertiaryLinks[0].label, exact: true }),
-    ).toBeVisible()
-    await expect(hero.locator('[data-cta-level="tertiary"]')).toHaveCount(3)
-    await expect(hero.getByRole('link', { name: 'Get started', exact: true })).toHaveCount(0)
-
-    const community = page.locator(`#${landingSections.community.id}`)
-    await expect(community.locator('[data-cta-level="primary"]')).toHaveCount(1)
-    await expect(
-      community.getByRole('button', { name: 'Copy install command', exact: true }),
-    ).toBeVisible()
-  })
-
-  test('keeps the desktop hero composition compact', async ({ page }) => {
+  test('leads with the headline, one command and the way into the catalog', async ({ page }) => {
     await page.setViewportSize({ height: 900, width: 1440 })
     await page.goto(baseURL)
 
-    const headline = page.getByRole('heading', { level: 1, name: heroHeadline })
-    const heroStack = page.locator('.hero-shell > .container').first()
-    const wall = page.locator('.component-wall')
-
+    const hero = page.locator('.lp-hero')
+    const headline = hero.getByRole('heading', { level: 1, name: heroHeadline })
+    const copy = hero.getByRole('button', { exact: true, name: 'Copy install command' })
     await expect(headline).toBeVisible()
-    await expect(wall).toBeAttached()
+    await expect(
+      hero.getByRole('link', { exact: true, name: `Browse all ${componentEntries.length}` }),
+    ).toHaveAttribute('href', '/components')
+    await expect(hero.locator('code')).toHaveText(landingBlock.command)
 
-    const headlineSize = await headline.evaluate((element) =>
-      Number.parseFloat(getComputedStyle(element).fontSize),
-    )
-    const stackPaddingTop = await heroStack.evaluate((element) =>
-      Number.parseFloat(getComputedStyle(element).paddingTop),
-    )
+    /* The command is the pitch, so it and the start of the stage both have to
+       land on the first screen of a laptop. */
+    await expect(copy).toBeInViewport()
+    await expect(page.getByRole('tab', { name: /Pick a block/ })).toBeInViewport()
 
-    expect(headlineSize).toBeLessThanOrEqual(88.1)
-    expect(stackPaddingTop).toBe(64)
-
-    /* The command has to survive above the fold — the wall is proof, not the
-       pitch, so it may never push the CTA row off a 900px-tall viewport. */
-    const ctaBottom = await page
-      .getByRole('button', { name: 'Copy install command' })
-      .first()
-      .evaluate((element) => element.getBoundingClientRect().bottom)
-    expect(ctaBottom).toBeLessThan(900)
-
-    /* The wall is full-bleed and tilted; it must still never scroll the page
-       sideways. */
-    const wallOverflow = await expectNoHorizontalOverflow(page, 'the landing hero wall')
-    expect(wallOverflow.offenders, wallOverflow.message).toEqual([])
+    /* Full-site templates stay off the landing: blocks are the product. */
+    await expect(page.locator('a[href*="/templates"]')).toHaveCount(0)
   })
 
-  test('the hero wall renders real catalog twins and states the catalog size', async ({ page }) => {
+  test('carries the picked block through the whole landing', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     await page.goto(baseURL)
+    await waitForCopyController(page)
+    await stubGtagEvents(page)
 
-    const wall = page.locator('.component-wall')
-    await expect(wall).toBeAttached()
-
-    /* Three bands, each duplicated once so the marquee can loop seamlessly. */
-    await expect(page.locator('.component-wall .wall-band')).toHaveCount(3)
-
-    /* The wall is decorative; the count beside it is the accessible statement,
-       and it is derived from the registry so it can never drift. */
+    const faqSplit = {
+      command: 'npx payload-components add faq-split',
+      slug: 'faq-split',
+      title: 'FAQ Split',
+    }
+    await page.getByRole('button', { exact: true, name: faqSplit.title }).click()
     await expect(
-      page.getByText(`${componentEntries.length} blocks`, { exact: false }).first(),
+      page.getByRole('img', { name: `Preview of the ${faqSplit.title} block` }),
     ).toBeVisible()
 
-    /* Decorative duplicates must not reach the accessibility tree. */
-    await expect(wall).toHaveAttribute('aria-hidden', 'true')
+    /* The hero and the close offer the same command. */
+    const commands = page.locator('.lp-command-text')
+    await expect(commands).toHaveText([faqSplit.command, faqSplit.command])
+
+    await page.getByRole('tab', { name: /Add it/ }).click()
+    const install = page.getByRole('tabpanel', { name: /Add it/ })
+    await expect(install.getByText(`$ ${faqSplit.command}`)).toBeVisible()
+    await expect(install.getByText('src/blocks/FaqSplit/config.ts')).toBeVisible()
+    await expect(install.getByText('+ faqSplit: FaqSplitBlock,')).toBeVisible()
+
+    await page.getByRole('tab', { name: /Fill it in/ }).click()
+    const admin = page.getByRole('tabpanel', { name: /Fill it in/ })
+    await expect(admin.getByText('Questions, answered')).toBeVisible()
+    await expect(admin.locator('[data-picked="true"]')).toHaveText([faqSplit.title])
+
+    await expect(page.locator('.lp-code').first()).toContainText('+   FaqSplit,')
+
+    await page.locator('.lp-close button[data-copy-command]').click()
+    await expectCopiedAlert(page)
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(faqSplit.command)
+    expect(await getGtagEvents(page)).toContainEqual([
+      'event',
+      'copy_install_command',
+      { command: faqSplit.command, component: faqSplit.slug, source_path: '/' },
+    ])
   })
 
-  /* The wall's fit is curated from measured heights, and a curated fit is exactly
-     the kind that rots silently. It was first measured only at 1440px, where it
-     was correct, while 14 of 18 cards were being guillotined mid-sentence on a
-     phone. Any change to a twin's demo content can push a block past its frame
-     again, and none of that is visible in a desktop review — so the fit is
-     asserted, at the widths that broke. */
-  for (const wallViewport of [
-    { height: 844, label: 'phone', width: 390 },
-    { height: 1024, label: 'tablet', width: 768 },
-    { height: 900, label: 'desktop', width: 1440 },
-  ]) {
-    test(`keeps every wall card inside its frame on ${wallViewport.label}`, async ({ page }) => {
-      await page.setViewportSize({ height: wallViewport.height, width: wallViewport.width })
-      await page.goto(baseURL)
-      await expect(page.locator('.component-wall')).toBeAttached()
+  test('works the landing steps from the keyboard', async ({ page }) => {
+    await page.goto(baseURL)
+    await waitForCopyController(page)
 
-      const measured = await page.evaluate(() => {
-        /* The wall is tilted and scaled as a whole, and a rotated box reports an
-           axis-aligned bounding box larger than itself — by an amount that grows
-           with width, so frame and content would inflate by different amounts and
-           every reading would be wrong. Neutralised for measurement only. */
-        const tilt = document.querySelector('.component-wall > div')
-        if (tilt instanceof HTMLElement) {
-          tilt.style.rotate = '0deg'
-          tilt.style.scale = '1'
-        }
+    const tabs = page.getByRole('tab')
+    await expect(tabs).toHaveCount(landingSteps.length)
+    await tabs.first().focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(tabs.nth(1)).toBeFocused()
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+    await page.keyboard.press('End')
+    await expect(tabs.last()).toHaveAttribute('aria-selected', 'true')
+    await page.keyboard.press('ArrowRight')
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
 
-        return [...document.querySelectorAll('.wall-card-frame')].map((frame) => {
-          const content = frame.firstElementChild
-          const label = frame.parentElement?.querySelector('p')?.textContent?.trim() ?? '?'
+    /* One scene is exposed at a time; the others leave the a11y tree. */
+    await expect(page.getByRole('tabpanel')).toHaveCount(1)
+  })
 
-          /* Both rects are read in the same coordinate space, so the CSS zoom on
-             the content child is already reflected in its height. */
-          return {
-            label,
-            overrun: Math.round(
-              (content?.getBoundingClientRect().height ?? 0) - frame.getBoundingClientRect().height,
+  test('plays the landing steps through once, then leaves them alone', async ({ page }) => {
+    await page.clock.install()
+    await page.setViewportSize({ height: 1000, width: 1440 })
+    await page.goto(baseURL)
+    await waitForCopyController(page)
+
+    const selected = page.locator('[role="tab"][aria-selected="true"]')
+    for (const { title } of [landingSteps[1], landingSteps[2], landingSteps[0], landingSteps[0]]) {
+      await page.clock.runFor(6_100)
+      await expect(selected).toContainText(title)
+    }
+  })
+
+  test('stops the landing tour as soon as a visitor takes over', async ({ page }) => {
+    await page.clock.install()
+    await page.setViewportSize({ height: 1000, width: 1440 })
+    await page.goto(baseURL)
+    await waitForCopyController(page)
+
+    await page.getByRole('tab', { name: /Add it/ }).click()
+    await page.clock.runFor(30_000)
+    await expect(page.locator('[role="tab"][aria-selected="true"]')).toContainText('Add it')
+  })
+
+  test('shows every type of block by its drawer picture', async ({ page }) => {
+    await page.goto(baseURL)
+    await waitForCopyController(page)
+
+    const shelf = page.locator('.lp-shelf')
+    for (const { category, chip } of [
+      { category: 'hero', chip: 'Heroes' },
+      { category: 'content', chip: 'Content' },
+      { category: 'footer', chip: 'Footers' },
+    ]) {
+      await page.getByRole('button', { exact: true, name: chip }).click()
+
+      const entries = componentEntries.filter((entry) => entry.category === category)
+      await expect(shelf.getByRole('link')).toHaveCount(Math.min(entries.length, 12))
+      await expect(
+        shelf.getByRole('link', { exact: true, name: entries[0].title }),
+      ).toHaveAttribute('href', entries[0].href)
+
+      /* A shelf holds twelve, so its link always says how many there are. */
+      await expect(
+        page.getByRole('link', { name: new RegExp(`^Browse all ${entries.length} `) }),
+      ).toHaveAttribute('href', `/components?category=${category}`)
+
+      await shelf.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() =>
+          shelf
+            .locator('img')
+            .evaluateAll((images) =>
+              images.every((image) => (image as HTMLImageElement).naturalWidth > 0),
             ),
-          }
-        })
-      })
+        )
+        .toBe(true)
+    }
+  })
 
-      expect(measured.length).toBeGreaterThan(0)
+  test('restyles the sample block from the color and corner controls', async ({ page }) => {
+    await page.goto(baseURL)
+    await waitForCopyController(page)
 
-      /* Three twins (content-quote, content-feature-media, content-feature-split)
-         render their own stacked variant below 1024px however wide the wall lays
-         them out — viewport media queries, not container queries — so a residual
-         overrun is expected, and the frame's bottom fade dissolves it rather than
-         cutting it. Measured worst case: 32px on a phone against a 28px fade,
-         44px on a tablet against a 44px one, and nothing at all on desktop.
+    const button = page.locator('[data-featured="true"] > .lp-sample-button')
+    await page.getByRole('button', { exact: true, name: 'Blue' }).click()
+    await page.getByRole('button', { exact: true, name: 'Round' }).click()
+    await expect(button).toHaveCSS('background-color', 'rgb(29, 78, 216)')
+    await expect(button).toHaveCSS('border-radius', '20px')
+  })
 
-         The 50px ceiling sits just above that 44px worst case. It was 60px, but
-         44-60 was a band where a card could quietly lose a line and still pass,
-         and twin content does drift — TestimonialsBentoDemo changed height in the
-         very promote that shipped this. 50px still absorbs an ordinary copy edit
-         while catching the class of regression this exists for: a block losing a
-         paragraph, 88px in the tablet band and 165px on a phone before the
-         per-breakpoint zoom. If a legitimate content change trips it, re-measure
-         and move the frame, not the ceiling. */
-      const worst = measured.reduce((a, b) => (b.overrun > a.overrun ? b : a))
-      expect(
-        worst.overrun,
-        `"${worst.label}" overruns its frame by ${worst.overrun}px`,
-      ).toBeLessThanOrEqual(50)
+  for (const width of [320, 390, 660, 820, 1440]) {
+    test(`keeps the landing inside a ${width}px viewport at every step`, async ({ page }) => {
+      await page.setViewportSize({ height: 900, width })
+      await page.goto(baseURL)
+      await waitForCopyController(page)
+
+      for (const { title } of landingSteps) {
+        await page.getByRole('tab', { name: new RegExp(title) }).click()
+        const overflow = await expectNoHorizontalOverflow(page, `the landing at "${title}"`)
+        expect(overflow.offenders, overflow.message).toEqual([])
+      }
     })
   }
-
-  test('keeps the wall frame fade that dissolves an overrun', async ({ page }) => {
-    await page.setViewportSize({ height: 844, width: 390 })
-    await page.goto(baseURL)
-
-    const readFadeHeight = () =>
-      page
-        .locator('.wall-card-frame')
-        .first()
-        .evaluate((frame) => getComputedStyle(frame, '::after').height)
-
-    /* The other half of the overflow fix, and the half that already went missing
-       once: the fade was dropped while the cards were briefly natural-height and
-       not restored when they went back to fixed heights, turning every overrun
-       back into a hard cut. Without it, the ceiling above is all that stands
-       between a content tweak and a guillotined block. */
-    expect(Number.parseFloat(await readFadeHeight())).toBeGreaterThan(8)
-
-    /* The tablet band gets its own taller fade, and it needs its own assertion:
-       the phone check above runs outside the 640–1023px query, so deleting the
-       override would still pass it — and pass the overrun ceiling too, since the
-       measured 44px tablet residue sits under that deliberately loose 50px. Left
-       unpinned, the one band where residue meets the fade exactly is the one band
-       with no coverage. Exact, not a floor: 2.75rem at the default root size, and
-       the whole point is that it matches the overrun rather than merely exceeding
-       the phone value. */
-    await page.setViewportSize({ height: 1024, width: 768 })
-    expect(await readFadeHeight()).toBe('44px')
-  })
 
   test('renders the light token-driven homepage', async ({ page }) => {
     await page.goto(baseURL)
@@ -488,7 +492,7 @@ test.describe('Light shadcn frontend', () => {
       homeMetadataDescription,
     )
     await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
-    await expect(page.locator('code', { hasText: primaryInstallCommand }).first()).toBeVisible()
+    await expect(page.locator('code').first()).toHaveText(landingBlock.command)
 
     // Forced single light theme: the dark class must never appear.
     await expect(page.locator('html')).not.toHaveClass(/dark/)
@@ -531,34 +535,17 @@ test.describe('Light shadcn frontend', () => {
   test('links setup FAQ answers to their canonical guides', async ({ page }) => {
     await page.goto(baseURL)
 
-    await page
-      .getByRole('group')
-      .filter({ hasText: 'What is a Payload CMS block?' })
-      .getByText('What is a Payload CMS block?')
-      .click()
-    await expect(page.getByRole('link', { name: 'Read the Payload blocks guide' })).toHaveAttribute(
-      'href',
-      '/docs/payload-blocks',
-    )
+    for (const entry of landingFaq) {
+      const question = page.getByRole('group').filter({ hasText: entry.question })
+      await expect(question).toHaveCount(1)
+      if (!('href' in entry)) continue
 
-    await page
-      .getByRole('group')
-      .filter({ hasText: 'What exactly does an install change in my repo?' })
-      .getByText('What exactly does an install change in my repo?')
-      .click()
-    await expect(page.getByRole('link', { name: 'Read the installation guide' })).toHaveAttribute(
-      'href',
-      '/docs/installation',
-    )
-
-    await page
-      .getByRole('group')
-      .filter({ hasText: 'Why not just run npx shadcn add?' })
-      .getByText('Why not just run npx shadcn add?')
-      .click()
-    await expect(
-      page.getByRole('link', { name: 'Read the full shadcn comparison' }),
-    ).toHaveAttribute('href', '/docs/shadcn-vs-payload-components')
+      await question.getByText(entry.question).click()
+      await expect(question.getByRole('link', { name: entry.linkLabel })).toHaveAttribute(
+        'href',
+        entry.href,
+      )
+    }
   })
 
   test('aligns the brand mark relative to the documentation rail', async ({ page }) => {
@@ -968,7 +955,7 @@ test.describe('Light shadcn frontend', () => {
   test('gives nearby search pages distinct titles and catalog paths', async ({ page }) => {
     const routes = [
       {
-        link: /Browse the components/,
+        link: new RegExp(`Browse all ${componentEntries.length}`),
         path: '/',
         title: new RegExp(homeMetadataTitle),
       },
@@ -1184,24 +1171,23 @@ test.describe('Light shadcn frontend', () => {
     await expect(page.getByText('Post component', { exact: true })).toBeVisible()
   })
 
-  test('exposes every landing section, the catalog teaser, and the footer', async ({ page }) => {
+  test('exposes every landing section and the footer', async ({ page }) => {
     await page.goto(baseURL)
 
     for (const section of Object.values(landingSections)) {
       await expect(page.getByRole('heading', { level: 2, name: section.heading })).toBeVisible()
     }
 
-    // The catalog section teases page families with live previews instead of
-    // listing every component as a text row; the full index lives at /components.
-    await expect(page.getByRole('heading', { name: 'Page blocks' })).toBeVisible()
-    await expect(page.getByRole('link', { name: /Browse all \d+ components/ })).toBeVisible()
-    await expect(page.locator('code', { hasText: primaryInstallCommand }).first()).toBeVisible()
-
-    await expect(page.getByRole('contentinfo')).toBeVisible()
-    await expect(page.getByRole('link', { name: /GitHub/ }).first()).toBeVisible()
-    await expect(
-      page.getByRole('contentinfo').getByRole('link', { name: 'Brand Guide' }),
-    ).toBeVisible()
+    const footer = page.getByRole('contentinfo')
+    await expect(footer).toBeVisible()
+    for (const { links } of landingFooter.columns) {
+      for (const { href, label } of links) {
+        await expect(footer.getByRole('link', { exact: true, name: label })).toHaveAttribute(
+          'href',
+          href,
+        )
+      }
+    }
   })
 
   test('exposes the Fumadocs docs shell navigation', async ({ page }) => {
@@ -1279,7 +1265,7 @@ test.describe('Light shadcn frontend', () => {
         }
       })
 
-    await page.goto(baseURL)
+    await page.goto(`${baseURL}/about`)
     const site = await readTokens()
     expect(site.sans).toContain('Geist')
     expect(site.mono).toContain('Geist')
@@ -1298,14 +1284,11 @@ test.describe('Light shadcn frontend', () => {
     }
   })
 
-  test('keeps every demo twin on the component tokens inside the branded landing', async ({
-    page,
-  }) => {
-    /* The landing wears the Datasheet brand ([data-brand]: Archivo, Azeret
-       Mono, the --brand ramp remapped to trace green), and every twin in it
-       sits in a .preview-scope that restores the component tokens. The visual
-       baselines only see the chrome-free preview routes, so this is the check
-       that a twin INSIDE the chrome still renders as it installs. */
+  test('keeps every demo twin on the component tokens inside the landing', async ({ page }) => {
+    /* The landing sets its own type and colors (.lp), and every twin in it sits
+       in a .preview-scope. The visual baselines only see the chrome-free preview
+       routes, so this is the check that a twin INSIDE the page still renders as
+       it installs. */
     await page.goto(baseURL)
     await page.evaluate(() => document.fonts.ready)
 
@@ -1318,21 +1301,14 @@ test.describe('Light shadcn frontend', () => {
         probe.remove()
         return resolved
       }
-      const chrome = document.querySelector('main[data-brand]')
-      const scopes = [...document.querySelectorAll('main[data-brand] .preview-scope')]
-      const leaks: string[] = []
-
-      for (const scope of scopes) {
-        for (const element of scope.querySelectorAll('*')) {
-          if (element.children.length > 0 || !element.textContent?.trim()) continue
-          const family = getComputedStyle(element).fontFamily
-          if (/Archivo|Azeret/.test(family)) leaks.push(`${element.tagName}: ${family}`)
-        }
-      }
+      const scopes = [...document.querySelectorAll('.lp .preview-scope')]
+      const leaks = scopes.flatMap((scope) =>
+        [...scope.querySelectorAll('*')]
+          .filter((element) => /Host Grotesk/.test(getComputedStyle(element).fontFamily))
+          .map((element) => element.tagName),
+      )
 
       return {
-        chromeBrand: chrome ? resolve(chrome, 'color', 'var(--brand)') : '',
-        chromeFont: chrome ? resolve(chrome, 'fontFamily', '') : '',
         componentBrand: resolve(document.body, 'color', 'var(--brand)'),
         componentFont: getComputedStyle(document.body).fontFamily,
         headline: getComputedStyle(document.querySelector('h1') as Element).fontFamily,
@@ -1343,37 +1319,12 @@ test.describe('Light shadcn frontend', () => {
       }
     })
 
-    /* The chrome really is branded, so the equalities below are not vacuous. */
-    expect(report.headline).toContain('Archivo')
-    expect(report.chromeFont).toContain('Archivo')
-    expect(report.chromeBrand).not.toBe(report.componentBrand)
-
-    /* The wall's eighteen cards twice over, the specimen, the family teaser and
-       the workflow surfaces. */
-    expect(report.scopes).toBeGreaterThan(20)
+    /* The page really has its own type, so the equalities below are not vacuous. */
+    expect(report.headline).toContain('Host Grotesk')
+    expect(report.scopes).toBe(5)
     expect(report.leaks).toEqual([])
     expect(report.scopeFonts).toEqual([report.componentFont])
     expect(report.scopeBrands).toEqual([report.componentBrand])
-  })
-
-  test('draws hero-basic as a datasheet pinout in the hero', async ({ page }) => {
-    const hero = page.locator('.hero-shell')
-
-    for (const viewport of [
-      { drawing: '.pinout-desktop', height: 900, width: 1440 },
-      { drawing: '.pinout-phone', height: 844, width: 390 },
-    ]) {
-      await page.setViewportSize({ height: viewport.height, width: viewport.width })
-      await page.goto(baseURL)
-
-      /* Decorative: the headline and command carry the claim in text. */
-      const drawing = hero.locator(`svg${viewport.drawing}`)
-      await expect(drawing).toBeVisible()
-      await expect(drawing).toHaveAttribute('aria-hidden', 'true')
-      /* Five fields in, five artifacts out. */
-      await expect(drawing.locator('.pinout-net')).toHaveCount(5)
-      await expect(drawing.locator('.pinout-leg:not(.pinout-leg-out)')).toHaveCount(5)
-    }
   })
 
   test('exposes a working command copy control', async ({ page, context }) => {
@@ -1382,22 +1333,22 @@ test.describe('Light shadcn frontend', () => {
     await waitForCopyController(page)
     await stubGtagEvents(page)
 
-    const copyButton = page.locator('.hero-shell button[data-copy-command]')
+    const copyButton = page.locator(landingCopyButton)
 
     await expect(copyButton).toHaveAccessibleName('Copy install command')
     await copyButton.click()
-    await expect(copyButton).toHaveAccessibleName('Copied')
+    await expect(copyButton).toHaveAccessibleName('Copied install command')
     await expectCopiedAlert(page)
     await expect
       .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-      .toBe(primaryInstallCommand)
+      .toBe(landingBlock.command)
     await expect(copyButton).toHaveAccessibleName('Copy install command', { timeout: 2_000 })
     expect(await getGtagEvents(page)).toContainEqual([
       'event',
       'copy_install_command',
       {
-        command: primaryInstallCommand,
-        component: 'hero-basic',
+        command: landingBlock.command,
+        component: landingBlock.slug,
         source_path: '/',
       },
     ])
@@ -1406,8 +1357,8 @@ test.describe('Light shadcn frontend', () => {
         {
           event: 'copy_install_command',
           properties: {
-            command: primaryInstallCommand,
-            component: 'hero-basic',
+            command: landingBlock.command,
+            component: landingBlock.slug,
             source_path: '/',
           },
         },
@@ -1577,25 +1528,6 @@ test.describe('Light shadcn frontend', () => {
     }
   })
 
-  test('copies a catalog family-card command', async ({ page, context }) => {
-    // feature-bento is the Features family's representative card in the landing
-    // teaser; its command differs from the hero's primaryInstallCommand.
-    const catalogComponent = componentEntries.find((entry) => entry.slug === 'feature-bento')!
-
-    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-    await page.goto(baseURL)
-    await waitForCopyController(page)
-    await page.locator(`#${catalogComponent.slug}`).getByRole('button', { name: 'Copy' }).click()
-
-    await expect(
-      page.locator(`#${catalogComponent.slug}`).getByRole('button', { name: 'Copied' }),
-    ).toBeVisible()
-    await expectCopiedAlert(page)
-    await expect
-      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-      .toBe(catalogComponent.command)
-  })
-
   test('tracks primary GitHub link clicks', async ({ page }) => {
     await page.goto(baseURL)
     await stubGtagEvents(page)
@@ -1659,7 +1591,7 @@ test.describe('Light shadcn frontend', () => {
       )
     })
 
-    await page.locator('.hero-shell button[data-copy-command]').click()
+    await page.locator(landingCopyButton).click()
     await page.locator('a[href="https://github.com/Ducksss/payload-components"]').first().click()
 
     expect(await getGtagEvents(page)).toEqual(
@@ -1668,8 +1600,8 @@ test.describe('Light shadcn frontend', () => {
           'event',
           'copy_install_command',
           {
-            command: primaryInstallCommand,
-            component: 'hero-basic',
+            command: landingBlock.command,
+            component: landingBlock.slug,
             source_path: '/',
           },
         ],
@@ -1689,8 +1621,8 @@ test.describe('Light shadcn frontend', () => {
         {
           event: 'copy_install_command',
           properties: {
-            command: primaryInstallCommand,
-            component: 'hero-basic',
+            command: landingBlock.command,
+            component: landingBlock.slug,
             source_path: '/',
             verification_run: true,
           },
@@ -2022,6 +1954,7 @@ test.describe('Reduced motion', () => {
     await page.goto(baseURL)
     await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
+    await settleDeferredImages(page)
 
     await expect(page).toHaveScreenshot('landing-home-desktop.png', {
       animations: 'disabled',
@@ -2034,6 +1967,7 @@ test.describe('Reduced motion', () => {
     await page.goto(baseURL)
     await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
+    await settleDeferredImages(page)
 
     await expect(page).toHaveScreenshot('landing-home-mobile.png', {
       animations: 'disabled',
@@ -2043,24 +1977,16 @@ test.describe('Reduced motion', () => {
     })
   })
 
-  test('terminal replay renders its final transcript without animation', async ({ page }) => {
+  test('landing steps never play themselves', async ({ page }) => {
+    await page.clock.install()
+    await page.setViewportSize({ height: 1000, width: 1440 })
     await page.goto(baseURL)
+    await waitForCopyController(page)
 
-    const lastLine = terminalDemoLines[terminalDemoLines.length - 1]
-    await expect(page.getByText(lastLine.text).first()).toBeVisible()
-
-    /* The replay moved out of the hero and into the workflow section, where
-       "run the command" is the actual subject. (Its Replay control stays
-       motion-reduce:hidden — a replay does nothing visible here, so the
-       control hides rather than lying.) */
-    const workflow = page.locator(`#${landingSections.workflow.id}`)
-    await expect(workflow.locator('.product-frame')).toBeVisible()
-    await expect(
-      workflow.getByRole('button', { name: 'Replay the install animation' }),
-    ).toBeHidden()
-
-    const workflowOverflow = await expectNoHorizontalOverflow(page, 'the workflow section')
-    expect(workflowOverflow.offenders, workflowOverflow.message).toEqual([])
+    await page.clock.runFor(30_000)
+    await expect(page.locator('[role="tab"][aria-selected="true"]')).toContainText(
+      landingSteps[0].title,
+    )
   })
 
   test('opens the Fumadocs search dialog from the docs shell', async ({ page }) => {

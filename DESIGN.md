@@ -66,12 +66,19 @@ A maintainer's workbench after a careful install: the source diff, terminal tran
 
 ## Brand layer and preview scope
 
-Two layers share one light page. The **site chrome** — the header and footer on every route, plus the landing, `/about` and `/brand-guide` — wears the _Datasheet_ brand: it is drawn like a component datasheet, in Archivo, Azeret Mono, and one trace green. The **blocks** it shows keep the component tokens below (Geist, emerald `brand`, the base radius), because that is what installs.
+Two layers share one light page. The **site chrome** — the header and footer on every route but the landing, plus `/about` and `/brand-guide` — wears the _Datasheet_ brand: it is drawn like a component datasheet, in Archivo, Azeret Mono, and one trace green. The **blocks** it shows keep the component tokens below (Geist, emerald `brand`, the base radius), because that is what installs.
 
 - `[data-brand='datasheet']` (globals.css section 4) marks branded chrome. It remaps the tokens the chrome already uses — `--font-sans`, `--font-mono` and the `--brand` ramp — onto the brand faces and `trace`, so existing utilities follow without per-class edits.
-- `.preview-scope` restores every token the brand scope remaps. It sits on every surface that renders a demo twin: the preview route, `DemoFitFrame`, `DemoScaleFrame`, the hero wall, and the specimen. A twin inside branded chrome therefore renders exactly as it installs, and exactly as its visual baseline. `tests/int/brand-layer.int.spec.ts` keeps the two scopes mirror images, and the frontend e2e suite checks the landing's twins at runtime.
+- `.preview-scope` restores every token the brand scope remaps. It sits on every surface that renders a demo twin: the preview route, `DemoFitFrame`, `DemoScaleFrame`, and the landing's stage. A twin inside branded chrome therefore renders exactly as it installs, and exactly as its visual baseline. `tests/int/brand-layer.int.spec.ts` keeps the two scopes mirror images, and the frontend e2e suite checks the landing's twins at runtime.
 - Never put `.preview-scope` inside a template shell: template themes set these tokens themselves.
 - The mark is two blocks, so it keeps the blocks' emerald (`--mark`) wherever it sits.
+
+The **landing** has its own look (`src/components/site/landing/landing.css`, scoped to `.lp`): white, near-black and the blocks' green, set in Host Grotesk. It shows the product rather than describing it, so its pictures are live demo twins, the drawer pictures editors see in Payload, and the CLI's real output. Keep it that way:
+
+- No eyebrows, icon sets, glow, dot grids, gradients or glass. No invented logos, quotes or numbers.
+- Copy is plain and short, for editors and developers alike. Sell blocks; full-site templates stay off the page.
+- One picked block runs through the whole page. A new panel about installing or editing should follow it too.
+- Motion is one pass through the three steps, which stops for good on the first click or key press. Reduced motion skips it.
 
 ## Colors
 

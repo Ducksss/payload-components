@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { blogTitle, catalogTitle } from '../../src/lib/site'
+import { blogTitle, catalogTitle, siteShareImage } from '../../src/lib/site'
 
 const baseURL = `http://localhost:${process.env.E2E_PORT ?? '3100'}`
 const githubRepoUrl = 'https://github.com/Ducksss/payload-components'
@@ -323,12 +323,49 @@ test.describe('AI-readable documentation surfaces', () => {
     expect((await response.body()).byteLength).toBeGreaterThan(1000)
   })
 
-  test('root open graph image renders as a non-empty PNG', async ({ request }) => {
-    const response = await request.get(`${baseURL}/opengraph-image`)
+  for (const path of [
+    '/',
+    '/about',
+    '/about/case-study',
+    '/blog',
+    '/brand-guide',
+    '/components',
+    '/privacy',
+    '/roadmap/editorial',
+  ]) {
+    test(`${path} shares the site picture`, async ({ page }) => {
+      await page.goto(`${baseURL}${path}`)
+
+      for (const tag of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+        await expect(page.locator(tag)).toHaveAttribute('content', /^https?:.+\/opengraph-image$/)
+      }
+      await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+        'content',
+        siteShareImage.alt,
+      )
+    })
+  }
+
+  test('templates keep their own share picture', async ({ page }) => {
+    await page.goto(`${baseURL}/templates`)
+
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /\/templates\/opengraph-image/,
+    )
+  })
+
+  test('the site share picture is a PNG at the size its tags declare', async ({ request }) => {
+    const response = await request.get(`${baseURL}${siteShareImage.url}`)
 
     expect(response.ok()).toBe(true)
-    expect(response.headers()['content-type']).toContain('image/png')
-    expect((await response.body()).byteLength).toBeGreaterThan(1000)
+    expect(response.headers()['content-type']).toContain(siteShareImage.type)
+    const body = await response.body()
+    /* PNG stores width and height as the first two fields of its header. */
+    expect({ height: body.readUInt32BE(20), width: body.readUInt32BE(16) }).toEqual({
+      height: siteShareImage.height,
+      width: siteShareImage.width,
+    })
   })
 
   test('docs pages expose article metadata and searchable headings', async ({ page }) => {
@@ -366,7 +403,7 @@ test.describe('AI-readable documentation surfaces', () => {
     expect(findStructuredData(nodes, 'FAQPage')?.mainEntity).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          name: 'What exactly does an install change in my repo?',
+          name: 'What does my project need?',
         }),
       ]),
     )
