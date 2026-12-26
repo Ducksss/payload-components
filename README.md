@@ -26,7 +26,9 @@
     &middot;
     <a href="https://github.com/Ducksss/payload-components/issues/new?template=bug_report.yml">Report a bug</a>
     &middot;
-    <a href="https://github.com/Ducksss/payload-components/issues/new?template=feature_request.yml">Request a component</a>
+    <a href="https://github.com/Ducksss/payload-components/issues/new?template=component_proposal.yml">Request a component</a>
+    &middot;
+    <a href="https://github.com/Ducksss/payload-components/issues/new?template=show-and-tell.yml">Share your install</a>
   </p>
   <p>
     <a href="https://www.payload-components.xyz">
@@ -592,9 +594,14 @@ Read [ROADMAP.md][roadmap-url] for the current direction, or use
 
 ## Community Examples
 
-Sites and projects built with Payload Components. If you shipped something with
-these blocks, add it here: open a [pull request][pull-requests-url] into `main`
-that appends one row to the table.
+Used a block in a project? [Share your install][community-url] and tell us
+what worked or needed a manual edit. This opens a public GitHub issue. You
+can leave out the site URL and keep client details private.
+
+To suggest a listing, include your public site URL and check the permission
+box in the form. We'll review the link and credit your GitHub handle.
+You can also [open a pull request][pull-requests-url] into `main` with one row.
+Only submit a site you have permission to list.
 
 <!-- COMMUNITY-EXAMPLES:START -->
 
@@ -603,8 +610,7 @@ that appends one row to the table.
 
 <!-- COMMUNITY-EXAMPLES:END -->
 
-Nothing listed yet, so the first row is available. Copy this, fill it in, and add
-it to the end of the table:
+For a pull request, use this row as a starting point.
 
 ```md
 | [example.com](https://example.com) | [@you](https://github.com/you) | agency, marketing | [↗](https://github.com/you/example) |
@@ -686,6 +692,7 @@ information.
 [catalog-url]: https://www.payload-components.xyz/components
 [cli-reference-url]: https://www.payload-components.xyz/docs/cli
 [code-of-conduct-url]: ./CODE_OF_CONDUCT.md
+[community-url]: https://github.com/Ducksss/payload-components/issues/new?template=show-and-tell.yml
 [contributing-url]: ./CONTRIBUTING.md
 [contributors-shield]: https://img.shields.io/github/contributors/Ducksss/payload-components.svg?style=for-the-badge
 [contributors-url]: https://github.com/Ducksss/payload-components/graphs/contributors
