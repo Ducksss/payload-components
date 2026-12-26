@@ -98,6 +98,7 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
     /* Every data asset the CLI reads at runtime has to be in the files
        allowlist, or a command silently stops working once published. */
     for (const asset of [
+      'dist/THIRD-PARTY-LICENSES.txt',
       'payload-components/registry.json',
       'payload-components/install-baselines.json',
       'payload-components/support-matrix.json',
@@ -106,6 +107,24 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
       'payload-components/source/blocks/shared/localizeFields.ts',
     ]) {
       expect(filesBefore, `${asset} must ship in the package`).toContain(asset)
+    }
+
+    /* Libraries copied into the CLI have to carry their license text along. */
+    const licenses = await readFile(
+      path.join(installedPackageDir, 'dist', 'THIRD-PARTY-LICENSES.txt'),
+      'utf8',
+    )
+    for (const library of [
+      'cross-spawn',
+      'isexe',
+      'path-key',
+      'shebang-command',
+      'shebang-regex',
+      'which',
+    ]) {
+      expect(licenses, `${library} is bundled without its license`).toMatch(
+        new RegExp(`^${library} \\d`, 'm'),
+      )
     }
 
     const { fixtureDir, manifest } = await createInstallFixture('hero-basic')
@@ -139,6 +158,26 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
       component: manifest.name,
       pageId: null,
     })
+
+    // Every other fixture here is a pnpm project. An npm project goes through npx
+    // instead, which is what failed on Windows (#655).
+    const { fixtureDir: npmDir, manifest: npmComponent } = await createInstallFixture('hero-basic')
+    tempDirs.push(npmDir)
+    await rm(path.join(npmDir, 'pnpm-lock.yaml'))
+    await writeFile(
+      path.join(npmDir, 'package-lock.json'),
+      `${JSON.stringify({ lockfileVersion: 3, name: 'npm-project', packages: {}, requires: true })}\n`,
+      'utf8',
+    )
+    await runCommand({
+      args: [cliEntry, 'add', npmComponent.name, '--cwd', npmDir],
+      captureOutput: true,
+      command: process.execPath,
+      cwd: toolDir,
+      env: process.env,
+      timeoutMs: packCommandTimeoutMs,
+    })
+    await expectInstalledComponents(npmDir, [npmComponent])
 
     // These commands are advertised by the catalog. Exercise the installed
     // artifact so missing bundled manifests or sources cannot pass unnoticed.

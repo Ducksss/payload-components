@@ -735,32 +735,32 @@
       "target": "Stats section"
     },
     "faq-split": {
-      "title": "Faq Split",
+      "title": "FAQ Split",
       "description": "A two-column FAQ pairing a sticky heading and CTA with an accordion of question/answer items.",
       "target": "FAQ section"
     },
     "faq-accordion": {
-      "title": "Faq Accordion",
+      "title": "FAQ Accordion",
       "description": "A centered FAQ accordion of question/answer items with an optional CTA — the base of the FAQ family.",
       "target": "FAQ section"
     },
     "faq-grouped": {
-      "title": "Faq Grouped",
+      "title": "FAQ Grouped",
       "description": "An FAQ split into titled, icon-tagged category groups of accordions.",
       "target": "FAQ section"
     },
     "faq-card": {
-      "title": "Faq Card",
+      "title": "FAQ Card",
       "description": "A centered FAQ accordion wrapped in a card with an optional CTA below.",
       "target": "FAQ section"
     },
     "faq-icons": {
-      "title": "Faq Icons",
+      "title": "FAQ Icons",
       "description": "An FAQ accordion with a per-question icon picked from a fixed allowlist.",
       "target": "FAQ section"
     },
     "faq-grid": {
-      "title": "Faq Grid",
+      "title": "FAQ Grid",
       "description": "A static two-column grid of question/answer cards — every answer visible, no accordion.",
       "target": "FAQ section"
     },

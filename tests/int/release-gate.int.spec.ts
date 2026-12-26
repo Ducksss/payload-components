@@ -141,6 +141,7 @@ describe('release gate configuration', () => {
     const jobNames = [
       'release-gate',
       'node-20-compat',
+      'windows-install',
       'quick-checks',
       'pr-gate',
       'fresh-payload-smoke',
@@ -177,6 +178,12 @@ describe('release gate configuration', () => {
     expect(prGate).toContain('fresh-payload-smoke')
     expect(prGate).toContain('always()')
     expect(prGate).toContain('needs.fresh-payload-smoke.result')
+
+    /* `add` was broken on Windows while every job ran on Linux (#655). */
+    expect(parsed.jobs['windows-install']['runs-on']).toBe('windows-latest')
+    expect(getWorkflowJob(workflow, 'windows-install')).toContain('pnpm test:pack')
+    expect(parsed.jobs['pr-gate'].needs).toContain('windows-install')
+    expect(prGate).toContain('needs.windows-install.result')
     expect(prGate).toContain('exit 1')
   })
 })

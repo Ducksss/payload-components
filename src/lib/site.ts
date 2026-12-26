@@ -99,24 +99,33 @@ export const homeMetadataDescription = englishMessages['HomeMetadata']['descript
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */
 
-/* The H1 renders primary + accent as one accessible name; the e2e H1
-   assertion consumes the concatenated heroHeadline. The OG card renders the
-   two parts separately so it can set the accent in Instrument Serif italic
-   (see src/app/opengraph-image.tsx). */
-export const heroHeadlinePrimary = englishMessages['Landing']['hero']['primary']
-export const heroHeadlineAccent = englishMessages['Landing']['hero']['accent']
+/* The landing's copy lives here rather than in messages/en.json: a new message
+   key needs a Crowdin round across every draft locale first
+   (tests/int/crowdin-sync.int.spec.ts), and the site publishes English only.
+
+   The H1 renders the two lines as one accessible name; the e2e H1 assertion
+   consumes the concatenated heroHeadline. The share picture sets the same two
+   lines (see src/app/opengraph-image.tsx). */
+export const heroHeadlinePrimary = 'Payload CMS blocks,'
+export const heroHeadlineAccent = 'ready to use'
 export const heroHeadline = `${heroHeadlinePrimary} ${heroHeadlineAccent}`
 
-export const heroSubheadline = englishMessages['Landing']['hero']['subheadline']
-
-export const heroGuideLink = {
-  href: '/docs/installation',
-  label: englishMessages['Landing']['hero']['guide'],
+/* The site-wide share picture (src/app/opengraph-image.tsx). Next only attaches
+   that file to a page in its own segment, and every page here sits one level
+   down in [locale], so each page without a picture of its own names this one as
+   `openGraph.images`. X reads the same tag. It stays out of
+   siteOpenGraphDefaults because a page that names an image loses the
+   opengraph-image.tsx beside it, as /templates has. */
+export const siteShareImage = {
+  alt: `Payload Components: ${heroHeadline}`,
+  height: 630,
+  type: 'image/png',
+  url: '/opengraph-image',
+  width: 1200,
 } as const
 
-export const heroTertiaryLinks = [
-  { href: '/components', label: englishMessages['Landing']['hero']['browse'] },
-] as const
+export const heroSubheadline =
+  'Heroes, pricing tables, forms and footers. Add one with a single command, and your editors can start filling it in.'
 
 /**
  * Stylized replay of a real `payload-components add` run. Stage wording tracks
@@ -130,7 +139,7 @@ export const terminalDemoLines = [
     kind: 'step',
     text: `resolved hero-basic@${heroBasicComponent.version} · payload-website-starter`,
   },
-  { kind: 'step', text: 'copied 3 block source files into src/blocks/' },
+  { kind: 'step', text: 'copied 4 block source files into src/blocks/' },
   { kind: 'step', text: 'registered block in src/collections/Pages/index.ts' },
   { kind: 'step', text: 'wired render mapping in src/blocks/RenderBlocks.tsx' },
   { kind: 'step', text: 'ran payload generate:types' },
@@ -141,26 +150,104 @@ export const terminalDemoLines = [
 
 export type TerminalLine = (typeof terminalDemoLines)[number]
 
-/* Product-proof frame: files the install lands or regenerates. */
-export const frameInstalledFiles = [
-  'src/blocks/shared/heroFields.ts',
-  'src/blocks/HeroBasic/config.ts',
-  'src/blocks/HeroBasic/Component.tsx',
-  'src/payload-types.ts — regenerated',
-  'admin importMap.js — regenerated',
-] as const
-
 /* ------------------------------------------------------------------ */
 /* Landing sections                                                    */
 /* ------------------------------------------------------------------ */
 
 export const landingSections = {
-  community: { heading: 'Open source, end to end.', id: 'community' },
-  faq: { heading: englishMessages['Landing']['faq']['heading'], id: 'faq' },
-  components: { heading: englishMessages['Landing']['catalog']['heading'], id: 'components' },
-  wiring: { heading: englishMessages['Landing']['wiring']['heading'], id: 'wiring' },
-  workflow: { heading: englishMessages['Landing']['workflow']['heading'], id: 'workflow' },
+  parts: {
+    heading: 'The fiddly parts are already done',
+    id: 'parts',
+    text: 'Pasting in a component is the easy bit. A Payload block also has to be registered, typed, styled and kept up to date.',
+  },
+  faq: { heading: 'Questions', id: 'faq' },
+  start: {
+    heading: 'Start with one block',
+    id: 'start',
+    text: 'Try it on a branch. If you don’t like it, throw the branch away.',
+  },
 } as const
+
+export const landingSteps = [
+  {
+    detail: `Five to try here, ${componentEntries.length} in the catalog.`,
+    id: 'pick',
+    title: 'Pick a block',
+  },
+  { detail: 'One command copies it in and connects it.', id: 'add', title: 'Add it' },
+  { detail: 'Editors choose it by its picture, then type.', id: 'fill', title: 'Fill it in' },
+] as const
+
+/* The Payload floor and Next.js majors are payload-components/support-matrix.json's;
+   tests/int/landing.int.spec.ts holds them to it. */
+export const landingFits = [
+  { detail: '3.79 and up', name: 'Payload' },
+  { detail: '15 and 16', name: 'Next.js' },
+  { detail: 'and shadcn/ui', name: 'Tailwind' },
+  { detail: 'licensed, free', name: 'MIT' },
+] as const
+
+/* Backticked words render as code. */
+export const landingCards = {
+  shelf: {
+    body: 'These are the pictures your editors see when they add a block in Payload, so nobody has to guess what “Pricing Split” looks like.',
+    heading: 'Something for every part of the page',
+  },
+  theme: {
+    body: 'Blocks read your shadcn theme, so they arrive in your colors, corners and fonts.',
+    heading: 'It looks like your site',
+  },
+  diff: {
+    body: 'Your files, in your repository, in one git diff. Add `--dry-run` to see it before anything is written.',
+    heading: 'You can read every change',
+  },
+  update: {
+    body: 'Change a block and the update skips it, then tells you which one.',
+    heading: 'Updates leave your edits alone',
+  },
+  agent: {
+    body: 'A built-in MCP server lets it search the catalog and preview an install.',
+    heading: 'Your coding agent can use it too',
+  },
+} as const
+
+/* The landing's own short list. It is also the page's FAQPage JSON-LD, which
+   has to match what a visitor can read; faqEntries below is the longer set the
+   llms.txt routes serve. Backticked words render as code. */
+export const landingFaq = [
+  {
+    answer: `Yes. All ${componentEntries.length} blocks, the command line tool and this site are one MIT-licensed repository. There is no paid tier and no license key.`,
+    question: 'Is it really free?',
+  },
+  {
+    answer:
+      'shadcn add copies the files. A Payload block also has to be registered, mapped to a renderer, typed and added to the admin import map. This does all of it.',
+    href: '/docs/shadcn-vs-payload-components',
+    linkLabel: 'Read the full shadcn comparison',
+    question: 'How is this different from shadcn add?',
+  },
+  {
+    answer:
+      'Payload 3.79 or newer with Next.js 15 or 16. Payload 4 support is experimental. If your app is bare, `init --scaffold` adds the pieces a block needs.',
+    href: '/docs/installation',
+    linkLabel: 'Read the installation guide',
+    question: 'What does my project need?',
+  },
+  {
+    answer:
+      'Please do. The files live in `src/blocks` and they are yours. Updates skip any block you have edited unless you say otherwise.',
+    question: 'Can I change the code?',
+  },
+  {
+    answer: 'Yes. One command, `localize`, makes the text in every block translatable.',
+    question: 'Can blocks be translated?',
+  },
+  {
+    answer:
+      'Yes. `remove` takes the files and the wiring out again, and leaves alone anything another block still needs.',
+    question: 'Can I remove a block later?',
+  },
+] as const
 
 /* ------------------------------------------------------------------ */
 /* Stack band — what components install into. No customer logos; the    */
@@ -194,33 +281,11 @@ export const receipts = [
   { icon: 'braces', label: 'Open registry JSON at /r/registry.json' },
 ] as const
 
-export const workflowSteps = [
-  {
-    command: '/components',
-    description: englishMessages['Landing']['workflow']['steps']['oneDescription'],
-    title: englishMessages['Landing']['workflow']['steps']['oneTitle'],
-  },
-  {
-    command: 'npx payload-components add hero-basic',
-    description: englishMessages['Landing']['workflow']['steps']['twoDescription'],
-    title: englishMessages['Landing']['workflow']['steps']['twoTitle'],
-  },
-  {
-    command: 'git diff --stat',
-    description: englishMessages['Landing']['workflow']['steps']['threeDescription'],
-    title: englishMessages['Landing']['workflow']['steps']['threeTitle'],
-  },
-] as const
-
 /* ------------------------------------------------------------------ */
 /* Wiring ledger — the differentiator as a verifiable artifact table.  */
 /* Rows mirror the manifest contract: recovery.patchedFiles plus the   */
 /* generate:types / generate:importmap postInstall steps.              */
 /* ------------------------------------------------------------------ */
-
-/* Caption under the boundary node map: which of the five a plain paste covers. */
-export const wiringMapCaption =
-  'A plain paste lands the block source. payload-components wires the other four.'
 
 export const wiringLedger = {
   columns: {
@@ -239,7 +304,7 @@ export const wiringLedger = {
       artifact: 'Block source',
       baseline: 'copied',
       component: 'copied',
-      path: 'src/blocks/{shared/heroFields.ts, HeroBasic/config.ts, HeroBasic/Component.tsx}',
+      path: 'src/blocks/{shared/heroFields.ts, HeroBasic/config.ts, HeroBasic/thumbnail.ts, HeroBasic/Component.tsx}',
     },
     {
       artifact: 'Collection schema',
@@ -412,14 +477,78 @@ export const faqEntries = [
 ] as const
 
 /* ------------------------------------------------------------------ */
-/* Community / CTA                                                     */
+/* Previous landing — copy for the sections it was built from. They are */
+/* still in the tree (src/components/site/sections and the graphics     */
+/* they use) but no route renders them.                                 */
 /* ------------------------------------------------------------------ */
+
+export const heroGuideLink = {
+  href: '/docs/installation',
+  label: englishMessages['Landing']['hero']['guide'],
+} as const
+
+export const heroTertiaryLinks = [
+  { href: '/components', label: englishMessages['Landing']['hero']['browse'] },
+] as const
+
+/* Product-proof frame: files the install lands or regenerates. */
+export const frameInstalledFiles = [
+  'src/blocks/shared/heroFields.ts',
+  'src/blocks/HeroBasic/config.ts',
+  'src/blocks/HeroBasic/thumbnail.ts',
+  'src/blocks/HeroBasic/Component.tsx',
+  'src/payload-types.ts — regenerated',
+  'admin importMap.js — regenerated',
+] as const
+
+export const previousLandingSections = {
+  community: { heading: 'Open source, end to end.', id: 'community' },
+  faq: { heading: englishMessages['Landing']['faq']['heading'], id: 'faq' },
+  components: { heading: englishMessages['Landing']['catalog']['heading'], id: 'components' },
+  wiring: { heading: englishMessages['Landing']['wiring']['heading'], id: 'wiring' },
+  workflow: { heading: englishMessages['Landing']['workflow']['heading'], id: 'workflow' },
+} as const
+
+export const workflowSteps = [
+  {
+    command: '/components',
+    description: englishMessages['Landing']['workflow']['steps']['oneDescription'],
+    title: englishMessages['Landing']['workflow']['steps']['oneTitle'],
+  },
+  {
+    command: 'npx payload-components add hero-basic',
+    description: englishMessages['Landing']['workflow']['steps']['twoDescription'],
+    title: englishMessages['Landing']['workflow']['steps']['twoTitle'],
+  },
+  {
+    command: 'git diff --stat',
+    description: englishMessages['Landing']['workflow']['steps']['threeDescription'],
+    title: englishMessages['Landing']['workflow']['steps']['threeTitle'],
+  },
+] as const
+
+/* Caption under the boundary node map: which of the five a plain paste covers. */
+export const wiringMapCaption =
+  'A plain paste lands the block source. payload-components wires the other four.'
 
 /* The quiet replacement for placeholder testimonial slots. */
 export const communityInvite = {
   href: githubIssuesUrl,
   label: englishMessages['Landing']['community']['invite'],
 } as const
+
+export const communityLinks = [
+  {
+    description: 'Source, issues, roadmap, and contribution discussion live in the open.',
+    href: githubRepoUrl,
+    label: englishMessages['Header']['github'],
+  },
+  {
+    description: 'Suggest a component, report install drift, or help shape the registry contract.',
+    href: githubIssuesUrl,
+    label: englishMessages['Landing']['community']['issue'],
+  },
+] as const
 
 /* ------------------------------------------------------------------ */
 /* Catalog page                                                        */
@@ -499,18 +628,36 @@ export const templatesContribution = {
 /* Shared navigation surfaces                                          */
 /* ------------------------------------------------------------------ */
 
-export const communityLinks = [
-  {
-    description: 'Source, issues, roadmap, and contribution discussion live in the open.',
-    href: githubRepoUrl,
-    label: englishMessages['Header']['github'],
-  },
-  {
-    description: 'Suggest a component, report install drift, or help shape the registry contract.',
-    href: githubIssuesUrl,
-    label: englishMessages['Landing']['community']['issue'],
-  },
-] as const
+/* The landing's short footer. Every other route has footerColumns below. */
+export const landingFooter = {
+  columns: [
+    {
+      links: [
+        { href: '/components', label: 'Blocks' },
+        { href: blogRoute, label: 'Blog' },
+      ],
+      title: 'Browse',
+    },
+    {
+      links: [
+        { href: docsRoute, label: 'Docs' },
+        { href: '/docs/payload-blocks', label: 'Payload blocks guide' },
+        { href: '/docs/first-block', label: 'Your first block' },
+        { href: '/docs/install-walkthrough', label: 'Install walkthrough' },
+      ],
+      title: 'Learn',
+    },
+    {
+      links: [
+        { href: githubRepoUrl, label: 'GitHub' },
+        { href: '/about', label: 'About' },
+        { href: '/privacy', label: 'Privacy' },
+      ],
+      title: 'Project',
+    },
+  ],
+  text: 'Free, open source blocks for Payload CMS. Not affiliated with Payload.',
+} as const
 
 /* Footer "Components" column: one link per category that actually ships components,
    in catalog display order, deep-linking to the filtered catalog. Mirrors

@@ -11,7 +11,7 @@ import { Wordmark } from '@/components/site/Wordmark'
 import { localeDetails, localizeHref } from '@/i18n/config'
 import { getPublication, publicationContentAttributes, publicationRobots } from '@/i18n/publication'
 import { getSiteLocale } from '@/lib/i18n'
-import { feedMetadataAlternates, siteOpenGraphDefaults } from '@/lib/site'
+import { feedMetadataAlternates, siteOpenGraphDefaults, siteShareImage } from '@/lib/site'
 import { breadcrumbNode, graph } from '@/lib/structured-data'
 import { cn } from '@/utilities/ui'
 
@@ -34,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       ...siteOpenGraphDefaults,
       description: t('description'),
+      images: siteShareImage,
       locale: localeDetails[publication.contentLocale].openGraphLocale,
       title: t('openGraphTitle'),
       type: 'website',

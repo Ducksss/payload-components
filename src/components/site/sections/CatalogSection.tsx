@@ -8,7 +8,7 @@ import { ComponentSpecimen } from '@/components/site/ComponentSpecimen'
 import { Reveal } from '@/components/site/motion/Reveal'
 import { Section, SectionHeading } from '@/components/site/section'
 import { localizeHref, normalizeSiteLocale } from '@/i18n/config'
-import { landingSections } from '@/lib/site'
+import { previousLandingSections } from '@/lib/site'
 
 /* The catalog — backend-free, source-mirrored specimens rendered live
  * (specimen first, dense index second), no screenshots. */
@@ -17,7 +17,7 @@ export function CatalogSection() {
   const t = useTranslations('Landing.catalog')
 
   return (
-    <Section id={landingSections.components.id} className="bg-muted/40">
+    <Section id={previousLandingSections.components.id} className="bg-muted/40">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <SectionHeading
           accentWord="live"

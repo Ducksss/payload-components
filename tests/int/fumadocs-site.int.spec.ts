@@ -237,7 +237,7 @@ describe('Fumadocs site shell', () => {
     expect(copyButton).toContain('data-[copied=true]:text-brand-foreground')
     expect(copyButton).toContain('motion-reduce:transform-none')
     expect(heroSubheadline).toBe(
-      'For Payload CMS developers, one command installs the block, wires it into Payload, and lands a reviewable git diff.',
+      'Heroes, pricing tables, forms and footers. Add one with a single command, and your editors can start filling it in.',
     )
   })
 
@@ -663,7 +663,7 @@ describe('Fumadocs site shell', () => {
     expect(searchRoute).toContain('createFromSource')
     expect(llmsFullRoute).toContain('getLLMText')
     expect(pageMarkdownRoute).toContain('text/markdown')
-    expect(docsImageRoute).toContain('ImageResponse')
+    expect(docsImageRoute).toContain('shareCardResponse')
     expect(proxy).toContain('isMarkdownPreferred')
     expect(proxy).toContain('rewritePath')
   })
@@ -988,6 +988,7 @@ describe('Fumadocs site shell', () => {
       'src/blocks/HeroBasic/config.ts',
       'src/blocks/HeroBasic/Component.tsx',
       'src/blocks/shared/heroFields.ts',
+      'src/blocks/HeroBasic/thumbnail.ts',
     ])
     expect(sources[0]?.code).toContain("slug: 'heroBasic'")
   })
@@ -1038,7 +1039,7 @@ describe('Fumadocs site shell', () => {
     expect(heroMarkdown).toContain('Admin usage: add the `HeroBasic` block')
     /* Next.js majors are listed per Payload major, never as a cross product. */
     expect(heroMarkdown).toContain(
-      'Payload v3 (3.25 or newer) with Next.js 15 / 16; Payload v4 (experimental) with Next.js 16 (16.4.5 or newer) and Node.js 24.22.3 or newer;',
+      'Payload v3 (3.79 or newer) with Next.js 15 / 16; Payload v4 (experimental) with Next.js 16 (16.4.5 or newer) and Node.js 24.22.3 or newer;',
     )
   })
 
@@ -1059,7 +1060,7 @@ describe('Fumadocs site shell', () => {
     expect(compatibility).toEqual([
       {
         experimental: false,
-        minimumVersions: { payload: '3.25.0' },
+        minimumVersions: { payload: '3.79.0' },
         nextMajors: [15, 16],
         payloadMajor: 3,
       },
@@ -1071,7 +1072,7 @@ describe('Fumadocs site shell', () => {
       },
     ])
     expect(compatibility.map(formatPayloadMajor)).toEqual([
-      'v3 (3.25 or newer)',
+      'v3 (3.79 or newer)',
       'v4 (experimental)',
     ])
     expect(compatibility.map(formatPairedNext)).toEqual(['15 / 16', '16 (16.4.5 or newer)'])

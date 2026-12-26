@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
+<rect x="0" y="0" width="360" height="240" fill="#fafafa"/>
+<rect x="111.6" y="101" width="136.8" height="10" rx="5" fill="#27272a"/>
+<circle cx="32" cy="135" r="4" fill="#a1a1aa"/>
+<rect x="40" y="132.5" width="28.7" height="5" rx="2.5" fill="#a1a1aa"/>
+<circle cx="84.7" cy="135" r="4" fill="#a1a1aa"/>
+<rect x="92.7" y="132.5" width="28.7" height="5" rx="2.5" fill="#a1a1aa"/>
+<circle cx="137.3" cy="135" r="4" fill="#a1a1aa"/>
+<rect x="145.3" y="132.5" width="28.7" height="5" rx="2.5" fill="#a1a1aa"/>
+<circle cx="190" cy="135" r="4" fill="#a1a1aa"/>
+<rect x="198" y="132.5" width="28.7" height="5" rx="2.5" fill="#a1a1aa"/>
+<circle cx="242.7" cy="135" r="4" fill="#a1a1aa"/>
+<rect x="250.7" y="132.5" width="28.7" height="5" rx="2.5" fill="#a1a1aa"/>
+<circle cx="295.3" cy="135" r="4" fill="#a1a1aa"/>
+<rect x="303.3" y="132.5" width="28.7" height="5" rx="2.5" fill="#a1a1aa"/>
+</svg>

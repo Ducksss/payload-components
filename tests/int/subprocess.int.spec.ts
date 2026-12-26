@@ -58,21 +58,25 @@ describe('CLI subprocess cleanup', () => {
     spawnedPids.clear()
   })
 
-  it('treats an EPERM process-group probe as completed cleanup', async () => {
-    const child = {
-      exitCode: null,
-      once: vi.fn(),
-      pid: 123,
-      signalCode: null,
-    } as unknown as ChildProcess
-    const processKill = vi.spyOn(process, 'kill')
+  /* Windows has no process groups, and taskkill must not be aimed at a made-up pid. */
+  it.skipIf(process.platform === 'win32')(
+    'treats an EPERM process-group probe as completed cleanup',
+    async () => {
+      const child = {
+        exitCode: null,
+        once: vi.fn(),
+        pid: 123,
+        signalCode: null,
+      } as unknown as ChildProcess
+      const processKill = vi.spyOn(process, 'kill')
 
-    processKill.mockReturnValueOnce(true).mockImplementationOnce(() => {
-      throw Object.assign(new Error('operation not permitted'), { code: 'EPERM' })
-    })
+      processKill.mockReturnValueOnce(true).mockImplementationOnce(() => {
+        throw Object.assign(new Error('operation not permitted'), { code: 'EPERM' })
+      })
 
-    await expect(terminateProcessTree(child, 0)).resolves.toBeUndefined()
-  })
+      await expect(terminateProcessTree(child, 0)).resolves.toBe(true)
+    },
+  )
 
   it('times out and terminates the command process tree', async () => {
     const pidFile = path.join(os.tmpdir(), `payload-components-child-${process.pid}-${Date.now()}`)

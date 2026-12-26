@@ -23,6 +23,7 @@ import {
   wiringLedger,
   pipelineStages,
   siteOpenGraphDefaults,
+  siteShareImage,
 } from '@/lib/site'
 import { breadcrumbNode, graph } from '@/lib/structured-data'
 
@@ -45,6 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       ...siteOpenGraphDefaults,
       description: t('description'),
+      images: siteShareImage,
       locale: localeDetails[publication.contentLocale].openGraphLocale,
       title: t('openGraphTitle'),
       type: 'website',

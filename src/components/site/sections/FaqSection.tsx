@@ -2,13 +2,13 @@ import { Faq } from '@/components/site/Faq'
 import { useTranslations } from 'next-intl'
 import { Reveal } from '@/components/site/motion/Reveal'
 import { Section, SectionHeading } from '@/components/site/section'
-import { landingSections } from '@/lib/site'
+import { previousLandingSections } from '@/lib/site'
 
 export function FaqSection() {
   const t = useTranslations('Landing.faq')
 
   return (
-    <Section id={landingSections.faq.id}>
+    <Section id={previousLandingSections.faq.id}>
       <SectionHeading
         accentWord="straight"
         eyebrow="FAQ"

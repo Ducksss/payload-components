@@ -1,9 +1,11 @@
-import { spawn, type ChildProcess } from 'node:child_process'
+import { spawnSync, type ChildProcess } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { constants as fsConstants, existsSync, readFileSync } from 'node:fs'
 import { chmod, copyFile, lstat, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import spawn from 'cross-spawn'
 
 import type { PackageManager } from './types'
 
@@ -76,14 +78,34 @@ export type CommandResult = {
 const PROCESS_TERMINATION_GRACE_MS = 2_000
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
+/* Returns whether the signal reached everything the command started. */
 const signalProcessTree = (child: ChildProcess, signal: NodeJS.Signals) => {
   if (!child.pid) {
-    return
+    return true
   }
 
   if (process.platform === 'win32') {
+    /* Once the child has exited, Windows may give its pid to another program. */
+    if (child.exitCode !== null || child.signalCode !== null) {
+      return false
+    }
+
+    /* The child is usually cmd.exe running a package manager's .cmd shim, and
+       killing that alone leaves the real process writing to the project.
+       taskkill ends the whole tree. The full path keeps Windows from running a
+       taskkill.exe found in the project folder first. */
+    const taskkill = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'taskkill.exe')
+    const result = spawnSync(taskkill, ['/pid', String(child.pid), '/T', '/F'], {
+      stdio: 'ignore',
+      windowsHide: true,
+    })
+
+    if (!result.error && result.status === 0) {
+      return true
+    }
+
     child.kill(signal)
-    return
+    return false
   }
 
   try {
@@ -98,6 +120,8 @@ const signalProcessTree = (child: ChildProcess, signal: NodeJS.Signals) => {
       throw error
     }
   }
+
+  return true
 }
 
 const isProcessTreeAlive = (child: ChildProcess) => {
@@ -123,11 +147,12 @@ const isProcessTreeAlive = (child: ChildProcess) => {
   }
 }
 
+/* Resolves to false when something the command started may still be running. */
 export const terminateProcessTree = async (
   child: ChildProcess,
   graceMs = PROCESS_TERMINATION_GRACE_MS,
 ) => {
-  signalProcessTree(child, 'SIGTERM')
+  let reachedAll = signalProcessTree(child, 'SIGTERM')
   const deadline = Date.now() + graceMs
 
   while (Date.now() < deadline && isProcessTreeAlive(child)) {
@@ -135,7 +160,7 @@ export const terminateProcessTree = async (
   }
 
   if (isProcessTreeAlive(child)) {
-    signalProcessTree(child, 'SIGKILL')
+    reachedAll = signalProcessTree(child, 'SIGKILL') || reachedAll
   }
 
   await Promise.race([
@@ -144,6 +169,8 @@ export const terminateProcessTree = async (
       : new Promise<void>((resolve) => child.once('close', () => resolve())),
     sleep(graceMs),
   ])
+
+  return reachedAll
 }
 
 const abortError = (command: string, args: string[]) => {
@@ -508,6 +535,9 @@ export const runCommand = async ({
   }
 
   return new Promise<CommandResult>((resolve, reject) => {
+    /* cross-spawn, not node:child_process: on Windows npx, npm, pnpm and yarn
+       are .cmd files, which Node's spawn cannot find (ENOENT) or refuses to run.
+       It also quotes the arguments, so a project path with spaces survives. */
     const child = spawn(command, args, {
       cwd,
       detached: process.platform !== 'win32',
@@ -550,7 +580,11 @@ export const runCommand = async ({
       terminating = true
 
       try {
-        await terminateProcessTree(child)
+        if (!(await terminateProcessTree(child))) {
+          error.message +=
+            '\nPart of it may still be running. Make sure it has stopped before you try again.'
+        }
+
         finish(error)
       } catch (terminationError) {
         finish(
@@ -573,7 +607,8 @@ export const runCommand = async ({
 
     if (stdin && child.stdin) {
       child.stdin.on('error', (error: NodeJS.ErrnoException) => {
-        if (error.code !== 'EPIPE') {
+        // A command may stop reading early. Windows reports that as EOF.
+        if (error.code !== 'EPIPE' && error.code !== 'EOF') {
           finish(error)
         }
       })

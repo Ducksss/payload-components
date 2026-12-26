@@ -105,7 +105,7 @@ test.describe('Analytics consent gate', () => {
 
     // Tracked actions skip window.gtag off production, whoever defined it.
     await expect(page.locator('html')).toHaveAttribute('data-copy-controller-ready', 'true')
-    await page.locator('.hero-shell button[data-copy-command]').click()
+    await page.locator('.lp-hero button[data-copy-command]').click()
     await expect.poll(recordedEvents).toContain('copy_install_command')
     expect(
       await page.evaluate(() => (window as Window & { __gtagCalls?: unknown[][] }).__gtagCalls),

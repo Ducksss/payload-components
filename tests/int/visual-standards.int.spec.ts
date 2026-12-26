@@ -344,25 +344,21 @@ describe('Component visual standards', () => {
     expect(source).not.toMatch(/value:\s*['"`](?:oklch\(|-?\d+(?:\.\d+)?(?:rem|em)|0(?:deg)?)/)
   })
 
-  /* The logomark is drawn as geometry, and that geometry is duplicated by hand
-     in five files — there is no shared module, because the favicon and the three
-     OG routes each need a standalone string (Satori rasterizes a data URI; the
-     favicon is served as a file). Nothing else notices when one copy is missed:
-     the mark is ~0.04% of a full-page screenshot, well under the visual suite's
-     1% tolerance, so a stale favicon or OG card ships green. When the mark last
-     changed, the source comment claimed two copies and three were missed. This
-     reads the two rects out of every copy and fails unless all five agree. */
+  /* The logomark is drawn as geometry twice: inline in the header, where it
+     takes its colors from tokens, and in public/favicon.svg, which browsers load
+     as a file and every share picture draws (src/lib/share-card.tsx). Nothing
+     else notices when the copies part ways: the mark is ~0.04% of a full-page
+     screenshot, well under the visual suite's 1% tolerance. This reads the two
+     rects out of both and fails unless they agree, and unless the share pictures
+     still come from that file. */
   it('keeps every copy of the logomark geometry identical', async () => {
-    const markFiles = [
-      'src/components/site/Logomark.tsx',
-      'public/favicon.svg',
-      'src/app/opengraph-image.tsx',
-      'src/app/[locale]/templates/opengraph-image.tsx',
-      'src/app/[locale]/templates/[slug]/opengraph-image.tsx',
-    ]
+    const markFiles = ['src/components/site/Logomark.tsx', 'public/favicon.svg']
+    expect(await readFile(path.join(repoRoot, 'src/lib/share-card.tsx'), 'utf8')).toContain(
+      "'public/favicon.svg'",
+    )
 
-    /* Attribute order and quoting differ per file (JSX vs. an SVG string vs. the
-       svgo-normalised favicon), so match on the values rather than the markup. */
+    /* Attribute order and quoting differ per file (JSX vs. the svgo-normalised
+       favicon), so match on the values rather than the markup. */
     const readGeometry = (source: string) =>
       [...source.matchAll(/<rect\b[^>]*\/?>/g)]
         .map((tag) => {
