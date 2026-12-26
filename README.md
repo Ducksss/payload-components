@@ -190,6 +190,9 @@ Next.js project:
 npx payload-components add hero-basic
 ```
 
+[Watch the 30-second install][install-walkthrough-url] to see the Git diff,
+Payload editor and finished page for Feature Grid Basic.
+
 Preview the same validation and install plan without changing files, installing
 dependencies, running generation commands, or updating install state:
 
@@ -219,8 +222,7 @@ Collection Query supplies grid, list, and featured Posts layouts with category
 filters and pagination. Contact Form Basic submits to an endpoint you own.
 Post Hero, Author Card, Newsletter Callout, and Related Posts are file-only article
 components: compose them in your post template; their installs do not edit Pages
-or run Payload generators. See the [visual install walkthrough][install-walkthrough-url]
-for catalog discovery, a representative install, the resulting diff, and doctor.
+or run Payload generators.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
