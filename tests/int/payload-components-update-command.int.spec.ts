@@ -9,7 +9,10 @@ import { loadState, recordInstalledState, saveState } from '../../tools/payload-
 
 import type { InstallStateV2 } from '../../tools/payload-components/types'
 
-import { createInstallFixtureForComponents } from './payload-components-fixture'
+import {
+  createInstallFixtureForComponents,
+  setInstalledPayloadVersion,
+} from './payload-components-fixture'
 
 /* `update` stages canonical source replacements, then delegates the remaining
  * dependency/wiring/state reconciliation to `add`. The delegation is stubbed
@@ -538,6 +541,25 @@ describe('update', () => {
 })
 
 describe('update recovery', () => {
+  it('refuses an installed Payload below the manifest minimum before staging updates', async () => {
+    const { fixtureDir } = await installFixture({
+      componentNames: ['hero-basic'],
+      recordedVersion: '0.0.1',
+    })
+    const { updateCommand, addCommand } = await setup()
+    await setInstalledPayloadVersion(fixtureDir, '3.78.0')
+    const before = await loadState(fixtureDir)
+
+    await expect(updateCommand({ cwd: fixtureDir })).rejects.toThrow(
+      /installed Payload 3\.78\.0.*3\.79\.0/i,
+    )
+    expect(addCommand).not.toHaveBeenCalled()
+    expect(await loadState(fixtureDir)).toEqual(before)
+    expect(await exists(path.join(fixtureDir, '.payload-components/update-backup.json'))).toBe(
+      false,
+    )
+  })
+
   it('validates project support before removing any installed source or state', async () => {
     const { fixtureDir, manifests } = await installFixture({
       componentNames: ['hero-basic'],

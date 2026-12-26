@@ -346,6 +346,15 @@ export const removeInstalledComponentFromFixture = async ({
   ])
 }
 
+export const setInstalledPayloadVersion = async (fixtureDir: string, version: string) => {
+  const installed = path.join(fixtureDir, 'node_modules/payload')
+  await mkdir(installed, { recursive: true })
+  await writeFile(
+    path.join(installed, 'package.json'),
+    JSON.stringify({ name: 'payload', version }),
+  )
+}
+
 export const createInstallFixture = async (
   componentName: string,
   options: InstallFixtureOptions = {},

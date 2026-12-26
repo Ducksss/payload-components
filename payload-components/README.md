@@ -178,7 +178,9 @@ are Pages layout blocks, not Lexical blocks.
 `admin.group` arrived in Payload 3.25.0 and `admin.images` in 3.79.0. On older Payload 3 types
 they are unknown properties, and the consumer's `tsc` (and so `next build`) fails. So the support
 matrix sets `payloadMajorSupport["3"].minimumVersions.payload` to `3.79.0`. Every manifest
-declares `peerDependencies.payload` as `^3.79.0 || ^4.0.0-0`, and `doctor` warns below the floor.
+declares `peerDependencies.payload` as `^3.79.0 || ^4.0.0-0`. Before installing, the CLI checks
+that the declared range overlaps this peer range and that the installed Payload version, when
+available, satisfies it. `doctor` reports a runtime warning below the floor.
 `tests/int/payload-components-support-matrix.int.spec.ts` fails a manifest range that starts
 anywhere else. The alternative was to keep 3.25 and have `add` strip `admin.images` below 3.79,
 recorded in install state like `--localized`. It was rejected because direct shadcn installs
