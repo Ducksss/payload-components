@@ -251,6 +251,10 @@ const localeNeutralPrefixes = [
 ] as const
 
 export function isLocaleNeutralPath(pathname: string) {
+  // The explicit /docs matcher includes files with extensions so it can serve
+  // Markdown twins. Keep static guide assets out of the /en/docs page rewrite.
+  if (/^\/docs\/(?:admin|walkthrough)\/[^/]+\.(?:png|jpg|mp4)$/.test(pathname)) return true
+
   return localeNeutralPrefixes.some(
     (prefix) => pathname === prefix.slice(0, -1) || pathname.startsWith(prefix),
   )
