@@ -127,6 +127,48 @@ jobs:
           pnpm run test:install
           pnpm build:cli
 
+  # The CLI starts npx, npm, pnpm and yarn. On Windows those are .cmd files with
+  # their own rules, and every other job runs on Linux, so `add` was broken there
+  # without a single red check (#655). This packs the CLI, installs it, and adds
+  # real blocks through npx.
+  windows-install:
+    needs: changes
+    if: needs.changes.outputs.consumer == 'true' && (github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      # The runner's Git rewrites LF as CRLF on checkout, which would change the
+      # files being packed.
+      - run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.24.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Stop a command and everything it started
+        run: pnpm exec vitest run --config ./vitest.config.mts tests/int/subprocess.int.spec.ts tests/int/payload-components-windows.int.spec.ts
+
+      # The test projects live in the temp folder. A space in its path is common
+      # on Windows and breaks any command that is not quoted.
+      - name: Add blocks with the packaged CLI
+        shell: pwsh
+        run: |
+          $env:TEMP = "$env:RUNNER_TEMP\my projects"
+          $env:TMP = $env:TEMP
+          New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+          pnpm test:pack
+
   quick-checks:
     # Fast-fail lint + type-check so common errors surface in ~2 min instead of
     # waiting on the full release gate (which first installs a browser for e2e).
@@ -167,6 +209,7 @@ jobs:
       - quick-checks
       - release-gate
       - node-20-compat
+      - windows-install
       - fresh-payload-smoke
     steps:
       - name: Require every release and smoke gate
@@ -181,6 +224,7 @@ jobs:
           expected=success
           if [[ "${{ needs.changes.outputs.consumer }}" == "false" ]]; then expected=skipped; fi
           if [[ "${{ needs.node-20-compat.result }}" != "$expected" ||
+                "${{ needs.windows-install.result }}" != "$expected" ||
                 "${{ needs.fresh-payload-smoke.result }}" != "$expected" ]]; then
             echo "Consumer checks did not reach the expected result: $expected"
             exit 1

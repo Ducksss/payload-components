@@ -302,10 +302,21 @@ export const installRegistryItem = async ({
     targetDir,
   })
 
+  /* Run from the item's folder and name it relatively. shadcn takes anything
+     `new URL()` accepts for a web address, and that includes C:\...\item.json,
+     so an absolute path fails on Windows with "unknown scheme". A path relative
+     to the project would not do either: the temp folder can be on another drive. */
   await runCommand({
-    args: [...shadcn.args, 'add', itemFilePath, '--cwd', targetDir, '--yes'],
+    args: [
+      ...shadcn.args,
+      'add',
+      `./${path.basename(itemFilePath)}`,
+      '--cwd',
+      targetDir,
+      '--yes',
+    ],
     command: shadcn.command,
-    cwd: repoRoot,
+    cwd: path.dirname(itemFilePath),
     stdin: skipExistingFilePrompts,
   })
 }

@@ -9,6 +9,7 @@ const eslintConfig = [
     '**/.gemini/**',
     '**/.next/**',
     '**/.source/**',
+    'dist/**',
     'payload-components/component-template/**',
   ]),
   ...nextCoreWebVitals,

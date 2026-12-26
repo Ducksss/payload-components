@@ -96,9 +96,9 @@ describe('payload-components registry install', () => {
       cwd: '/repo',
     })
     expect(runCommand).toHaveBeenNthCalledWith(2, {
-      args: ['dlx', shadcnCliPackage, 'add', itemFilePath, '--cwd', targetDir, '--yes'],
+      args: ['dlx', shadcnCliPackage, 'add', './hero-basic.json', '--cwd', targetDir, '--yes'],
       command: 'pnpm',
-      cwd: '/repo',
+      cwd: tempDir,
       stdin: expect.stringMatching(/^(n\n){20}$/),
     })
 
@@ -146,9 +146,9 @@ describe('payload-components registry install', () => {
 
     expect(runCommand).toHaveBeenCalledOnce()
     expect(runCommand).toHaveBeenCalledWith({
-      args: ['dlx', shadcnCliPackage, 'add', itemFilePath, '--cwd', targetDir, '--yes'],
+      args: ['dlx', shadcnCliPackage, 'add', './hero-basic.json', '--cwd', targetDir, '--yes'],
       command: 'pnpm',
-      cwd: '/repo',
+      cwd: tempDir,
       stdin: expect.stringMatching(/^(n\n){20}$/),
     })
     expect(JSON.parse(await readFile(itemFilePath, 'utf8'))).not.toHaveProperty(
@@ -186,7 +186,7 @@ describe('payload-components registry install', () => {
     await installRegistryItem({ itemFilePath, packageManager: 'pnpm', targetDir })
 
     expect(runCommand).toHaveBeenCalledWith(
-      expect.objectContaining({ args: expect.arrayContaining(['add', itemFilePath]) }),
+      expect.objectContaining({ args: expect.arrayContaining(['add', './component.json']) }),
     )
   })
 
