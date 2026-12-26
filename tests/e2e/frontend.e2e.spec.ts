@@ -27,6 +27,7 @@ import {
   upcomingComponents,
 } from '../../src/lib/site'
 
+import { settleDeferredImages } from './support/deferred-images'
 import { expectNoHorizontalOverflow } from './support/horizontal-overflow'
 
 const baseURL = `http://localhost:${process.env.E2E_PORT ?? '3100'}`
@@ -1953,6 +1954,7 @@ test.describe('Reduced motion', () => {
     await page.goto(baseURL)
     await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
+    await settleDeferredImages(page)
 
     await expect(page).toHaveScreenshot('landing-home-desktop.png', {
       animations: 'disabled',
@@ -1965,6 +1967,7 @@ test.describe('Reduced motion', () => {
     await page.goto(baseURL)
     await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
+    await settleDeferredImages(page)
 
     await expect(page).toHaveScreenshot('landing-home-mobile.png', {
       animations: 'disabled',
