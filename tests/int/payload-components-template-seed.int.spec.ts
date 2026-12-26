@@ -1,8 +1,10 @@
-import { readFile, readdir, rm } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import * as add from '../../tools/payload-components/commands/add'
+import { addTemplateCommand } from '../../tools/payload-components/commands/add-template'
 import { applyPayloadFragments, detectProject } from '../../tools/payload-components/project'
 import {
   buildTemplateSeedTarget,
@@ -163,6 +165,68 @@ describe('writeTemplateSeedScripts', () => {
     )
 
     expect(after).toEqual(before)
+  })
+
+  it('reports one package-manager command for all the drafts after a successful --demo install', async () => {
+    const { fixtureDir, template } = await installTemplateFixture()
+    vi.spyOn(add, 'addCommand').mockResolvedValue(undefined)
+    const messages: string[] = []
+    vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+      messages.push(String(chunk))
+      return true
+    })
+
+    await addTemplateCommand({ cwd: fixtureDir, demo: true, templateSlug: template.slug })
+
+    const output = messages.join('')
+    expect(output).toContain(
+      'pnpm exec payload run payload-components/seed-template-portfolio-solo.ts',
+    )
+    expect(output.match(/payload run/g)).toHaveLength(1)
+    expect(output).toContain('5 draft Pages')
+    expect(output).toContain('Reruns skip verified existing Pages')
+    expect(output).not.toContain('Pages to assemble in /admin')
+  })
+
+  it('writes a single self-contained runner with every draft in page order', async () => {
+    const { fixtureDir, project, template } = await installTemplateFixture()
+    const plans = await writeTemplateSeedScripts({ cwd: fixtureDir, project, template })
+    const runner = await readFile(
+      path.join(fixtureDir, 'payload-components', 'seed-template-portfolio-solo.ts'),
+      'utf8',
+    )
+
+    expect(runner).toMatch(/^\/\/ payload-components:generated-seed:v1\n/)
+    expect(runner.match(/await getPayload\(/g)).toHaveLength(1)
+    expect(runner).not.toContain('payload.delete')
+    expect(runner).not.toContain('payload.update')
+    expect(runner).not.toContain("import('./seed-")
+    const offsets = plans.map(({ slug }) => runner.indexOf(slug))
+    expect(offsets.every((offset) => offset > 0)).toBe(true)
+    expect(offsets).toEqual([...offsets].sort((a, b) => a - b))
+  })
+
+  it('preserves an unowned runner and refuses the whole script batch', async () => {
+    const { fixtureDir, project, template } = await installTemplateFixture()
+    const dir = path.join(fixtureDir, 'payload-components')
+    const name = 'seed-template-portfolio-solo.ts'
+    await mkdir(dir, { recursive: true })
+    await writeFile(path.join(dir, name), '// handwritten')
+
+    await expect(writeTemplateSeedScripts({ cwd: fixtureDir, project, template })).rejects.toThrow(
+      /unowned seed script/,
+    )
+    expect(await readFile(path.join(dir, name), 'utf8')).toBe('// handwritten')
+    expect(await readdir(dir)).toEqual([name])
+  })
+
+  it('rejects conflicting page keys before writing any scripts', async () => {
+    const { fixtureDir, project, template } = await installTemplateFixture()
+    template.pages.push({ ...template.pages[0], path: 'home' })
+    await expect(writeTemplateSeedScripts({ cwd: fixtureDir, project, template })).rejects.toThrow(
+      /duplicate.*home/i,
+    )
+    await expect(readdir(path.join(fixtureDir, 'payload-components'))).rejects.toThrow(/ENOENT/)
   })
 
   it('refuses when a block the template needs is not fully installed', async () => {

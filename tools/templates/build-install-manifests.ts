@@ -40,9 +40,8 @@ export const buildTemplateInstallManifest = (
   template: (typeof templateShowcases)[number],
 ): TemplateInstallManifest => {
   const pages = template.pages.map((page) => ({
-    /* Section order is the page's block order, deduplicated: installing the same
-     * block twice is a no-op, but the list reads as the wiring checklist. */
-    components: [...new Set(page.sections.map((section) => section.componentSlug))],
+    /* Pages preserve every section. Only the installation union is deduplicated. */
+    components: page.sections.map((section) => section.componentSlug),
     label: page.label,
     path: page.path,
     title: page.title,

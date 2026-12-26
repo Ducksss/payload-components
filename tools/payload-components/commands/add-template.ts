@@ -3,7 +3,7 @@ import { checkDependencyRequirements } from '../dependencies'
 import { resolveInstallPlan } from '../install-plan'
 import { loadManifest } from '../manifest'
 import { assertManifestSupport, detectProject } from '../project'
-import { writeTemplateSeedScripts } from '../seed/template-seed'
+import { templateRunnerPath, writeTemplateSeedScripts } from '../seed/template-seed'
 import { loadTemplateManifest, type TemplateInstallManifest } from '../templates'
 import { printHeader } from '../utils'
 
@@ -12,12 +12,14 @@ import { getPayloadRunCommand } from './seed'
 
 const formatPlan = ({
   cwd,
+  demo,
   dryRun,
   installedNames,
   localized,
   template,
 }: {
   cwd: string
+  demo: boolean
   dryRun: boolean
   installedNames: string[]
   localized: boolean
@@ -35,7 +37,7 @@ const formatPlan = ({
       (name) => `  ${name}${installedNames.includes(name) ? ' (already installed)' : ''}`,
     ),
     '',
-    'Pages to assemble in /admin:',
+    demo ? 'Draft layout plan (sample content):' : 'Pages to assemble in /admin:',
     ...template.pages.flatMap((page) => [
       `  /${page.path} — ${page.label}`,
       `    ${page.components.join(' → ')}`,
@@ -56,13 +58,8 @@ const formatPlan = ({
   return lines.join('\n')
 }
 
-/* Install every block a template composes, in one command.
- *
- * A template is a block set plus a page plan, not a content import: it installs
- * and wires the blocks, then prints which blocks each page uses so you can
- * assemble the pages in the admin. The curated copy shown on the site's template
- * previews is not seeded — use "payload-components seed <component>" for
- * per-block demo content. */
+/* With --demo the CLI only writes scripts. The operator reviews and runs
+ * the template seed inside the target project. */
 export const addTemplateCommand = async ({
   cwd,
   demo = false,
@@ -107,7 +104,7 @@ export const addTemplateCommand = async ({
     .filter((entry) => entry.installed?.status === 'installed')
     .map(({ name }) => name)
 
-  printHeader(formatPlan({ cwd, dryRun, installedNames, localized, template }))
+  printHeader(formatPlan({ cwd, demo, dryRun, installedNames, localized, template }))
 
   if (dryRun) {
     return
@@ -123,36 +120,36 @@ export const addTemplateCommand = async ({
     await warnWhenNoLocalesDeclared({ cwd, project })
   }
 
-  printHeader(
-    [
-      `payload-components: installed ${template.components.length} blocks for "${template.slug}".`,
-      demo
-        ? `  Next: run the ${template.pages.length} seed scripts below, then edit the drafts in /admin.`
-        : `  Next: create the ${template.pages.length} pages above in /admin and add each page's blocks in order.`,
-      `  Preview the concept: https://www.payload-components.xyz/templates/${template.slug}`,
-    ].join('\n'),
-  )
+  const installed = `payload-components: installed ${template.components.length} blocks for "${template.slug}".`
+  const preview = `  Preview the concept: https://www.payload-components.xyz/templates/${template.slug}`
 
   if (!demo) {
+    printHeader(
+      [
+        installed,
+        `  Next: create the ${template.pages.length} pages above in /admin and add each page's blocks in order.`,
+        preview,
+      ].join('\n'),
+    )
     return
   }
 
   const plans = await writeTemplateSeedScripts({ cwd, project, template })
+  const runner = getPayloadRunCommand(project.packageManager, templateRunnerPath(template.slug))
 
   printHeader(
     [
-      `payload-components: wrote ${plans.length} seed script${plans.length === 1 ? '' : 's'} for "${template.slug}".`,
+      installed,
+      preview,
       '',
-      'Run each one in this project:',
-      ...plans.map(
-        (plan) => `  ${getPayloadRunCommand(project.packageManager, plan.scriptRelPath)}`,
-      ),
+      `Review the generated script, then run it to create ${plans.length} draft Pages:`,
+      `  ${runner}`,
       '',
-      'Each creates one draft Page and never publishes it:',
       ...plans.map((plan) => `  /${plan.slug} — ${plan.label}`),
       '',
-      "Blocks are filled with each block's own sample content, not the curated copy on the",
-      'template preview. Rewrite it in /admin — that is the point of a draft.',
+      'The CLI has not opened your database. The script creates unpublished drafts with',
+      'block samples. Edit them in /admin. Reruns skip verified existing Pages.',
+      'Use the separate page scripts only to replace individual drafts with samples.',
     ].join('\n'),
   )
 }

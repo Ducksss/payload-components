@@ -7,7 +7,16 @@ import { promisify } from 'node:util'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { loadManifest } from '../../tools/payload-components/manifest'
-import { writeSeedScript, type SeedTarget } from '../../tools/payload-components/seed/seed-script'
+import {
+  writeSeedBatch,
+  writeSeedScript,
+  type SeedTarget,
+} from '../../tools/payload-components/seed/seed-script'
+import {
+  buildTemplateSeedTarget,
+  templateRunnerPath,
+} from '../../tools/payload-components/seed/template-seed'
+import { loadTemplateManifest } from '../../tools/payload-components/templates'
 import type { ComponentManifest } from '../../tools/payload-components/types'
 
 type StubCall = {
@@ -84,7 +93,10 @@ export const getPayload = async ({ config }) => ({
     if (options.collection === 'media' && process.env.PAYLOAD_STUB_FAIL_MEDIA_WRITE === '1') {
       throw new Error('injected media write failure')
     }
-    if (options.collection === 'pages' && process.env.PAYLOAD_STUB_FAIL_PAGE_WRITE === '1') {
+    if (options.collection === 'pages' && (
+      process.env.PAYLOAD_STUB_FAIL_PAGE_WRITE === '1' ||
+      options.data.slug === process.env.PAYLOAD_STUB_FAIL_SLUG
+    )) {
       throw new Error('injected page write failure')
     }
     if (options.filePath) await accessFile(options.filePath)
@@ -222,6 +234,25 @@ const createTemplateRuntimeFixture = async ({
     scriptPath,
     target,
   }
+}
+
+const templateRunnerFixture = async (drafts = true) => {
+  const fixture = await createRuntimeFixture({ drafts, manifestName: 'hero-basic' })
+  const template = await loadTemplateManifest('music-artist')
+  const pages = await Promise.all(
+    template.pages.map(async (page) => ({
+      manifests: await Promise.all(page.components.map((name) => loadManifest(name))),
+      target: buildTemplateSeedTarget({
+        configFileRelPath: fixture.target.configFileRelPath,
+        page,
+        template,
+      }),
+    })),
+  )
+  const runner = templateRunnerPath(template.slug)
+  await writeSeedBatch(fixture.fixtureDir, runner, pages)
+
+  return { ...fixture, pages, runner: path.join(fixture.fixtureDir, runner) }
 }
 
 const runScript = (
@@ -614,6 +645,79 @@ describe('generated demo seed runtime', () => {
       'payload-components-demo-demo-template-home',
       'payload-components-demo-demo-template-about',
     ])
+  })
+
+  it('resumes a real template in order, keeps editor changes and repeats blocks with unique IDs', async () => {
+    const fixture = await templateRunnerFixture()
+    tempDirs.push(fixture.fixtureDir)
+    const { pages, runner, statePath } = fixture
+
+    await expect(
+      runScript(runner, statePath, { PAYLOAD_STUB_FAIL_SLUG: pages[1].target.slug }),
+    ).rejects.toMatchObject({ stderr: expect.stringContaining('injected page write failure') })
+
+    const partial = await readState(statePath)
+    expect(partial.pages).toHaveLength(1)
+    const edited = partial.pages[0].layout as StubDocument[]
+    edited[0].title = 'An editor changed this'
+    await writeFile(statePath, JSON.stringify(partial))
+
+    await runScript(runner, statePath)
+    const once = await readState(statePath)
+    expect(once.pages.map((page) => page.slug)).toEqual(pages.map(({ target }) => target.slug))
+    expect(once.pages[0]).toEqual(partial.pages[0])
+
+    for (const [index, page] of once.pages.entries()) {
+      const layout = page.layout as StubDocument[]
+      const expected = pages[index].manifests.map(({ sampleContent }) => sampleContent.blockType)
+      expect(page._status).toBe('draft')
+      expect(layout.map((block) => block.blockType)).toEqual(expected)
+      expect(new Set(layout.map((block) => block.id)).size).toBe(expected.length)
+      const record = await readOwnershipState(
+        path.join(fixture.fixtureDir, pages[index].target.ownershipStateRelPath),
+      )
+      expect(record.pageId).toBe(page.id)
+    }
+    const tour = once.pages[1].layout as StubDocument[]
+    expect(tour.filter((block) => block.blockType === 'contentRows')).toHaveLength(2)
+    await runScript(runner, statePath)
+    const twice = await readState(statePath)
+    expect(twice.pages).toEqual(once.pages)
+    expect(twice.media).toEqual(once.media)
+    expect(twice.calls.slice(once.calls.length).every((call) => call.method === 'find')).toBe(true)
+  }, 30_000)
+
+  it('stops the template runner before writing a same-slug Page or later drafts', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    const state = emptyState()
+    state.pages.push({ id: 90, slug: pages[0].target.slug, title: 'Someone else' })
+    await writeFile(statePath, JSON.stringify(state))
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('Refusing to change'),
+    })
+    const result = await readState(statePath)
+    expect(result.pages).toEqual(state.pages)
+    expect(result.calls.map((call) => call.method)).toEqual(['find'])
+  })
+
+  it('refuses the entire template when Pages drafts are disabled', async () => {
+    const { fixtureDir, runner, statePath } = await templateRunnerFixture(false)
+    tempDirs.push(fixtureDir)
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('requires drafts to be enabled'),
+    })
+    expect(await readState(statePath)).toEqual(emptyState())
+  })
+
+  it('validates the final page record before the first template mutation', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    await rm(path.join(fixtureDir, pages.at(-1)!.target.ownershipStateRelPath))
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('private ownership state'),
+    })
+    expect(await readState(statePath)).toEqual(emptyState())
   })
 
   it('refuses a missing private ownership state before querying or mutating Payload', async () => {

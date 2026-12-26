@@ -179,28 +179,41 @@ npx payload-components templates
 npx payload-components add-template saas-launch
 ```
 
-Add `--demo` to also write one seed script per page of the concept:
+For an editable starting point, add `--demo`. The CLI installs the blocks and writes a
+template runner plus individual page scripts. It leaves the database untouched.
 
 ```bash
 npx payload-components add-template saas-launch --demo
 ```
 
-Each script creates a single **draft** Page holding that page's blocks, in the order the
-page composes them, and never publishes it. Every page owns its own private ownership
-record, so re-running one script updates only its own Page — the same adopt-or-refuse rules
-a single-component `seed` follows.
+Review the generated runner, check that your environment points to a **development database**
+with drafts enabled on Pages, then run the command the CLI prints. With npm, use:
+
+```bash
+npx payload run payload-components/seed-template-saas-launch.ts
+```
+
+Open **Pages** in `/admin`. SaaS Launch creates five unpublished drafts for Home, Product,
+Pricing, About and Contact. Their slugs start with `payload-components-demo-saas-launch-`.
+Each layout keeps every section in order, including repeated blocks. The drafts use the
+blocks' sample copy and one placeholder upload per page that needs media. The preview's
+curated copy, theme and navigation stay on the site. Replace the examples and check links,
+form destinations and uploads before publishing.
+
+**To resume after a failure**, rerun the template runner. It checks every private record in
+`.payload-components/demo-state/` before accessing Payload. It then processes one page at a
+time, leaving verified existing Pages untouched. An ownership conflict stops the run.
+Earlier drafts remain in place. Keep the records and scripts together and run one script
+at a time. See [demo ownership and recovery](/docs/payload-cms-seed).
 
 <Callout type="warn">
-  Seeded blocks carry each block's own sample content, **not** the curated copy you see on
-  the template preview — that copy lives in the site's demo data, not in Payload field shape.
-  Treat the result as a wired skeleton to rewrite in the admin, which is why it lands as a
-  draft. Each page also creates its own placeholder media, so an N-page template leaves N
-  placeholder uploads behind.
+  Only run a separate page script, such as `seed-template-saas-launch-pricing.ts`, if you
+  intend to create or reset that page. It can overwrite edits on its own verified draft.
+  The template runner skips that draft instead.
 </Callout>
 
-It validates your project shape before installing anything, so an unsupported repo fails
-on the first check rather than part-way through twenty blocks. `--dry-run` prints the block
-list and page plan without touching the project.
+To inspect the plan without writing files, use `add-template saas-launch --dry-run` on its
+own. The CLI checks the project and all block peer requirements before the first install.
 
 ## Localize
 

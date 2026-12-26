@@ -1,19 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { constants as fsConstants } from 'node:fs'
-import {
-  lstat,
-  mkdir,
-  open,
-  realpath,
-  rename,
-  rm,
-  writeFile,
-} from 'node:fs/promises'
+import { lstat, mkdir, open, realpath, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import type { ComponentManifest } from '../types'
 
-import { isPathInside } from '../utils'
+import { commitFileChanges, isPathInside } from '../utils'
 
 type SampleValue = Record<string, unknown>
 
@@ -94,9 +86,8 @@ const valueNeedsDemoMedia = (value: unknown, parentKey?: string): boolean => {
   )
 }
 
-export const sampleContentNeedsDemoMedia = (
-  sampleContent: ComponentManifest['sampleContent'],
-) => valueNeedsDemoMedia(sampleContent)
+export const sampleContentNeedsDemoMedia = (sampleContent: ComponentManifest['sampleContent']) =>
+  valueNeedsDemoMedia(sampleContent)
 
 const quoteTsString = (value: string) =>
   `'${value
@@ -116,10 +107,7 @@ const getConfigImportPath = (target: SeedTarget) => {
 }
 
 const getPayloadTypesImportPath = (target: SeedTarget) => {
-  const typesFileRelPath = path.join(
-    path.dirname(target.configFileRelPath),
-    'payload-types.ts',
-  )
+  const typesFileRelPath = path.join(path.dirname(target.configFileRelPath), 'payload-types.ts')
   const relativePath = path.relative(path.dirname(target.scriptRelPath), typesFileRelPath)
   const withoutExtension = relativePath.replace(/\.(?:[cm]?[jt]s)$/, '')
   const normalized = withoutExtension.split(path.sep).join('/')
@@ -147,32 +135,54 @@ const getOwnershipStateImportPath = (target: SeedTarget) => {
   return normalized.startsWith('.') ? normalized : `./${normalized}`
 }
 
-export const buildSeedScript = ({
-  manifests,
-  ownershipState,
-  target,
-}: {
-  manifests: ComponentManifest[]
-  ownershipState: SeedOwnershipState
-  target: SeedTarget
-}): string => {
-  if (manifests.length === 0) {
-    throw new Error('At least one component manifest is required to build a seed script.')
-  }
+type SeedPage = { manifests: ComponentManifest[]; target: SeedTarget }
+type PreparedSeedPage = SeedPage & { ownershipState: SeedOwnershipState }
 
-  const firstManifest = manifests[0]
-  const firstBlockType = getBlockType(firstManifest)
+const seedPageData = ({ manifests, ownershipState, target }: PreparedSeedPage) => {
   const ownership = resolveSeedOwnership(manifests, target)
-  const rawLayout = manifests.map((manifest) => manifest.sampleContent)
-  const rawLayoutBlockNames = manifests.map((manifest) => manifest.name)
-  const rawLayoutBlockTypes = manifests.map((manifest) => getBlockType(manifest))
-  const needsDemoMedia = manifests.some((manifest) =>
-    sampleContentNeedsDemoMedia(manifest.sampleContent),
-  )
+  return {
+    demoSlug: target.slug,
+    demoMarkerPrefix: target.marker,
+    demoMediaMarkerPrefix: `${target.marker}:media`,
+    ownershipToken: ownershipState.token,
+    demoTitle: target.title,
+    demoBlockType: getBlockType(manifests[0]),
+    expectedComponent: ownership.id,
+    expectedManifestVersion: ownership.version,
+    stateRelativePath: getOwnershipStateImportPath(target),
+    rawLayout: manifests.map((manifest) => manifest.sampleContent),
+    rawLayoutBlockNames: manifests.map((manifest) => manifest.name),
+    rawLayoutBlockTypes: manifests.map(getBlockType),
+    needsDemoMedia: manifests.some((manifest) =>
+      sampleContentNeedsDemoMedia(manifest.sampleContent),
+    ),
+  }
+}
+
+/* Both entry points embed the exact same page data and ownership checks. The
+ * runner is self-contained, so it cannot accidentally execute an edited sibling
+ * script and never needs a shared record or a second Payload process. */
+const renderSeedScript = (pages: PreparedSeedPage[], runner: boolean): string => {
+  const { target } = pages[0]
   const configImportPath = getConfigImportPath(target)
   const payloadTypesImportPath = getPayloadTypesImportPath(target)
-  const ownershipStateImportPath = getOwnershipStateImportPath(target)
-  const demoMediaMarkerPrefix = `${target.marker}:media`
+  const data = pages.map(seedPageData)
+  const pageKeys = Object.keys(data[0]).join(', ')
+  const runtimeKeys = Object.keys(data[0])
+    .filter((key) => key !== 'expectedComponent' && key !== 'expectedManifestVersion')
+    .join(', ')
+  const declarations = runner
+    ? `const pages = ${JSON.stringify(data, null, 2)}`
+    : [
+        ...Object.entries(data[0]).map(([key, value]) => {
+          const literal =
+            typeof value === 'string'
+              ? quoteTsString(value)
+              : JSON.stringify(value, null, key === 'rawLayout' ? 2 : undefined)
+          return `const ${key} = ${literal}`
+        }),
+        `const pages = [{ ${pageKeys} }]`,
+      ].join('\n')
 
   return `${SEED_SCRIPT_OWNERSHIP_HEADER}
 import { randomUUID } from 'node:crypto'
@@ -201,19 +211,7 @@ type DemoOwnershipState = {
   version: 1
 }
 
-const demoSlug = ${quoteTsString(target.slug)}
-const demoMarkerPrefix = ${quoteTsString(target.marker)}
-const demoMediaMarkerPrefix = ${quoteTsString(demoMediaMarkerPrefix)}
-const ownershipToken = ${quoteTsString(ownershipState.token)}
-const demoTitle = ${quoteTsString(target.title)}
-const demoBlockType = ${quoteTsString(firstBlockType)}
-const expectedComponent = ${quoteTsString(ownership.id)}
-const expectedManifestVersion = ${quoteTsString(ownership.version)}
-const ownershipStatePath = new URL(${quoteTsString(ownershipStateImportPath)}, import.meta.url)
-const rawLayout = ${JSON.stringify(rawLayout, null, 2)} satisfies DemoSampleValue[]
-const rawLayoutBlockNames = ${JSON.stringify(rawLayoutBlockNames)} as const
-const rawLayoutBlockTypes = ${JSON.stringify(rawLayoutBlockTypes)} as const
-const needsDemoMedia = ${JSON.stringify(needsDemoMedia)}
+${declarations}
 const mutationContext = { disableRevalidate: true }
 const uploadFieldByArrayName: Record<string, string> = {
   avatars: 'avatar',
@@ -234,7 +232,7 @@ const isOperationToken = (value: unknown): value is string =>
   typeof value === 'string' &&
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(value)
 
-const assertPrivateOwnershipStateFile = async () => {
+const assertPrivateOwnershipStateFile = async (ownershipStatePath: URL) => {
   const stateFilePath = fileURLToPath(ownershipStatePath)
   let stats
 
@@ -244,9 +242,7 @@ const assertPrivateOwnershipStateFile = async () => {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
       throw new Error(
         'The generated demo seed private ownership state is missing; no content was changed. ' +
-          'Run "payload-components seed ' +
-          expectedComponent +
-          '" to regenerate it.',
+          'Restore its matching private record before retrying.',
       )
     }
 
@@ -260,8 +256,14 @@ const assertPrivateOwnershipStateFile = async () => {
   }
 }
 
-const loadOwnershipState = async (): Promise<DemoOwnershipState> => {
-  await assertPrivateOwnershipStateFile()
+const loadOwnershipState = async ({
+  expectedComponent,
+  expectedManifestVersion,
+  ownershipToken,
+  stateRelativePath,
+}: (typeof pages)[number]): Promise<DemoOwnershipState> => {
+  const ownershipStatePath = new URL(stateRelativePath, import.meta.url)
+  await assertPrivateOwnershipStateFile(ownershipStatePath)
   let parsed: unknown
 
   try {
@@ -293,27 +295,6 @@ const loadOwnershipState = async (): Promise<DemoOwnershipState> => {
   }
 
   return parsed as DemoOwnershipState
-}
-
-const saveOwnershipState = async (state: DemoOwnershipState) => {
-  await assertPrivateOwnershipStateFile()
-  const stateFilePath = fileURLToPath(ownershipStatePath)
-  const tempPath = path.join(
-    path.dirname(stateFilePath),
-    '.' + path.basename(stateFilePath) + '.' + process.pid + '.' + randomUUID() + '.tmp',
-  )
-
-  try {
-    await writeFile(tempPath, JSON.stringify(state, null, 2) + '\\n', {
-      encoding: 'utf8',
-      flag: 'wx',
-      mode: 0o600,
-    })
-    await rename(tempPath, stateFilePath)
-  } catch (error) {
-    await rm(tempPath, { force: true })
-    throw error
-  }
 }
 
 const isMissingUploadReference = (item: DemoSampleValue, fieldName: string) =>
@@ -379,6 +360,60 @@ const addDemoUploadReferences = <Value>(
   ) as Value
 }
 
+// Check every private record before opening Payload or changing any draft.
+const records = await Promise.all(pages.map(loadOwnershipState))
+const payload = await getPayload({ config })
+const pagesCollection = payload.config.collections.find(
+  (collection) => collection.slug === 'pages',
+)
+
+if (!pagesCollection) {
+  throw new Error('The generated demo seed requires a Pages collection with slug "pages".')
+}
+
+const pagesSupportDrafts = Boolean(pagesCollection.versions?.drafts)
+
+if (!pagesSupportDrafts) {
+  throw new Error(
+    'The generated demo seed requires drafts to be enabled on the Pages collection; no content was changed.',
+  )
+}
+
+for (const [index, page] of pages.entries()) {
+  const { ${runtimeKeys} } = page
+  let ownershipState = records[index]
+  const ownershipStatePath = new URL(stateRelativePath, import.meta.url)
+${renderPageRuntime(runner)
+  .trimEnd()
+  .split('\n')
+  .map((line) => (line ? `  ${line}` : ''))
+  .join('\n')}
+}
+`
+}
+
+const renderPageRuntime = (runner: boolean) => `
+const saveOwnershipState = async (state: DemoOwnershipState) => {
+  await assertPrivateOwnershipStateFile(ownershipStatePath)
+  const stateFilePath = fileURLToPath(ownershipStatePath)
+  const tempPath = path.join(
+    path.dirname(stateFilePath),
+    '.' + path.basename(stateFilePath) + '.' + process.pid + '.' + randomUUID() + '.tmp',
+  )
+
+  try {
+    await writeFile(tempPath, JSON.stringify(state, null, 2) + '\\n', {
+      encoding: 'utf8',
+      flag: 'wx',
+      mode: 0o600,
+    })
+    await rename(tempPath, stateFilePath)
+  } catch (error) {
+    await rm(tempPath, { force: true })
+    throw error
+  }
+}
+
 const assertDemoPageLayout: (value: unknown) => asserts value is DemoPageLayout = (value) => {
   if (!Array.isArray(value) || value.length !== rawLayoutBlockTypes.length) {
     throw new Error('Generated demo layout does not match the installed manifest set.')
@@ -411,8 +446,6 @@ const isOwnedDemoPage = (page: DemoDocument) => {
   )
 }
 
-let ownershipState = await loadOwnershipState()
-
 const journalPageOperation = async () => {
   if (ownershipState.pageOperationToken !== null) {
     return ownershipState.pageOperationToken
@@ -441,23 +474,6 @@ const journalMediaOperation = async () => {
   await saveOwnershipState(ownershipState)
 
   return operationToken
-}
-
-const payload = await getPayload({ config })
-const pagesCollection = payload.config.collections.find(
-  (collection) => collection.slug === 'pages',
-)
-
-if (!pagesCollection) {
-  throw new Error('The generated demo seed requires a Pages collection with slug "pages".')
-}
-
-const pagesSupportDrafts = Boolean(pagesCollection.versions?.drafts)
-
-if (!pagesSupportDrafts) {
-  throw new Error(
-    'The generated demo seed requires drafts to be enabled on the Pages collection; no content was changed.',
-  )
 }
 
 const pageOperationToken = await journalPageOperation()
@@ -512,7 +528,17 @@ if (
   )
 }
 
-const prepareDemoMedia = async () => {
+${
+  runner
+    ? `// Resume without replacing work editors have already done on earlier pages.
+if (existingPageID !== null) {
+  console.log('Kept existing demo at /' + demoSlug)
+  continue
+}
+
+`
+    : ''
+}const prepareDemoMedia = async () => {
   const mediaOperationToken = await journalMediaOperation()
   const demoMediaAlt =
     'Payload Components generated demo media [' +
@@ -564,7 +590,7 @@ const prepareDemoMedia = async () => {
   }
 
   const mediaTempDirectory = await mkdtemp(
-    path.join(tmpdir(), ${quoteTsString(`payload-components-demo-${firstManifest.name}-`)}),
+    path.join(tmpdir(), 'payload-components-demo-' + rawLayoutBlockNames[0] + '-'),
   )
   const mediaPath = path.join(mediaTempDirectory, 'placeholder.svg')
 
@@ -600,7 +626,7 @@ const preparedMedia = needsDemoMedia ? await prepareDemoMedia() : undefined
 const demoMarker = demoMarkerPrefix + ':' + ownershipToken + ':' + pageOperationToken
 const layoutWithMarkers = rawLayout.map((block, index) => ({
   ...block,
-  id: index === 0 ? demoMarker : demoMarker + ':' + rawLayoutBlockNames[index],
+  id: index === 0 ? demoMarker : demoMarker + ':' + index + ':' + rawLayoutBlockNames[index],
 }))
 const layoutCandidate: unknown = preparedMedia
   ? layoutWithMarkers.map((block) => addDemoUploadReferences(block, preparedMedia.id))
@@ -613,7 +639,10 @@ const pageData = {
   _status: 'draft' as const,
 }
 
-if (existingPageID !== null) {
+${
+  runner
+    ? ''
+    : `if (existingPageID !== null) {
   await payload.update({
     collection: 'pages',
     context: mutationContext,
@@ -623,7 +652,8 @@ if (existingPageID !== null) {
     overrideAccess: true,
     overrideLock: false,
   })
-} else {
+} else `
+}{
   const createdPage = await payload.create({
     collection: 'pages',
     context: mutationContext,
@@ -641,7 +671,6 @@ if (existingPageID !== null) {
 
 console.log('Seeded draft demo at /' + demoSlug)
 `
-}
 
 const isMissingPathError = (error: unknown): error is NodeJS.ErrnoException =>
   error instanceof Error && 'code' in error && error.code === 'ENOENT'
@@ -842,34 +871,32 @@ const readOrCreateOwnershipState = async ({
   }
 }
 
-export const writeSeedScript = async (
-  targetPath: string,
-  manifests: ComponentManifest[],
-  target: SeedTarget,
-): Promise<string> => {
+const checkScriptPath = async (targetRoot: string, relativePath: string) => {
+  const scriptPath = path.resolve(targetRoot, relativePath)
+
+  if (scriptPath === targetRoot || !isPathInside(targetRoot, scriptPath)) {
+    throw new Error(`Seed script path "${relativePath}" must stay inside the target project.`)
+  }
+
+  await ensureSafeDirectory(targetRoot, path.dirname(scriptPath), 'seed script')
+  await assertReplaceableSeedScript(scriptPath)
+  return scriptPath
+}
+
+const prepareSeedPage = async (targetRoot: string, { manifests, target }: SeedPage) => {
   if (manifests.length === 0) {
     throw new Error('At least one component manifest is required to write a seed script.')
   }
 
-  const targetRoot = await realpath(path.resolve(targetPath))
-  const scriptPath = path.resolve(targetRoot, target.scriptRelPath)
+  const scriptPath = await checkScriptPath(targetRoot, target.scriptRelPath)
   const configPath = path.resolve(targetRoot, target.configFileRelPath)
   const ownershipStatePath = path.resolve(targetRoot, target.ownershipStateRelPath)
-
-  if (scriptPath === targetRoot || !isPathInside(targetRoot, scriptPath)) {
-    throw new Error(
-      `Seed script path "${target.scriptRelPath}" must stay inside the target project.`,
-    )
-  }
 
   if (configPath === targetRoot || !isPathInside(targetRoot, configPath)) {
     throw new Error('Payload config path must stay inside the target project.')
   }
 
-  if (
-    ownershipStatePath === targetRoot ||
-    !isPathInside(targetRoot, ownershipStatePath)
-  ) {
+  if (ownershipStatePath === targetRoot || !isPathInside(targetRoot, ownershipStatePath)) {
     throw new Error('Demo ownership state path must stay inside the target project.')
   }
 
@@ -877,42 +904,63 @@ export const writeSeedScript = async (
     throw new Error('Demo ownership state path must be separate from the seed script path.')
   }
 
-  const scriptDirectory = path.dirname(scriptPath)
   const ownershipStateDirectory = path.dirname(ownershipStatePath)
 
   // Guard against accidental escapes and symlinks already present in the
   // caller-owned checkout. This non-privileged developer CLI assumes that a
   // hostile same-user process is not concurrently replacing project paths.
-  await ensureSafeDirectory(targetRoot, scriptDirectory, 'seed script')
-  await assertReplaceableSeedScript(scriptPath)
   await ensureSafeDirectory(targetRoot, ownershipStateDirectory, 'demo ownership state')
   const ownershipState = await readOrCreateOwnershipState({
     ownership: resolveSeedOwnership(manifests, target),
     statePath: ownershipStatePath,
   })
-  const source = buildSeedScript({ manifests, ownershipState, target })
+  return { manifests, ownershipState, scriptPath, target }
+}
 
-  const tempPath = path.join(
-    scriptDirectory,
-    `.${path.basename(scriptPath)}.${process.pid}.${randomUUID()}.tmp`,
+export const writeSeedScript = async (
+  targetPath: string,
+  manifests: ComponentManifest[],
+  target: SeedTarget,
+) => {
+  const cwd = await realpath(path.resolve(targetPath))
+  const page = await prepareSeedPage(cwd, { manifests, target })
+  await commitFileChanges(
+    [{ content: renderSeedScript([page], false), filePath: page.scriptPath }],
+    { cwd },
   )
+  return page.scriptPath
+}
 
-  try {
-    await writeFile(tempPath, source, { encoding: 'utf8', flag: 'wx', mode: 0o644 })
+export const writeSeedBatch = async (
+  targetPath: string,
+  runnerRelPath: string,
+  pages: SeedPage[],
+) => {
+  if (!pages.length) throw new Error('A template seed needs at least one page.')
 
-    const resolvedDirectory = await realpath(scriptDirectory)
+  const cwd = await realpath(path.resolve(targetPath))
+  const runnerPath = await checkScriptPath(cwd, runnerRelPath)
+  const prepared = []
 
-    if (resolvedDirectory !== scriptDirectory || !isPathInside(targetRoot, resolvedDirectory)) {
-      throw new Error(
-        'Seed script parent directory changed or escaped the target project during generation.',
-      )
+  for (const page of pages) {
+    const result = await prepareSeedPage(cwd, page)
+    if (
+      path.dirname(result.scriptPath) !== path.dirname(runnerPath) ||
+      result.target.configFileRelPath !== pages[0].target.configFileRelPath
+    ) {
+      throw new Error('Template seeds must share one script directory and Payload config.')
     }
-
-    await rename(tempPath, scriptPath)
-  } catch (error) {
-    await rm(tempPath, { force: true })
-    throw error
+    prepared.push(result)
   }
 
-  return scriptPath
+  await commitFileChanges(
+    [
+      ...prepared.map((page) => ({
+        content: renderSeedScript([page], false),
+        filePath: page.scriptPath,
+      })),
+      { content: renderSeedScript(prepared, true), filePath: runnerPath },
+    ],
+    { cwd },
+  )
 }

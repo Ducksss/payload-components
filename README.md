@@ -286,10 +286,19 @@ npx payload-components templates
 npx payload-components add-template saas-launch
 ```
 
-`add-template` installs and wires the whole block set and prints which blocks
-each page uses. Add `--demo` to also write one seed script per page, each
-creating a draft Page from the blocks that page composes. Seeded content is each
-block's own sample content, not the curated copy shown on the site.
+`add-template` installs each block once and prints the layout of every page.
+To start with editable drafts, add `--demo`. Review the generated script and
+check your development database settings before running the second command.
+
+```sh
+npx payload-components add-template saas-launch --demo
+npx payload run payload-components/seed-template-saas-launch.ts
+```
+
+The script creates five unpublished Pages in layout order, using each block's
+sample content. The preview's copy and theme stay on the site. Rerun the same
+script after an interruption to resume without replacing verified Pages.
+[Read how template demos work](https://www.payload-components.xyz/docs/cli#install-a-template).
 
 ### Localize A Project
 
