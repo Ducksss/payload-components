@@ -141,6 +141,26 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
       pageId: null,
     })
 
+    // Every other fixture here is a pnpm project. An npm project goes through npx
+    // instead, which is what failed on Windows (#655).
+    const { fixtureDir: npmDir, manifest: npmComponent } = await createInstallFixture('hero-basic')
+    tempDirs.push(npmDir)
+    await rm(path.join(npmDir, 'pnpm-lock.yaml'))
+    await writeFile(
+      path.join(npmDir, 'package-lock.json'),
+      `${JSON.stringify({ lockfileVersion: 3, name: 'npm-project', packages: {}, requires: true })}\n`,
+      'utf8',
+    )
+    await runCommand({
+      args: [cliEntry, 'add', npmComponent.name, '--cwd', npmDir],
+      captureOutput: true,
+      command: process.execPath,
+      cwd: toolDir,
+      env: process.env,
+      timeoutMs: packCommandTimeoutMs,
+    })
+    await expectInstalledComponents(npmDir, [npmComponent])
+
     // These commands are advertised by the catalog. Exercise the installed
     // artifact so missing bundled manifests or sources cannot pass unnoticed.
     for (const slug of [

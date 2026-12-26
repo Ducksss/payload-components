@@ -5,7 +5,7 @@ import path from 'node:path'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { terminateProcessTree } from '../../tools/payload-components/utils'
+import { runCommand, terminateProcessTree } from '../../tools/payload-components/utils'
 
 /* Issue #655: `add` failed on Windows, twice over. These run on every platform
  * and hold the rules that keep it working there. */
@@ -60,6 +60,33 @@ describe('running commands on Windows', () => {
     expect(utils.match(/spawnSync\(/g)).toHaveLength(1)
     expect(utils).toContain('spawnSync(taskkill,')
   })
+
+  it('passes awkward arguments through unchanged', async () => {
+    const parent = await mkdtemp(path.join(os.tmpdir(), 'payload-components-windows-'))
+    const dir = path.join(parent, 'Ann & Co (site)')
+    const awkward = ['a b', 'x & y', '100%', '%PATH%', '^1.2.0', '(z)', 'say "hi"', 'end\\']
+    const command = path.join(dir, realPlatform === 'win32' ? 'show.cmd' : 'show')
+
+    tempDirs.push(parent)
+    await mkdir(dir)
+    await writeFile(
+      path.join(dir, 'show.cjs'),
+      "require('node:fs').writeFileSync('args.json', JSON.stringify(process.argv.slice(2)))\n",
+    )
+    /* On Windows this has the shape of npm's own npx.cmd: a batch file that
+       forwards its arguments to node. */
+    await writeFile(
+      command,
+      realPlatform === 'win32'
+        ? '@echo off\r\nnode "%~dp0show.cjs" %*\r\n'
+        : '#!/bin/sh\nexec node "$(dirname "$0")/show.cjs" "$@"\n',
+    )
+    await chmod(command, 0o755)
+
+    await runCommand({ args: awkward, captureOutput: true, command, cwd: dir, timeoutMs: 30_000 })
+
+    expect(JSON.parse(await readFile(path.join(dir, 'args.json'), 'utf8'))).toEqual(awkward)
+  }, 40_000)
 
   it.skipIf(realPlatform === 'win32')(
     'ends the whole process tree, not just the cmd.exe wrapper',
