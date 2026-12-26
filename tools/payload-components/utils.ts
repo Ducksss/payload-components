@@ -1,9 +1,11 @@
-import { spawn, type ChildProcess } from 'node:child_process'
+import { spawnSync, type ChildProcess } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { constants as fsConstants, existsSync, readFileSync } from 'node:fs'
 import { chmod, copyFile, lstat, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import spawn from 'cross-spawn'
 
 import type { PackageManager } from './types'
 
@@ -82,7 +84,20 @@ const signalProcessTree = (child: ChildProcess, signal: NodeJS.Signals) => {
   }
 
   if (process.platform === 'win32') {
-    child.kill(signal)
+    /* The child is usually cmd.exe running a package manager's .cmd shim, and
+       killing that alone leaves the real process writing to the project.
+       taskkill ends the whole tree. The full path keeps Windows from running a
+       taskkill.exe found in the project folder first. */
+    const taskkill = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'taskkill.exe')
+    const result = spawnSync(taskkill, ['/pid', String(child.pid), '/T', '/F'], {
+      stdio: 'ignore',
+      windowsHide: true,
+    })
+
+    if (result.error || result.status !== 0) {
+      child.kill(signal)
+    }
+
     return
   }
 
@@ -508,6 +523,9 @@ export const runCommand = async ({
   }
 
   return new Promise<CommandResult>((resolve, reject) => {
+    /* cross-spawn, not node:child_process: on Windows npx, npm, pnpm and yarn
+       are .cmd files, which Node's spawn cannot find (ENOENT) or refuses to run.
+       It also quotes the arguments, so a project path with spaces survives. */
     const child = spawn(command, args, {
       cwd,
       detached: process.platform !== 'win32',

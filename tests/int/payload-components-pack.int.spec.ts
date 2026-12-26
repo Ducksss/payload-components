@@ -98,6 +98,7 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
     /* Every data asset the CLI reads at runtime has to be in the files
        allowlist, or a command silently stops working once published. */
     for (const asset of [
+      'dist/THIRD-PARTY-LICENSES.txt',
       'payload-components/registry.json',
       'payload-components/install-baselines.json',
       'payload-components/support-matrix.json',

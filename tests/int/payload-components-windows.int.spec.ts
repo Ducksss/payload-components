@@ -1,0 +1,129 @@
+import type { ChildProcess } from 'node:child_process'
+import { chmod, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { terminateProcessTree } from '../../tools/payload-components/utils'
+
+/* Issue #655: `add` failed on Windows, twice over. These run on every platform
+ * and hold the rules that keep it working there. */
+
+const cliDir = path.join(process.cwd(), 'tools', 'payload-components')
+const realPlatform = process.platform
+const tempDirs: string[] = []
+
+afterEach(async () => {
+  Object.defineProperty(process, 'platform', { value: realPlatform })
+  vi.unstubAllEnvs()
+  await Promise.all(tempDirs.splice(0).map((dir) => rm(dir, { force: true, recursive: true })))
+})
+
+const sourceFiles = async (dir: string): Promise<string[]> => {
+  const entries = await readdir(dir, { withFileTypes: true })
+  const files = await Promise.all(
+    entries.map((entry) => {
+      const entryPath = path.join(dir, entry.name)
+      if (entry.isDirectory()) return sourceFiles(entryPath)
+      return entry.name.endsWith('.ts') ? [entryPath] : []
+    }),
+  )
+  return files.flat()
+}
+
+describe('running commands on Windows', () => {
+  it('starts every program through cross-spawn', async () => {
+    /* npx, npm, pnpm and yarn are .cmd files on Windows, and Node's own spawn
+       fails on them with ENOENT. spawnSync is allowed for taskkill.exe only. */
+    const offenders: string[] = []
+
+    for (const file of await sourceFiles(cliDir)) {
+      const source = await readFile(file, 'utf8')
+      const imported = /import (?!type )\{([^}]*)\} from '(?:node:)?child_process'/.exec(
+        source,
+      )?.[1]
+      const values = (imported ?? '')
+        .split(',')
+        .map((name) => name.trim())
+        .filter((name) => name && !name.startsWith('type '))
+      const allowed = path.relative(cliDir, file) === 'utils.ts' ? ['spawnSync'] : []
+
+      for (const name of values.filter((value) => !allowed.includes(value))) {
+        offenders.push(`${path.relative(cliDir, file)} imports ${name}`)
+      }
+    }
+
+    expect(offenders).toEqual([])
+    const utils = await readFile(path.join(cliDir, 'utils.ts'), 'utf8')
+    expect(utils).toContain("import spawn from 'cross-spawn'")
+    expect(utils.match(/spawnSync\(/g)).toHaveLength(1)
+    expect(utils).toContain('spawnSync(taskkill,')
+  })
+
+  it.skipIf(realPlatform === 'win32')(
+    'ends the whole process tree, not just the cmd.exe wrapper',
+    async () => {
+      const systemRoot = await mkdtemp(path.join(os.tmpdir(), 'payload-components-windows-'))
+      const taskkill = path.join(systemRoot, 'System32', 'taskkill.exe')
+      const log = path.join(systemRoot, 'taskkill.log')
+      const child = { exitCode: 1, kill: vi.fn(), pid: 4242, signalCode: null }
+
+      tempDirs.push(systemRoot)
+      await mkdir(path.dirname(taskkill))
+      await writeFile(taskkill, `#!/bin/sh\necho "$@" >> "${log}"\n`)
+      await chmod(taskkill, 0o755)
+      vi.stubEnv('SystemRoot', systemRoot)
+      Object.defineProperty(process, 'platform', { value: 'win32' })
+
+      await terminateProcessTree(child as unknown as ChildProcess, 0)
+
+      expect((await readFile(log, 'utf8')).trim()).toBe('/pid 4242 /T /F')
+      expect(child.kill).not.toHaveBeenCalled()
+
+      /* Without taskkill, stopping the wrapper is still better than nothing. */
+      await rm(taskkill)
+      await terminateProcessTree(child as unknown as ChildProcess, 0)
+
+      expect(child.kill).toHaveBeenCalledWith('SIGTERM')
+    },
+  )
+})
+
+describe('handing a block to shadcn on Windows', () => {
+  it('names the built item so that shadcn cannot take it for a web address', async () => {
+    const outputDir = await mkdtemp(path.join(os.tmpdir(), 'payload-components-windows-'))
+    const targetDir = path.join(outputDir, 'target')
+    const itemFilePath = path.join(outputDir, 'content-columns.json')
+    const runCommand = vi.fn().mockResolvedValue(undefined)
+
+    tempDirs.push(outputDir)
+    await mkdir(targetDir)
+    await writeFile(path.join(targetDir, 'package.json'), '{}\n')
+    await writeFile(path.join(targetDir, 'package-lock.json'), '{}\n')
+    await writeFile(path.join(targetDir, 'components.json'), '{}\n')
+    await writeFile(itemFilePath, `${JSON.stringify({ files: [], name: 'content-columns' })}\n`)
+    vi.resetModules()
+    vi.doMock('../../tools/payload-components/utils', async (importOriginal) => ({
+      ...(await importOriginal<typeof import('../../tools/payload-components/utils')>()),
+      runCommand,
+    }))
+
+    try {
+      const { installRegistryItem } = await import('../../tools/payload-components/registry')
+      await installRegistryItem({ itemFilePath, packageManager: 'npm', targetDir })
+    } finally {
+      vi.doUnmock('../../tools/payload-components/utils')
+      vi.resetModules()
+    }
+
+    const { args, cwd } = runCommand.mock.calls[0][0] as { args: string[]; cwd: string }
+    const item = args[args.indexOf('add') + 1]
+
+    /* The rule shadcn applies, on the path it used to be given. */
+    expect(URL.canParse('C:\\Users\\a\\Temp\\content-columns.json')).toBe(true)
+    expect(URL.canParse(item)).toBe(false)
+    expect(path.win32.isAbsolute(item)).toBe(false)
+    expect(path.resolve(cwd, item)).toBe(itemFilePath)
+  })
+})
