@@ -75,6 +75,22 @@ async function waitForCopyController(page: Page) {
   await expect(page.locator('html')).toHaveAttribute('data-copy-controller-ready', 'true')
 }
 
+async function waitForLandingTourAdvance(page: Page) {
+  // IntersectionObserver starts the tour asynchronously. Advancing the clock
+  // by a full step before that callback runs can miss the first transition.
+  const add = page.getByRole('tab', { name: /Add it/ })
+  await expect
+    .poll(
+      async () => {
+        await page.clock.runFor(1_000)
+        return add.getAttribute('aria-selected')
+      },
+      { intervals: [50] },
+    )
+    .toBe('true')
+  return add
+}
+
 /* File-level: every describe here wants the post-opt-in site. The analytics
    assertions need the scripts mounted, so the Google tag is mounted offline (GA4
    only mounts on a production host), and the landing snapshots are baselined
@@ -389,7 +405,9 @@ test.describe('Light shadcn frontend', () => {
     await waitForCopyController(page)
 
     const selected = page.locator('[role="tab"][aria-selected="true"]')
-    for (const { title } of [landingSteps[1], landingSteps[2], landingSteps[0], landingSteps[0]]) {
+    await expect(selected).toContainText(landingSteps[0].title)
+    await waitForLandingTourAdvance(page)
+    for (const { title } of [landingSteps[2], landingSteps[0], landingSteps[0]]) {
       await page.clock.runFor(6_100)
       await expect(selected).toContainText(title)
     }
@@ -404,6 +422,38 @@ test.describe('Light shadcn frontend', () => {
     await page.getByRole('tab', { name: /Add it/ }).click()
     await page.clock.runFor(30_000)
     await expect(page.locator('[role="tab"][aria-selected="true"]')).toContainText('Add it')
+  })
+
+  test('keeps the current step selected when tabbing into the landing tour', async ({ page }) => {
+    await page.clock.install()
+    await page.setViewportSize({ height: 1000, width: 1440 })
+    await page.goto(baseURL)
+    await waitForCopyController(page)
+
+    const add = await waitForLandingTourAdvance(page)
+    await page.locator(landingCopyButton).focus()
+    await page.keyboard.press('Tab')
+    await expect(add).toBeFocused()
+
+    await page.clock.runFor(6_100)
+    await expect(add).toBeFocused()
+    await expect(add).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByRole('tabpanel', { name: /Add it/ })).toBeVisible()
+  })
+
+  test('stops the landing tour on a click without pointer or keyboard events', async ({ page }) => {
+    await page.clock.install()
+    await page.setViewportSize({ height: 1000, width: 1440 })
+    await page.goto(baseURL)
+    await waitForCopyController(page)
+
+    // Assistive software can activate a tab without first moving DOM focus.
+    await waitForLandingTourAdvance(page)
+    const fill = page.getByRole('tab', { name: /Fill it in/ })
+    await fill.dispatchEvent('click')
+    await expect(fill).toHaveAttribute('aria-selected', 'true')
+    await page.clock.runFor(30_000)
+    await expect(fill).toHaveAttribute('aria-selected', 'true')
   })
 
   test('shows every type of block by its drawer picture', async ({ page }) => {

@@ -17,6 +17,7 @@
   },
   "files": [
     "src/blocks/ExampleBasic/config.ts",
+    "src/blocks/ExampleBasic/thumbnail.ts",
     "src/blocks/ExampleBasic/Component.tsx"
   ],
   "payloadFragments": [

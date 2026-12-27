@@ -155,6 +155,17 @@ test.describe('AI-readable documentation surfaces', () => {
     expect(body).toContain('npx payload-components add feature-grid-basic')
     expect(body).toContain('Registers SmartEmbed in Posts.content via BlocksFeature')
     expect(body).toContain('Registers the PollVotes collection')
+
+    // The comparison guide's copy button needs a page locale. Markdown should
+    // contain the command itself without invoking or serializing that control.
+    const comparison = await request.get(`${baseURL}/docs/shadcn-vs-payload-components.md`)
+    expect(comparison.status()).toBe(200)
+    expect(comparison.headers()['content-type']).toContain('text/markdown')
+    const guide = await comparison.text()
+    expect(guide).toContain('```bash\nnpx payload-components add hero-basic\n```')
+    expect(guide).not.toContain('Copy install command')
+    expect(guide.match(/npx payload-components add hero-basic/g)).toHaveLength(1)
+    expect(body).toContain(guide)
   })
 
   test('/api/search returns docs results', async ({ request }) => {

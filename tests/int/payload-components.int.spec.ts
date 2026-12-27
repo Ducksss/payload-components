@@ -270,28 +270,35 @@ describe('payload-components add', () => {
     ).rejects.toThrow()
   })
 
-  it.each(['add hero-basic --dry-run', 'add hero-basic', 'add-template portfolio-solo --dry-run'])(
-    'rejects an installed Payload below the peer range before writes for %s',
-    async (command) => {
-      const { fixtureDir } = await createInstallFixture('hero-basic', { preseedSource: true })
-      tempDirs.push(fixtureDir)
-      await setInstalledPayloadVersion(fixtureDir, '3.78.0')
-      const before = await snapshotFixtureFiles(fixtureDir)
+  it.each([
+    'add hero-basic --dry-run',
+    'add hero-basic',
+    'add-template portfolio-solo --dry-run',
+    'update hero-basic --force',
+  ])('rejects an installed Payload below the peer range before writes for %s', async (command) => {
+    const { fixtureDir } = await createInstallFixture('hero-basic', { preseedSource: true })
+    tempDirs.push(fixtureDir)
+    if (command.startsWith('update ')) {
+      // Even consent to replace local edits cannot bypass the Payload minimum.
+      await runAddCommand(fixtureDir, 'hero-basic')
+      await writeFile(path.join(fixtureDir, 'src/blocks/HeroBasic/config.ts'), '// local edit\n')
+    }
+    await setInstalledPayloadVersion(fixtureDir, '3.78.0')
+    const before = await snapshotFixtureFiles(fixtureDir)
 
-      await expect(
-        runCommand({
-          args: [payloadComponentBin, ...command.split(' '), '--cwd', fixtureDir],
-          captureOutput: true,
-          command: process.execPath,
-          cwd: repoRoot,
-          timeoutMs: integrationCommandTimeoutMs,
-        }),
-      ).rejects.toMatchObject({
-        stderr: expect.stringMatching(/installed Payload 3\.78\.0.*3\.79\.0/i),
-      })
-      expect(await snapshotFixtureFiles(fixtureDir)).toEqual(before)
-    },
-  )
+    await expect(
+      runCommand({
+        args: [payloadComponentBin, ...command.split(' '), '--cwd', fixtureDir],
+        captureOutput: true,
+        command: process.execPath,
+        cwd: repoRoot,
+        timeoutMs: integrationCommandTimeoutMs,
+      }),
+    ).rejects.toMatchObject({
+      stderr: expect.stringMatching(/installed Payload 3\.78\.0.*3\.79\.0/i),
+    })
+    expect(await snapshotFixtureFiles(fixtureDir)).toEqual(before)
+  })
 
   it('uses preseeded source and declared local dependencies in the default integration fixture', async () => {
     const componentNames = ['logo-cloud-marquee', 'faq-accordion', 'call-to-action-signup']

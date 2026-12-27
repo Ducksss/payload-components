@@ -279,8 +279,8 @@
   <g data-journal-part="evidence" data-evidence-excerpt="Every component ships as one bundle — source, manifest, registry entry, demo twin, catalog/ledger sync,
 doc page, and installer tests, together. Work in this order:
 
-1. **Source** — copy `config.ts` + `Component.tsx` to `payload-components/source/blocks/&lt;Component&gt;/`; rename
-   `ExampleBasic`/`exampleBasic`/`ExampleBasicBlock`/`example-basic`. Compose the shared family base" data-evidence-truncated="true">
+1. **Source** — copy `config.ts` and `Component.tsx` to `payload-components/source/blocks/&lt;Component&gt;/`.
+   Rename `ExampleBasic`/`exampleBasic`/`ExampleBasicBlock`/`example-basic`, including the thumbnail import." data-evidence-truncated="true">
   <text class="footer-label" x="48" y="607">EVIDENCE EXCERPT</text>
   <text class="evidence-line" x="48" y="626">Every component ships as one bundle — source, manifest, registry</text>
 <text class="evidence-line" x="48" y="641">entry, demo twin, catalog/ledger sync, · doc page, and installer …</text>

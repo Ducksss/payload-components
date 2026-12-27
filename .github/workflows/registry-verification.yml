@@ -81,6 +81,11 @@ jobs:
         run: |
           set -o pipefail
           pnpm test:ci 2>&1 | tee payload-components-release.log
+          # Markdown requests can return 200 before Next logs a rejected locale lookup.
+          if grep -E 'unhandledRejection:.*next/root-params' payload-components-release.log; then
+            echo '::error::A route handler attempted to read root parameters during the release tests.'
+            exit 1
+          fi
 
       - name: Upload failure artifacts
         if: failure()

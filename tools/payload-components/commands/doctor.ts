@@ -517,10 +517,10 @@ export type RuntimeFinding = { message: string; status: Exclude<DoctorStatus, 'e
 
 /* Some Payload majors need more than a major of Next.js: Payload 4 runs on
  * Node.js 24.22.3 and Next.js 16.4.5 or newer, and Payload 3 blocks need Payload
- * 3.79 or newer for admin.images. Detection works in majors, so the support
- * matrix's minimum versions are reported here, as warnings, instead of
- * refusing installs. Node.js is the runtime this command runs on; Next.js and
- * Payload are the installed version, or an exact declared one. A range with
+ * 3.79 or newer for admin.images. Detection works in majors. This runtime
+ * check warns about minimums even before a component is selected. Installs
+ * also enforce manifest peer ranges. Check the current Node.js runtime and
+ * the installed or exactly declared Next.js and Payload versions. A range with
  * nothing installed cannot be checked, so it is not reported. */
 export const checkRuntimeRequirements = async ({
   cwd,

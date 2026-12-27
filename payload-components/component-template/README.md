@@ -142,18 +142,21 @@ Full spec: `AGENTS.md` → "Component doc page format".
 Every component ships as one bundle — source, manifest, registry entry, demo twin, catalog/ledger sync,
 doc page, and installer tests, together. Work in this order:
 
-1. **Source** — copy `config.ts` + `Component.tsx` to `payload-components/source/blocks/<Component>/`; rename
-   `ExampleBasic`/`exampleBasic`/`ExampleBasicBlock`/`example-basic`. Compose the shared family base
+1. **Source** — copy `config.ts` and `Component.tsx` to `payload-components/source/blocks/<Component>/`.
+   Rename `ExampleBasic`/`exampleBasic`/`ExampleBasicBlock`/`example-basic`, including the thumbnail import.
+   Add the block's recipe to `tools/payload-components/block-thumbnail-recipes.ts`. Compose the shared family base
    (`fields: [...<family>Fields, /* variant-specific */]`); extract
    `payload-components/source/blocks/shared/<family>Fields.ts` if the family shares fields. Keep wrapper
    props (`id`/`className`/`disableInnerContainer`). Use only consumer-safe shadcn tokens (no
    site-only `brand`); write content classes as plain `className="…"` literals (so the demo twin can
    mirror them token-for-token) and reserve `cn()` for the root + `disableInnerContainer` conditionals.
-2. **Manifest** — copy `manifest.json` to `payload-components/manifests/<slug>.json`; update name, title,
-   description, `registryItemName`, `files[]` (shared file first), `payloadFragments`,
-   `recovery.patchedFiles`, `preview.summary`, and `sampleContent`.
-3. **Registry** — add an item to `payload-components/registry.json`: `files[]` (shared → config →
-   Component), `registryDependencies` (only the public shadcn UI it imports, e.g. `badge`, `card`),
+2. **Manifest** — copy `manifest.json` to `payload-components/manifests/<slug>.json`. Update name, title,
+   description, `registryItemName`, `files[]`, `payloadFragments`, `recovery.patchedFiles`,
+   `preview.summary`, and `sampleContent`. List shared files first, followed by `config.ts`,
+   `thumbnail.ts`, and `Component.tsx`. Once the manifest has a title, run `pnpm thumbnails:build`
+   to generate `thumbnail.ts` beside the config and the matching site picture.
+3. **Registry** — add an item to `payload-components/registry.json` with the same file order in
+   `files[]`, `registryDependencies` (only the public shadcn UI it imports, e.g. `badge`, `card`),
    the `docs` string (must contain `payload-components add <slug>` and `/r/<slug>.json`), and
    `meta.payloadComponent`.
 4. **Demo twin** — add `src/components/site/demos/<Component>Demo.tsx` mirroring the component's
