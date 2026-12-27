@@ -637,7 +637,12 @@ describe('Fumadocs site shell', () => {
     expect(collapse(docsLayout)).toContain('themeSwitch={{ enabled: false }}')
     expect(docsLayout).not.toContain('defaultTheme')
     expect(docsLayout).not.toContain('forcedTheme')
-    expect(docsLayout).toContain('activePath="/docs"')
+    expect(docsLayout).toContain('container: DocsContainer')
+    const docsContainer = await readFile(
+      path.join(repoRoot, 'src', 'components', 'site', 'DocsContainer.tsx'),
+      'utf8',
+    )
+    expect(docsContainer).toContain('activePath="/docs"')
     expect(docsCss).toContain("@import '../../fumadocs.css'")
     expect(fumadocsEntry).toContain("@import 'tailwindcss'")
     expect(fumadocsEntry).toContain("@import 'fumadocs-ui/css/preset.css'")

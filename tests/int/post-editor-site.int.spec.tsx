@@ -48,7 +48,7 @@ describe('Post editor site surfaces', () => {
       </NextIntlClientProvider>,
     )
     expect(html.match(/<article /g)).toHaveLength(16)
-    expect(html.match(/Live preview/g)).toHaveLength(16)
+    expect(html.match(/<div class="preview-scope preview-themed /g)).toHaveLength(16)
     expect(html).toContain('npx payload-components add post-hero poll')
     expect(html).not.toContain('/docs/components/post-hero')
     for (const { href, command } of blocks) {

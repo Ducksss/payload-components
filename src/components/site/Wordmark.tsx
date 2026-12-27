@@ -16,7 +16,7 @@ export function Wordmark({
       <span
         className={cn(
           'font-display text-[15px] font-[650] tracking-[-0.005em] text-foreground',
-          mobileIconOnly && 'hidden sm:inline',
+          mobileIconOnly && 'hidden @xs:inline',
         )}
       >
         Payload Components

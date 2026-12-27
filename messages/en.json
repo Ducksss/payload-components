@@ -186,6 +186,12 @@
     "metadataDescription": "Payload CMS page and Lexical editor blocks. Run npx payload-components add '<component>' to wire the collection, renderer, generated types, and admin import map.",
     "eyebrow": "Registry",
     "title": "{count} Payload CMS components and typed blocks",
+    "compact": {
+      "description": "Preview components and pick one or more to install with a single command.",
+      "installation": "Installation",
+      "blocksGuide": "Block guide",
+      "templates": "Templates"
+    },
     "description": "Browse all {count} installable Payload CMS components. One CLI command wires blocks into page layouts or the Lexical post editor. Choose from heroes, features, pricing, integrations, stats, FAQs, content, teams, embeds, and footers, or compose file-only components in your article template.",
     "installation": "See how one-command installation works",
     "blocksGuide": "Follow a block from config to live page",
@@ -245,6 +251,7 @@
     "composerAdd": "Add {slug} to the install command",
     "composerRemove": "Remove {slug} from the install command",
     "theme": {
+      "toggle": "Preview colours and corner radius",
       "brandLegend": "Preview the catalog in your brand colour",
       "brandLabel": "Brand",
       "previewBrand": "Preview in {color}",

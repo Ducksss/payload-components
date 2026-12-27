@@ -4,11 +4,10 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs'
 import { ArrowUpRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
+import { DocsContainer } from '@/components/site/DocsContainer'
 import { GitHubMark } from '@/components/site/GitHubMark'
 import { DocsSearchDialog, DocsSearchFocusCapture } from '@/components/site/DocsSearchDialog'
 import { FumadocsRootProvider } from '@/components/site/FumadocsRootProvider'
-import { SiteHeader } from '@/components/site/SiteHeader'
-import { TranslationNotice } from '@/components/site/TranslationNotice'
 import { baseOptions } from '@/lib/layout.shared'
 import { fumadocsI18nUI, getSiteLocale } from '@/lib/i18n'
 import { githubRepoUrl, cliVersion } from '@/lib/site'
@@ -29,10 +28,9 @@ export default async function DocsRootLayout({ children }: { children: ReactNode
       }}
     >
       <DocsSearchFocusCapture />
-      <SiteHeader activePath="/docs" />
-      <TranslationNotice pathname="/docs" />
       <DocsLayout
         {...baseOptions(locale, t('title'))}
+        slots={{ container: DocsContainer }}
         // Drop fumadocs' auto GitHub icon. Its footer row reserves space for the
         // theme toggle, which we disable — so the lone icon renders as an empty
         // bordered box that reads as broken. We render an explicit CTA below.

@@ -26,6 +26,9 @@ import {
 } from '@/lib/site'
 import { breadcrumbNode, catalogCollectionPageNode, graph } from '@/lib/structured-data'
 
+const guideLink =
+  'inline-flex items-center rounded-sm text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 max-lg:min-h-10'
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getSiteLocale()
   const publication = getPublication('/components', locale)
@@ -101,39 +104,39 @@ export default async function ComponentsPage() {
         <section className="relative overflow-hidden border-b border-border">
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-dots [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
+            className="absolute inset-0 hidden bg-dots [mask-image:linear-gradient(to_bottom,black,transparent_92%)] lg:block"
           />
-          <div className="container relative flex flex-col gap-4 py-8 sm:flex-row sm:items-end sm:justify-between sm:py-10">
+          <div className="container relative flex items-end justify-between gap-6 pt-6 pb-3 sm:pt-8 lg:py-10">
             <div className="max-w-2xl">
-              <Eyebrow>{t('eyebrow')}</Eyebrow>
-              <h1 className="mt-3 text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl">
+              <div className="flex items-center justify-between gap-4">
+                <Eyebrow>{t('eyebrow')}</Eyebrow>
+                <p className="font-mono text-xs text-muted-foreground lg:hidden">{t('license')}</p>
+              </div>
+              <h1 className="mt-3 text-balance text-3xl font-semibold tracking-snug text-foreground lg:text-4xl">
                 {t('title', { count: componentEntries.length })}
               </h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-                {t('description', { count: componentEntries.length })}
+              <p className="mt-2 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground lg:mt-3">
+                <span className="lg:hidden">{t('compact.description')}</span>
+                <span className="hidden lg:inline">
+                  {t('description', { count: componentEntries.length })}
+                </span>
               </p>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                <Link
-                  href="/docs/installation"
-                  className="inline-flex rounded-sm text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-                >
-                  {t('installation')}
+              <div className="mt-2 flex flex-wrap gap-x-4 lg:mt-4 lg:gap-x-5 lg:gap-y-2">
+                <Link href="/docs/installation" className={guideLink}>
+                  <span className="lg:hidden">{t('compact.installation')}</span>
+                  <span className="hidden lg:inline">{t('installation')}</span>
                 </Link>
-                <Link
-                  href="/docs/payload-blocks"
-                  className="inline-flex rounded-sm text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-                >
-                  {t('blocksGuide')}
+                <Link href="/docs/payload-blocks" className={guideLink}>
+                  <span className="lg:hidden">{t('compact.blocksGuide')}</span>
+                  <span className="hidden lg:inline">{t('blocksGuide')}</span>
                 </Link>
-                <Link
-                  href="/templates"
-                  className="inline-flex rounded-sm text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-                >
-                  {t('templates')}
+                <Link href="/templates" className={guideLink}>
+                  <span className="lg:hidden">{t('compact.templates')}</span>
+                  <span className="hidden lg:inline">{t('templates')}</span>
                 </Link>
               </div>
             </div>
-            <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground sm:pb-1">
+            <p className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground lg:block lg:pb-1">
               {t('license')}
             </p>
           </div>

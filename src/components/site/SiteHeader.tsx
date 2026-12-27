@@ -1,6 +1,6 @@
 'use client'
 import Link from '@/i18n/Link'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
 
@@ -26,7 +26,13 @@ const navLinks = [
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
-export function SiteHeader({ activePath }: { activePath?: (typeof navLinks)[number]['href'] }) {
+export function SiteHeader({
+  activePath,
+  mobileActions,
+}: {
+  activePath?: (typeof navLinks)[number]['href']
+  mobileActions?: ReactNode
+}) {
   const [open, setOpen] = useState(false)
   const locale = normalizeSiteLocale(useLocale())
   const t = useTranslations('Header')
@@ -71,7 +77,7 @@ export function SiteHeader({ activePath }: { activePath?: (typeof navLinks)[numb
   return (
     <header
       data-brand="datasheet"
-      className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
+      className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md lg:supports-[backdrop-filter]:bg-background/70"
     >
       <a
         href={skipTarget}
@@ -81,16 +87,16 @@ export function SiteHeader({ activePath }: { activePath?: (typeof navLinks)[numb
       </a>
       <div
         className={cn(
-          'flex h-14 items-center justify-between gap-4',
-          railAligned ? 'ps-4 pe-5 md:pe-8' : 'container',
+          '@container flex h-14 items-center justify-between gap-2',
+          railAligned ? 'px-5 md:ps-4 md:pe-8' : 'container',
         )}
       >
         <Link
           href={localizeHref('/', locale)}
           aria-label={t('home')}
-          className={cn('rounded-md', focusRing)}
+          className={cn('inline-flex min-h-11 items-center rounded-md', focusRing)}
         >
-          <Wordmark mobileIconOnly withBadge />
+          <Wordmark mobileIconOnly={Boolean(mobileActions)} withBadge />
         </Link>
 
         {/* The native locale picker sizes itself for the longest of 22 native
@@ -133,64 +139,67 @@ export function SiteHeader({ activePath }: { activePath?: (typeof navLinks)[numb
             <GitHubMark className="size-4" aria-hidden="true" />
           </a>
         </nav>
-        <div className="relative lg:hidden" data-mobile-menu>
-          <button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            aria-label={open ? t('closeNavigation') : t('openNavigation')}
-            onClick={() => setOpen((value) => !value)}
-            className={cn(
-              'inline-flex size-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-secondary',
-              focusRing,
-            )}
-          >
-            {open ? (
-              <X className="size-4" aria-hidden="true" />
-            ) : (
-              <Menu className="size-4" aria-hidden="true" />
-            )}
-          </button>
-          <div
-            id="mobile-navigation"
-            hidden={!open}
-            className="absolute end-0 top-12 z-50 flex w-52 flex-col gap-1 rounded-lg border border-border bg-background p-2 shadow-lg"
-          >
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={localizeHref(item.href, locale)}
-                onClick={() => setOpen(false)}
-                aria-current={activePath === item.href ? 'page' : undefined}
-                className={cn(
-                  'rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors',
-                  focusRing,
-                  activePath === item.href
-                    ? 'bg-secondary text-foreground'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
-                )}
-              >
-                {t(`nav.${item.label}`)}
-              </Link>
-            ))}
-            {/* "GitHub" is a brand name and reads the same in every locale, so
-                the visible label stays put; the accessible name is localized to
-                match the desktop control, which is icon-only and has nothing
-                else to announce. */}
-            <a
-              href={githubRepoUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t('github')}
+        <div className="-me-3 flex shrink-0 items-center lg:hidden">
+          {mobileActions}
+          <div className="relative" data-mobile-menu>
+            <button
+              ref={triggerRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              aria-label={open ? t('closeNavigation') : t('openNavigation')}
+              onClick={() => setOpen((value) => !value)}
               className={cn(
-                'rounded-md px-3 py-2 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground',
+                'inline-flex size-11 items-center justify-center rounded-md text-foreground transition-colors hover:bg-secondary aria-expanded:bg-secondary',
                 focusRing,
               )}
             >
-              GitHub
-            </a>
-            <LanguageSwitcher className="mt-1 h-9 w-full justify-between px-2" />
+              {open ? (
+                <X className="size-5" aria-hidden="true" />
+              ) : (
+                <Menu className="size-5" aria-hidden="true" />
+              )}
+            </button>
+            <div
+              id="mobile-navigation"
+              hidden={!open}
+              className="absolute end-0 top-12 z-50 flex w-56 flex-col gap-1 rounded-xl border border-border bg-background p-2 shadow-card [&_a]:min-h-11"
+            >
+              {navLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={localizeHref(item.href, locale)}
+                  onClick={() => setOpen(false)}
+                  aria-current={activePath === item.href ? 'page' : undefined}
+                  className={cn(
+                    'rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors',
+                    focusRing,
+                    activePath === item.href
+                      ? 'bg-secondary text-foreground'
+                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                  )}
+                >
+                  {t(`nav.${item.label}`)}
+                </Link>
+              ))}
+              {/* "GitHub" is a brand name and reads the same in every locale, so
+                the visible label stays put; the accessible name is localized to
+                match the desktop control, which is icon-only and has nothing
+                else to announce. */}
+              <a
+                href={githubRepoUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('github')}
+                className={cn(
+                  'rounded-md px-3 py-2 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground',
+                  focusRing,
+                )}
+              >
+                GitHub
+              </a>
+              <LanguageSwitcher className="mt-1 h-9 w-full justify-between px-2" />
+            </div>
           </div>
         </div>
       </div>

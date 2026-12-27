@@ -17,7 +17,7 @@ import { componentEntries } from '@/lib/component-catalog'
  * through useSyncExternalStore: the server snapshot is npm, so the markup hydrates
  * clean and the e2e install-copy pin (`npx payload-components add <slug>` on a
  * fresh profile) holds, and the stored choice replaces it right after hydration.
- * The command line is one row, so the restore moves no layout.
+ * Both commands wrap inside narrow articles, including beside the docs rail.
  * CommandCopyController drives the copy buttons: `data-copy-command` follows the
  * selection, and the primary button keeps its `Copy the <slug> install command`
  * name through the swap. */
@@ -103,14 +103,14 @@ export function ComponentInstall({
 
   return (
     <div
-      className="not-prose my-6 overflow-hidden rounded-lg border border-border bg-background"
+      className="not-prose @container my-6 overflow-hidden rounded-xl border border-border bg-background"
       data-component-install={slug}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 p-2 @sm:px-4 @max-sm:[&>button]:size-10 @max-sm:[&>button]:px-0 @max-sm:[&_[data-copy-label]]:sr-only">
         <div
           role="radiogroup"
           aria-label="Package manager"
-          className="inline-flex h-9 items-center gap-1 rounded-md border border-border bg-background p-1"
+          className="inline-flex items-center gap-0.5"
         >
           {packageManagers.map((entry) => (
             <label key={entry.id} className="relative">
@@ -122,7 +122,7 @@ export function ComponentInstall({
                 onChange={() => select(entry.id)}
                 className="peer sr-only"
               />
-              <span className="inline-flex h-7 cursor-pointer select-none items-center rounded-sm px-3 font-mono text-xs leading-none text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground peer-checked:bg-secondary peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background">
+              <span className="inline-flex h-9 cursor-pointer select-none items-center rounded-md border border-transparent px-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground peer-checked:border-border peer-checked:bg-background peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring @sm:px-3">
                 {entry.id}
               </span>
             </label>
@@ -136,27 +136,22 @@ export function ComponentInstall({
         />
       </div>
 
-      <div className="flex items-center gap-3 px-4 py-4">
+      <div className="flex items-baseline gap-2 p-4 leading-6">
         <span
           aria-hidden="true"
           className="select-none font-mono text-[13px] text-muted-foreground"
         >
           $
         </span>
-        <code
-          tabIndex={0}
-          className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] text-foreground"
-        >
+        <code className="min-w-0 flex-1 wrap-anywhere font-mono text-[13px] text-foreground">
           {cliCommand}
         </code>
       </div>
 
       <div className="flex flex-col gap-2 border-t border-border px-4 py-3">
-        <div className="flex items-center gap-3">
-          <span className="shrink-0 self-start pt-1.5 text-xs font-medium text-muted-foreground">
-            Manual
-          </span>
-          <code className="min-w-0 flex-1 break-all font-mono text-[13px] text-muted-foreground">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 @lg:grid-cols-[auto_1fr_auto]">
+          <span className="text-sm font-medium text-foreground">Manual</span>
+          <code className="col-span-full row-start-2 min-w-0 wrap-anywhere font-mono text-[13px] leading-6 text-muted-foreground @lg:col-auto @lg:row-auto">
             {manualCommand}
           </code>
           <CommandCopyButton
@@ -165,7 +160,7 @@ export function ComponentInstall({
             trackInstall={false}
           />
         </div>
-        <p className="text-xs leading-5 text-muted-foreground">
+        <p className="text-sm leading-6 text-muted-foreground">
           {mode === 'file-only'
             ? 'This file-only component needs no Payload wiring: either command copies the same source files.'
             : mode === 'editor-block'

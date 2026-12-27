@@ -281,6 +281,85 @@
   }
 }
 
+/* Guides and component references share a title scale and action row.
+   The sidebar takes 16rem at the tablet breakpoint, so decide where
+   actions fit from the article width rather than the viewport. */
+#nd-page {
+  container: article / inline-size;
+}
+
+.docs-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+  padding-bottom: 0.5rem;
+}
+
+.docs-intro h1 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.docs-intro > p,
+.docs-actions {
+  grid-column: 1 / -1;
+}
+
+.docs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline-start: -0.75rem;
+  margin-top: 0.5rem;
+}
+
+.docs-actions > button {
+  min-height: 2.25rem;
+  padding-inline: 0.75rem;
+  font-size: var(--text-sm);
+  border-color: transparent;
+}
+
+@container article (width < 44rem) {
+  .docs-actions > button:not(:hover, :focus-visible, [aria-expanded='true']) {
+    background: transparent;
+    color: var(--muted-foreground);
+  }
+
+  /* Give both ends of a wrapped inline command the same inset. */
+  #nd-page:not([data-editorial]) > .prose > :is(p, ul, ol) code:not(pre code) {
+    box-decoration-break: clone;
+    overflow-wrap: anywhere;
+  }
+}
+
+@container article (20rem <= width < 44rem) {
+  #nd-page:not([data-editorial]) > .prose > :is(p, ul, ol):not(.not-prose) {
+    font-size: var(--text-lg);
+    line-height: 1.75;
+    color: var(--foreground);
+    text-wrap: pretty;
+  }
+}
+
+@container article (width >= 44rem) {
+  [data-component-page] .docs-intro {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .docs-intro h1 {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+  }
+
+  .docs-actions {
+    grid-area: 1 / 2;
+    margin: 0;
+    gap: 0.5rem;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Component reference pages. page.tsx puts [data-component-page] on  */
 /* the article for /docs/components/<slug>; every rule below reads a  */
@@ -293,17 +372,17 @@
   max-width: 60rem;
 }
 
-/* Each `##` reads as a chapter: a hairline, 2rem of air, then the heading. */
+/* At reading widths, whitespace alone separates chapters. */
 [data-component-page] .prose > h2 {
-  margin-top: 4rem;
-  margin-bottom: 1.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
+  margin-block: 3rem 1rem;
+  letter-spacing: var(--tracking-heading);
 }
 
-@media (width < 48rem) {
+@container article (width >= 44rem) {
   [data-component-page] .prose > h2 {
-    margin-top: 3rem;
+    margin-block: 4rem 1.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
   }
 }
 
@@ -318,9 +397,9 @@
   margin-block: 1.5rem;
 }
 
-/* The header's hairline sits 1rem (article gap) + 1rem above the preview. */
+/* The intro and the article gap already separate the first preview. */
 [data-component-page] .prose > :first-child {
-  margin-top: 1rem;
+  margin-top: 0;
 }
 
 /* A reading measure for running prose; tables, panels and ledgers take the

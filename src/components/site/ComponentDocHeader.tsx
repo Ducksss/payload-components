@@ -6,8 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 /* The header of a component reference page (src/app/[locale]/docs/[[...slug]]/page.tsx
  * renders it for /docs/components/*): the title, one sentence, and one quiet meta
- * line on the left; Copy Markdown, view options, and prev/next arrows (walking the
- * catalog order) on the right. The <h1> stays the page title — the e2e
+ * line. The arrows walk the catalog in order. The <h1> stays the page title — the e2e
  * component-page loop asserts H1 === component.title — and the install kind
  * is its own element, which the e2e reads by exact text. The
  * family is not repeated here: the sidebar already groups by it. */
@@ -22,8 +21,7 @@ export type ComponentDocMeta = {
   version: string
 }
 
-const control =
-  'inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-background'
+const control = 'inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-muted/80'
 
 function NavArrow({
   component,
@@ -50,7 +48,7 @@ function NavArrow({
       aria-label={t(direction === 'prev' ? 'previousComponent' : 'nextComponent', {
         title: component.title,
       })}
-      className={`${control} text-foreground transition-colors duration-150 ease-out hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
+      className={`${control} text-foreground transition-colors hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
     >
       <Icon className="size-4" aria-hidden="true" />
     </Link>
@@ -75,32 +73,33 @@ export function ComponentDocHeader({
   title: string
 }) {
   return (
-    <div className="mt-4 flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-      <div className="flex min-w-0 flex-col gap-3">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title}</h1>
-        {description ? (
-          <p className="max-w-2xl text-base leading-7 text-muted-foreground">{description}</p>
-        ) : null}
-        {meta ? (
-          <p className="flex flex-wrap items-center gap-x-2 font-mono text-xs leading-5 text-muted-foreground">
-            <span>v{meta.version}</span>
-            <span aria-hidden="true">·</span>
-            <span>{meta.kind}</span>
-            <span aria-hidden="true">·</span>
-            <span>{meta.target}</span>
-          </p>
-        ) : null}
-      </div>
-
-      <div className="flex shrink-0 items-center gap-2">
-        <MarkdownCopyButton markdownUrl={markdownUrl} className="h-9 rounded-md px-4 text-sm" />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={githubUrl}
-          className="h-9 rounded-md px-4 text-sm"
-        />
+    <div className="docs-intro">
+      <h1 className="text-3xl font-semibold tracking-snug text-foreground">{title}</h1>
+      <div className="flex gap-1.5">
         <NavArrow direction="prev" component={prev} />
         <NavArrow direction="next" component={next} />
+      </div>
+      {description ? (
+        <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+      ) : null}
+      {meta ? (
+        <p className="flex flex-wrap items-baseline gap-x-1.5 text-xs leading-5 text-muted-foreground">
+          <span className="font-mono">v{meta.version}</span>
+          <span aria-hidden="true">·</span>
+          <span>{meta.kind}</span>
+          <span className="flex basis-full items-baseline gap-1.5 wrap-anywhere font-mono @xs:basis-auto">
+            <span aria-hidden="true" className="hidden @xs:inline">
+              ·
+            </span>
+            {meta.target}
+          </span>
+        </p>
+      ) : null}
+      <div className="docs-actions">
+        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
       </div>
     </div>
   )

@@ -171,6 +171,8 @@ export default async function Page({ params }: DocsPageProps) {
   return (
     <DocsPage
       {...publicationContentAttributes(publication)}
+      className="px-5 md:px-6 xl:px-8"
+      tableOfContentPopover={{ trigger: { className: 'px-5 md:px-6' } }}
       data-component-page={component ? '' : undefined}
       data-editorial={page.data.editorial ? '' : undefined}
       role="main"
@@ -198,14 +200,16 @@ export default async function Page({ params }: DocsPageProps) {
           title={page.data.title}
         />
       ) : (
-        <>
-          <DocsTitle className="font-bold tracking-tight">{page.data.title}</DocsTitle>
-          <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-          <div className="flex flex-row items-center gap-2 border-b pb-6">
+        <div className="docs-intro">
+          <DocsTitle className="text-3xl font-semibold tracking-snug">{page.data.title}</DocsTitle>
+          <DocsDescription className="mb-0 max-w-2xl text-pretty text-base leading-relaxed">
+            {page.data.description}
+          </DocsDescription>
+          <div className="docs-actions">
             <MarkdownCopyButton markdownUrl={markdownUrl} />
             <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
           </div>
-        </>
+        </div>
       )}
       <DocsBody className={page.data.editorial ? '@container' : undefined}>
         <MDX

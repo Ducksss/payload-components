@@ -42,7 +42,7 @@ export function EditorialDocHeader({
           {description}
         </p>
       ) : null}
-      <div className="flex flex-row items-center gap-2">
+      <div className="docs-actions">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
       </div>

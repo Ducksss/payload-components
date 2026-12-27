@@ -136,11 +136,7 @@ function RoadmapComponentThumb({
   slug: string
 }) {
   return (
-    <div className="relative flex h-40 items-center justify-center overflow-hidden border-b border-dashed border-border bg-muted/40 px-5">
-      <div
-        aria-hidden="true"
-        className="absolute -right-10 -top-12 size-40 rounded-full bg-brand/15 blur-3xl"
-      />
+    <div className="relative flex h-40 items-center justify-center overflow-hidden border-b border-dashed border-border bg-muted/25 px-5">
       <div aria-hidden="true" className="w-full max-w-[16rem] opacity-65">
         <ThumbShapes slug={slug} />
       </div>
@@ -148,7 +144,7 @@ function RoadmapComponentThumb({
         <span className="font-mono text-[9px] font-medium uppercase tracking-eyebrow text-foreground/65">
           {roadmapLabel}
         </span>
-        <span className="inline-flex size-8 items-center justify-center rounded-full border border-foreground/15 bg-background/70 text-foreground shadow-card backdrop-blur-md">
+        <span className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-background/85 text-foreground">
           <CircleDashed className="size-3.5" aria-hidden="true" />
         </span>
       </div>
