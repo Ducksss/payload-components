@@ -131,7 +131,7 @@ describe('Link Preview', () => {
       const cover = { url: `http://${host}/api/media/file/grid.png`, mimeType: 'image/png' }
       const html = renderToStaticMarkup(<LinkPreviewBlock url={url} cover={cover} />)
       expect(html).toContain(`src="${cover.url}"`)
-      expect(html).toContain(`href="${url.replace('&', '&amp;')}"`)
+      expect(html).toContain('href="https://developer.mozilla.org/en-US/docs/Web/CSS?x=1&amp;y=2"')
       expect(renderToStaticMarkup(<LinkPreviewBlock url={cover.url} cover={cover} />)).toBe('')
       await save({ siblingData: { url: cover.url, cover } })
       expect(fetchMetadata).not.toHaveBeenCalled()
