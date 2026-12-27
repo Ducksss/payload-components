@@ -51,7 +51,8 @@ test.beforeAll(async () => {
     ],
     stdin: {
       contents: `
-        import { createRoot } from 'react-dom/client'
+        import { createRoot, hydrateRoot } from 'react-dom/client'
+        import { renderToString } from 'react-dom/server.browser'
         import { FaqAccordionBlock } from './FaqAccordion/Component'
         import { FaqGroupedBlock } from './FaqGrouped/Component'
         import { FeatureAccordionBlock } from './FeatureAccordion/Component'
@@ -61,14 +62,22 @@ test.beforeAll(async () => {
           title: 'Feature ' + n, description: 'About ' + n, image: 'Picture ' + n,
         }))
 
-        createRoot(document.getElementById('root')).render(<>
+        const root = document.getElementById('root')
+        const blocks = <>
           <FaqAccordionBlock id="first" title="First" items={items} />
           <FaqAccordionBlock id="second" title="Second" items={items} />
           <FaqGroupedBlock id="grouped" title="Grouped" groups={[
             { title: 'Billing', items }, { title: 'Setup', items },
           ]} />
           <FeatureAccordionBlock id="features" title="Features" items={features} />
-        </>)
+        </>
+
+        if (location.search === '?ssr') {
+          root.innerHTML = renderToString(blocks)
+          document.addEventListener('hydrate', () => hydrateRoot(root, blocks), { once: true })
+        } else {
+          createRoot(root).render(blocks)
+        }
       `,
       loader: 'tsx',
       resolveDir: source,
@@ -79,14 +88,14 @@ test.beforeAll(async () => {
   script = compiled.outputFiles[0].text
 })
 
-test.beforeEach(async ({ page }) => {
+const mount = async (page: Page, mode: 'client' | 'ssr' = 'client') => {
   await page.route('https://accordion.test/**', async (route) =>
     route.fulfill({ body: '<div id="root"></div>', contentType: 'text/html' }),
   )
-  await page.goto('https://accordion.test/')
+  await page.goto(mode === 'ssr' ? 'https://accordion.test/?ssr' : 'https://accordion.test/')
   await page.addScriptTag({ content: script })
   await expect(page.locator('#block-first summary')).toHaveCount(2)
-})
+}
 
 const answers = (page: Page, block: string, text: string) =>
   page.locator(`#block-${block}`).getByText(text, { exact: true })
@@ -97,6 +106,7 @@ const openRows = (page: Page, block: string) =>
     .evaluateAll((rows) => rows.map((row) => row.textContent))
 
 test('opens one question at a time, and closes it again', async ({ page }) => {
+  await mount(page)
   const question = (name: string) =>
     page.locator('#block-first').getByRole('heading', { level: 3, name })
 
@@ -114,6 +124,7 @@ test('opens one question at a time, and closes it again', async ({ page }) => {
 })
 
 test('works from the keyboard', async ({ page }) => {
+  await mount(page)
   await page.keyboard.press('Tab')
   await expect(page.locator('#block-first summary').first()).toBeFocused()
   await page.keyboard.press('Enter')
@@ -126,6 +137,7 @@ test('works from the keyboard', async ({ page }) => {
 })
 
 test('keeps blocks and question groups independent of each other', async ({ page }) => {
+  await mount(page)
   const click = (block: string, index: number) =>
     page.locator(`#block-${block} summary`).nth(index).click()
 
@@ -141,6 +153,7 @@ test('keeps blocks and question groups independent of each other', async ({ page
 })
 
 test('always shows one feature, with its own picture', async ({ page }) => {
+  await mount(page)
   const features = page.locator('#block-features')
 
   await expect.poll(() => openRows(page, 'features')).toEqual(['Feature One'])
@@ -158,4 +171,44 @@ test('always shows one feature, with its own picture', async ({ page }) => {
   await features.getByText('Feature One').click()
   await expect(features.getByAltText('Picture One')).toBeVisible()
   await expect.poll(() => openRows(page, 'features')).toEqual(['Feature One'])
+})
+
+test('keeps a feature chosen before hydration and synchronizes its picture', async ({ page }) => {
+  await mount(page, 'ssr')
+  const features = page.locator('#block-features')
+  // The native toggle event is queued after the open attribute changes.
+  // React must miss that event for this to exercise mount-time synchronization.
+  const second = features.locator('details').nth(1)
+  await second.evaluate((row) => {
+    row.addEventListener('toggle', () => document.body.setAttribute('data-toggled', 'true'), {
+      once: true,
+    })
+  })
+  await features.getByText('Feature Two').click()
+  await expect(page.locator('body')).toHaveAttribute('data-toggled', 'true')
+  expect(await openRows(page, 'features')).toEqual(['Feature Two'])
+  await expect(features.getByAltText('Picture One')).toBeVisible()
+
+  await page.evaluate(() => document.dispatchEvent(new Event('hydrate')))
+  await expect(features.getByAltText('Picture Two')).toBeVisible()
+  await expect.poll(() => openRows(page, 'features')).toEqual(['Feature Two'])
+
+  await features.getByText('Feature Two').click()
+  await expect.poll(() => openRows(page, 'features')).toEqual(['Feature Two'])
+  await features.getByText('Feature One').click()
+  await expect(features.getByAltText('Picture One')).toBeVisible()
+  await expect.poll(() => openRows(page, 'features')).toEqual(['Feature One'])
+})
+
+test('restores one open feature if the visitor collapsed every row before hydration', async ({
+  page,
+}) => {
+  await mount(page, 'ssr')
+  const features = page.locator('#block-features')
+  await features.getByText('Feature One').click()
+  await expect.poll(() => openRows(page, 'features')).toEqual([])
+
+  await page.evaluate(() => document.dispatchEvent(new Event('hydrate')))
+  await expect.poll(() => openRows(page, 'features')).toEqual(['Feature One'])
+  await expect(features.getByAltText('Picture One')).toBeVisible()
 })

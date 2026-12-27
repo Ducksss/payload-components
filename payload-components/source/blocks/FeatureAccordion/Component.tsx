@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useId, useState } from 'react'
+import React, { useCallback, useId, useState } from 'react'
 
 import type { FeatureAccordionBlock as FeatureAccordionBlockData } from '@/payload-types'
 import type { FeatureIconName } from '@/blocks/shared/featureIcons'
@@ -32,6 +32,17 @@ export const FeatureAccordionBlock: React.FC<Props> = ({
 }) => {
   const accordionName = useId()
   const [selectedIndex, setSelectedIndex] = useState(0)
+  // Native disclosures work before hydration. Adopt the visitor's selection when
+  // React attaches, or restore the first row if they closed every disclosure.
+  const syncOpenRow = useCallback((group: HTMLDivElement | null) => {
+    if (!group) return
+
+    const rows = Array.from(group.querySelectorAll<HTMLDetailsElement>(':scope > details'))
+    const openIndex = rows.findIndex((row) => row.open)
+    if (openIndex >= 0) setSelectedIndex(openIndex)
+    else if (rows[0]) rows[0].open = true
+  }, [])
+
   const activeIndex = items && selectedIndex < items.length ? selectedIndex : 0
   const activeItem = items?.[activeIndex]
   const ActiveIcon =
@@ -63,13 +74,14 @@ export const FeatureAccordionBlock: React.FC<Props> = ({
 
           {items && items.length > 0 ? (
             <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-              <div className="w-full">
+              <div className="w-full" ref={syncOpenRow}>
                 {items.map((item, index) => (
                   <AccordionItem
                     key={item.id ?? `${item.title}-${index}`}
                     name={accordionName}
                     className="border-border/70"
                     open={index === activeIndex}
+                    suppressHydrationWarning
                     onToggle={(event) => {
                       if (event.currentTarget.open) setSelectedIndex(index)
                     }}
@@ -78,7 +90,7 @@ export const FeatureAccordionBlock: React.FC<Props> = ({
                       className="text-start text-lg tracking-title"
                       onClick={(event) => {
                         // One row always stays open, so the panel beside it is never empty.
-                        if (index === activeIndex) event.preventDefault()
+                        if (event.currentTarget.closest('details')?.open) event.preventDefault()
                       }}
                     >
                       {item.title}

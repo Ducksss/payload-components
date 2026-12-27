@@ -12,12 +12,12 @@ import {
 import { DemoLink } from './DemoLink'
 
 /* DEMO TWIN of payload-components/source/blocks/FeatureAccordion/Component.tsx
- * (feature-accordion@0.1.0). Class strings are copied verbatim from the
+ * (feature-accordion@0.4.1). Class strings are copied verbatim from the
  * component source, in source order. Deliberate substitutions — nothing else
  * may diverge:
  *   <section className={cn('container', …)}> → <div> root (no landmark)
  *   <h2>                                     → <div> (the catalog owns its outline)
- *   <AccordionItem> and friends (<details>)  → static first-row-open <div>s
+ *   <AccordionItem> and friends (<details>)  → static initial state, with the first row open
  *   CMSLink                                  → <DemoLink> (@/components/Link is consumer-only)
  *   Media upload                             → static dashboard or icon stand-in
  *   FeatureAccordionBlockData                → FeatureAccordionDemoContent

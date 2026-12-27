@@ -1,8 +1,12 @@
 {
   "$schema": "../schema/poc-manifest.schema.json",
   "name": "feature-accordion",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "changelog": [
+    {
+      "version": "0.4.1",
+      "summary": "Keep the picture in sync with a row opened before React loads. Restore the first row if every row was closed."
+    },
     {
       "version": "0.4.0",
       "summary": "Works with every shadcn component library (Radix, Base UI, React Aria). The rows are now built on the browser's own expandable element, so the block no longer installs shadcn's accordion."
