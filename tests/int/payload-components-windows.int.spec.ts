@@ -6,6 +6,7 @@ import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { runCommand, terminateProcessTree } from '../../tools/payload-components/utils'
+import { createInstallFixture } from './payload-components-fixture'
 
 /* Issue #655: `add` failed on Windows, twice over. These run on every platform
  * and hold the rules that keep it working there. */
@@ -15,6 +16,7 @@ const realPlatform = process.platform
 const tempDirs: string[] = []
 
 afterEach(async () => {
+  vi.restoreAllMocks()
   Object.defineProperty(process, 'platform', { value: realPlatform })
   vi.unstubAllEnvs()
   await Promise.all(tempDirs.splice(0).map((dir) => rm(dir, { force: true, recursive: true })))
@@ -132,23 +134,67 @@ describe('running commands on Windows', () => {
     },
   )
 
-  it('says so when a timed-out command could not be fully stopped', async () => {
-    /* No taskkill in there, so only the command itself can be stopped. The
-       command keeps the real folder, which Windows programs need to start. */
-    const env = { ...process.env }
-    vi.stubEnv('SystemRoot', path.join(os.tmpdir(), 'payload-components-no-windows'))
-    Object.defineProperty(process, 'platform', { value: 'win32' })
+  it('preserves the update backup until recovery if a timed-out generator may still write', async () => {
+    const { fixtureDir } = await createInstallFixture('hero-basic', { preseedSource: true })
+    tempDirs.push(fixtureDir)
+    const { runCli } = await import('../../tools/payload-components/cli')
+    const postInstall = await import('../../tools/payload-components/post-install')
+    const generate = vi.spyOn(postInstall, 'runPostInstallScript').mockResolvedValue(undefined)
+    const output: string[] = []
+    const run = (...argv: string[]) =>
+      runCli({ argv, defaultCwd: fixtureDir, write: (line) => output.push(line) })
+    const types = path.join(fixtureDir, 'src/payload-types.ts')
+    const state = path.join(fixtureDir, '.payload-components/state.json')
+    const backup = path.join(fixtureDir, '.payload-components/update-backup.json')
+    await run('add', 'hero-basic')
+    const originalState = await readFile(state)
+    await writeFile(types, 'original types')
 
-    await expect(
-      runCommand({
-        args: ['--eval', 'setInterval(() => {}, 1000)'],
-        captureOutput: true,
-        command: process.execPath,
-        cwd: process.cwd(),
-        env,
-        timeoutMs: 250,
-      }),
-    ).rejects.toThrow(/timed out after 250ms[\s\S]*may still be running/)
+    generate.mockImplementationOnce(async () => {
+      await writeFile(types, 'generator started')
+      /* Hide taskkill from the CLI, while keeping the real Windows folder
+         available to the child. Only the wrapper can be stopped. */
+      const env = { ...process.env }
+      vi.stubEnv('SystemRoot', path.join(fixtureDir, 'no-windows'))
+      Object.defineProperty(process, 'platform', { value: 'win32' })
+      try {
+        await runCommand({
+          args: ['--eval', 'setInterval(() => {}, 1000)'],
+          captureOutput: true,
+          command: process.execPath,
+          cwd: fixtureDir,
+          env,
+          timeoutMs: 250,
+        })
+      } finally {
+        Object.defineProperty(process, 'platform', { value: realPlatform })
+        vi.unstubAllEnvs()
+      }
+    })
+    await expect(run('update', 'hero-basic')).rejects.toThrow(
+      /timed out after 250ms[\s\S]*may still be running[\s\S]*update --recover/,
+    )
+    expect(output.join('')).not.toContain('Safest retry')
+    expect(await readFile(types, 'utf8')).toBe('generator started')
+    await expect(readFile(backup)).resolves.toBeDefined()
+    await expect(run('add', 'hero-basic')).rejects.toThrow('update --recover')
+
+    // A surviving generator writes again after the wrapper exits.
+    await writeFile(types, 'late write')
+    await expect(run('update', '--recover')).resolves.toBe(0)
+    expect(await readFile(types, 'utf8')).toBe('original types')
+    expect(await readFile(state)).toEqual(originalState)
+    await expect(readFile(backup)).rejects.toMatchObject({ code: 'ENOENT' })
+
+    // After recovery, an ordinary generator failure still rolls back automatically.
+    generate.mockImplementationOnce(async () => {
+      await writeFile(types, 'failed generation')
+      throw new Error('generator failed')
+    })
+    await expect(run('update', 'hero-basic')).rejects.toThrow(/generator failed.*were restored/)
+    expect(await readFile(types, 'utf8')).toBe('original types')
+    expect(await readFile(state)).toEqual(originalState)
+    await expect(readFile(backup)).rejects.toMatchObject({ code: 'ENOENT' })
   }, 10_000)
 })
 

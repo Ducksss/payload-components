@@ -107,6 +107,20 @@ describe('Blocks Drawer thumbnails', () => {
     }
   })
 
+  it('ships every block template source file in the example manifest', async () => {
+    const templateDir = path.join(repoRoot, 'payload-components', 'component-template')
+    const manifest = JSON.parse(
+      await readFile(path.join(templateDir, 'manifest.json'), 'utf8'),
+    ) as {
+      files: string[]
+    }
+    const sources = (await readdir(templateDir)).filter((file) => /\.tsx?$/.test(file))
+
+    expect(manifest.files.sort()).toEqual(
+      sources.map((file) => `src/blocks/ExampleBasic/${file}`).sort(),
+    )
+  })
+
   it('lists thumbnail.ts in every block manifest and registry item', async () => {
     const registry = JSON.parse(
       await readFile(path.join(repoRoot, 'payload-components', 'registry.json'), 'utf8'),
