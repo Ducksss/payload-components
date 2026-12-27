@@ -43,30 +43,30 @@ export function ComponentCard({
       id={component.slug}
       data-selected={onToggleSelect && selected ? 'true' : undefined}
       className={cn(
-        'group relative mb-4 flex break-inside-avoid flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-frame focus-within:ring-2 focus-within:ring-brand',
+        'group relative mb-4 flex scroll-mt-44 break-inside-avoid flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-all duration-200 hover:-translate-y-px hover:shadow-frame focus-within:ring-2 focus-within:ring-brand motion-reduce:transform-none motion-reduce:transition-none',
         selected
           ? 'border-brand/45 ring-1 ring-brand/25'
-          : 'border-border hover:border-foreground/15',
+          : 'border-border hover:border-foreground/20',
         className,
       )}
     >
       {preview}
 
-      <div className="flex items-center justify-between gap-3 p-3">
+      <div className="@container flex items-center justify-between gap-3 px-3.5 py-3">
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-[13px] font-semibold tracking-tight text-foreground">
+          <h3 className="wrap-anywhere text-sm font-medium tracking-tight text-foreground">
             <Link
               href={component.href}
-              className="outline-none transition-colors before:absolute before:inset-0 before:z-10 before:content-[''] hover:text-brand"
+              className="outline-none transition-colors before:absolute before:inset-0 before:z-10 before:content-[''] hover:text-brand-600"
             >
               {componentT(`${component.slug}.title`)}
             </Link>
           </h3>
-          <code className="mt-0.5 block truncate font-mono text-[10px] text-muted-foreground">
+          <code className="mt-0.5 block wrap-anywhere font-mono text-[11px] text-muted-foreground">
             {component.slug}
           </code>
         </div>
-        <span className="relative z-20 flex shrink-0 items-center gap-1.5">
+        <span className="relative z-20 flex shrink-0 items-center gap-1.5 @max-2xs:[&>button]:size-9 @max-2xs:[&>button]:p-0 @max-2xs:[&_[data-copy-label]]:sr-only">
           {onToggleSelect ? (
             <button
               type="button"
@@ -80,7 +80,7 @@ export function ComponentCard({
               className={cn(
                 'inline-flex size-8 shrink-0 items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                 selected
-                  ? 'border-brand/40 bg-brand/10 text-brand'
+                  ? 'border-brand/35 bg-brand-50 text-brand-600'
                   : 'border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground',
               )}
             >

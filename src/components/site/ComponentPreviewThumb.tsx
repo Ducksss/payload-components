@@ -20,18 +20,14 @@ export function ComponentPreviewThumb({ slug }: { slug: string }) {
        catalog's brand control), and preview-scope applies it, with the
        component tokens everywhere else (globals.css section 4). Inert when the
        variable is unset, so these twins render in emerald by default. */
-    <div className="preview-scope preview-themed relative overflow-hidden border-b border-border bg-muted/40">
+    <div className="preview-scope preview-themed relative overflow-hidden border-b border-border bg-muted/25">
       {/* zoom-based frame self-sizes to the twin; the hover lift rides on the
           frame's transform and is reduced-motion safe. */}
-      <DemoFitFrame className="max-h-[26rem] transition-transform duration-500 ease-out [mask-image:linear-gradient(to_bottom,black_93%,transparent)] group-hover:scale-[1.01] motion-reduce:transform-none motion-reduce:transition-none">
-        <div className="px-4 py-4">
+      <DemoFitFrame className="max-h-[26rem] transition-transform duration-500 ease-out [mask-image:linear-gradient(to_bottom,black_88%,transparent)] group-hover:scale-[1.01] motion-reduce:transform-none motion-reduce:transition-none">
+        <div className="px-5 py-5">
           <Demo />
         </div>
       </DemoFitFrame>
-      <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground backdrop-blur">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-        Live preview
-      </span>
     </div>
   )
 }

@@ -10,8 +10,9 @@ export function baseOptions(
   return {
     githubUrl: githubRepoUrl,
     nav: {
-      // The brand header is the shared SiteHeader rendered above the docs
-      // layout; the sidebar slot just labels the surface.
+      // DocsContainer puts the mobile triggers in SiteHeader. Keep the
+      // linked Documentation title in the sidebar without a second header.
+      enabled: false,
       title: (
         <span className="text-sm font-semibold tracking-tight text-foreground">
           {documentationLabel}

@@ -40,7 +40,7 @@ export const defaultRadiusRem = radiusPresets[1].rem
 
 /* Mirrors the --preview-brand stop in .preview-themed so a swatch renders the exact
    colour the previews will take. */
-const swatchColor = (hue: number) => `oklch(50.8% 0.118 ${hue}deg)`
+export const swatchColor = (hue: number) => `oklch(50.8% 0.118 ${hue}deg)`
 
 export function CatalogThemeControl({
   hue,
@@ -54,7 +54,7 @@ export function CatalogThemeControl({
   radiusRem: number
 }) {
   return (
-    <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-x-4 gap-y-2.5 lg:justify-start">
       <BrandSwatches hue={hue} onChange={onHueChange} />
       <RadiusToggle onChange={onRadiusChange} radiusRem={radiusRem} />
     </div>
@@ -69,11 +69,11 @@ function BrandSwatches({ hue, onChange }: { hue: number; onChange: (hue: number)
       <legend className="sr-only">{t('brandLegend')}</legend>
       <span
         aria-hidden="true"
-        className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground sm:inline"
+        className="w-12 shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:w-auto sm:text-[11px] sm:tracking-[0.14em] lg:hidden xl:inline"
       >
         {t('brandLabel')}
       </span>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-0.5">
         {brandPresets.map((preset) => {
           const active = preset.hue === hue
           const label = t(`colors.${preset.key}`)
@@ -81,7 +81,7 @@ function BrandSwatches({ hue, onChange }: { hue: number; onChange: (hue: number)
           return (
             <label
               key={preset.key}
-              className="relative cursor-pointer"
+              className="relative flex size-7 cursor-pointer items-center justify-center rounded-full sm:size-6"
               title={t('previewBrand', { color: label })}
             >
               <input
@@ -97,9 +97,9 @@ function BrandSwatches({ hue, onChange }: { hue: number; onChange: (hue: number)
                 aria-hidden="true"
                 style={{ backgroundColor: swatchColor(preset.hue) }}
                 className={cn(
-                  'block size-5 rounded-full ring-offset-2 ring-offset-background transition-transform',
+                  'block size-4 rounded-full ring-offset-2 ring-offset-background transition-transform',
                   'peer-focus-visible:ring-2 peer-focus-visible:ring-ring',
-                  active ? 'ring-2 ring-foreground/70' : 'ring-1 ring-border hover:scale-110',
+                  active ? 'ring-2 ring-foreground/75' : 'ring-1 ring-border hover:scale-110',
                 )}
               />
             </label>
@@ -124,11 +124,11 @@ function RadiusToggle({
       <legend className="sr-only">{t('radiusLegend')}</legend>
       <span
         aria-hidden="true"
-        className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground sm:inline"
+        className="w-12 shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:w-auto sm:text-[11px] sm:tracking-[0.14em] lg:hidden xl:inline"
       >
         {t('radiusLabel')}
       </span>
-      <div className="flex items-center gap-1 rounded-md border border-border bg-background p-0.5">
+      <div className="flex items-center gap-0.5 rounded-md border border-border bg-background p-0.5">
         {radiusPresets.map((preset) => {
           const active = preset.rem === radiusRem
           const label = t(`radii.${preset.key}`)
@@ -149,7 +149,7 @@ function RadiusToggle({
               />
               <span
                 className={cn(
-                  'block rounded px-2 py-0.5 text-[11px] font-medium transition-colors',
+                  'block rounded px-2.5 py-1 text-xs font-medium transition-colors sm:px-2 sm:py-0.5 sm:text-[11px]',
                   'peer-focus-visible:ring-2 peer-focus-visible:ring-ring',
                   active
                     ? 'bg-foreground text-background'

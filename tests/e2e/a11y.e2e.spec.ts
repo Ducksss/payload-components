@@ -22,10 +22,13 @@ const consentBanner = '[data-consent-banner]'
 const routes = [
   { name: 'landing', path: '/' },
   { name: 'docs index', path: '/docs' },
+  { name: 'phone docs navigation', path: '/docs', width: 320 },
   { name: 'docs architecture', path: '/docs/architecture' },
   { name: 'design philosophy essay', path: '/docs/design' },
   { name: 'signup component reference', path: '/docs/components/call-to-action-signup' },
+  { name: 'phone component reference', path: '/docs/components/hero-basic', width: 390 },
   { name: 'component catalog', path: '/components' },
+  { name: 'phone catalog with preview settings', path: '/components', width: 390, openTheme: true },
   { name: 'post component roadmap catalog', path: '/components?type=posts' },
   { name: 'editorial roadmap', path: '/roadmap/editorial' },
   { name: 'templates catalog', path: '/templates' },
@@ -44,8 +47,13 @@ const routes = [
 test.describe('Accessibility (axe-core, WCAG 2.2 A/AA)', () => {
   for (const route of routes) {
     test(`${route.name} has no A/AA violations`, async ({ page }) => {
+      if (route.width) await page.setViewportSize({ width: route.width, height: 844 })
       await page.goto(`${baseURL}${route.path}`)
       await expect(page.locator(consentBanner)).toBeVisible()
+      if (route.openTheme) {
+        await page.getByRole('button', { name: 'Preview colours and corner radius' }).click()
+        await expect(page.locator('#catalog-theme-panel')).toBeVisible()
+      }
       await page.evaluate(() => document.fonts.ready)
 
       const results = await new AxeBuilder({ page })

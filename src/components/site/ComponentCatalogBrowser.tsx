@@ -11,12 +11,13 @@ import {
 } from 'react'
 import { useTranslations } from 'next-intl'
 
-import { ArrowUpRight, Search, X } from 'lucide-react'
+import { ArrowUpRight, Search, SlidersHorizontal, X } from 'lucide-react'
 
 import {
   CatalogThemeControl,
   defaultBrandHue,
   defaultRadiusRem,
+  swatchColor,
 } from '@/components/site/CatalogThemeControl'
 import { CommandCopyButton } from '@/components/site/CommandCopyButton'
 import { ComponentCard } from '@/components/site/ComponentCard'
@@ -92,6 +93,7 @@ export function ComponentCatalogBrowser({
      affordance, not a filter, so it shouldn't leak into shared catalog links. */
   const [brandHue, setBrandHue] = useState<number>(defaultBrandHue)
   const [radiusRem, setRadiusRem] = useState<number>(defaultRadiusRem)
+  const [themeOpen, setThemeOpen] = useState(false)
   const [selected, setSelected] = useState<string[]>(selectionFromUrl)
   const type = localType
   const category = localCategory
@@ -269,11 +271,11 @@ export function ComponentCatalogBrowser({
 
   return (
     <section>
-      <div className="container grid gap-x-8 py-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-x-12 lg:py-10">
+      <div className="container grid gap-x-8 pb-10 pt-3 sm:pt-4 lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-x-10 lg:py-8 xl:gap-x-12">
         {/* Desktop rail: categories only, scrolls within itself so 100+ rows
             never run past the viewport. Hidden below lg — mobile filters live
             in the toolbar chip strip instead of stacking above the wall. */}
-        <aside className="hidden lg:sticky lg:top-[4.5rem] lg:block lg:max-h-[calc(100vh-5.5rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
+        <aside className="hidden lg:sticky lg:top-[4.5rem] lg:block lg:max-h-[calc(100vh-5.5rem)] lg:self-start lg:overflow-y-auto lg:pr-3 [scrollbar-width:thin]">
           <nav aria-label={t('filter')} className="flex flex-col gap-1">
             <FilterButton
               active={type === 'all' && !category}
@@ -323,11 +325,12 @@ export function ComponentCatalogBrowser({
           }
         >
           {/* Sticky toolbar: the single search input (its sr-only label is the
-              e2e anchor), the live result count, and — below lg — a horizontal
-              chip strip mirroring the rail tree. */}
-          <div className="sticky top-14 z-30 mb-6 flex flex-col gap-3 border-b border-border bg-background/85 py-3 backdrop-blur lg:mb-8">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <label className="relative block min-w-[12rem] flex-1">
+              e2e anchor), the live result count, collapsible theme preview
+              controls on narrow screens (inline on lg+), and — below lg — an
+              edge-faded horizontal chip strip mirroring the rail tree. */}
+          <div className="sticky top-14 z-30 -mx-5 mb-5 flex flex-col gap-2.5 border-b border-border bg-background/95 px-5 py-2.5 backdrop-blur md:-mx-8 md:px-8 lg:mx-0 lg:mb-8 lg:gap-3 lg:px-0 lg:py-3">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2.5 lg:gap-x-3">
+              <label className="@container relative block min-w-0 flex-1">
                 <span className="sr-only">{t('search')}</span>
                 <Search
                   aria-hidden="true"
@@ -338,45 +341,89 @@ export function ComponentCatalogBrowser({
                   value={localQuery}
                   onChange={(event) => setLocalQuery(event.target.value)}
                   placeholder={t('search')}
-                  className="w-full rounded-lg border border-border bg-background py-2 pe-3 ps-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand/50 focus:ring-2 focus:ring-brand/15"
+                  className="h-10 w-full rounded-lg border border-border bg-background pe-2 ps-9 text-sm @3xs:max-sm:pe-9 sm:h-9 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand/50 focus:ring-2 focus:ring-brand/15 sm:pe-3"
                 />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute end-2.5 top-1/2 hidden -translate-y-1/2 font-mono text-xs tabular-nums text-muted-foreground @3xs:max-sm:block"
+                >
+                  {visibleCount}
+                </span>
               </label>
-              <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <p
+                role="status"
+                className="sr-only shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground sm:not-sr-only"
+              >
                 {t('result', { count: visibleCount })}
               </p>
-              <CatalogThemeControl
-                hue={brandHue}
-                onHueChange={setBrandHue}
-                onRadiusChange={setRadiusRem}
-                radiusRem={radiusRem}
-              />
+              <button
+                type="button"
+                aria-expanded={themeOpen}
+                aria-controls="catalog-theme-panel"
+                aria-label={t('theme.toggle')}
+                title={t('theme.toggle')}
+                onClick={() => setThemeOpen((open) => !open)}
+                className={cn(
+                  'inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border px-2.5 sm:h-9 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden',
+                  themeOpen
+                    ? 'border-foreground/25 bg-muted text-foreground'
+                    : 'border-border bg-background text-muted-foreground hover:bg-muted/60 hover:text-foreground',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-3 rounded-full ring-1 ring-border"
+                  style={{ backgroundColor: swatchColor(brandHue) }}
+                />
+                <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+              </button>
+              <div
+                id="catalog-theme-panel"
+                className={cn(
+                  themeOpen ? 'block w-full basis-full border-t border-border/70 pt-2.5' : 'hidden',
+                  'lg:block lg:w-auto lg:basis-auto lg:border-t-0 lg:pt-0',
+                )}
+              >
+                <CatalogThemeControl
+                  hue={brandHue}
+                  onHueChange={setBrandHue}
+                  onRadiusChange={setRadiusRem}
+                  radiusRem={radiusRem}
+                />
+              </div>
             </div>
 
-            <div className="-mb-1 flex gap-2 overflow-x-auto pb-1 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <FilterChip
-                active={type === 'all' && !category}
-                count={queriedPages.length + queriedPosts.length + queriedArticles.length}
-                label={t('all')}
-                onClick={() => updateParams({ type: '', category: '' })}
-              />
-              {familyGroups.flatMap((group) => [
+            <div className="relative -mx-5 md:-mx-8 lg:hidden">
+              <div className="flex gap-1.5 overflow-x-auto px-5 pb-0.5 md:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <FilterChip
-                  key={group.key}
-                  active={!category && type === group.key}
-                  count={group.total}
-                  label={group.meta.name}
-                  onClick={() => updateParams({ type: group.key, category: '' })}
-                />,
-                ...group.items.map((slug) => (
+                  active={type === 'all' && !category}
+                  count={queriedPages.length + queriedPosts.length + queriedArticles.length}
+                  label={t('all')}
+                  onClick={() => updateParams({ type: '', category: '' })}
+                />
+                {familyGroups.flatMap((group) => [
                   <FilterChip
-                    key={slug}
-                    active={category === slug}
-                    count={group.counts.get(slug) ?? 0}
-                    label={categories[slug].label}
-                    onClick={() => updateParams({ type: group.key, category: slug })}
-                  />
-                )),
-              ])}
+                    key={group.key}
+                    active={!category && type === group.key}
+                    count={group.total}
+                    label={group.meta.name}
+                    onClick={() => updateParams({ type: group.key, category: '' })}
+                  />,
+                  ...group.items.map((slug) => (
+                    <FilterChip
+                      key={slug}
+                      active={category === slug}
+                      count={group.counts.get(slug) ?? 0}
+                      label={categories[slug].label}
+                      onClick={() => updateParams({ type: group.key, category: slug })}
+                    />
+                  )),
+                ])}
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 end-0 w-5 bg-gradient-to-l from-background to-transparent rtl:bg-gradient-to-r"
+              />
             </div>
           </div>
 
@@ -508,29 +555,32 @@ function ComposerTray({ onClear, selected }: { onClear: () => void; selected: st
       role="region"
       className="sticky bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur"
     >
-      <div className="container flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+      <div className="container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2.5 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-4 sm:py-3">
         <p
           aria-live="polite"
-          className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground"
+          className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground"
         >
           {t('selected', { count: selected.length })}
         </p>
-        {/* The command grows with the selection, so it scrolls inside its own
-            box — the page itself must never scroll horizontally. */}
-        <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-md border border-border bg-muted/40 px-2.5 py-1.5 font-mono text-xs text-foreground">
+        {/* Wrap a short selection on phones. Bound long selections so the tray
+            leaves room for the catalog and the copy action stays reachable. */}
+        <code
+          tabIndex={0}
+          className="col-span-full max-h-20 overflow-auto wrap-anywhere rounded-md border border-border bg-muted/40 px-2.5 py-1.5 font-mono text-xs leading-5 text-foreground [scrollbar-width:thin] sm:col-auto sm:whitespace-nowrap"
+        >
           {command}
         </code>
-        <span className="flex shrink-0 items-center gap-2">
+        <span className="col-span-full sm:col-auto max-sm:[&>button]:h-10 max-sm:[&>button]:w-full">
           <CommandCopyButton ariaLabel={t('copy')} command={command} label={t('copy')} />
-          <button
-            type="button"
-            onClick={onClear}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <X className="size-3.5" aria-hidden="true" />
-            {t('clear')}
-          </button>
         </span>
+        <button
+          type="button"
+          onClick={onClear}
+          className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 max-sm:col-start-2 max-sm:row-start-1"
+        >
+          <X className="size-3.5" aria-hidden="true" />
+          {t('clear')}
+        </button>
       </div>
     </div>
   )
@@ -580,7 +630,7 @@ function FilterButton({
         size === 'sm' ? 'py-1.5 text-[13px]' : 'py-2 text-sm',
         weight === 'medium' ? 'font-medium' : '',
         active
-          ? 'border-brand/30 bg-brand/10 text-brand-600'
+          ? 'border-brand/30 bg-brand-50 font-medium text-brand-600'
           : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground',
       )}
     >
@@ -617,8 +667,8 @@ function FilterChip({
       className={cn(
         'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-[13px] transition-colors',
         active
-          ? 'border-brand/30 bg-brand/10 text-brand-600'
-          : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground',
+          ? 'border-brand/35 bg-brand-50 font-medium text-brand-600'
+          : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
       )}
     >
       {label}

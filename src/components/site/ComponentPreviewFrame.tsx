@@ -53,7 +53,6 @@ export function ComponentPreviewFrame({
 
   const frameRef = useRef<HTMLIFrameElement>(null)
   const wrapperRef = useRef<HTMLDivElement>(null)
-  const contentObserverRef = useRef<ResizeObserver | null>(null)
 
   const src = srcProp ?? `/components/preview/${slug}`
   const hasToolbar = variant === 'default'
@@ -83,43 +82,45 @@ export function ComponentPreviewFrame({
     return () => observer.disconnect()
   }, [hasToolbar])
 
-  const handleLoad = useCallback(() => {
-    syncHeight()
-    /* Re-sync as the iframe content reflows (web fonts, breakpoint changes from
-       the preset buttons, etc.). Replace any observer from a prior load. */
-    contentObserverRef.current?.disconnect()
-    const doc = frameRef.current?.contentDocument
-    if (!doc || typeof ResizeObserver === 'undefined') return
-    const target = doc.querySelector('main') ?? doc.documentElement
-
-    if (!target) return
-
-    const observer = new ResizeObserver(syncHeight)
-    observer.observe(target)
-    contentObserverRef.current = observer
-  }, [syncHeight])
-
-  useEffect(() => () => contentObserverRef.current?.disconnect(), [])
-
   useEffect(() => {
     const frame = frameRef.current
     if (!frame) return
-    const raf = requestAnimationFrame(syncHeight)
-    const timer = window.setTimeout(syncHeight, 50)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.clearTimeout(timer)
+    let disconnect: (() => void) | undefined
+    const observeContent = () => {
+      disconnect?.()
+      const doc = frame.contentDocument
+      if (!doc) return
+      syncHeight()
+      if (typeof ResizeObserver === 'undefined') {
+        const view = doc.defaultView
+        view?.addEventListener('resize', syncHeight)
+        disconnect = () => view?.removeEventListener('resize', syncHeight)
+      } else {
+        const observer = new ResizeObserver(syncHeight)
+        observer.observe(doc.querySelector('main') ?? doc.documentElement)
+        disconnect = () => observer.disconnect()
+      }
     }
-  }, [preset, syncHeight])
+
+    // The server-rendered iframe can finish loading before hydration.
+    // Observe that document too, so resizing or switching presets always
+    // measures the content after fonts and breakpoints settle.
+    frame.addEventListener('load', observeContent)
+    if (frame.contentDocument?.querySelector('main')) observeContent()
+    return () => {
+      frame.removeEventListener('load', observeContent)
+      disconnect?.()
+    }
+  }, [syncHeight])
 
   /* No window border/background of our own: the server parent draws the one
      rounded-xl window around preview + code, so the toolbar is that window's
      top bar and the stage its canvas. */
   return (
-    <div className="overflow-hidden">
+    <div className="@container overflow-hidden">
       {hasToolbar ? (
-        <div className="flex items-center gap-4 border-b border-border bg-muted/60 px-4 py-2.5">
-          <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+        <div className="flex items-center gap-2 border-b border-border bg-muted/30 ps-4 pe-1.5 py-1.5 @lg:gap-4 @lg:px-4 @lg:py-2">
+          <div className="hidden shrink-0 items-center gap-1.5 @lg:flex" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-preview-close" />
             <span className="size-2.5 rounded-full bg-preview-minimize" />
             <span className="size-2.5 rounded-full bg-preview-zoom" />
@@ -132,7 +133,7 @@ export function ComponentPreviewFrame({
           <div
             role="group"
             aria-label="Preview viewport size"
-            className="ml-auto flex items-center gap-1"
+            className="ms-auto flex items-center @lg:gap-1"
           >
             {PRESETS.map(({ icon: Icon, label, value }) => (
               <button
@@ -143,9 +144,9 @@ export function ComponentPreviewFrame({
                 title={label}
                 onClick={() => setPreset(value)}
                 className={cn(
-                  'inline-flex size-9 items-center justify-center rounded-md transition-colors duration-150 ease-out motion-reduce:transition-none',
+                  'inline-flex size-10 items-center justify-center rounded-md transition-colors duration-150 ease-out motion-reduce:transition-none @lg:size-9',
                   preset === value
-                    ? 'bg-brand/15 text-brand'
+                    ? 'bg-brand/10 text-brand-600'
                     : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
                 )}
               >
@@ -158,20 +159,20 @@ export function ComponentPreviewFrame({
             href={src}
             target="_blank"
             rel="noreferrer"
-            /* The text label is hidden below sm and the icon is aria-hidden, so
+            /* The text label is hidden on narrow frames and the icon is aria-hidden, so
                without this the link has no accessible name on mobile. */
             aria-label="Open preview in a new tab"
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors duration-150 ease-out hover:border-foreground/30 hover:text-foreground motion-reduce:transition-none"
+            className="inline-flex size-10 shrink-0 items-center justify-center gap-2 rounded-md text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground motion-reduce:transition-none @lg:h-9 @lg:w-auto @lg:px-3"
           >
             <ExternalLink className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Open</span>
+            <span className="hidden @lg:inline">Open</span>
           </a>
         </div>
       ) : null}
 
       {/* Stage: the wrapper's max-width is the viewport; the iframe fills it and
           owns its own breakpoints. */}
-      <div className="flex justify-center bg-muted/30 p-6 sm:p-8">
+      <div className="flex justify-center bg-muted/30 @lg:p-4 @2xl:p-8">
         <div
           ref={wrapperRef}
           className="w-full transition-[max-width] duration-200 ease-out motion-reduce:transition-none"
@@ -184,7 +185,6 @@ export function ComponentPreviewFrame({
             /* Example frames sit below the fold and there can be several per
                page; the main preview is the page's first thing. */
             loading={hasToolbar ? 'eager' : 'lazy'}
-            onLoad={handleLoad}
             className="block w-full bg-background"
             style={{ height }}
           />

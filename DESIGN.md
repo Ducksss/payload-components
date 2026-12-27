@@ -92,6 +92,10 @@ In the site chrome, Archivo sets display and text from one variable file: headin
 
 Content aligns to the shared container with an 86rem ceiling and responsive padding. Major sections use approximately 3.5rem vertical space on small screens and 5rem on large screens. Breakpoints are 40/48/64/80/86rem. Grids collapse to one column before text or actions become cramped; ledgers and code surfaces scroll internally rather than widening the page. RTL geometry uses logical properties. Localized controls and notices must reserve enough width for long labels and never depend on fixed English line counts.
 
+On phones, docs search and the documentation drawer share the site header. The table of contents keeps its own sticky row. Size the title, page actions and preview toolbar against the space inside the article. Opening the sidebar at 48rem makes that space narrower. The preview document supplies its own inset on small screens, and install commands wrap across the panel without changing the copied text.
+
+The catalog keeps search and categories visible on narrow screens. Preview colour and radius share a single disclosure below 64rem and appear inline above it. Keep the same radio groups mounted across that breakpoint so resizing preserves the preview settings.
+
 ## Elevation & Depth
 
 Hierarchy comes from tonal bands, borders, and restrained `--shadow-card` / `--shadow-frame` shadows. Blur is limited to sticky navigation and atmospheric hero layers. Documentation and dense reference surfaces stay flat. Translation status is a tinted band, not a floating toast, because it is persistent publication context.
