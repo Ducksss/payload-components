@@ -13,9 +13,9 @@ const stepMs = 6000
 
 type Step = { detail: string; id: string; title: string }
 
-/* The product in three steps on one stage. It plays through once when it first
- * comes into view, returns to the picker and stops; a click, a key press or
- * reduced motion ends (or skips) the tour, so nothing moves under a reader. */
+/* The tour plays once on entering view unless the reader prefers reduced motion.
+ * Tab can move focus in from outside the stage, and assistive software can send
+ * a click without a preceding key or pointer event. Both stop the tour. */
 export function HowItWorks({
   previews,
   steps,
@@ -91,7 +91,12 @@ export function HowItWorks({
   )
 
   return (
-    <div onKeyDownCapture={endTour} onPointerDownCapture={endTour}>
+    <div
+      onClickCapture={endTour}
+      onFocusCapture={endTour}
+      onKeyDownCapture={endTour}
+      onPointerDownCapture={endTour}
+    >
       <div aria-label="How it works" className="lp-tabs" role="tablist">
         {steps.map(({ detail, id, title }, index) => (
           <button

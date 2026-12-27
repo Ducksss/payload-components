@@ -153,6 +153,12 @@ test.describe('AI-readable documentation surfaces', () => {
     expect(body).toContain('The itch that started this')
     expect(body).toContain('This site is intentionally not a Payload CMS site.')
     expect(body).toContain('npx payload-components add feature-grid-basic')
+
+    // The comparison guide's copy button needs a page locale. Markdown should
+    // contain the command itself without invoking or serializing that control.
+    const guide = body.split('# payload-components add vs shadcn add (')[1]?.split('\n# ')[0]
+    expect(guide).toContain('```bash\nnpx payload-components add hero-basic\n```')
+    expect(guide).not.toContain('Copy install command')
   })
 
   test('/api/search returns docs results', async ({ request }) => {
