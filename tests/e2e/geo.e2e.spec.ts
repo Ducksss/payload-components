@@ -155,6 +155,20 @@ test.describe('AI-readable documentation surfaces', () => {
     expect(body).toContain('npx payload-components add feature-grid-basic')
   })
 
+  test('exports the comparison command once without rendering its localized copy button', async ({
+    request,
+  }) => {
+    const response = await request.get(`${baseURL}/docs/shadcn-vs-payload-components.md`)
+    expect(response.status()).toBe(200)
+    const markdown = await response.text()
+    const command = 'npx payload-components add hero-basic'
+    expect(markdown).toContain('```bash\n' + command + '\n```')
+    expect(markdown.match(/npx payload-components add hero-basic/g)).toHaveLength(1)
+
+    const full = await request.get(`${baseURL}/llms-full.txt`)
+    expect(await full.text()).toContain(markdown)
+  })
+
   test('/api/search returns docs results', async ({ request }) => {
     const response = await request.get(`${baseURL}/api/search?query=hero`)
 

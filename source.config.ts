@@ -21,7 +21,11 @@ export const docs = defineDocs({
         .optional(),
     }),
     postprocess: {
-      includeProcessedMarkdown: true,
+      includeProcessedMarkdown: {
+        // The command is already in a code fence. Probing its translated button
+        // during Markdown export can read next/root-params inside a Route Handler.
+        filterElement: (node) => !('name' in node && node.name === 'CommandCopyButton'),
+      },
     },
   },
   meta: {
