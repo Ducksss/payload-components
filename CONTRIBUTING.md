@@ -145,10 +145,14 @@ Put commands and source excerpts in the article where readers can copy them.
 - Run `pnpm blog:visuals:figures` after editing a diagram or its source.
   Give each figure descriptive alt text and use its caption to explain what
   readers should look for. Check the enlarged view as well as the inline image.
-- For site screenshots, run `pnpm build:e2e` and then `pnpm start -p 3100`.
-  In another terminal run `BLOG_CAPTURE_BASE_URL=http://localhost:3100 pnpm blog:visuals:captures`.
-  Use `pnpm blog:visuals` with the same environment variable to regenerate and
-  validate the whole set, including the covers and diagrams.
+- Render the covers and diagrams **before building the site**. Next embeds the
+  current WebP artwork in the build. Stop any previous capture server, run
+  `pnpm build:e2e`, then start the new build with `pnpm start -p 3100`.
+- In another terminal run `BLOG_CAPTURE_BASE_URL=http://localhost:3100 pnpm blog:visuals:captures`
+  for screenshots, or `BLOG_CAPTURE_BASE_URL=http://localhost:3100 pnpm blog:visuals`
+  to regenerate and validate the whole set. If a visible cover differs from the
+  generated file, capture stops before writing screenshots. Rebuild and restart
+  the server with the new artwork, then rerun the command.
 - Run `pnpm blog:visuals:review` to inspect the contact sheets in
   `output/blog-visual-review/`. Commit the artwork under `public/blog/` with
   its source. Next hashes WebP imports for the UI so replacing a cover also

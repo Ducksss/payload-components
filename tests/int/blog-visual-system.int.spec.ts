@@ -1,3 +1,4 @@
+import { once } from 'node:events'
 import {
   mkdir,
   mkdtemp,
@@ -8,6 +9,7 @@ import {
   symlink,
   writeFile,
 } from 'node:fs/promises'
+import { createServer } from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -16,6 +18,7 @@ import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
 import {
+  captureBlogFigures,
   captures,
   parseCaptureArgs,
   renderCaptureHtml,
@@ -1081,6 +1084,77 @@ describe('Field Journal real UI capture contract', () => {
       await rm(fixtureRoot, { force: true, recursive: true })
     }
   })
+
+  it('only writes the blog montage when both visible covers match the generated files', async () => {
+    const outputRoot = await mkdtemp(path.join(os.tmpdir(), 'blog-capture-'))
+    const indexPost = '/blog/upgrade-payload-3-to-4'
+    const article = '/blog/what-is-a-payload-cms-block'
+    const indexAsset = '/_next/static/media/cover.a-b_0.webp'
+    const articleAsset = '/_next/static/media/cover.b.webp'
+    const webp = (background: string) =>
+      sharp({ create: { background, channels: 3, height: 40, width: 80 } })
+        .webp()
+        .toBuffer()
+    const [indexCover, articleCover, resized] = await Promise.all([
+      webp('green'),
+      webp('blue'),
+      webp('gray'),
+    ])
+    const server = createServer((request, response) => {
+      const route = request.url?.split('?')[0]
+      if (route === '/blog' || route === article) {
+        response.setHeader('Content-Type', 'text/html')
+        response.end(
+          route === '/blog'
+            ? `<a data-blog-card href="${indexPost}"><img src="/_next/image?url=${encodeURIComponent(indexAsset)}&w=80&q=75"></a>`
+            : `<img data-blog-cover src="${articleAsset}">`,
+        )
+        return
+      }
+      response.setHeader('Content-Type', 'image/webp')
+      if (route === indexAsset) response.end(indexCover)
+      else if (route === articleAsset) response.end(articleCover)
+      else if (route === '/_next/image') response.end(resized)
+      else response.writeHead(404).end()
+    })
+    try {
+      server.listen(0, '127.0.0.1')
+      await once(server, 'listening')
+      const address = server.address()
+      if (!address || typeof address === 'string') throw new Error('Missing capture fixture port')
+      const writes: string[] = []
+      const capture = () =>
+        captureBlogFigures({
+          baseURL: `http://127.0.0.1:${address.port}`,
+          logger: () => {},
+          outputRoot,
+          slugs: ['build-payload-blog-frontend'],
+          writeOutput: async (file) => {
+            writes.push(file)
+          },
+        })
+      const save = async (post: string, bytes: Buffer) => {
+        const directory = path.join(outputRoot, 'public', post)
+        await mkdir(directory, { recursive: true })
+        await writeFile(path.join(directory, 'cover.webp'), bytes)
+      }
+
+      await save(indexPost, articleCover)
+      await save(article, indexCover)
+      await expect(capture()).rejects.toThrow(`cover for ${indexPost} differs`)
+      await save(indexPost, indexCover)
+      await expect(capture()).rejects.toThrow(`cover for ${article} differs`)
+      expect(writes).toEqual([])
+      await save(article, articleCover)
+      await capture()
+      expect(writes.map((file) => path.basename(file))).toEqual([
+        'figure-02-post-component-montage.webp',
+      ])
+    } finally {
+      server.close()
+      await rm(outputRoot, { force: true, recursive: true })
+    }
+  }, 20_000)
 
   it('fails capture when a visible image cannot decode', async () => {
     const captureModule = await import('../../tools/blog/capture-figures')

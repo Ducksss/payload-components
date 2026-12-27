@@ -712,7 +712,7 @@ const normalizeBaseURL = (value: string) => {
 }
 
 export const waitForTargetAssets = async (page: Page, selector?: string) => {
-  await page.evaluate(async (targetSelector) => {
+  return page.evaluate(async (targetSelector) => {
     await document.fonts.ready
     const root = targetSelector ? document.querySelector(targetSelector) : document.documentElement
     if (!root) throw new Error(`Capture target ${targetSelector} disappeared.`)
@@ -761,6 +761,12 @@ export const waitForTargetAssets = async (page: Page, selector?: string) => {
         }
       }),
     )
+    return images
+      .filter((image) => image.matches('[data-blog-cover], [data-blog-card] img'))
+      .map((image) => ({
+        article: image.closest('a')?.pathname ?? location.pathname,
+        src: image.currentSrc,
+      }))
   }, selector)
 }
 
@@ -1255,20 +1261,51 @@ const captureDocsSection = async (browser: Browser, baseURL: string, panel: Docs
   }
 }
 
+const verifyBlogCovers = async (
+  page: Page,
+  baseURL: string,
+  covers: Awaited<ReturnType<typeof waitForTargetAssets>>,
+  outputRoot: string,
+) => {
+  if (!covers.length) throw new Error(`No visible blog cover to verify on ${page.url()}.`)
+  for (const { article, src } of covers) {
+    // Next resizes and re-encodes responsive images. Check the original imported
+    // by the running build, which can outlive changes to public/blog on disk.
+    const url = new URL(src)
+    const original = url.pathname === '/_next/image' ? url.searchParams.get('url') : url.pathname
+    if (
+      url.origin !== baseURL ||
+      !original ||
+      !/^\/_next\/static\/media\/cover\.[\w-]+\.webp$/.test(original) ||
+      !/^\/blog\/[a-z0-9-]+$/.test(article)
+    ) {
+      throw new Error(`Cannot verify the cover for ${article} from ${src}.`)
+    }
+    const file = await resolveCaptureSourcePath(`public${article}/cover.webp`, outputRoot)
+    const response = await page.request.get(new URL(original, baseURL).href, { maxRedirects: 0 })
+    if (!response.ok() || !(await response.body()).equals(await readFile(file))) {
+      throw new Error(
+        `The capture server's cover for ${article} differs from the generated artwork. Run pnpm build:e2e and restart the server before capturing again.`,
+      )
+    }
+  }
+}
+
 const captureRouteViewport = async (
   browser: Browser,
   baseURL: string,
   panel: RouteViewportPanel,
+  outputRoot: string,
 ) => {
   // Match the two-column blog panels and the four wider template previews.
-  const viewport = panel.route.startsWith('/blog')
-    ? { width: 888, height: 824 }
-    : { width: 1728, height: 720 }
+  const isBlog = panel.route.startsWith('/blog')
+  const viewport = isBlog ? { width: 888, height: 824 } : { width: 1728, height: 720 }
   const page = await prepareRoutePage(browser, baseURL, panel.route, viewport)
 
   try {
     await page.evaluate(() => window.scrollTo(0, 0))
-    await waitForTargetAssets(page)
+    const covers = await waitForTargetAssets(page)
+    if (isBlog) await verifyBlogCovers(page, baseURL, covers, outputRoot)
     return await page.screenshot({
       animations: 'disabled',
       fullPage: false,
@@ -1357,6 +1394,7 @@ const capturePanel = async (
   baseURL: string,
   panel: CapturePanel,
   fonts: CaptureFontData,
+  outputRoot: string,
 ) => {
   switch (panel.kind) {
     case 'preview':
@@ -1368,7 +1406,7 @@ const capturePanel = async (
     case 'docs-section':
       return captureDocsSection(browser, baseURL, panel)
     case 'route-viewport':
-      return captureRouteViewport(browser, baseURL, panel)
+      return captureRouteViewport(browser, baseURL, panel, outputRoot)
     case 'source':
       return captureSource(browser, panel, fonts.mono)
   }
@@ -1583,7 +1621,7 @@ export async function captureBlogFigures({
       const panelImages: CapturedPanel[] = []
 
       for (const panel of capture.panels) {
-        const png = await capturePanel(browser, normalizedBaseURL, panel, fonts)
+        const png = await capturePanel(browser, normalizedBaseURL, panel, fonts, outputRoot)
         const metadata = await sharp(png).metadata()
         if (!metadata.width || !metadata.height) {
           throw new Error(`${capture.slug}: ${panel.label} has no measurable image dimensions.`)
