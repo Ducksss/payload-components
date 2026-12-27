@@ -181,11 +181,13 @@ export const validateDependencyMap = ({
 }
 
 export const checkDependencyRequirements = async ({
+  checkInstalledPayload = true,
   cwd,
   dependencies,
   label,
   allowMissing,
 }: {
+  checkInstalledPayload?: boolean
   cwd: string
   dependencies: DependencyMap
   label: 'dependencies' | 'peerDependencies'
@@ -228,6 +230,24 @@ export const checkDependencyRequirements = async ({
       throw new Error(
         `The target project declares ${label} package "${dependencyName}" as "${declaredRange}"${installedNote}, which does not satisfy the required range "${requiredRange}".`,
       )
+    }
+
+    /* A range like ^3.50.0 can admit the required Payload release while the
+       project still builds against 3.78.0. Check both before writing a block.
+       Dist-tags already used the installed version in the check above. */
+    if (
+      checkInstalledPayload &&
+      label === 'peerDependencies' &&
+      dependencyName === 'payload' &&
+      installedRange === declaredRange
+    ) {
+      const version = await readInstalledVersion({ cwd, dependencyName })
+
+      if (version && !semver.satisfies(version, requiredRange, { includePrerelease: true })) {
+        throw new Error(
+          `The installed Payload ${version} does not satisfy the required range "${requiredRange}" (package.json declares "${declaredRange}"). Install a compatible Payload version and retry.`,
+        )
+      }
     }
 
     installed[dependencyName] = installedRange

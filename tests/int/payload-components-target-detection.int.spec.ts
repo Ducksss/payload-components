@@ -276,6 +276,28 @@ describe('Payload major support', () => {
       label: 'peerDependencies',
     })
 
+  it.each([
+    ['^3.50.0', '3.78.0', false],
+    ['^3.50.0', '3.79.0-rc.0', false],
+    ['^3.50.0', '3.79.0', true],
+    ['^3.50.0', undefined, true],
+    ['3.78.0', '3.90.2', false],
+    ['latest', '3.78.0', false],
+    ['^4.0.0-0', '4.0.0-canary.37', true],
+  ] as const)(
+    'checks declared Payload %s and installed %s against the manifest',
+    async (payload, installed, accepted) => {
+      const dir = await makeProject(starterFiles, { next: '16.0.0', payload })
+      if (installed) await installPackage(dir, 'payload', installed)
+      const result = checkPeers(dir, (await loadManifest('hero-basic')).peerDependencies)
+      if (accepted) {
+        await expect(result).resolves.toMatchObject({ missing: [] })
+      } else {
+        await expect(result).rejects.toThrow(/3\.79\.0/)
+      }
+    },
+  )
+
   it('detects a project pinned to a Payload 4 prerelease', async () => {
     const dir = await makeProject(starterFiles, canaryDependencies)
     const project = await detectProject(dir)

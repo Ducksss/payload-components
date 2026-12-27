@@ -34,12 +34,16 @@ Your project must run one of these pairs:
 Every block sets `admin.group` and `admin.images.thumbnail`, so the admin Blocks Drawer lists it
 under its family heading (Hero, Pricing, FAQ, and so on) with a picture of its layout. Payload
 added `admin.images` in 3.79, and older Payload 3 types reject it, so a project on an earlier
-release fails its type check. The component peer ranges start at 3.79: `add` refuses a project
-that declares an older exact version, and `doctor` warns when the installed version is older.
+release fails its type check. `add`, `add-template` and `update` check both the declared Payload
+range and the installed version when available, including during `--dry-run`. For example,
+`^3.50.0` permits 3.79, but if your project still has 3.78 installed, the CLI stops before
+changing any block files. Upgrade Payload and its matching `@payloadcms/*` packages, then
+retry. Without an installed version, the CLI checks the declared range alone. Run
+`npx payload-components doctor` to see a warning when the installed version is too old.
 
 Payload v4 dropped Next.js 15, so the installer refuses a Payload v4 project on Next.js 15.
-It checks majors only: run `npx payload-components doctor` to see whether a Payload v4 project
-also meets the Next.js 16.4.5 and Node.js 24.22.3 minimums. Those minimums are a support
+The pairing check uses major versions. Run `npx payload-components doctor` to see whether a
+Payload v4 project also meets the Next.js 16.4.5 and Node.js 24.22.3 minimums. Those minimums are a support
 baseline taken from the newest Payload v4 beta, the one the nightly smoke tests, so a project on an
 older beta can get these warnings even though its own Payload accepts lower versions; upgrading
 Next.js or Node.js to those versions clears them. Payload v4 support tracks Payload's

@@ -33,7 +33,7 @@ import {
   recordInstallAttempt,
   recordInstallFailure,
 } from '../state'
-import { getRunScriptCommand, printHeader } from '../utils'
+import { getRunScriptCommand, IncompleteCleanupError, printHeader } from '../utils'
 
 import { getPayloadConfigFile } from './seed'
 
@@ -494,6 +494,9 @@ const installComponent = async ({
     try {
       return await action()
     } catch (error) {
+      // A partial attempt is already on disk. Don't race a surviving writer
+      // or hide the cleanup error from update behind a second write failure.
+      if (error instanceof IncompleteCleanupError) throw error
       const message = formatStageError(error)
 
       await recordInstallFailure({

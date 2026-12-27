@@ -507,6 +507,18 @@ export const getRunScriptCommand = (packageManager: PackageManager, script: stri
   }
 }
 
+/** A writer may outlive its wrapper. Callers must defer rollback until it stops. */
+export class IncompleteCleanupError extends Error {
+  constructor(commandError: Error, cleanupError?: unknown) {
+    const detail = cleanupError === undefined ? '' : ` Process cleanup failed: ${String(cleanupError)}`
+    super(
+      `${commandError.message}${detail}\nPart of it may still be running. Make sure it has stopped before you try again.`,
+      { cause: commandError },
+    )
+    this.name = commandError.name
+  }
+}
+
 export const runCommand = async ({
   args,
   captureOutput = false,
@@ -580,18 +592,9 @@ export const runCommand = async ({
       terminating = true
 
       try {
-        if (!(await terminateProcessTree(child))) {
-          error.message +=
-            '\nPart of it may still be running. Make sure it has stopped before you try again.'
-        }
-
-        finish(error)
+        finish((await terminateProcessTree(child)) ? error : new IncompleteCleanupError(error))
       } catch (terminationError) {
-        finish(
-          new Error(`${error.message} Process cleanup failed: ${String(terminationError)}`, {
-            cause: terminationError,
-          }),
-        )
+        finish(new IncompleteCleanupError(error, terminationError))
       }
     }
 
@@ -609,7 +612,7 @@ export const runCommand = async ({
       child.stdin.on('error', (error: NodeJS.ErrnoException) => {
         // A command may stop reading early. Windows reports that as EOF.
         if (error.code !== 'EPIPE' && error.code !== 'EOF') {
-          finish(error)
+          void terminate(error)
         }
       })
       child.stdin.end(stdin)
@@ -628,7 +631,10 @@ export const runCommand = async ({
     if (signal?.aborted) {
       onAbort()
     }
-    child.on('error', (error) => finish(error))
+    child.on('error', (error) => {
+      // A failed kill can emit an error before the termination result arrives.
+      if (!terminating) finish(error)
+    })
     child.on('close', (code) => {
       if (terminating) {
         return

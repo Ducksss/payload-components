@@ -10,6 +10,7 @@ import { checkRuntimeRequirements } from '../../tools/payload-components/command
 import {
   createInstallFixture,
   createInstallFixtureForComponents,
+  setInstalledPayloadVersion,
 } from './payload-components-fixture'
 
 import type {
@@ -138,6 +139,18 @@ describe('payload-components doctor', () => {
     await expect(
       access(path.join(fixtureDir, '.payload-components', 'state.json')),
     ).rejects.toThrow()
+  }, 180000)
+
+  it('reports an old installed Payload under a compatible range as one runtime warning', async () => {
+    const { fixtureDir } = await createInstallFixture('hero-basic', { preseedSource: true })
+    tempDirs.push(fixtureDir)
+    await runAddCommand(fixtureDir, 'hero-basic')
+    await setInstalledPayloadVersion(fixtureDir, '3.78.0')
+
+    const result = await runDoctorCommand(fixtureDir)
+    expect(result.code).toBe(0)
+    expect(result.stdout).toContain('[warn] runtime: Payload 3 needs Payload 3.79.0')
+    expect(result.stdout.match(/3\.78\.0/g)).toHaveLength(1)
   }, 180000)
 
   it('reports missing component-specific project prerequisites for recorded installs', async () => {

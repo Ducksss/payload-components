@@ -228,6 +228,8 @@ const checkRecordedComponent = async ({
   try {
     await checkDependencyRequirements({
       allowMissing: false,
+      // The runtime check already reports an old installation once per project.
+      checkInstalledPayload: false,
       cwd,
       dependencies: plan.peerDependencies,
       label: 'peerDependencies',
