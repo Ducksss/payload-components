@@ -84,6 +84,22 @@
     "post-hero",
     "author-card",
     "newsletter-callout",
-    "related-posts"
+    "related-posts",
+    "smart-embed",
+    "link-preview",
+    "image-gallery",
+    "table-of-contents",
+    "file-download",
+    "before-after",
+    "code-tabs",
+    "steps",
+    "toggle",
+    "audio-player",
+    "footnotes",
+    "article-series",
+    "data-table",
+    "charts",
+    "poll",
+    "math"
   ]
 }

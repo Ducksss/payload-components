@@ -555,10 +555,15 @@ export const communityLinks = [
 /* ------------------------------------------------------------------ */
 
 export const catalogTitle = `${componentEntries.length} Payload CMS components and typed blocks`
-export const catalogDescription = `Browse all ${componentEntries.length} installable Payload CMS components across heroes, features, pricing, calls to action, integrations, testimonials, stats, FAQs, content, teams, embeds, and footers. One CLI command copies a block and wires its collection registration, renderer mapping, generated types, and admin import map.`
+export const catalogDescription = englishMessages.Catalog.description.replace(
+  '{count}',
+  String(componentEntries.length),
+)
 export const catalogMetadataTitle = `${componentEntries.length} Payload CMS Components & Blocks | Catalog`
-export const catalogMetadataDescription =
-  'Browse typed Payload CMS blocks. Run npx payload-components add <component> to wire one into your collection, renderer, generated types, and admin import map.'
+export const catalogMetadataDescription = englishMessages.Catalog.metadataDescription.replace(
+  "'<component>'",
+  '<component>',
+)
 export const catalogInstallationLinkLabel = englishMessages['Catalog']['installation']
 export const catalogBlocksGuideLinkLabel = englishMessages['Catalog']['blocksGuide']
 export const catalogTemplatesLinkLabel = englishMessages['Catalog']['templates']

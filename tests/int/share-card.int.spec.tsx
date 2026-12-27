@@ -36,7 +36,7 @@ async function pageCopy() {
     )
   ).flat()
   const posts = componentEntries
-    .filter(({ family }) => family === 'posts')
+    .filter(({ installMode }) => installMode === 'file-only')
     .map(({ slug }) => `content/docs/components/${slug}.mdx`)
 
   const copy = await Promise.all(
@@ -175,9 +175,9 @@ describe('share pictures', () => {
     drawTimeout,
   )
 
-  it('has a picture for every page block, and none for a post component', () => {
-    for (const { family, slug } of componentEntries) {
-      if (family === 'pages') expect(blockPicture(slug), slug).toMatch(/^data:image\/svg/)
+  it('has a picture for every page and editor block, and none for file-only components', () => {
+    for (const { installMode, slug } of componentEntries) {
+      if (installMode !== 'file-only') expect(blockPicture(slug), slug).toMatch(/^data:image\/svg/)
       else expect(() => blockPicture(slug), slug).toThrow(/ENOENT/)
     }
   })
@@ -185,15 +185,21 @@ describe('share pictures', () => {
   it(
     'keeps the longest block names clear of the picture beside them',
     async () => {
-      const blocks = componentEntries.filter(({ family }) => family === 'pages')
+      const blocks = componentEntries.filter(({ installMode }) => installMode !== 'file-only')
       const candidates = new Set([
         ...longest(blocks, ({ title }) => title.length),
         ...longest(blocks, ({ title }) => longestWord(title)),
       ])
       const crowded: string[] = []
 
-      for (const { slug, title } of candidates) {
-        const picture = await draw(<BlockShareCard slug={slug} title={title} />)
+      for (const { installMode, slug, title } of candidates) {
+        const picture = await draw(
+          <BlockShareCard
+            label={installMode === 'editor-block' ? 'Post editor block' : undefined}
+            slug={slug}
+            title={title}
+          />,
+        )
         const gutter = { height: 490, left: 552, top: 140, width: 24 }
         const below = { height: 24, left: 0, top: 104, width: 570 }
         if (!(await isClear(picture, gutter)) || !(await isClear(picture, below)))

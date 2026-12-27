@@ -1,0 +1,50 @@
+---
+title: File Download
+description: A download link that shows the filename and file size from the selected Media upload.
+icon: FileDown
+---
+
+<ComponentPreview slug="file-download" />
+
+## Installation
+
+<ComponentInstall
+  slug="file-download"
+  command="npx payload-components add file-download"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/file-download.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="file-download" />
+
+## Content model
+
+Insert **File Download** in a post's `content` editor and choose an upload. A title such as
+"Editorial checklist" can tell readers what the file contains without obscuring its real name.
+
+<TypeTable
+  type={{
+    file: { type: 'upload', required: true, description: 'File from the Media collection.' },
+    title: { type: 'text', description: 'Optional description above the filename and size.' },
+  }}
+/>
+
+The link uses `file.filename` as the download name. The size comes from `file.filesize` in bytes
+and is displayed in binary units (1 KiB = 1,024 bytes). A zero-byte file shows **0 B**; missing or
+invalid size metadata is omitted. The block makes no request to measure the file.
+
+Fetch the post with its Media relationship populated. An ID alone, a missing filename, or an
+unsafe URL produces no link. Use a site path or an HTTPS URL without credentials. For local
+development, uploads also work with a loopback HTTP `serverURL` such as `http://localhost:3000`.
+
+For storage on another origin, configure the file server to send `Content-Disposition: attachment`;
+browsers can ignore the `download` attribute on cross-origin links.
+
+## What it installs
+
+<ComponentWiring slug="file-download" />
+
+## Requirements
+
+<ComponentRequirements slug="file-download" />

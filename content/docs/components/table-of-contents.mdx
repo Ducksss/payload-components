@@ -1,0 +1,57 @@
+---
+title: Table of Contents
+description: Link to the headings in a post with a table of contents that follows the article outline.
+icon: ListTree
+---
+
+<ComponentPreview slug="table-of-contents" />
+
+## Installation
+
+<ComponentInstall
+  slug="table-of-contents"
+  command="npx payload-components add table-of-contents"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/table-of-contents.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="table-of-contents" />
+
+## Content model
+
+Insert this block in a post's **Content** field. Use H2 for sections and H3 or H4 for nested
+headings. The article title stays out of the list. No manual links or saved outline are needed.
+
+After hydration, the block reads the nearest `.payload-richtext` wrapper (or enclosing
+`article`), not the whole page. It skips empty headings, nested articles and navigation.
+Existing fragment targets keep their IDs; missing or repeated ones get unique IDs. The outline
+updates when the rendered headings change. With no eligible headings or JavaScript disabled,
+there is no navigation list.
+
+You can share a link from the outline, such as `#next-steps` for **Next steps**. If the heading
+needs a generated ID, the block scrolls to it once, after the outline appears. Later edits
+don't repeat the jump. The browser handles existing targets. For permanent links, give the
+heading a stable ID: generated IDs depend on the heading text and other targets on the page.
+
+<TypeTable
+  type={{
+    title: {
+      type: 'text',
+      required: true,
+      description: 'Visible title and accessible name for the navigation. Defaults to In this article.',
+    },
+    includeSubheadings: {
+      type: 'checkbox',
+      description: 'Include H3 and H4 below H2 sections. On by default; turn off for an H2-only outline.',
+    },
+  }}
+/>
+
+## What it installs
+
+<ComponentWiring slug="table-of-contents" />
+
+## Requirements
+
+<ComponentRequirements slug="table-of-contents" />

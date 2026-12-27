@@ -4,13 +4,7 @@ import { Check, Copy } from 'lucide-react'
 
 import { cn } from '@/utilities/ui'
 
-export function CommandCopyButton({
-  command,
-  emphasis = 'default',
-  label,
-  ariaLabel,
-  trackInstall = true,
-}: {
+type CommandCopyButtonProps = {
   command: string
   /* `brand` is the Datasheet hero's primary action: a solid --brand key (trace
      green inside the brand scope) that drops to its icon on phones, where the
@@ -24,9 +18,30 @@ export function CommandCopyButton({
   label?: string
   ariaLabel?: string
   trackInstall?: boolean
-}) {
+}
+
+// Fumadocs also visits labelled MDX buttons in markdown route handlers, where
+// there is no page locale. Only resolve translations for the default label.
+export function CommandCopyButton(props: CommandCopyButtonProps) {
+  return props.label === undefined ? (
+    <TranslatedCopyButton {...props} />
+  ) : (
+    <CopyButton {...props} label={props.label} />
+  )
+}
+
+function TranslatedCopyButton(props: CommandCopyButtonProps) {
   const t = useTranslations('Common')
-  const resolvedLabel = label ?? t('copy')
+  return <CopyButton {...props} label={t('copy')} />
+}
+
+function CopyButton({
+  command,
+  emphasis = 'default',
+  label: resolvedLabel,
+  ariaLabel,
+  trackInstall = true,
+}: CommandCopyButtonProps & { label: string }) {
   const primary = emphasis !== 'default'
 
   return (

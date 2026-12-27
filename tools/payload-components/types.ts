@@ -6,7 +6,22 @@ export type InstallStatus = 'installed' | 'partial'
 export type LocalizationPolicyVersion = 'semantic-v1'
 export type DependencyMap = Record<string, string>
 
+export type EditorFragment =
+  | {
+      kind: 'postsContent' | 'collections'
+      blockName: string
+      importName: string
+      importPath: string
+    }
+  | {
+      kind: 'richText'
+      blockSlug: string
+      importName: string
+      importPath: string
+    }
+
 export type PayloadFragment =
+  | EditorFragment
   | {
       kind: 'pagesLayout'
       blockName: string
@@ -41,7 +56,7 @@ export type ProjectFileRequirement = {
 }
 
 export type ComponentManifest = {
-  installMode?: 'page-block' | 'file-only'
+  installMode?: 'page-block' | 'file-only' | 'editor-block'
   $schema?: string
   /* Newest first. Optional so an older manifest still loads. */
   changelog?: ChangelogEntry[]

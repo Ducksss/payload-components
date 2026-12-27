@@ -37,7 +37,7 @@ import {
   type ThumbnailRecipe,
 } from './block-thumbnails'
 
-/* One layout recipe per Pages block, keyed by install slug. A recipe is a
+/* One layout recipe per wired block, keyed by install slug. A recipe is a
  * schematic of the block's demo twin (src/components/site/demos/), not a
  * replica: three rows stand for six, a bar stands for a sentence. What it must
  * show is what tells a block from its siblings under the same drawer heading —
@@ -158,6 +158,45 @@ export const templateThumbnailRecipe: ThumbnailRecipe = stack(
 )
 
 export const blockThumbnailRecipes: Record<string, ThumbnailRecipe> = {
+  'smart-embed': centred([media({ kind: 'video', height: 120 }), caption()]),
+  'link-preview': card([
+    row([item(3, { lead: eyebrow() }), media({ height: 80 })], {
+      weights: [5, 3],
+      valign: 'center',
+    }),
+  ]),
+  'image-gallery': stack([
+    label(),
+    row([0, 1, 2].map(() => stack([media({ height: 80 }), caption()]))),
+  ]),
+  'table-of-contents': card([label(), divider(), checklist(5, { mark: 'dot' })]),
+  'file-download': card([
+    row([icon(), item(1), buttons(1)], { weights: [{ fixed: 22 }, 3, 1], valign: 'center' }),
+  ]),
+  'before-after': stack([
+    row([media({ height: 110, kind: 'frame' }), media({ height: 110 })], { gap: 2 }),
+    row([caption(), place('end', caption())]),
+  ]),
+  'code-tabs': card([chips(3, { filled: true }), divider(), text(4), text(2, { width: 0.55 })]),
+  steps: stack([0, 1, 2].map(() => row([stepBadge(), item(2)], { weights: [{ fixed: 20 }, 1] }))),
+  toggle: card([
+    row([label({ width: 0.8 }), disclosure()], { weights: [1, { fixed: 16 }] }),
+    divider(),
+    text(3),
+  ]),
+  'audio-player': card([label(), media({ kind: 'video', height: 40 }), caption()]),
+  footnotes: stack([divider(), label(), checklist(3, { mark: 'figure' })]),
+  'article-series': card([eyebrow(), heading(1), divider(), row([item(1), item(1)])]),
+  'data-table': stack(
+    [
+      label(),
+      ...[0, 1, 2, 3].flatMap(() => [divider(), row([label(), caption(), caption(), caption()])]),
+    ],
+    { gap: 10 },
+  ),
+  charts: stack([label(), media({ kind: 'chart', height: 110 }), caption()]),
+  poll: card([heading(1), checklist(3, { mark: 'dot' }), buttons(1, { primary: true })]),
+  math: card([centred([stat(), divider(), label({ width: 0.35 }), caption()])]),
   'call-to-action-boxed': place(
     'center',
     narrow(

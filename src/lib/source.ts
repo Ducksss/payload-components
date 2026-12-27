@@ -3,8 +3,11 @@ import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons'
 import type { Folder, Node, Root } from 'fumadocs-core/page-tree'
 import { docs } from 'collections/server'
 
+import { componentNameOf } from '@/lib/component-composition'
 import {
+  componentEdits,
   describePayloadCompatibility,
+  editorPackages,
   getAllComponentManifests,
   getComponentManifest,
   getComponentRegistryDependencies,
@@ -96,26 +99,13 @@ async function componentInstallContract(page: SourcePage) {
     getComponentRegistryDependencies(manifest.name),
     getPayloadCompatibility(manifest),
   ])
-  const patched = manifest.recovery.patchedFiles
-  const pagesPath =
-    patched.find((p) => p.includes('collections/Pages')) ?? 'src/collections/Pages/index.ts'
-  const renderPath =
-    patched.find((p) => p.includes('RenderBlocks')) ?? 'src/blocks/RenderBlocks.tsx'
-  const layout = manifest.payloadFragments.find((fragment) => fragment.kind === 'pagesLayout')
-  const blockName = layout && 'blockName' in layout ? layout.blockName : manifest.name
-
+  const blockName = componentNameOf(manifest)
   const fileOnly = manifest.installMode === 'file-only'
-  const edits: string[] = []
-  if (layout) edits.push(`- Registers the block in \`${pagesPath}\``)
-  if (manifest.payloadFragments.some((fragment) => fragment.kind === 'renderBlocks')) {
-    edits.push(`- Maps the renderer in \`${renderPath}\``)
-  }
-  if (manifest.postInstall.includes('generate:types')) {
-    edits.push('- Regenerates types (`src/payload-types.ts`)')
-  }
-  if (manifest.postInstall.includes('generate:importmap')) {
-    edits.push('- Regenerates the admin import map (`src/app/(payload)/admin/importMap.js`)')
-  }
+  const editor = manifest.installMode === 'editor-block'
+  const packages = editorPackages(manifest)
+  const edits = componentEdits(manifest).map(({ action, file, generated }) =>
+    generated ? `- ${action} (\`${file}\`)` : `- ${action} in \`${file}\``,
+  )
 
   return [
     '',
@@ -135,6 +125,7 @@ async function componentInstallContract(page: SourcePage) {
     'Re-running the install converges: existing wiring is detected and skipped, and install state is recorded in `.payload-components/state.json`.',
     '',
     `Requirements: target ${manifest.supportedTargets.join(', ')}; ${compatibility.map(describePayloadCompatibility).join('; ')}; shadcn UI dependencies: ${deps.length ? deps.join(', ') : 'none'}.`,
+    ...(packages.length ? ['', `Package dependencies: \`${packages.join('`, `')}\``] : []),
     ...(manifest.requires?.projectFiles.length
       ? [
           '',
@@ -161,7 +152,9 @@ async function componentInstallContract(page: SourcePage) {
     '',
     fileOnly
       ? 'Template usage: import the installed component in your article template and pass public content as props. It does not appear in the Payload block picker.'
-      : `Admin usage: add the \`${blockName}\` block to a Page's layout, fill its fields, and publish — it renders through \`RenderBlocks\`, fully typed.`,
+      : editor
+        ? `Admin usage: insert the \`${blockName}\` block in the Lexical editor for \`Posts.content\`, fill its fields, and publish the post. The \`RichText\` JSX converter renders it.`
+        : `Admin usage: add the \`${blockName}\` block to a Page's layout, fill its fields, and publish — it renders through \`RenderBlocks\`, fully typed.`,
   ].join('\n')
 }
 

@@ -17,13 +17,20 @@ Every installable page block must keep all of the following true — the release
 - The install runs `generate:types` and `generate:importmap` successfully.
 - A second install is idempotent.
 
+Post editor blocks use the same source, generation and repeat-install checks, with
+`installMode: "editor-block"` and different hosts. The website starter's
+`Posts.content` block list and the `RichText` converter map and type union are
+patched together. Poll also registers the private `PollVotes` collection. See
+[the registry guide](../content/docs/registry.mdx#post-editor-blocks) for the
+manual equivalents. File-only article template components have no host edits.
+
 Brittle repo patching or unreliable generation is a release blocker, not a rough edge: fixes to the install contract land before catalog growth.
 
 Workspace reality: `payload-components add` installs components, `payload-components add --dry-run` validates and prints the same file, wiring, dependency, command, and state plan without mutating the target, `payload-components seed` writes an opt-in demo script for a fully installed component, `payload-components doctor` diagnoses target projects without changing files, and `payload-components init` delegates to `shadcn init` to create the `components.json` baseline for targets missing it. `payload-components add` expects that baseline and does not run init automatically as a side effect; `init --scaffold` additionally lays down the managed starter base a bare Payload app needs. `list`, `diff`, `update`, `remove`, `localize`, `templates`, `add-template`, and `mcp` complete the lifecycle — the [CLI reference](https://www.payload-components.xyz/docs/cli) covers every command and flag.
 
 ## Demo seed contract
 
-`payload-components seed <component>` requires a current installed-state record
+`payload-components seed <component>` is for Page blocks only. It requires a current installed-state record
 and verifies compatible dependencies, all manifest-owned and
 registry-dependency files, and both Payload wiring fragments. It then writes
 `payload-components/seed-<component>.ts`. `add <component> --demo` performs the

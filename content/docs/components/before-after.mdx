@@ -1,0 +1,52 @@
+---
+title: Before After
+description: Two labeled images with a draggable, keyboard-operable comparison slider and an optional caption.
+icon: Columns2
+---
+
+<ComponentPreview slug="before-after" />
+
+## Installation
+
+<ComponentInstall
+  slug="before-after"
+  command="npx payload-components add before-after"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/before-after.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="before-after" />
+
+## Content model
+
+Insert **Before After** in a post's `content` editor. Choose two images with the same framing and
+aspect ratio so their details line up. Add alt text to each Media item, and use the caption to
+describe the change for readers who cannot see it.
+
+<TypeTable
+  type={{
+    before: { type: 'upload', required: true, description: 'Media image on the left.' },
+    beforeLabel: { type: 'text', required: true, description: 'Left image label. Defaults to Before.' },
+    after: { type: 'upload', required: true, description: 'Media image on the right.' },
+    afterLabel: { type: 'text', required: true, description: 'Right image label. Defaults to After.' },
+    caption: { type: 'text', description: 'Optional explanation below the comparison.' },
+  }}
+/>
+
+The divider starts halfway across the images. Drag it, or focus the slider and use the arrow
+keys. Home shows only the right image and End shows only the left. The slider announces the
+visible percentage of each labeled image.
+
+Both images must be populated Media documents with a site path or an HTTPS URL without
+credentials. For local development, uploads also work with a loopback HTTP `serverURL` such
+as `http://localhost:3000`. The block renders nothing if either upload is missing, still an ID,
+or not an image.
+
+## What it installs
+
+<ComponentWiring slug="before-after" />
+
+## Requirements
+
+<ComponentRequirements slug="before-after" />

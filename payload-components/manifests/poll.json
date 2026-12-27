@@ -1,0 +1,136 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "poll",
+  "version": "0.1.2",
+  "changelog": [
+    {
+      "version": "0.1.2",
+      "summary": "Keep keyboard focus on the submit button when voting from a radio option."
+    },
+    {
+      "version": "0.1.1",
+      "summary": "Resolve translated ballots against published posts and keep keyboard focus during voting."
+    },
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Poll",
+  "description": "A single-choice reader poll in Posts content with anonymous votes and a tally stored in Payload.",
+  "registryItemName": "poll",
+  "dependencies": {},
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/Poll/config.ts",
+    "src/blocks/Poll/thumbnail.ts",
+    "src/blocks/Poll/Component.tsx",
+    "src/blocks/Poll/model.ts",
+    "src/blocks/Poll/Votes.ts"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "Poll",
+      "importPath": "@/blocks/Poll/config",
+      "blockName": "Poll"
+    },
+    {
+      "kind": "richText",
+      "importName": "PollBlock",
+      "importPath": "@/blocks/Poll/Component",
+      "blockSlug": "poll"
+    },
+    {
+      "kind": "collections",
+      "importName": "PollVotes",
+      "importPath": "@/blocks/Poll/Votes",
+      "blockName": "PollVotes"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx",
+      "src/payload.config.ts"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "A single-choice reader poll in Posts content with anonymous votes and a tally stored in Payload."
+  },
+  "sampleContent": {
+    "blockType": "poll",
+    "question": "Which guide should we publish next?",
+    "options": [
+      {
+        "label": "Migrating a production database"
+      },
+      {
+        "label": "Designing an editorial workflow"
+      },
+      {
+        "label": "Building a custom field"
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

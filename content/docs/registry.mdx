@@ -100,7 +100,7 @@ Each wrapper manifest in `payload-components/manifests` defines:
 Article template components such as [Post Hero](/docs/components/post-hero) and
 [Author Card](/docs/components/author-card) declare `installMode: 'file-only'`.
 Their registry items use `registry:component`; fragments, post-install scripts, and
-recovery paths must all be empty. Other manifests keep the page-block requirements.
+recovery paths must all be empty. Wired blocks require fragments, generators and recovery paths.
 Direct shadcn installation delivers these standalone React files; the wrapper additionally
 tracks them for `list`, `diff`, `update`, and `remove` in a supported Payload project.
 Neither route changes your Pages collection or renderer. Compose the component in your
@@ -111,6 +111,36 @@ active source, not comments or string fixtures. A `collectionIdentifiers` requir
 that the named collections are direct entries in `buildConfig({ collections: [...] })`.
 Computed lists and later config overrides cannot be verified and are refused with recovery
 guidance. Collection Query requires both Posts and Categories and their config registration.
+
+## Post editor blocks
+
+`installMode: 'editor-block'` targets the official website starter. A wired install
+adds a `postsContent` fragment, a `richText` fragment and, for Poll, a `collections`
+fragment. The CLI checks these separately from Pages. Direct shadcn delivery copies
+files; for manual wiring, use the following example for Smart Embed:
+
+1. In `src/collections/Posts/index.ts` import `{ SmartEmbed }` from
+   `@/blocks/SmartEmbed/config`. Add `SmartEmbed` to the existing
+   `BlocksFeature({ blocks: [...] })` list on the rich text field named `content`.
+   Keep the other blocks and editor features.
+2. In `src/components/RichText/index.tsx`, import `{ SmartEmbedBlock }` from
+   `@/blocks/SmartEmbed/Component`. Extend the existing `NodeTypes` union with
+   `SerializedBlockNode<import('@/payload-types').SmartEmbedBlock>`. If the starter
+   uses `WithDefaultNodes`, add this type **inside** its type argument.
+3. In `jsxConverters.blocks`, add the entry below. Use the config's exact `slug` as the key.
+
+```tsx
+smartEmbed: ({ node }) => <SmartEmbedBlock {...node.fields} />,
+```
+
+4. For [Poll](/docs/components/poll) also import `{ PollVotes }` from
+   `@/blocks/Poll/Votes` in `src/payload.config.ts` and add it to `buildConfig.collections`.
+5. Run `pnpm generate:types` and `pnpm generate:importmap`. Review any schema migration
+   before deployment. Open a Post and insert the new block from the rich text editor.
+
+Use `doctor` or `diff` to check tracked installs. Before removing an editor block, migrate
+its stored Post content, including drafts and versions you may restore. Removing code
+does not remove data. Back up vote records before removing the Poll collection.
 
 ## Support matrix
 

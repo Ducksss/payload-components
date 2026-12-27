@@ -99,7 +99,7 @@ project on Next.js 15, and `doctor` warns below the Next.js and Node.js minimums
 A plain `shadcn add` copies files. `payload-components add` goes further:
 
 - copies component source through the shadcn-compatible registry;
-- registers the block in the Pages collection;
+- registers the block in the Pages layout or the Posts rich text editor;
 - maps the frontend renderer;
 - regenerates Payload types and the admin import map;
 - records install state so reruns converge instead of duplicating wiring.
@@ -223,6 +223,22 @@ filters and pagination. Contact Form Basic submits to an endpoint you own.
 Post Hero, Author Card, Newsletter Callout, and Related Posts are file-only article
 components: compose them in your post template; their installs do not edit Pages
 or run Payload generators.
+
+### Add blocks to the Post editor
+
+In the Payload website starter, try a guide with a generated table of contents, a video,
+and code samples readers can switch between and copy:
+
+```sh
+npx payload-components add table-of-contents smart-embed code-tabs --dry-run
+npx payload-components add table-of-contents smart-embed code-tabs
+```
+
+Open **Posts → Content** and insert the blocks between paragraphs. The CLI registers
+them in Lexical's `BlocksFeature`, adds typed JSX converters, and regenerates Payload
+types and the admin import map. It leaves the Pages layout alone. The bare Pages
+scaffold does not include a Posts editor. See the [editor installation guide](https://www.payload-components.xyz/docs/cli#install-post-editor-blocks)
+for the complete set, optional link metadata, and poll storage.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -573,6 +589,22 @@ this table is verified against the same source by a focused test.
 | `author-card`             | `npx payload-components add author-card`             |
 | `newsletter-callout`      | `npx payload-components add newsletter-callout`      |
 | `related-posts`           | `npx payload-components add related-posts`           |
+| `smart-embed`             | `npx payload-components add smart-embed`             |
+| `link-preview`            | `npx payload-components add link-preview`            |
+| `image-gallery`           | `npx payload-components add image-gallery`           |
+| `table-of-contents`       | `npx payload-components add table-of-contents`       |
+| `file-download`           | `npx payload-components add file-download`           |
+| `before-after`            | `npx payload-components add before-after`            |
+| `code-tabs`               | `npx payload-components add code-tabs`               |
+| `steps`                   | `npx payload-components add steps`                   |
+| `toggle`                  | `npx payload-components add toggle`                  |
+| `audio-player`            | `npx payload-components add audio-player`            |
+| `footnotes`               | `npx payload-components add footnotes`               |
+| `article-series`          | `npx payload-components add article-series`          |
+| `data-table`              | `npx payload-components add data-table`              |
+| `charts`                  | `npx payload-components add charts`                  |
+| `poll`                    | `npx payload-components add poll`                    |
+| `math`                    | `npx payload-components add math`                    |
 
 <!-- COMPONENT-INVENTORY:END -->
 

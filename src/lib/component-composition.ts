@@ -6,7 +6,7 @@ import type { ComponentManifest } from '../../tools/payload-components/types'
  * installs" composition tree and the "Usage" admin-form mock can't drift from
  * what the CLI ships. Two shapes come out of `sampleContent`:
  *
- *   - a composition tree (`Pages → layout[] → <Block>` then its fields, or
+ *   - a composition tree (`Pages → layout[]` or `Posts → content` then a block and its fields, or
  *     `Your template → <Component />` then its props for file-only parts)
  *   - a flat list of admin form fields, typed well enough to mock the Payload
  *     block form (text, textarea, checkbox, number, array rows, link chips).
@@ -95,14 +95,16 @@ const pascalCase = (slug: string) =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('')
 
-/* The block's registered name for page blocks; for file-only parts, the
+/* The block's registered name (not a supporting collection); for file-only parts, the
  * directory that holds Component.tsx (src/components/PostHero/Component.tsx →
  * PostHero), falling back to the slug in PascalCase. */
 export function componentNameOf(
   manifest: Pick<ComponentManifest, 'files' | 'name' | 'payloadFragments'>,
 ) {
-  const layout = manifest.payloadFragments.find((fragment) => fragment.kind === 'pagesLayout')
-  if (layout && 'blockName' in layout) return layout.blockName
+  const registration = manifest.payloadFragments.find(
+    ({ kind }) => kind === 'pagesLayout' || kind === 'postsContent',
+  )
+  if (registration && 'blockName' in registration) return registration.blockName
 
   const component = manifest.files.find((file) => file.endsWith('/Component.tsx'))
   const directory = component?.split('/').at(-2)
@@ -119,12 +121,18 @@ export function deriveComposition(manifest: CompositionManifest): Composition {
   const componentName = componentNameOf(manifest)
   const fields = fieldNodes(manifest.sampleContent)
   const fileOnly = isFileOnly(manifest)
+  const editor = manifest.installMode === 'editor-block'
 
   const root: CompositionNode = fileOnly
     ? { name: 'Your template', children: [{ name: `<${componentName} />`, children: fields }] }
     : {
-        name: 'Pages',
-        children: [{ name: 'layout[]', children: [{ name: componentName, children: fields }] }],
+        name: editor ? 'Posts' : 'Pages',
+        children: [
+          {
+            name: editor ? 'content' : 'layout[]',
+            children: [{ name: componentName, children: fields }],
+          },
+        ],
       }
 
   return { componentName, fileOnly, root }

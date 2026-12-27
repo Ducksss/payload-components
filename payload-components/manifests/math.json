@@ -1,0 +1,115 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "math",
+  "version": "0.1.1",
+  "changelog": [
+    {
+      "version": "0.1.1",
+      "summary": "Register MathEquation in Posts without shadowing the built-in JavaScript Math object."
+    },
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Math",
+  "description": "Typeset a LaTeX equation with local KaTeX fonts, accessible MathML and an optional caption.",
+  "registryItemName": "math",
+  "dependencies": {
+    "katex": "^0.19.2"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/Math/config.ts",
+    "src/blocks/Math/thumbnail.ts",
+    "src/blocks/Math/Component.tsx"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "MathEquation",
+      "importPath": "@/blocks/Math/config",
+      "blockName": "MathEquation"
+    },
+    {
+      "kind": "richText",
+      "importName": "MathBlock",
+      "importPath": "@/blocks/Math/Component",
+      "blockSlug": "math"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Typeset a LaTeX equation with local KaTeX fonts, accessible MathML and an optional caption."
+  },
+  "sampleContent": {
+    "blockType": "math",
+    "latex": "\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}",
+    "caption": "Population standard deviation, where the mean is taken over all N observations."
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

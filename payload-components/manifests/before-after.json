@@ -1,0 +1,120 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "before-after",
+  "version": "0.1.1",
+  "changelog": [
+    {
+      "version": "0.1.1",
+      "summary": "Render uploaded media served over HTTP from a loopback development server."
+    },
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Before After",
+  "description": "Two labeled images with a draggable, keyboard-operable comparison slider and an optional caption.",
+  "registryItemName": "before-after",
+  "dependencies": {
+    "lucide-react": ">=0.378.0 <2.0.0"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/BeforeAfter/config.ts",
+    "src/blocks/BeforeAfter/thumbnail.ts",
+    "src/blocks/BeforeAfter/Component.tsx",
+    "src/blocks/shared/articleMedia.ts"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "BeforeAfter",
+      "importPath": "@/blocks/BeforeAfter/config",
+      "blockName": "BeforeAfter"
+    },
+    {
+      "kind": "richText",
+      "importName": "BeforeAfterBlock",
+      "importPath": "@/blocks/BeforeAfter/Component",
+      "blockSlug": "beforeAfter"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Two labeled images with a draggable, keyboard-operable comparison slider and an optional caption."
+  },
+  "sampleContent": {
+    "blockType": "beforeAfter",
+    "before": 44,
+    "after": 45,
+    "beforeLabel": "Wireframe",
+    "afterLabel": "Final design",
+    "caption": "The same storefront, from layout study to launch."
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts",
+          "Media"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

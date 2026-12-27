@@ -8,14 +8,14 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
  * renders it for /docs/components/*): the title, one sentence, and one quiet meta
  * line on the left; Copy Markdown, view options, and prev/next arrows (walking the
  * catalog order) on the right. The <h1> stays the page title — the e2e
- * component-page loop asserts H1 === component.title — and the kind ("Page block"
- * / "Post component") is its own element, which the e2e reads by exact text. The
+ * component-page loop asserts H1 === component.title — and the install kind
+ * is its own element, which the e2e reads by exact text. The
  * family is not repeated here: the sidebar already groups by it. */
 
 type ComponentNav = { href: string; title: string }
 
 export type ComponentDocMeta = {
-  /* "Page block" or "Post component". */
+  /* "Page block", "Post component" or "Post editor block". */
   kind: string
   /* The install target, e.g. payload-website-starter. */
   target: string

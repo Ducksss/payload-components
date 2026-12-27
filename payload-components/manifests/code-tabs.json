@@ -1,0 +1,124 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "code-tabs",
+  "version": "0.1.0",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Code Tabs",
+  "description": "Publish the same example in several languages with keyboard-accessible tabs and a copy button.",
+  "registryItemName": "code-tabs",
+  "dependencies": {
+    "lucide-react": ">=0.378.0 <2.0.0"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/CodeTabs/config.ts",
+    "src/blocks/CodeTabs/thumbnail.ts",
+    "src/blocks/CodeTabs/Component.tsx"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "CodeTabs",
+      "importPath": "@/blocks/CodeTabs/config",
+      "blockName": "CodeTabs"
+    },
+    {
+      "kind": "richText",
+      "importName": "CodeTabsBlock",
+      "importPath": "@/blocks/CodeTabs/Component",
+      "blockSlug": "codeTabs"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Publish the same example in several languages with keyboard-accessible tabs and a copy button."
+  },
+  "sampleContent": {
+    "blockType": "codeTabs",
+    "title": "Fetch the latest posts",
+    "tabs": [
+      {
+        "language": "JavaScript",
+        "code": "const response = await fetch('/api/posts?limit=3')\nconst { docs } = await response.json()\n\nfor (const post of docs) {\n  console.log(post.title)\n}"
+      },
+      {
+        "language": "Python",
+        "code": "import requests\n\nresponse = requests.get('https://example.com/api/posts?limit=3')\nfor post in response.json()['docs']:\n    print(post['title'])"
+      },
+      {
+        "language": "Shell",
+        "code": "curl -s 'https://example.com/api/posts?limit=3' | jq -r '.docs[].title'"
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

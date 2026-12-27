@@ -297,7 +297,9 @@ const checkRecordedComponent = async ({
     log('ok', `${componentName}: registry dependencies`, componentName)
   }
 
-  const fragmentCheck = await verifyInstalledPayloadFragments({ cwd, hostFiles, manifest: plan })
+  const fragmentCheck = await verifyInstalledPayloadFragments({ cwd, hostFiles, manifest: plan }).catch(
+    (error: unknown) => ({ isValid: false, missingFragments: [error instanceof Error ? error.message : String(error)] }),
+  )
 
   if (fragmentCheck.isValid) {
     log('ok', `${componentName}: Payload fragments`, componentName)

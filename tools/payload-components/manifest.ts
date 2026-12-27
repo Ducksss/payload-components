@@ -5,7 +5,7 @@ import Ajv2020 from 'ajv/dist/2020.js'
 import type { ErrorObject, ValidateFunction } from 'ajv'
 import semver from 'semver'
 
-import { PAGES_LAYOUT_FILE, RENDER_BLOCKS_FILE } from './constants'
+import { editorHosts, PAGES_LAYOUT_FILE, RENDER_BLOCKS_FILE } from './constants'
 import { validateDependencyMap } from './dependencies'
 import type { ChangelogEntry, ComponentManifest } from './types'
 
@@ -55,6 +55,9 @@ const getExpectedPatchedFiles = (manifest: ComponentManifest) => {
   const patchedFiles = new Set<string>()
 
   for (const fragment of manifest.payloadFragments) {
+    if (fragment.kind !== 'pagesLayout' && fragment.kind !== 'renderBlocks') {
+      patchedFiles.add(editorHosts[fragment.kind])
+    }
     if (fragment.kind === 'renderBlocks') {
       patchedFiles.add(RENDER_BLOCKS_FILE)
     }

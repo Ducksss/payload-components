@@ -3949,6 +3949,690 @@
         }
       ],
       "registryDependencies": []
+    },
+    {
+      "name": "smart-embed",
+      "type": "registry:block",
+      "title": "Smart Embed",
+      "description": "Turn a YouTube, Spotify, Figma or Loom share link into a sandboxed article embed with a direct link fallback.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add smart-embed to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/smart-embed.json. https://www.payload-components.xyz/docs/components/smart-embed",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add smart-embed",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/SmartEmbed/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/SmartEmbed/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/SmartEmbed/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/SmartEmbed/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/SmartEmbed/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/SmartEmbed/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/SmartEmbed/embed.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/SmartEmbed/embed.ts"
+        }
+      ]
+    },
+    {
+      "name": "link-preview",
+      "type": "registry:block",
+      "title": "Link Preview",
+      "description": "Preview a public link in an article with a title, summary, optional cover and automatic metadata on save when enabled.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add link-preview to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/link-preview.json. https://www.payload-components.xyz/docs/components/link-preview",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add link-preview",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/LinkPreview/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/LinkPreview/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/LinkPreview/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/LinkPreview/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/LinkPreview/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/LinkPreview/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/LinkPreview/preview.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/LinkPreview/preview.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/LinkPreview/resolveMetadata.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/LinkPreview/resolveMetadata.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/shared/articleMedia.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/shared/articleMedia.ts"
+        }
+      ]
+    },
+    {
+      "name": "image-gallery",
+      "type": "registry:block",
+      "title": "Image Gallery",
+      "description": "A captioned grid of Media images with a keyboard-accessible lightbox for article readers.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add image-gallery to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/image-gallery.json. https://www.payload-components.xyz/docs/components/image-gallery",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add image-gallery",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/ImageGallery/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/ImageGallery/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/ImageGallery/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/ImageGallery/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/ImageGallery/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/ImageGallery/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/shared/articleMedia.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/shared/articleMedia.ts"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:block",
+      "title": "Table of Contents",
+      "description": "Link to the headings in a post with a table of contents that follows the article outline.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add table-of-contents to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/table-of-contents.json. https://www.payload-components.xyz/docs/components/table-of-contents",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add table-of-contents",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/TableOfContents/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/TableOfContents/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/TableOfContents/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/TableOfContents/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/TableOfContents/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/TableOfContents/Component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-download",
+      "type": "registry:block",
+      "title": "File Download",
+      "description": "A download link that shows the filename and file size from the selected Media upload.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add file-download to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/file-download.json. https://www.payload-components.xyz/docs/components/file-download",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add file-download",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/FileDownload/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/FileDownload/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/FileDownload/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/FileDownload/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/FileDownload/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/FileDownload/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/shared/articleMedia.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/shared/articleMedia.ts"
+        }
+      ]
+    },
+    {
+      "name": "before-after",
+      "type": "registry:block",
+      "title": "Before After",
+      "description": "Two labeled images with a draggable, keyboard-operable comparison slider and an optional caption.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add before-after to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/before-after.json. https://www.payload-components.xyz/docs/components/before-after",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add before-after",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/BeforeAfter/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/BeforeAfter/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/BeforeAfter/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/BeforeAfter/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/BeforeAfter/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/BeforeAfter/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/shared/articleMedia.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/shared/articleMedia.ts"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs",
+      "type": "registry:block",
+      "title": "Code Tabs",
+      "description": "Publish the same example in several languages with keyboard-accessible tabs and a copy button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add code-tabs to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/code-tabs.json. https://www.payload-components.xyz/docs/components/code-tabs",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add code-tabs",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/CodeTabs/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/CodeTabs/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/CodeTabs/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/CodeTabs/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/CodeTabs/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/CodeTabs/Component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:block",
+      "title": "Steps",
+      "description": "Walk readers through a task with numbered instructions in the order you set in the editor.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add steps to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/steps.json. https://www.payload-components.xyz/docs/components/steps",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add steps",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/Steps/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Steps/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Steps/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Steps/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Steps/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/Steps/Component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:block",
+      "title": "Toggle",
+      "description": "Tuck optional detail under a summary that readers can expand without JavaScript.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add toggle to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/toggle.json. https://www.payload-components.xyz/docs/components/toggle",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add toggle",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/Toggle/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Toggle/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Toggle/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Toggle/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Toggle/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/Toggle/Component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:block",
+      "title": "Audio Player",
+      "description": "A native audio player for Media uploads or safe audio URLs with an expandable transcript.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add audio-player to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/audio-player.json. https://www.payload-components.xyz/docs/components/audio-player",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add audio-player",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/AudioPlayer/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/AudioPlayer/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/AudioPlayer/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/AudioPlayer/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/AudioPlayer/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/AudioPlayer/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/shared/articleMedia.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/shared/articleMedia.ts"
+        }
+      ]
+    },
+    {
+      "name": "footnotes",
+      "type": "registry:block",
+      "title": "Footnotes",
+      "description": "Pair numbered citations with inline references and a return link to each mention in the post.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add footnotes to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/footnotes.json. https://www.payload-components.xyz/docs/components/footnotes",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add footnotes",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/Footnotes/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Footnotes/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Footnotes/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Footnotes/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Footnotes/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/Footnotes/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/Footnotes/notes.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Footnotes/notes.ts"
+        }
+      ]
+    },
+    {
+      "name": "article-series",
+      "type": "registry:block",
+      "title": "Article Series",
+      "description": "Show a post's place in an ordered series with links to the previous and next installments.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add article-series to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/article-series.json. https://www.payload-components.xyz/docs/components/article-series",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add article-series",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/ArticleSeries/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/ArticleSeries/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/ArticleSeries/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/ArticleSeries/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/ArticleSeries/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/ArticleSeries/Component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "Compare figures in a responsive table with sortable text and numeric columns.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add data-table to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/data-table.json. https://www.payload-components.xyz/docs/components/data-table",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add data-table",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/DataTable/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/DataTable/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/DataTable/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/DataTable/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/DataTable/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/DataTable/Component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "charts",
+      "type": "registry:block",
+      "title": "Charts",
+      "description": "Plot a series as bars or a line with a readable table of exact values.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add charts to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/charts.json. https://www.payload-components.xyz/docs/components/charts",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add charts",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/Charts/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Charts/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Charts/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Charts/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Charts/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/Charts/Component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "poll",
+      "type": "registry:block",
+      "title": "Poll",
+      "description": "A single-choice reader poll in Posts content with anonymous votes and a tally stored in Payload.",
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add poll to register this block in Posts.content and the rich text renderer and register PollVotes. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/poll.json. https://www.payload-components.xyz/docs/components/poll",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add poll",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/Poll/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Poll/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Poll/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Poll/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Poll/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/Poll/Component.tsx"
+        },
+        {
+          "path": "payload-components/source/blocks/Poll/model.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Poll/model.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Poll/Votes.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Poll/Votes.ts"
+        }
+      ]
+    },
+    {
+      "name": "math",
+      "type": "registry:block",
+      "title": "Math",
+      "description": "Typeset a LaTeX equation with local KaTeX fonts, accessible MathML and an optional caption.",
+      "dependencies": [
+        "katex"
+      ],
+      "registryDependencies": [],
+      "docs": "Run npx payload-components add math to register this block in Posts.content and the rich text renderer. Direct shadcn installation copies files only: https://www.payload-components.xyz/r/math.json. https://www.payload-components.xyz/docs/components/math",
+      "meta": {
+        "payloadComponent": {
+          "installCommand": "payload-components add math",
+          "postInstall": [
+            "generate:types",
+            "generate:importmap"
+          ],
+          "requiresPayloadComponentWrapper": true,
+          "supportedTargets": [
+            "payload-website-starter"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "payload-components/source/blocks/Math/config.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Math/config.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Math/thumbnail.ts",
+          "type": "registry:file",
+          "target": "~/src/blocks/Math/thumbnail.ts"
+        },
+        {
+          "path": "payload-components/source/blocks/Math/Component.tsx",
+          "type": "registry:file",
+          "target": "~/src/blocks/Math/Component.tsx"
+        }
+      ]
     }
   ]
 }

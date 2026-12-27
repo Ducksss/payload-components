@@ -20,6 +20,7 @@ import { EditorialDocHeader } from '@/components/site/EditorialDocHeader'
 import Link from '@/i18n/Link'
 import { localizeHref, localeDetails } from '@/i18n/config'
 import { getPublication, publicationContentAttributes, publicationRobots } from '@/i18n/publication'
+import { componentLabels } from '@/lib/component-catalog'
 import { getComponentManifest } from '@/lib/component-manifest'
 import { getSiteLocale } from '@/lib/i18n'
 import {
@@ -63,9 +64,7 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
   }
   const publication = getPublication(page.url, locale)
 
-  /* Component doc pages get a keyword-rich <title> for search ("… — Payload CMS
-     block") while the on-page H1 stays the short catalog name. Page blocks read
-     "block"; post components read "component". */
+  /* Include the install kind in search results while keeping the short catalog H1. */
   const component =
     slug?.length === 2 && slug[0] === 'components'
       ? componentEntries.find((entry) => entry.slug === slug[1])
@@ -73,7 +72,7 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
   const title =
     page.data.seoTitle ??
     (component
-      ? `${page.data.title} — Payload CMS ${component.family === 'pages' ? 'block' : 'component'}`
+      ? `${page.data.title} — Payload CMS ${componentLabels[component.installMode].noun}`
       : page.data.title)
 
   return {
@@ -151,7 +150,7 @@ export default async function Page({ params }: DocsPageProps) {
   const meta =
     component && manifest
       ? {
-          kind: component.family === 'pages' ? 'Page block' : 'Post component',
+          kind: componentLabels[component.installMode].kind,
           target: manifest.supportedTargets[0] ?? component.target,
           version: component.version,
         }

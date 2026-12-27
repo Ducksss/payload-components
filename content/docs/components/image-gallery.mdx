@@ -1,0 +1,58 @@
+---
+title: Image Gallery
+description: A captioned grid of Media images with a keyboard-accessible lightbox for article readers.
+icon: Images
+---
+
+<ComponentPreview slug="image-gallery" />
+
+## Installation
+
+<ComponentInstall
+  slug="image-gallery"
+  command="npx payload-components add image-gallery"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/image-gallery.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="image-gallery" />
+
+## Content model
+
+In the post's `content` editor, insert **Image Gallery**, then add at least two rows in reading
+order. Set alt text on each Media image to describe what it shows. Use the caption for context
+such as a location, credit, or date.
+
+<TypeTable
+  type={{
+    title: { type: 'text', description: 'Optional gallery title and accessible name for the lightbox.' },
+    images: { type: 'array', required: true, description: 'Two or more images in display order.' },
+  }}
+/>
+
+Each row in `images` carries:
+
+<TypeTable
+  type={{
+    image: { type: 'upload', required: true, description: 'An image from the Media collection.' },
+    caption: { type: 'text', description: 'Text shown below the thumbnail and in the lightbox.' },
+  }}
+/>
+
+Open a thumbnail with Enter or Space. Left and Right move through the available images, Home
+and End jump to the first and last, and Escape closes the dialog and returns focus to the
+thumbnail. The lightbox shows the full image even when the thumbnail is cropped.
+
+The renderer needs populated Media documents with site paths or HTTPS URLs without credentials.
+For local development, uploads also work with a loopback HTTP `serverURL` such as
+`http://localhost:3000`. The gallery skips IDs, non-image uploads and unsafe URLs. If no images
+remain, it renders nothing.
+
+## What it installs
+
+<ComponentWiring slug="image-gallery" />
+
+## Requirements
+
+<ComponentRequirements slug="image-gallery" />

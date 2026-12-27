@@ -8,6 +8,7 @@ import {
 } from '../dependencies'
 import { resolveInstallPlan } from '../install-plan'
 import { loadManifest } from '../manifest'
+import { editorHosts } from '../constants'
 import {
   applyLocalizedFields,
   applyPayloadFragments,
@@ -122,6 +123,18 @@ const formatDryRunFragment = ({
     ]
   }
 
+  if (fragment.kind !== 'pagesLayout') {
+    const needsChange = missingFragments.some(key => key.startsWith(fragment.kind + '.'))
+    const detail = fragment.kind === 'richText'
+      ? `JSX converter and NodeTypes for ${fragment.blockSlug}`
+      : fragment.kind === 'postsContent' ? `${fragment.blockName} in Posts.content BlocksFeature`
+        : `${fragment.blockName} in buildConfig.collections`
+    return [
+      `  ${editorHosts[fragment.kind]} (${needsChange ? 'would patch' : 'already wired'})`,
+      `    import { ${fragment.importName} } from '${fragment.importPath}'`,
+      `    ${detail}`,
+    ]
+  }
   const needsImport = missingFragments.includes(`pagesLayout.import:${fragment.importName}`)
   const needsRegistration = missingFragments.includes(`pagesLayout.block:${fragment.blockName}`)
 
@@ -646,6 +659,11 @@ const installComponent = async ({
     return
   }
 
+  if (manifest.installMode === 'editor-block') {
+    printHeader(`payload-components: next — open a Post in /admin and insert "${manifest.title}" in Content.
+  Usage: https://www.payload-components.xyz/docs/components/${manifest.name}`)
+    return
+  }
   const layoutFragment = plan.payloadFragments.find((fragment) => fragment.kind === 'pagesLayout')
   const blockName =
     layoutFragment && 'blockName' in layoutFragment ? layoutFragment.blockName : manifest.name
@@ -718,6 +736,9 @@ export const addCommand = async ({
 
   if (demo || localized) {
     const manifest = await loadManifest(componentName)
+    if (demo && manifest.installMode === 'editor-block') {
+      throw new Error(`"${componentName}" is a Post editor block. --demo only seeds Pages; insert it in Posts.content instead.`)
+    }
     if (manifest.installMode === 'file-only') {
       throw new Error(
         `"${componentName}" is a file-only article component. Pass localized content in your template; --demo and --localized apply only to editor-managed blocks.`,

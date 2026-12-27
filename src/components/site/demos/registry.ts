@@ -83,12 +83,30 @@ import { PostHeroDemo } from './PostHeroDemo'
 import { AuthorCardDemo } from './AuthorCardDemo'
 import { NewsletterCalloutDemo } from './NewsletterCalloutDemo'
 import { RelatedPostsDemo } from './RelatedPostsDemo'
+import { SmartEmbedDemo } from './SmartEmbedDemo'
+import { LinkPreviewDemo } from './LinkPreviewDemo'
+import { ImageGalleryDemo } from './ImageGalleryDemo'
+import { TableOfContentsDemo } from './TableOfContentsDemo'
+import { FileDownloadDemo } from './FileDownloadDemo'
+import { BeforeAfterDemo } from './BeforeAfterDemo'
+import { CodeTabsDemo } from './CodeTabsDemo'
+import { StepsDemo } from './StepsDemo'
+import { ToggleDemo } from './ToggleDemo'
+import { AudioPlayerDemo } from './AudioPlayerDemo'
+import { FootnotesDemo } from './FootnotesDemo'
+import { ArticleSeriesDemo } from './ArticleSeriesDemo'
+import { DataTableDemo } from './DataTableDemo'
+import { ChartsDemo } from './ChartsDemo'
+import { PollDemo } from './PollDemo'
+import { MathDemo } from './MathDemo'
 
 /* Single source of truth mapping a component slug to its live demo twin. Shared by
  * the catalog preview thumbnails (ComponentPreviewThumb) and the docs-page live
  * render (ComponentDocPreview / the <ComponentPreview> MDX component) so the two surfaces
  * never drift. Every twin defaults its own sample content and is already
- * aria-hidden + presentational. Slugs without a twin render nothing. */
+ * aria-hidden + presentational. Slugs without a twin render nothing.
+ * Visual tests and blog tooling read quoted slug keys, including single words. */
+// prettier-ignore
 export const demosBySlug: Record<string, ComponentType> = {
   'call-to-action-boxed': CallToActionBoxedDemo,
   'call-to-action-centered': CallToActionCenteredDemo,
@@ -173,6 +191,22 @@ export const demosBySlug: Record<string, ComponentType> = {
   'author-card': AuthorCardDemo,
   'newsletter-callout': NewsletterCalloutDemo,
   'related-posts': RelatedPostsDemo,
+  'smart-embed': SmartEmbedDemo,
+  'link-preview': LinkPreviewDemo,
+  'image-gallery': ImageGalleryDemo,
+  'table-of-contents': TableOfContentsDemo,
+  'file-download': FileDownloadDemo,
+  'before-after': BeforeAfterDemo,
+  'code-tabs': CodeTabsDemo,
+  'steps': StepsDemo,
+  'toggle': ToggleDemo,
+  'audio-player': AudioPlayerDemo,
+  'footnotes': FootnotesDemo,
+  'article-series': ArticleSeriesDemo,
+  'data-table': DataTableDemo,
+  'charts': ChartsDemo,
+  'poll': PollDemo,
+  'math': MathDemo,
 }
 
 export function hasComponentDemo(slug: string) {

@@ -1,0 +1,120 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "footnotes",
+  "version": "0.1.0",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Footnotes",
+  "description": "Pair numbered citations with inline references and a return link to each mention in the post.",
+  "registryItemName": "footnotes",
+  "dependencies": {},
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/Footnotes/config.ts",
+    "src/blocks/Footnotes/thumbnail.ts",
+    "src/blocks/Footnotes/Component.tsx",
+    "src/blocks/Footnotes/notes.ts"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "Footnotes",
+      "importPath": "@/blocks/Footnotes/config",
+      "blockName": "Footnotes"
+    },
+    {
+      "kind": "richText",
+      "importName": "FootnotesBlock",
+      "importPath": "@/blocks/Footnotes/Component",
+      "blockSlug": "footnotes"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Pair numbered citations with inline references and a return link to each mention in the post."
+  },
+  "sampleContent": {
+    "blockType": "footnotes",
+    "title": "Notes and sources",
+    "notes": [
+      {
+        "key": "headings",
+        "citation": "W3C Web Accessibility Initiative. Headings, Page Structure Tutorial.",
+        "url": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+      },
+      {
+        "key": "outline",
+        "citation": "The outline in this example omits the page title, which sits outside the article body."
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

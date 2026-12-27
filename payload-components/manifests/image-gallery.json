@@ -1,0 +1,130 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "image-gallery",
+  "version": "0.1.1",
+  "changelog": [
+    {
+      "version": "0.1.1",
+      "summary": "Render uploaded media served over HTTP from a loopback development server."
+    },
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Image Gallery",
+  "description": "A captioned grid of Media images with a keyboard-accessible lightbox for article readers.",
+  "registryItemName": "image-gallery",
+  "dependencies": {
+    "lucide-react": ">=0.378.0 <2.0.0"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/ImageGallery/config.ts",
+    "src/blocks/ImageGallery/thumbnail.ts",
+    "src/blocks/ImageGallery/Component.tsx",
+    "src/blocks/shared/articleMedia.ts"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "ImageGallery",
+      "importPath": "@/blocks/ImageGallery/config",
+      "blockName": "ImageGallery"
+    },
+    {
+      "kind": "richText",
+      "importName": "ImageGalleryBlock",
+      "importPath": "@/blocks/ImageGallery/Component",
+      "blockSlug": "imageGallery"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "A captioned grid of Media images with a keyboard-accessible lightbox for article readers."
+  },
+  "sampleContent": {
+    "blockType": "imageGallery",
+    "title": "Three takes on a homepage",
+    "images": [
+      {
+        "image": 41,
+        "caption": "A studio leads with its work."
+      },
+      {
+        "image": 42,
+        "caption": "A shop opens with the collection."
+      },
+      {
+        "image": 43,
+        "caption": "A restaurant sets the scene."
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts",
+          "Media"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

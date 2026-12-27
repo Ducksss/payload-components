@@ -81,6 +81,12 @@ handling, localization, the newsletter signup endpoint, and which related posts 
 Posts takes the current post's `currentHref` and renders only the posts it is given. Collection
 Query remains a wired Pages block for article listings.
 
+Post editor blocks use a separate install mode, `editor-block`. They extend the
+website starter's Lexical `Posts.content` field and rich text JSX converter, not the
+Pages layout. The CLI parses the TypeScript hosts, checks for a unique supported
+editor and renderer, and applies only the corresponding imports, registrations and
+node types. The [registry guide](/docs/registry#post-editor-blocks) shows the edits.
+
 A bare Payload app can establish the required host files with
 `payload-components init --scaffold` before installing blocks. This explicit setup copies
 the starter base and preserves existing files; follow its registration guidance and run

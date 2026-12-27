@@ -144,7 +144,13 @@ const formatComponentDetail = async ({ component, cwd }: { component: string; cw
       payloadWiring: manifest.payloadFragments.map((fragment) =>
         fragment.kind === 'renderBlocks'
           ? `maps block "${fragment.blockSlug}" to ${fragment.importName} in the blocks renderer`
-          : `registers ${fragment.blockName} in the Pages layout blocks`,
+          : fragment.kind === 'richText'
+            ? `renders ${fragment.blockSlug} through ${fragment.importName} in the rich text JSX converters`
+            : fragment.kind === 'postsContent'
+              ? `registers ${fragment.blockName} in Posts.content BlocksFeature`
+              : fragment.kind === 'collections'
+                ? `registers the ${fragment.blockName} collection`
+                : `registers ${fragment.blockName} in the Pages layout blocks`,
       ),
       postInstall: manifest.postInstall,
       summary: manifest.preview.summary,

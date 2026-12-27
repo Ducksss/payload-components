@@ -117,6 +117,7 @@ const formatPlan = ({
   exclusiveFiles,
   forcedModifiedFiles,
   fileOnly,
+  editorBlock,
   postInstall,
   sharedFiles,
 }: {
@@ -126,6 +127,7 @@ const formatPlan = ({
   exclusiveFiles: string[]
   forcedModifiedFiles: string[]
   fileOnly: boolean
+  editorBlock: boolean
   postInstall: string[]
   sharedFiles: Array<{ owners: string[]; projectPath: string }>
 }) => {
@@ -158,7 +160,7 @@ const formatPlan = ({
   lines.push(
     '',
     'Stored content:',
-    fileOnly ? '  none owned by this file-only component; remove its template imports' : '  Page documents are not changed; migrate or delete this block data in /admin first',
+    fileOnly ? '  none owned by this file-only component; remove its template imports' : editorBlock ? '  Post documents are not changed; migrate or delete this block data in /admin first' : '  Page documents are not changed; migrate or delete this block data in /admin first',
   )
 
   lines.push('', 'Post-install commands:')
@@ -286,11 +288,19 @@ export const removeCommand = async ({
     throw new Error(
       [
         `Removing "${componentName}" changes code, not stored Payload documents.`,
-        'Pages may still contain this block data and must be migrated or deleted in /admin before the code is removed.',
+        `${manifest.installMode === 'editor-block' ? 'Posts' : 'Pages'} may still contain this block data and must be migrated or deleted in /admin before the code is removed.`,
+        ...(manifest.name === 'poll' ? ['Back up any stored votes before migrating the PollVotes collection.'] : []),
         `Run "payload-components remove ${componentName} --dry-run" to review the code change, then re-run with --accept-stored-content after the documents are safe.`,
       ].join('\n'),
     )
   }
+
+  const fragmentRemoval = await preparePayloadFragmentRemoval(
+    cwd,
+    manifest.payloadFragments,
+    project.hostFiles,
+    force,
+  )
 
   printHeader(
     formatPlan({
@@ -299,6 +309,7 @@ export const removeCommand = async ({
       dryRun,
       exclusiveFiles,
       fileOnly: manifest.installMode === 'file-only',
+      editorBlock: manifest.installMode === 'editor-block',
       forcedModifiedFiles: force ? modifiedExclusiveFiles : [],
       postInstall: manifest.postInstall,
       sharedFiles,
@@ -325,12 +336,6 @@ export const removeCommand = async ({
 
     deletionChanges.push({ content: null, filePath: absolutePath })
   }
-
-  const fragmentRemoval = await preparePayloadFragmentRemoval(
-    cwd,
-    manifest.payloadFragments,
-    project.hostFiles,
-  )
 
   await commitFileChanges([...deletionChanges, ...fragmentRemoval.changes], { cwd })
 
@@ -370,7 +375,7 @@ export const removeCommand = async ({
       `  Package dependencies were left installed — remove them yourself if nothing else uses them.`,
       ...(manifest.installMode === 'file-only'
         ? ['  Remove any remaining imports from your article template.']
-        : ['  Stored Page documents were intentionally left unchanged (--accept-stored-content).']),
+        : [`  Stored ${manifest.installMode === 'editor-block' ? 'Post' : 'Page'} documents were intentionally left unchanged (--accept-stored-content).`]),
     ].join('\n'),
   )
 }

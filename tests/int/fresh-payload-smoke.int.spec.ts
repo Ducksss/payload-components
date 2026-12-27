@@ -188,13 +188,13 @@ describe('fresh Payload smoke component selection', () => {
     ).toThrow(/cannot be used together/)
   })
 
-  it('includes every registry item in direct delivery while keeping file-only components out of Page wiring', async () => {
+  it('includes every registry item in direct delivery but only wires Page and Post blocks', async () => {
     const registry = JSON.parse(
       await readFile(path.join(repoRoot, 'payload-components/registry.json'), 'utf8'),
     ) as { items: Array<{ name: string; type: string }> }
     const defaults = await smokeHarness.resolveSmokeInstallGroups(smokeHarness.parseSmokeArgs([]))
     expect(defaults.directComponents).toEqual(registry.items.map((item) => item.name).sort())
-    expect(defaults.pageComponents).toEqual(
+    expect(defaults.wiredComponents).toEqual(
       registry.items
         .filter((item) => item.type === 'registry:block')
         .map((item) => item.name)
@@ -212,7 +212,7 @@ describe('fresh Payload smoke component selection', () => {
     expect(new Set(delivered).size).toBe(delivered.length)
     for (const article of ['author-card', 'post-hero', 'related-posts']) {
       expect(defaults.directComponents).toContain(article)
-      expect(defaults.pageComponents).not.toContain(article)
+      expect(defaults.wiredComponents).not.toContain(article)
     }
   }, 15_000)
 
@@ -227,14 +227,14 @@ describe('fresh Payload smoke component selection', () => {
     )
     expect(articleOnly).toEqual({
       directComponents: ['author-card', 'post-hero'],
-      pageComponents: [],
+      wiredComponents: [],
     })
     const mixed = await smokeHarness.resolveSmokeInstallGroups(
-      smokeHarness.parseSmokeArgs(['--components', 'post-hero,hero-basic']),
+      smokeHarness.parseSmokeArgs(['--components', 'post-hero,hero-basic,poll']),
     )
     expect(mixed).toEqual({
-      directComponents: ['hero-basic', 'post-hero'],
-      pageComponents: ['hero-basic'],
+      directComponents: ['hero-basic', 'poll', 'post-hero'],
+      wiredComponents: ['hero-basic', 'poll'],
     })
   })
 
@@ -516,6 +516,19 @@ describe('fresh Payload smoke seed generation', () => {
 
     expect(sampleContentNeedsSmokeMedia(manifest.sampleContent)).toBe(false)
     expect(script).toContain('const needsSmokeMedia = false')
+  })
+
+  it('seeds editor-only installs as Lexical nodes, not Page layout rows', async () => {
+    const manifests = await Promise.all([loadManifest('image-gallery'), loadManifest('poll')])
+    const tempDir = await mkdtemp(path.join(tmpdir(), 'payload-components-smoke-seed-'))
+    tempDirs.push(tempDir)
+    const script = await readFile(await writeSeedScript(tempDir, manifests), 'utf8')
+    expect(script).toContain('const rawLayout = []')
+    expect(script).toContain('const needsSmokePost = true')
+    expect(script).toContain('const needsSmokeMedia = true')
+    expect(script).toContain('"id": "smoke-image-gallery"')
+    expect(script).toContain('"id": "smoke-poll"')
+    expect(script).toContain("type: 'block', version: 2, fields")
   })
 
   it('seeds deterministic render IDs for components without a title or heading', async () => {

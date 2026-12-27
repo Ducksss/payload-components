@@ -12,9 +12,8 @@ import {
 import { getAllComponentManifests, getComponentManifest } from '../../src/lib/component-manifest'
 
 /* The data-driven reference sections on every component doc page derive their
- * composition tree and admin-form mock from the manifest alone. Pin the two
- * reference shapes (a page block with arrays and links, a file-only post
- * component) and sweep every manifest so a new sampleContent shape can't
+ * composition tree and admin-form mock from the manifest alone. Pin all three
+ * install modes and sweep every manifest so a new sampleContent shape can't
  * throw at build. */
 
 const manifest = async (slug: string) => {
@@ -41,6 +40,34 @@ describe('component composition tree', () => {
         '        │   └── answer',
         '        └── links[]  link',
       ].join('\n'),
+    )
+  })
+
+  it('uses the Posts block registration, not an accompanying collection, for editor fields', () => {
+    const composition = deriveComposition({
+      files: [],
+      installMode: 'editor-block',
+      name: 'poll',
+      payloadFragments: [
+        {
+          kind: 'collections',
+          blockName: 'PollVotes',
+          importName: 'PollVotes',
+          importPath: '@/collections/PollVotes',
+        },
+        {
+          kind: 'postsContent',
+          blockName: 'PollBlock',
+          importName: 'PollBlock',
+          importPath: '@/blocks/Poll/config',
+        },
+      ],
+      sampleContent: { blockType: 'poll', question: 'Which one?' },
+    })
+
+    expect(composition).toMatchObject({ componentName: 'PollBlock', fileOnly: false })
+    expect(renderComposition(composition.root)).toBe(
+      ['Posts', '└── content', '    └── PollBlock', '        └── question'].join('\n'),
     )
   })
 
@@ -87,7 +114,13 @@ describe('component composition tree', () => {
       const composition = deriveComposition(entry)
       const lines = renderComposition(composition.root).split('\n')
 
-      expect(lines[0], entry.name).toBe(composition.fileOnly ? 'Your template' : 'Pages')
+      const root =
+        entry.installMode === 'editor-block'
+          ? 'Posts'
+          : composition.fileOnly
+            ? 'Your template'
+            : 'Pages'
+      expect(lines[0], entry.name).toBe(root)
       expect(lines.length, entry.name).toBeGreaterThan(2)
       expect(
         lines.some((line) => line.includes('blockType')),

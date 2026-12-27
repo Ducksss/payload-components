@@ -331,6 +331,70 @@
     {
       "slug": "related-posts",
       "version": "0.1.0"
+    },
+    {
+      "slug": "smart-embed",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "link-preview",
+      "version": "0.1.1"
+    },
+    {
+      "slug": "image-gallery",
+      "version": "0.1.1"
+    },
+    {
+      "slug": "table-of-contents",
+      "version": "0.1.2"
+    },
+    {
+      "slug": "file-download",
+      "version": "0.1.1"
+    },
+    {
+      "slug": "before-after",
+      "version": "0.1.1"
+    },
+    {
+      "slug": "code-tabs",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "steps",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "toggle",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "audio-player",
+      "version": "0.1.1"
+    },
+    {
+      "slug": "footnotes",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "article-series",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "data-table",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "charts",
+      "version": "0.1.0"
+    },
+    {
+      "slug": "poll",
+      "version": "0.1.2"
+    },
+    {
+      "slug": "math",
+      "version": "0.1.1"
     }
   ],
   "version": 1

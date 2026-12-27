@@ -103,9 +103,17 @@ Two bookkeeping rules make the after-the-fact wrap safe. `recordLocalizedInstall
 
 **MCP:** `payload-components mcp` is a hand-rolled JSON-RPC 2.0 stdio MCP server (`tools/payload-components/mcp/server.ts`) — no SDK, because the published CLI ships only `ajv` and `semver` at runtime. Every tool is read-only and stdout _is_ the transport. Command reporting goes through the request-scoped `command-output.ts` port, so MCP captures tool text without monkey-patching process globals; overlapping requests stay isolated.
 
-**Two install modes:**
+**Three install modes:**
 
 - _payload-components-required_ page blocks (`hero-basic`, `feature-grid-basic`) — need the full wiring above.
+- _Post editor blocks_ (`installMode: 'editor-block'`) use the website starter's
+  `Posts.content` Lexical editor. The `postsContent` and `richText` fragments
+  register the block, its generated type and the JSX converter; Poll also needs
+  a `collections` fragment for PollVotes. Keep the parsed host edits in
+  `tools/payload-components/editor-fragments.ts` reversible. Exercise install,
+  re-install and removal in `tests/int/editor-install.int.spec.ts`. Fresh smoke
+  seeds these as Lexical nodes, never as Page layout rows. The Pages-only
+  `--demo` and `seed` commands reject them.
 - _Posts-aware_ blocks and components — Collection Query is installed and wired
   as a Pages block. Post Hero (`post-hero`), Author Card (`author-card`), Newsletter Callout
   (`newsletter-callout`), and Related Posts (`related-posts`) are explicit file-only article template components under `source/components/`, composed with public
@@ -329,10 +337,18 @@ pnpm build
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "file-download",
+  "version": "0.1.1",
+  "changelog": [
+    {
+      "version": "0.1.1",
+      "summary": "Render uploaded media served over HTTP from a loopback development server."
+    },
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "File Download",
+  "description": "A download link that shows the filename and file size from the selected Media upload.",
+  "registryItemName": "file-download",
+  "dependencies": {
+    "lucide-react": ">=0.378.0 <2.0.0"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/FileDownload/config.ts",
+    "src/blocks/FileDownload/thumbnail.ts",
+    "src/blocks/FileDownload/Component.tsx",
+    "src/blocks/shared/articleMedia.ts"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "FileDownload",
+      "importPath": "@/blocks/FileDownload/config",
+      "blockName": "FileDownload"
+    },
+    {
+      "kind": "richText",
+      "importName": "FileDownloadBlock",
+      "importPath": "@/blocks/FileDownload/Component",
+      "blockSlug": "fileDownload"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "A download link that shows the filename and file size from the selected Media upload."
+  },
+  "sampleContent": {
+    "blockType": "fileDownload",
+    "file": 46,
+    "title": "Editorial checklist"
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts",
+          "Media"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

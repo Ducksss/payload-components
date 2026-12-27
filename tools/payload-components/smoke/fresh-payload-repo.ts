@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { chromium } from '@playwright/test'
+import { chromium, expect } from '@playwright/test'
 import spawn from 'cross-spawn'
 
 import { BASE_BUNDLE_FILES } from '../base-bundle'
@@ -130,7 +130,7 @@ export const getDefaultSmokeSelection = async (): Promise<DefaultSmokeSelection>
     .sort((left, right) => left.name.localeCompare(right.name))
 
   const allManifests = await Promise.all(manifestSlugs.map((slug) => loadManifest(slug)))
-  const pageManifestSlugs = allManifests
+  const wiredManifestSlugs = allManifests
     .filter((manifest) => manifest.installMode !== 'file-only')
     .map((manifest) => manifest.name)
     .sort()
@@ -156,11 +156,11 @@ export const getDefaultSmokeSelection = async (): Promise<DefaultSmokeSelection>
   }
 
   if (
-    components.length !== pageManifestSlugs.length ||
-    components.some((slug, index) => slug !== pageManifestSlugs[index])
+    components.length !== wiredManifestSlugs.length ||
+    components.some((slug, index) => slug !== wiredManifestSlugs[index])
   ) {
     throw new Error(
-      'Fresh smoke requires every registry:block item to match a page-block manifest; only explicit file-only manifests may be excluded.',
+      'Fresh smoke requires every registry:block item to match a wired manifest; only explicit file-only manifests may be excluded.',
     )
   }
 
@@ -304,22 +304,21 @@ export const resolveSmokeComponents = async (options: SmokeOptions) => {
   return typeof options.shardIndex === 'number' ? getSmokeShard(slugs, options.shardIndex) : slugs
 }
 
-/* Page wiring and direct delivery have separate inventories: file-only article
- * components must reach shadcn without ever entering a Page layout or seed. */
+/* Only wired blocks belong in the seeded Page layout or Post editor. */
 export const resolveSmokeInstallGroups = async (options: SmokeOptions) => {
   const selected = await resolveSmokeComponents(options)
   const selectedManifests = await Promise.all(selected.map((slug) => loadManifest(slug)))
-  const pageComponents = selectedManifests
+  const wiredComponents = selectedManifests
     .filter((manifest) => manifest.installMode !== 'file-only')
     .map((manifest) => manifest.name)
-  if (options.components) return { directComponents: selected, pageComponents }
+  if (options.components) return { directComponents: selected, wiredComponents }
 
   const fileOnly = (await getDefaultSmokeSelection()).exclusions.map((entry) => entry.name)
   const directArticles =
     typeof options.shardIndex === 'number' ? getSmokeShard(fileOnly, options.shardIndex) : fileOnly
   return {
     directComponents: [...new Set([...selected, ...directArticles])].sort(),
-    pageComponents,
+    wiredComponents,
   }
 }
 
@@ -893,14 +892,20 @@ export const addSmokeUploadReferences = (
 }
 
 export const writeSeedScript = async (targetPath: string, manifests: ComponentManifest[]) => {
-  const layout = manifests.map((manifest) => ({
-    ...manifest.sampleContent,
-    id: `smoke-${manifest.name}`,
-  }))
-  const needsSmokeMedia = manifests.some((manifest) =>
-    sampleContentNeedsSmokeMedia(manifest.sampleContent),
+  const samples = (group: ComponentManifest[]) =>
+    group.map((manifest) => ({
+      ...manifest.sampleContent,
+      id: `smoke-${manifest.name}`,
+    }))
+  const editor = manifests.filter((m) => m.installMode === 'editor-block')
+  const layout = samples(manifests.filter((m) => m.installMode !== 'editor-block'))
+  const needsSmokeMedia = manifests.some(
+    (manifest) =>
+      sampleContentNeedsSmokeMedia(manifest.sampleContent) ||
+      ['image-gallery', 'before-after', 'file-download'].includes(manifest.name),
   )
-  const needsSmokePost = manifests.some((manifest) => manifest.name === 'collection-query')
+  const needsSmokePost =
+    editor.length > 0 || manifests.some((manifest) => manifest.name === 'collection-query')
   const scriptPath = path.join(targetPath, '.payload-components', 'smoke-seed.ts')
 
   await mkdir(path.dirname(scriptPath), {
@@ -920,6 +925,7 @@ const { default: config } = await import('../src/payload.config')
 type SmokeSampleItem = Record<string, unknown>
 
 const rawLayout = ${JSON.stringify(layout, null, 2)} satisfies SmokeSampleItem[]
+const editorBlocks: SmokeSampleItem[] = ${JSON.stringify(samples(editor), null, 2)}
 const needsSmokeMedia = ${JSON.stringify(needsSmokeMedia)}
 const needsSmokePost = ${JSON.stringify(needsSmokePost)}
 
@@ -970,7 +976,7 @@ if (needsSmokePost) {
     overrideAccess: true,
     where: { slug: { equals: 'payload-components-smoke-post' } },
   }).catch(() => undefined)
-  await payload.create({
+  const smokePost = await payload.create({
     collection: 'posts',
     context: { disableRevalidate: true },
     data: {
@@ -991,41 +997,67 @@ if (needsSmokePost) {
     },
     overrideAccess: true,
   })
+  if (editorBlocks.length) {
+    const heading = { type: 'heading', tag: 'h2', children: [{ type: 'text', text: 'Editor examples', version: 1 }], direction: null, format: '', indent: 0, version: 1 }
+    const children = [heading, ...editorBlocks.map((fields) => {
+      if (fields.blockType === 'imageGallery') fields.images = (fields.images as SmokeSampleItem[]).map(row => ({ ...row, image: smokeMedia?.id }))
+      if (fields.blockType === 'beforeAfter') fields.before = fields.after = smokeMedia?.id
+      if (fields.blockType === 'fileDownload') fields.file = smokeMedia?.id
+      if (fields.blockType === 'poll') fields.options = (fields.options as SmokeSampleItem[]).map((row, i) => ({ ...row, id: 'choice-' + i }))
+      return { type: 'block', version: 2, fields, format: '' }
+    })]
+    if (editorBlocks.some(block => block.blockType === 'articleSeries')) {
+      const other = await payload.create({
+        collection: 'posts', context: { disableRevalidate: true },
+        data: { title: 'Previous smoke post', slug: 'previous-' + smokePost.id, _status: 'published', content: smokePost.content },
+        overrideAccess: true,
+      })
+      for (const block of editorBlocks) if (block.blockType === 'articleSeries') block.posts = [other.id, smokePost.id]
+    }
+    await payload.update({
+      collection: 'posts', id: smokePost.id, context: { disableRevalidate: true },
+      data: { _status: 'published', content: { root: { ...smokePost.content.root, children } } },
+      overrideAccess: true,
+    })
+  }
 }
 const layout = smokeMedia
   ? rawLayout.map((block) => addSmokeUploadReferences(block, smokeMedia.id))
   : rawLayout
 
-await payload.delete({
-  collection: 'pages',
-  context: {
-    disableRevalidate: true,
-  },
-  overrideAccess: true,
-  where: {
-    slug: {
-      equals: slug,
+if (layout.length) {
+  await payload.delete({
+    collection: 'pages',
+    context: {
+      disableRevalidate: true,
     },
-  },
-}).catch(() => undefined)
+    overrideAccess: true,
+    where: {
+      slug: {
+        equals: slug,
+      },
+    },
+  }).catch(() => undefined)
 
-await payload.create({
-  collection: 'pages',
-  context: {
-    disableRevalidate: true,
-  },
-  data: {
-    title: 'Payload Component Smoke',
-    slug,
-    layout,
-    _status: 'published',
-  },
-  overrideAccess: true,
-})
+  await payload.create({
+    collection: 'pages',
+    context: {
+      disableRevalidate: true,
+    },
+    data: {
+      title: 'Payload Component Smoke',
+      slug,
+      layout,
+      _status: 'published',
+    },
+    overrideAccess: true,
+  })
+}
 
 // Payload keeps its database adapter alive after initialization. This script is a
 // one-shot fixture command, so terminate explicitly once every write has completed.
-console.log('Seeded /payload-components-smoke')
+if (editorBlocks.length) console.log('Seeded /posts/payload-components-smoke-post')
+if (layout.length) console.log('Seeded /payload-components-smoke')
 process.exit(0)
 `,
   )
@@ -1080,6 +1112,31 @@ const assertRouteRendersWithPlaywright = async ({
       await page.locator(`#block-smoke-${manifest.name}`).waitFor({
         timeout: Math.min(timeoutMs, 60_000),
       })
+    }
+    if (manifests.some((manifest) => manifest.name === 'poll')) {
+      // Exercise the installed endpoint and database, not just server-rendered markup.
+      const poll = page.locator('#block-smoke-poll')
+      const radio = poll.getByRole('radio').first()
+      await radio.check()
+      const button = poll.getByRole('button')
+      const saved = page.waitForResponse('**/api/poll-votes/ballot')
+      await button.press('Enter')
+      const response = await saved
+      expect(response.ok()).toBe(true)
+      const result = await response.json()
+      expect(result.choice).toBe(await radio.getAttribute('value'))
+      await expect(button).toHaveText('Refresh results')
+      await expect(button).toBeFocused()
+      // Same browser cookie, different answer: the first vote must win.
+      const repeat = await page.request.post(response.url(), {
+        data: { ...response.request().postDataJSON(), optionID: await poll.getByRole('radio').nth(1).getAttribute('value') },
+        headers: { Origin: new URL(routeUrl).origin },
+      })
+      expect(repeat.ok()).toBe(true)
+      expect(await repeat.json()).toEqual(result)
+      await page.reload()
+      await expect(button).toHaveText('Refresh results')
+      await expect(radio).toBeChecked()
     }
   } finally {
     await browser.close()
@@ -1334,19 +1391,18 @@ const runFreshPayloadRepoSmoke = async ({
     })
   }
 
-  const demoManifest = manifests[0]
+  const pageBlocks = manifests.filter((m) => m.installMode !== 'editor-block')
+  const editorBlocks = manifests.filter((m) => m.installMode === 'editor-block')
+  const demoManifest = pageBlocks[0]
 
-  if (!demoManifest) {
-    throw new Error('Fresh Payload smoke requires at least one installed component.')
-  }
-
-  await runCommand({
-    args: ['exec', 'payload-components', 'seed', demoManifest.name],
-    command: 'pnpm',
-    cwd: targetPath,
-    stage: `payload-components seed ${demoManifest.name} in fresh project`,
-    timeoutMs,
-  })
+  if (demoManifest)
+    await runCommand({
+      args: ['exec', 'payload-components', 'seed', demoManifest.name],
+      command: 'pnpm',
+      cwd: targetPath,
+      stage: `payload-components seed ${demoManifest.name} in fresh project`,
+      timeoutMs,
+    })
 
   await runCommand({
     args: ['generate:types'],
@@ -1370,17 +1426,18 @@ const runFreshPayloadRepoSmoke = async ({
     timeoutMs,
   })
 
-  await runCommand({
-    args: ['exec', 'payload', 'run', `payload-components/seed-${demoManifest.name}.ts`],
-    command: 'pnpm',
-    cwd: targetPath,
-    env: smokeEnvForTarget({
-      databaseUrl,
-      serverUrl: 'http://127.0.0.1:3000',
-    }),
-    stage: `run generated demo seed for ${demoManifest.name}`,
-    timeoutMs,
-  })
+  if (demoManifest)
+    await runCommand({
+      args: ['exec', 'payload', 'run', `payload-components/seed-${demoManifest.name}.ts`],
+      command: 'pnpm',
+      cwd: targetPath,
+      env: smokeEnvForTarget({
+        databaseUrl,
+        serverUrl: 'http://127.0.0.1:3000',
+      }),
+      stage: `run generated demo seed for ${demoManifest.name}`,
+      timeoutMs,
+    })
 
   await writeSeedScript(targetPath, manifests)
   await runCommand({
@@ -1404,7 +1461,8 @@ const runFreshPayloadRepoSmoke = async ({
   })
 
   const port = await getFreePort()
-  const routeUrl = `http://127.0.0.1:${port}/payload-components-smoke`
+  const pageUrl = `http://127.0.0.1:${port}/payload-components-smoke`
+  const postUrl = `http://127.0.0.1:${port}/posts/payload-components-smoke-post`
   const productionServer = startProcess({
     args: getFreshServerArgs(port),
     command: 'pnpm',
@@ -1417,18 +1475,20 @@ const runFreshPayloadRepoSmoke = async ({
   })
 
   try {
-    await waitForRoute(routeUrl, timeoutMs)
-    await assertRouteRendersWithPlaywright({
-      manifests,
-      routeUrl,
-      timeoutMs,
-    })
+    for (const [routeUrl, group] of [
+      [pageUrl, pageBlocks],
+      [postUrl, editorBlocks],
+    ] as const) {
+      if (!group.length) continue
+      await waitForRoute(routeUrl, timeoutMs)
+      await assertRouteRendersWithPlaywright({ manifests: group, routeUrl, timeoutMs })
+    }
   } finally {
     await killProcess(productionServer)
   }
 
   return {
-    routeUrl,
+    routeUrl: demoManifest ? pageUrl : postUrl,
     targetPath,
   }
 }
@@ -1469,7 +1529,7 @@ export const runSmoke = async (options: SmokeOptions) => {
   let success = false
 
   try {
-    const { directComponents, pageComponents: components } =
+    const { directComponents, wiredComponents: components } =
       await resolveSmokeInstallGroups(options)
     const manifests = await Promise.all(components.map((component) => loadManifest(component)))
     const directManifests = await Promise.all(

@@ -4734,6 +4734,413 @@
           "default": "cc5179c1e309420dd24bb376750ced30c4f377dc62f677455d2e04f3d2451c51"
         }
       }
+    },
+    "article-series": {
+      "0.1.0": {
+        "src/blocks/ArticleSeries/config.ts": {
+          "default": "eb099d8a91a4ee3b1e16386200ff9e04e0e92d79adc478929d03521a5824de7e",
+          "localized": "2d2b5f4dadc777abfd97c6bbbac242d94ca0440953ad89823a773e473ed6b0a0"
+        },
+        "src/blocks/ArticleSeries/thumbnail.ts": {
+          "default": "5f1a4b2214b48044a317e0d505651ed79ed9569fc95b5299a4fe0fe4693e779a"
+        },
+        "src/blocks/ArticleSeries/Component.tsx": {
+          "default": "69df43648c08da0b391c2aa4748c926b48c1b6ad239e53ce383a67f6e6dff396"
+        }
+      }
+    },
+    "audio-player": {
+      "0.1.0": {
+        "src/blocks/AudioPlayer/config.ts": {
+          "default": "5d9c217b1aff9542b0088f629d50162a17bdd9c7978ebab86ca241aa32acea1d",
+          "localized": "5c3c8a474016f7de67f1a9a456fb0e68a954470fbbbd931d1c119e5e23febdbd"
+        },
+        "src/blocks/AudioPlayer/thumbnail.ts": {
+          "default": "68e673b131a10d62c51afb32ac5a770105d9adce8005177722c14f004bfaefbb"
+        },
+        "src/blocks/AudioPlayer/Component.tsx": {
+          "default": "75a40934b53c3a24ba779f51adcbda15e4c1aaaa712f13d00d297afe1a0b21e1"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "0c5b3f77d97725e103241355f9834c852c75208f065d6064ff8aada6b662c816"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/AudioPlayer/config.ts": {
+          "default": "5d9c217b1aff9542b0088f629d50162a17bdd9c7978ebab86ca241aa32acea1d",
+          "localized": "5c3c8a474016f7de67f1a9a456fb0e68a954470fbbbd931d1c119e5e23febdbd"
+        },
+        "src/blocks/AudioPlayer/thumbnail.ts": {
+          "default": "68e673b131a10d62c51afb32ac5a770105d9adce8005177722c14f004bfaefbb"
+        },
+        "src/blocks/AudioPlayer/Component.tsx": {
+          "default": "75a40934b53c3a24ba779f51adcbda15e4c1aaaa712f13d00d297afe1a0b21e1"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "67f2770b3fcc97ab363aa771417a501b5a583e8c91ecf1b39c48df5a75a99339"
+        }
+      }
+    },
+    "before-after": {
+      "0.1.0": {
+        "src/blocks/BeforeAfter/config.ts": {
+          "default": "7a2f1ba5f235345ece119be8a1d6cfef76e255bbf9fc2ce6884885a68f4dcf6e",
+          "localized": "52f3e826e6b321bcef38c33589c5e76cc942d311aeb5f6b7111564626311035b"
+        },
+        "src/blocks/BeforeAfter/thumbnail.ts": {
+          "default": "a12a96fcf1f5f86f7a55186c48d1f33d5e89ae7fa7cdfb8b81aa4844f75c6a4f"
+        },
+        "src/blocks/BeforeAfter/Component.tsx": {
+          "default": "bb55906023dc7cab3ce832c516e3a7b923fe98924a0838c6fe5e109a5298f79b"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "0c5b3f77d97725e103241355f9834c852c75208f065d6064ff8aada6b662c816"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/BeforeAfter/config.ts": {
+          "default": "7a2f1ba5f235345ece119be8a1d6cfef76e255bbf9fc2ce6884885a68f4dcf6e",
+          "localized": "52f3e826e6b321bcef38c33589c5e76cc942d311aeb5f6b7111564626311035b"
+        },
+        "src/blocks/BeforeAfter/thumbnail.ts": {
+          "default": "a12a96fcf1f5f86f7a55186c48d1f33d5e89ae7fa7cdfb8b81aa4844f75c6a4f"
+        },
+        "src/blocks/BeforeAfter/Component.tsx": {
+          "default": "bb55906023dc7cab3ce832c516e3a7b923fe98924a0838c6fe5e109a5298f79b"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "67f2770b3fcc97ab363aa771417a501b5a583e8c91ecf1b39c48df5a75a99339"
+        }
+      }
+    },
+    "charts": {
+      "0.1.0": {
+        "src/blocks/Charts/config.ts": {
+          "default": "68f1afee24de5833fee38cc54249cdb812524e7ce119991dcadb9dd849ec7273",
+          "localized": "fd53121cf2aa6c78aa3a4a434316512b871a49b8b23c4e6d0930e7226b92de37"
+        },
+        "src/blocks/Charts/thumbnail.ts": {
+          "default": "d1c8bb433772e525cf2363c9f8bee0de2d1e3d82c698b1ba2bc88d547f9ef12e"
+        },
+        "src/blocks/Charts/Component.tsx": {
+          "default": "38edf92eed251bd7f3591856642200550d6bfe801df1490c328a98b8310f98e9"
+        }
+      }
+    },
+    "code-tabs": {
+      "0.1.0": {
+        "src/blocks/CodeTabs/config.ts": {
+          "default": "85bd6ab6b8e4a64d8a4a48adce66733b748c6e437433c62ee26c634677ef9186",
+          "localized": "c32bba213e49914606c6881cdc8971319feb790bf1353c88e0e8c10035349dfb"
+        },
+        "src/blocks/CodeTabs/thumbnail.ts": {
+          "default": "8dc230c495ac39aa6d0cf468c2040e236eff3680ac951ff940380411e5eb3d41"
+        },
+        "src/blocks/CodeTabs/Component.tsx": {
+          "default": "ef5b1ac1562e85913400efb54d947e97d915250cdcc4ce63f440ab1afe397ff6"
+        }
+      }
+    },
+    "data-table": {
+      "0.1.0": {
+        "src/blocks/DataTable/config.ts": {
+          "default": "479c3a8d83bfdc44edd8fc2ab6c2eb4f878aaa45a90d8b04e8248e3174ca4b15",
+          "localized": "9e83cf571c4f9c5c3f10577b2d075be6fa699e90345b0ce870356543bf4053a7"
+        },
+        "src/blocks/DataTable/thumbnail.ts": {
+          "default": "2e11daa142530004705f543d6ea633982a77e8d0b1e43aeba65456f8561490f5"
+        },
+        "src/blocks/DataTable/Component.tsx": {
+          "default": "e46648d75ce2c5aa4785342e315e3771ee0899ece5dd9b92af817a7285f0447c"
+        }
+      }
+    },
+    "file-download": {
+      "0.1.0": {
+        "src/blocks/FileDownload/config.ts": {
+          "default": "4cba6a236a25f29dc983c3887dfbcda504254f8dbe26ee31a519dfeb5543371d",
+          "localized": "12174fc145b7a8ba5a8e4f2a79812fa5ab2da035e9d49ad28674165fa48f200a"
+        },
+        "src/blocks/FileDownload/thumbnail.ts": {
+          "default": "ff047ee12b226a1ca7073186c7ff5bb47ecffa19fbf628b1c614247122737e1d"
+        },
+        "src/blocks/FileDownload/Component.tsx": {
+          "default": "01bbfd24b21ab2d2f087d5f6419b25603abf5783041ce21bc9ae5f85eec7bd55"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "0c5b3f77d97725e103241355f9834c852c75208f065d6064ff8aada6b662c816"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/FileDownload/config.ts": {
+          "default": "4cba6a236a25f29dc983c3887dfbcda504254f8dbe26ee31a519dfeb5543371d",
+          "localized": "12174fc145b7a8ba5a8e4f2a79812fa5ab2da035e9d49ad28674165fa48f200a"
+        },
+        "src/blocks/FileDownload/thumbnail.ts": {
+          "default": "ff047ee12b226a1ca7073186c7ff5bb47ecffa19fbf628b1c614247122737e1d"
+        },
+        "src/blocks/FileDownload/Component.tsx": {
+          "default": "01bbfd24b21ab2d2f087d5f6419b25603abf5783041ce21bc9ae5f85eec7bd55"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "67f2770b3fcc97ab363aa771417a501b5a583e8c91ecf1b39c48df5a75a99339"
+        }
+      }
+    },
+    "footnotes": {
+      "0.1.0": {
+        "src/blocks/Footnotes/config.ts": {
+          "default": "4a0122a6cb09607f2be3b2485f44f8d13eebd31831de32a7ed004702bac7f4f1",
+          "localized": "30a2e5f246c07bf13aeb3c8d7ed62db68848e787310419d0824ec161ee02f356"
+        },
+        "src/blocks/Footnotes/thumbnail.ts": {
+          "default": "89d1caaac7a99dd9891eac6a3371712210903678107d2b3153202e41c753ae53"
+        },
+        "src/blocks/Footnotes/Component.tsx": {
+          "default": "4c728b254b7e3fa84bdcde543e2dcd352eff1bb0bd1fb346dc8b8f3fa3cb3ecc"
+        },
+        "src/blocks/Footnotes/notes.ts": {
+          "default": "e71055748d5d908384e2c9717b1100fdb20c3faad31b893003d728e05de6d4e5"
+        }
+      }
+    },
+    "image-gallery": {
+      "0.1.0": {
+        "src/blocks/ImageGallery/config.ts": {
+          "default": "e5f5a3e78cf6ffe435229f862538ca55c90b82865b2fb27e1c2dee93e635493a",
+          "localized": "6f7c11ffe1d8ee0777d4e73cf0439499e7c03782ecaa66301da18ab91a8705fc"
+        },
+        "src/blocks/ImageGallery/thumbnail.ts": {
+          "default": "20c50833a3cb19afbca602be50ad11420eed748f124b2936659e97c6ab8847ea"
+        },
+        "src/blocks/ImageGallery/Component.tsx": {
+          "default": "58765f8ff6d12cd40d7ddff1d02063786b8267f110054a427ef705cb6492a2cb"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "0c5b3f77d97725e103241355f9834c852c75208f065d6064ff8aada6b662c816"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/ImageGallery/config.ts": {
+          "default": "e5f5a3e78cf6ffe435229f862538ca55c90b82865b2fb27e1c2dee93e635493a",
+          "localized": "6f7c11ffe1d8ee0777d4e73cf0439499e7c03782ecaa66301da18ab91a8705fc"
+        },
+        "src/blocks/ImageGallery/thumbnail.ts": {
+          "default": "20c50833a3cb19afbca602be50ad11420eed748f124b2936659e97c6ab8847ea"
+        },
+        "src/blocks/ImageGallery/Component.tsx": {
+          "default": "58765f8ff6d12cd40d7ddff1d02063786b8267f110054a427ef705cb6492a2cb"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "67f2770b3fcc97ab363aa771417a501b5a583e8c91ecf1b39c48df5a75a99339"
+        }
+      }
+    },
+    "link-preview": {
+      "0.1.0": {
+        "src/blocks/LinkPreview/config.ts": {
+          "default": "7acaadea0d8f5b79dda3791052e4be0dfc6deb0791746deecaddd49fc36663e5",
+          "localized": "7b92fc3e682fb9cc0f0388e5b9f34d7103d01912878a8d3927589057bc5e0adb"
+        },
+        "src/blocks/LinkPreview/thumbnail.ts": {
+          "default": "589d835e884a74da767e59024e8c4c668f2dbbabaeca7734585c7dbb7232717f"
+        },
+        "src/blocks/LinkPreview/Component.tsx": {
+          "default": "001b67da35af5f42995dbcaf7dddee9d2c53f8d9157634320f6a8bbd152baf5b"
+        },
+        "src/blocks/LinkPreview/preview.ts": {
+          "default": "dd4d6c309a788f9d0d5c0f256a875be5149c174c177ce6fd591ecb98c692f4fe"
+        },
+        "src/blocks/LinkPreview/resolveMetadata.ts": {
+          "default": "e2a43e20cb8b63551d9acda194c64bab5d24d4d7313bf98c53111f028b8139c9"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/LinkPreview/config.ts": {
+          "default": "7acaadea0d8f5b79dda3791052e4be0dfc6deb0791746deecaddd49fc36663e5",
+          "localized": "7b92fc3e682fb9cc0f0388e5b9f34d7103d01912878a8d3927589057bc5e0adb"
+        },
+        "src/blocks/LinkPreview/thumbnail.ts": {
+          "default": "589d835e884a74da767e59024e8c4c668f2dbbabaeca7734585c7dbb7232717f"
+        },
+        "src/blocks/LinkPreview/Component.tsx": {
+          "default": "dec8521c420de1edab423b324d52316fef24eaed6fd5a10f28b5d964909be5a4"
+        },
+        "src/blocks/LinkPreview/preview.ts": {
+          "default": "dd4d6c309a788f9d0d5c0f256a875be5149c174c177ce6fd591ecb98c692f4fe"
+        },
+        "src/blocks/LinkPreview/resolveMetadata.ts": {
+          "default": "e2a43e20cb8b63551d9acda194c64bab5d24d4d7313bf98c53111f028b8139c9"
+        },
+        "src/blocks/shared/articleMedia.ts": {
+          "default": "67f2770b3fcc97ab363aa771417a501b5a583e8c91ecf1b39c48df5a75a99339"
+        }
+      }
+    },
+    "math": {
+      "0.1.0": {
+        "src/blocks/Math/config.ts": {
+          "default": "40217a58c3a477dd402d55d4e62cc22bd50db7bf7d7dd3ac03d249458f07bf08",
+          "localized": "914e006a078d0a0d7b69bf408aa2e19611a1ab134ee1ff38fb1fc9aa51251911"
+        },
+        "src/blocks/Math/thumbnail.ts": {
+          "default": "ea38ef4dbafdfc9222ac07568d90ba1aab2c569f935e87f1aac72fb50b6e87f6"
+        },
+        "src/blocks/Math/Component.tsx": {
+          "default": "f2ff97ecc76e8f407f18458034456f39cfc828bbd12e646205a66756ca6ce2f0"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/Math/config.ts": {
+          "default": "c7f9771cb95d08e0f340f84cb51b17a85c35ae79b0e16b7a67ee13580f811905",
+          "localized": "8f1c1c932b6c3c9091df50b1f712958dd631fceabaf13dfd8662504646ec39cd"
+        },
+        "src/blocks/Math/thumbnail.ts": {
+          "default": "ea38ef4dbafdfc9222ac07568d90ba1aab2c569f935e87f1aac72fb50b6e87f6"
+        },
+        "src/blocks/Math/Component.tsx": {
+          "default": "f2ff97ecc76e8f407f18458034456f39cfc828bbd12e646205a66756ca6ce2f0"
+        }
+      }
+    },
+    "poll": {
+      "0.1.0": {
+        "src/blocks/Poll/config.ts": {
+          "default": "0b33fe82f3fd812f8de1d6a2dc0ad26573d4a234f7b5966d483df54e13cde7ee",
+          "localized": "9ecb8c67bf4175a5835b30c61fb6c4f0070fb287a840c64142b88ab61d430c44"
+        },
+        "src/blocks/Poll/thumbnail.ts": {
+          "default": "92a6b0e33e59922dcf3a7afaf322c5c673de22930642b838065fc24bcd26e829"
+        },
+        "src/blocks/Poll/Component.tsx": {
+          "default": "2f157ab0387e6eff03fd0394b250d3d59f4225fa917641a755f8a8d16c42eb9b"
+        },
+        "src/blocks/Poll/model.ts": {
+          "default": "8090d3772817a34c832a8ac6d960438c722f1b77bde5c46e3dbdba7a780bd6f2"
+        },
+        "src/blocks/Poll/Votes.ts": {
+          "default": "67aa168fa06f487ad6a8b5c661a289197a1623bcb091b14b0b28fbb718008263"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/Poll/config.ts": {
+          "default": "cc768c7067ed258b5823fba736d82036564cb8eb43a34c8b003cc283e4afca0f",
+          "localized": "cd0d577351d6a8f4f701f0ceb4f7a44123e1f3ee06b867bb508e0105cbc42537"
+        },
+        "src/blocks/Poll/thumbnail.ts": {
+          "default": "92a6b0e33e59922dcf3a7afaf322c5c673de22930642b838065fc24bcd26e829"
+        },
+        "src/blocks/Poll/Component.tsx": {
+          "default": "5d47b39f43824926be08a5dfe3759ddf8d4890e1f1a1cb181f5d5cdf68e9c227"
+        },
+        "src/blocks/Poll/model.ts": {
+          "default": "362b75055f412247269947d2d08428137cd95741b92f9c3d3b080d8e82d34bde"
+        },
+        "src/blocks/Poll/Votes.ts": {
+          "default": "6fc07e165dba3ab2bda06521080494d7872a9f6c8ad0cf64215def2632475ab4"
+        }
+      },
+      "0.1.2": {
+        "src/blocks/Poll/config.ts": {
+          "default": "cc768c7067ed258b5823fba736d82036564cb8eb43a34c8b003cc283e4afca0f",
+          "localized": "cd0d577351d6a8f4f701f0ceb4f7a44123e1f3ee06b867bb508e0105cbc42537"
+        },
+        "src/blocks/Poll/thumbnail.ts": {
+          "default": "92a6b0e33e59922dcf3a7afaf322c5c673de22930642b838065fc24bcd26e829"
+        },
+        "src/blocks/Poll/Component.tsx": {
+          "default": "05dae9487dc26b9620668dc292f068db1842be7a109ad1c8bf557c3b3957c285"
+        },
+        "src/blocks/Poll/model.ts": {
+          "default": "362b75055f412247269947d2d08428137cd95741b92f9c3d3b080d8e82d34bde"
+        },
+        "src/blocks/Poll/Votes.ts": {
+          "default": "6fc07e165dba3ab2bda06521080494d7872a9f6c8ad0cf64215def2632475ab4"
+        }
+      }
+    },
+    "smart-embed": {
+      "0.1.0": {
+        "src/blocks/SmartEmbed/config.ts": {
+          "default": "e055a9df17c717a190332ff37d6580cddaaf465bd18f07cb77ae0481042ea65f",
+          "localized": "7829635836c0996d07e7da33aafd672bbb468edf80c8d9c453667ab318603eef"
+        },
+        "src/blocks/SmartEmbed/thumbnail.ts": {
+          "default": "d13b3552636725ec13c6060e27e97300d18c0634a457147fb19677cd8a5999a3"
+        },
+        "src/blocks/SmartEmbed/Component.tsx": {
+          "default": "52d82e8a2ad9374449de0dec2d86ba2b6ff1e2bae1f6a61a2b50651f21845512"
+        },
+        "src/blocks/SmartEmbed/embed.ts": {
+          "default": "4cef1503b1eedb4fa55b56303b395dce0fed0dbd01471f04ec098529986fbb64"
+        }
+      }
+    },
+    "steps": {
+      "0.1.0": {
+        "src/blocks/Steps/config.ts": {
+          "default": "988983eb50f0c69429b4e8e6b5a3df01acbc2408e810901d0fbd08097e5f5697",
+          "localized": "b41bd1375549c52b07dacb0f13f57b6ce49a7006e3276f143948a683f3d1c10a"
+        },
+        "src/blocks/Steps/thumbnail.ts": {
+          "default": "583cc4f6f2b1ae857ed428223beb18c0ee9f3f734170424626439b127332ce0f"
+        },
+        "src/blocks/Steps/Component.tsx": {
+          "default": "9bcbb7a68472877621d044c879fe645ef2462e2167f472ad328eebf905e8e069"
+        }
+      }
+    },
+    "table-of-contents": {
+      "0.1.0": {
+        "src/blocks/TableOfContents/config.ts": {
+          "default": "2fc41dbecad5dca24b8b527a42257f519eb67e46e911a26713e336d8c586d47a",
+          "localized": "1bd92d174777aa0050d6abfa4209ba388b1ffa232577f4f24cba1ca45013fbf5"
+        },
+        "src/blocks/TableOfContents/thumbnail.ts": {
+          "default": "e1ff1c0b1e840909f6988e269eaa58d941e23fd995190c3caa57381cb566cdc9"
+        },
+        "src/blocks/TableOfContents/Component.tsx": {
+          "default": "41b749331fcb305d7e6546baff0e6d7d417e9ef695364cfa44996e91700bc920"
+        }
+      },
+      "0.1.1": {
+        "src/blocks/TableOfContents/config.ts": {
+          "default": "2fc41dbecad5dca24b8b527a42257f519eb67e46e911a26713e336d8c586d47a",
+          "localized": "1bd92d174777aa0050d6abfa4209ba388b1ffa232577f4f24cba1ca45013fbf5"
+        },
+        "src/blocks/TableOfContents/thumbnail.ts": {
+          "default": "e1ff1c0b1e840909f6988e269eaa58d941e23fd995190c3caa57381cb566cdc9"
+        },
+        "src/blocks/TableOfContents/Component.tsx": {
+          "default": "c41c792270285611cf374a3b6831537849ec1dabb3bff2a6d6769b89edbeec2a"
+        }
+      },
+      "0.1.2": {
+        "src/blocks/TableOfContents/config.ts": {
+          "default": "2fc41dbecad5dca24b8b527a42257f519eb67e46e911a26713e336d8c586d47a",
+          "localized": "1bd92d174777aa0050d6abfa4209ba388b1ffa232577f4f24cba1ca45013fbf5"
+        },
+        "src/blocks/TableOfContents/thumbnail.ts": {
+          "default": "e1ff1c0b1e840909f6988e269eaa58d941e23fd995190c3caa57381cb566cdc9"
+        },
+        "src/blocks/TableOfContents/Component.tsx": {
+          "default": "c46df2757e7dddf78c2dd86429d47e36995225003ee76b45449abe2974a8e4fb"
+        }
+      }
+    },
+    "toggle": {
+      "0.1.0": {
+        "src/blocks/Toggle/config.ts": {
+          "default": "800eb1569d85fbe4e76be9eca1b703515d351d9735004359d0b61f4bec387fb3",
+          "localized": "67965524e4fb5b96a04da11262635fe6c1919ea7072459c0d3dcee4ea22c0a82"
+        },
+        "src/blocks/Toggle/thumbnail.ts": {
+          "default": "4f1652034d8b6d501d6d631c8518147db38c2a9eccf14beb950d0e3d024757ef"
+        },
+        "src/blocks/Toggle/Component.tsx": {
+          "default": "a263acb9beccef9187c5cadb9d5acaf6e369f7fc25afdcd28c5ae603f7c2c401"
+        }
+      }
     }
   }
 }

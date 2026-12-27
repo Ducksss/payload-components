@@ -153,6 +153,8 @@ test.describe('AI-readable documentation surfaces', () => {
     expect(body).toContain('The itch that started this')
     expect(body).toContain('This site is intentionally not a Payload CMS site.')
     expect(body).toContain('npx payload-components add feature-grid-basic')
+    expect(body).toContain('Registers SmartEmbed in Posts.content via BlocksFeature')
+    expect(body).toContain('Registers the PollVotes collection')
 
     // The comparison guide's copy button needs a page locale. Markdown should
     // contain the command itself without invoking or serializing that control.
@@ -286,6 +288,13 @@ test.describe('AI-readable documentation surfaces', () => {
     expect(text).toContain('Template usage: import the installed component')
     expect(text).not.toContain('Registers the block in')
     expect(text).not.toContain('Admin usage: add')
+    const poll = await request.get(`${baseURL}/docs/components/poll.md`)
+    expect(poll.status()).toBe(200)
+    const editor = await poll.text()
+    expect(editor).toContain('Registers Poll in Posts.content via BlocksFeature')
+    expect(editor).toContain('RichText JSX converter for poll')
+    expect(editor).toContain('Registers the PollVotes collection')
+    expect(editor).not.toContain('RenderBlocks')
     const changelog = await request.get(`${baseURL}/docs/changelog.md`)
     expect(changelog.status()).toBe(200)
     expect(await changelog.text()).toContain('## Post Hero')

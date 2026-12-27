@@ -109,7 +109,7 @@
             ],
             "properties": {
               "kind": {
-                "const": "renderBlocks"
+                "enum": ["renderBlocks", "richText"]
               },
               "importName": {
                 "type": "string",
@@ -136,7 +136,7 @@
             ],
             "properties": {
               "kind": {
-                "const": "pagesLayout"
+                "enum": ["pagesLayout", "postsContent", "collections"]
               },
               "importName": {
                 "type": "string",
@@ -292,6 +292,7 @@
       "type": "string",
       "enum": [
         "page-block",
+        "editor-block",
         "file-only"
       ],
       "description": "File-only article template components have no Payload fragments or generators."

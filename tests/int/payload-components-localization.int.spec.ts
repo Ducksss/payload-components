@@ -437,7 +437,7 @@ describe('the shipped localizeFields helper', () => {
       .map((entry) => path.join(entry.parentPath, entry.name))
     const { leaves, missing } = await findTextLeavesWithoutPolicy({ files, root: sourceRoot })
 
-    expect(leaves).toBe(188)
+    expect(leaves).toBe(233)
     expect(missing).toEqual([])
   })
 

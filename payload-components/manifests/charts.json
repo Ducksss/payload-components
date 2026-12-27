@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "charts",
+  "version": "0.1.0",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Charts",
+  "description": "Plot a series as bars or a line with a readable table of exact values.",
+  "registryItemName": "charts",
+  "dependencies": {},
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/Charts/config.ts",
+    "src/blocks/Charts/thumbnail.ts",
+    "src/blocks/Charts/Component.tsx"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "Charts",
+      "importPath": "@/blocks/Charts/config",
+      "blockName": "Charts"
+    },
+    {
+      "kind": "richText",
+      "importName": "ChartsBlock",
+      "importPath": "@/blocks/Charts/Component",
+      "blockSlug": "charts"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Plot a series as bars or a line with a readable table of exact values."
+  },
+  "sampleContent": {
+    "blockType": "charts",
+    "title": "Weekly downloads",
+    "chartType": "bar",
+    "unit": "Downloads",
+    "points": [
+      {
+        "label": "Mon",
+        "value": 1240
+      },
+      {
+        "label": "Tue",
+        "value": 1820
+      },
+      {
+        "label": "Wed",
+        "value": 1530
+      },
+      {
+        "label": "Thu",
+        "value": 2760
+      },
+      {
+        "label": "Fri",
+        "value": 3140
+      },
+      {
+        "label": "Sat",
+        "value": 2210
+      },
+      {
+        "label": "Sun",
+        "value": 2530
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

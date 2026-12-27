@@ -1,0 +1,71 @@
+---
+title: Smart Embed
+description: Turn a YouTube, Spotify, Figma or Loom share link into a sandboxed article embed with a direct link fallback.
+icon: MonitorPlay
+---
+
+<ComponentPreview slug="smart-embed" />
+
+## Installation
+
+<ComponentInstall
+  slug="smart-embed"
+  command="npx payload-components add smart-embed"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/smart-embed.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="smart-embed" />
+
+In a post's **Content** editor, add **Smart Embed**. Paste a share link, not iframe HTML.
+Give it a descriptive title: readers can follow that link below the player even when their
+browser blocks the frame or the provider requires a sign-in.
+
+## Content model
+
+<TypeTable
+  type={{
+    url: {
+      type: 'text',
+      required: true,
+      description: 'HTTPS link without credentials or a custom port. Shared across locales.',
+    },
+    title: {
+      type: 'text',
+      required: true,
+      description: 'The accessible frame title and visible link text, up to 160 characters.',
+    },
+    caption: {
+      type: 'text',
+      description: 'Optional context or attribution below the link, up to 320 characters.',
+    },
+  }}
+/>
+
+- **YouTube:** watch, short, live, embed and `youtu.be` links. A timestamp like `?t=1m5s` starts playback at 65 seconds.
+- **Spotify:** `open.spotify.com` tracks, albums, artists, playlists, episodes and shows. Expand shortened links first.
+- **Figma:** designs (including legacy file links), boards, prototypes, slides and decks. A numeric `node-id` selects the frame.
+- **Loom:** share and embed links with a 32-character hexadecimal video ID.
+
+Only recognized links produce frames. Other valid HTTPS links display just the direct link
+and caption. The block builds the player URL from the provider and identifier, ignoring
+arbitrary player options. The direct link keeps the original query, so remove private tokens
+before publishing. The server never retrieves a pasted URL.
+
+## What it installs
+
+<ComponentWiring slug="smart-embed" />
+
+## Requirements
+
+<ComponentRequirements slug="smart-embed" />
+
+With a Content Security Policy, allow only the providers you use in `frame-src`:
+`https://www.youtube-nocookie.com`, `https://open.spotify.com`, `https://embed.figma.com`
+or `https://www.loom.com`. The browser can contact the provider as a lazy frame approaches
+the viewport and send the site's origin. Lazy loading is not a consent gate.
+
+The sandbox permits scripts, the provider's own origin and presentation, but not popups,
+forms or top-level navigation. Keep the embed origins separate from your site's origin.
+Use public content that permits embedding.
