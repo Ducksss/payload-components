@@ -5,12 +5,13 @@ import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Locator, type Page } from '@playwright/test'
 import sharp from 'sharp'
 
-import { escapeHtml, seriesLabel } from './visual-system/cover-template'
+import { consentStorageKey } from '../../src/lib/consent'
+import { escapeXml as escapeHtml } from './visual-system/diagram-template'
 import { journalThemeCss } from './visual-system/theme'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 const defaultBaseURL = 'http://127.0.0.1:3100'
-const fixtureNotice = 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY'
+const fixtureNotice = 'Sample content for layout only'
 const previewSelector = 'main > div > [aria-hidden="true"]'
 const canvas = { height: 900, width: 1600 } as const
 const maxCaptureBytes = 358_400
@@ -91,7 +92,6 @@ export type CapturePanel =
   | SourcePanel
 
 export type FigureCapture = {
-  deck: string
   figure: number
   issue: number
   layout: CaptureLayout
@@ -272,133 +272,114 @@ const docsSection = (label: string, registryItem: string): DocsSectionPanel => (
 
 export const captures = [
   {
-    deck: 'Three structural fixtures, then the real testimonial field contract.',
     figure: 1,
     issue: 4,
     layout: 'quad',
     mode: 'see',
     outputPath: 'public/blog/build-first-payload-v3-landing-page/figure-01-page-composition.webp',
     panels: [
-      preview('Hero Basic · structure', 'hero-basic'),
-      preview('Feature Bento · structure', 'feature-bento'),
-      docsCode('Testimonials Grid · config contract', 'testimonials-grid', "name: 'testimonials'"),
-      preview('Call To Action Centered · structure', 'call-to-action-centered'),
+      preview('Hero Basic', 'hero-basic'),
+      preview('Feature Bento', 'feature-bento'),
+      docsCode('Testimonials Grid fields', 'testimonials-grid', "name: 'testimonials'"),
+      preview('Call To Action Centered', 'call-to-action-centered'),
     ],
     series: 'foundations',
     slug: 'build-first-payload-v3-landing-page',
-    title: 'Compose the argument from inspectable parts',
+    title: 'Four sections of a landing page',
   },
   {
-    deck: 'Responsive structure, shipped catalog context, and the field contract behind it.',
     figure: 1,
     issue: 17,
     layout: 'quad',
     mode: 'see',
     outputPath: 'public/blog/choosing-payload-hero/figure-01-hero-preview.webp',
     panels: [
-      preview('Hero Basic · desktop structure', 'hero-basic'),
-      preview('Hero Basic · mobile structure', 'hero-basic', 'mobile'),
+      preview('Desktop preview', 'hero-basic'),
+      preview('Mobile preview', 'hero-basic', 'mobile'),
       {
         fixtureNotice,
         kind: 'catalog-card',
-        label: 'Catalog · shipped hero-basic item',
+        label: 'Catalog card',
         provenance: '/components?q=hero-basic · #hero-basic',
         registryItem: 'hero-basic',
         route: '/components?q=hero-basic',
         selector: '#hero-basic',
       },
-      docsCode('Documentation · Payload config', 'hero-basic', 'export const HeroBasic'),
+      docsCode('Payload configuration', 'hero-basic', 'export const HeroBasic'),
     ],
     series: 'component-design',
     slug: 'choosing-payload-hero',
-    title: 'Choose the smallest hero that carries the decision',
+    title: 'Hero Basic from desktop to mobile',
   },
   {
-    deck: 'One capture width. Four different editorial rhythms.',
     figure: 1,
     issue: 18,
     layout: 'quad',
     mode: 'see',
     outputPath: 'public/blog/editor-friendly-feature-sections/figure-01-feature-comparison.webp',
     panels: [
-      preview('Feature Bento · uneven emphasis', 'feature-bento'),
-      preview('Feature Split · paired reading', 'feature-split'),
-      preview('Feature Steps · ordered sequence', 'feature-steps'),
-      preview('Feature Grid Basic · peer cards', 'feature-grid-basic'),
+      preview('Feature Bento · one featured item', 'feature-bento'),
+      preview('Feature Split · two columns', 'feature-split'),
+      preview('Feature Steps · numbered steps', 'feature-steps'),
+      preview('Feature Grid Basic · equal cards', 'feature-grid-basic'),
     ],
     series: 'component-design',
     slug: 'editor-friendly-feature-sections',
-    title: 'Compare structure before styling',
+    title: 'Four ways to present features',
   },
   {
-    deck: 'Real config evidence, with fictional prices kept out of the frame.',
     figure: 1,
     issue: 19,
     layout: 'quad',
     mode: 'see',
     outputPath: 'public/blog/modeling-pricing-pages/figure-01-pricing-montage.webp',
     panels: [
-      docsCode('Pricing Cards · two-to-four plan contract', 'pricing-cards', 'minRows: 2'),
+      docsCode('Pricing Cards · 2–4 plans', 'pricing-cards', 'minRows: 2'),
+      docsCode('Pricing Cards Muted · 2–4 plans', 'pricing-cards-muted', 'minRows: 2'),
+      docsCode('Pricing Split · exactly 2 plans', 'pricing-split', 'maxRows: 2'),
       docsCode(
-        'Pricing Cards Muted · two-to-four plan contract',
-        'pricing-cards-muted',
-        'minRows: 2',
+        'Pricing Enterprise · 1 plan, optional logos',
+        'pricing-enterprise',
+        "name: 'logos'",
       ),
-      docsCode('Pricing Split · exact two-plan contract', 'pricing-split', 'maxRows: 2'),
-      docsCode('Pricing Enterprise · logo field contract', 'pricing-enterprise', "name: 'logos'"),
     ],
     series: 'component-design',
     slug: 'modeling-pricing-pages',
-    title: 'Inspect pricing as a content model',
+    title: 'How many plans can an editor add?',
   },
   {
-    deck: 'Field contracts without invented people, logos, ratings, or outcomes.',
     figure: 1,
     issue: 20,
     layout: 'quad',
     mode: 'see',
     outputPath: 'public/blog/social-proof-sections/figure-01-social-proof-montage.webp',
     panels: [
-      docsCode('Logo Cloud Grid · editable logo records', 'logo-cloud-grid', '...logoCloudFields'),
-      docsCode(
-        'Testimonials Grid · attributed quote array',
-        'testimonials-grid',
-        "name: 'testimonials'",
-      ),
-      docsCode(
-        'Testimonials Rating · bounded rating field',
-        'testimonials-rating',
-        "name: 'rating'",
-      ),
-      docsCode(
-        'Testimonials Quote · featured quote contract',
-        'testimonials-quote',
-        '...testimonialItemFields',
-      ),
+      docsCode('Logo Cloud Grid · logos', 'logo-cloud-grid', '...logoCloudFields'),
+      docsCode('Testimonials Grid · multiple quotes', 'testimonials-grid', "name: 'testimonials'"),
+      docsCode('Testimonials Rating · 1–5 stars', 'testimonials-rating', "name: 'rating'"),
+      docsCode('Testimonials Quote · one quote', 'testimonials-quote', '...testimonialItemFields'),
     ],
     series: 'component-design',
     slug: 'social-proof-sections',
-    title: 'Credibility begins with the contract',
+    title: 'Fields for logos, quotes and ratings',
   },
   {
-    deck: 'Four source-backed jobs—not a fictional assembled product page.',
     figure: 2,
     issue: 21,
     layout: 'quad',
     mode: 'see',
     outputPath: 'public/blog/build-saas-homepage/figure-02-component-montage.webp',
     panels: [
-      docsSection('Promise · Hero Basic content model', 'hero-basic'),
-      docsSection('Proof slot · Logo Cloud Grid content model', 'logo-cloud-grid'),
-      docsSection('Explanation · Feature Bento content model', 'feature-bento'),
-      docsSection('Commitment · Pricing Cards content model', 'pricing-cards'),
+      docsSection('Hero Basic · headline and links', 'hero-basic'),
+      docsSection('Logo Cloud Grid · customers', 'logo-cloud-grid'),
+      docsSection('Feature Bento · feature list', 'feature-bento'),
+      docsSection('Pricing Cards · plans', 'pricing-cards'),
     ],
     series: 'production-guides',
     slug: 'build-saas-homepage',
-    title: 'A homepage argument starts with component contracts',
+    title: 'What editors fill in on a homepage',
   },
   {
-    deck: 'The committed editorial library as index and article projections.',
     figure: 2,
     issue: 22,
     layout: 'duo',
@@ -407,23 +388,22 @@ export const captures = [
     panels: [
       {
         kind: 'route-viewport',
-        label: 'Blog index · /blog',
+        label: 'Blog index',
         provenance: '/blog · local production route',
         route: '/blog',
       },
       {
         kind: 'route-viewport',
-        label: 'Article · Payload block primer',
+        label: 'Article',
         provenance: '/blog/what-is-a-payload-cms-block · local production route',
         route: '/blog/what-is-a-payload-cms-block',
       },
     ],
     series: 'production-guides',
     slug: 'build-payload-blog-frontend',
-    title: 'One post contract, two real surfaces',
+    title: 'From the blog index to an article',
   },
   {
-    deck: 'The real gallery, then three live concepts with distinct visual and content systems.',
     figure: 1,
     issue: 33,
     layout: 'quad',
@@ -432,52 +412,46 @@ export const captures = [
     panels: [
       {
         kind: 'route-viewport',
-        label: 'Templates · all six concepts',
+        label: 'Templates gallery',
         provenance: '/templates · local production route',
         route: '/templates',
       },
       {
         kind: 'route-viewport',
-        label: 'SaaS Launch · live home page',
+        label: 'SaaS Launch',
         provenance: '/templates/saas-launch/preview · local production route',
         route: '/templates/saas-launch/preview',
       },
       {
         kind: 'route-viewport',
-        label: 'Event Conference · live home page',
+        label: 'Event Conference',
         provenance: '/templates/event-conference/preview · local production route',
         route: '/templates/event-conference/preview',
       },
       {
         kind: 'route-viewport',
-        label: 'Portfolio Solo · live home page',
+        label: 'Portfolio Solo',
         provenance: '/templates/portfolio-solo/preview · local production route',
         route: '/templates/portfolio-solo/preview',
       },
     ],
     series: 'project-notes',
     slug: 'templates-are-here',
-    title: 'Six concepts make the same registry feel different',
+    title: 'Three designs from the template gallery',
   },
   {
-    deck: 'A site-only fixture, shipped source, and the test that keeps their class groups aligned.',
     figure: 2,
     issue: 27,
     layout: 'triptych',
     mode: 'see',
     outputPath: 'public/blog/demo-twins/figure-02-source-preview.webp',
     panels: [
-      preview('Hero Basic · site-only demo twin', 'hero-basic'),
-      docsCode(
-        'Documentation · shipped Component.tsx',
-        'hero-basic',
-        'overflow-hidden',
-        'Component.tsx',
-      ),
+      preview('Hero Basic preview', 'hero-basic'),
+      docsCode('Installed component', 'hero-basic', 'overflow-hidden', 'Component.tsx'),
       {
         anchor: 'const missing = literals.filter',
         kind: 'source',
-        label: 'Integration test · per-element class mirror',
+        label: 'Test for matching CSS classes',
         provenance: 'tests/int/demo-twins.int.spec.ts',
         sourcePath: 'tests/int/demo-twins.int.spec.ts',
         take: 8,
@@ -485,7 +459,7 @@ export const captures = [
     ],
     series: 'open-source',
     slug: 'demo-twins',
-    title: 'The mirror is a testable repository contract',
+    title: 'How the preview stays in sync',
   },
 ] as const satisfies readonly FigureCapture[]
 
@@ -503,11 +477,10 @@ const panelMarkup = (panel: CapturePanel, image: CapturedPanel, index: number) =
       : ''
   const mobile = panel.kind === 'preview' && panel.viewport === 'mobile' ? ' plate--mobile' : ''
 
-  return `<section class="plate plate--${panel.kind}${mobile}" data-panel-kind="${panel.kind}">
+  return `<section class="plate plate--${panel.kind}${mobile}" data-panel-kind="${panel.kind}" data-source="${escapeHtml(panel.provenance)}">
     <header class="plate-label" data-callout="${callout}">
       <span>${callout}</span>
       <strong>${escapeHtml(panel.label)}</strong>
-      <b>${escapeHtml(panel.kind.replaceAll('-', ' '))}</b>
     </header>
     <div class="artifact-window">
       <img
@@ -519,7 +492,6 @@ const panelMarkup = (panel: CapturePanel, image: CapturedPanel, index: number) =
       />
     </div>
     ${fixture}
-    <footer>${escapeHtml(panel.provenance)}</footer>
   </section>`
 }
 
@@ -587,94 +559,21 @@ export function renderCaptureHtml(
       }
 
       body {
-        background: var(--journal-paper);
+        background: var(--journal-white);
         color: var(--journal-graphite);
         display: grid;
         font-family: 'Capture Sans', ui-sans-serif, system-ui, sans-serif;
-        gap: 14px;
-        grid-template-rows: 96px minmax(0, 1fr) 42px;
-        padding: 22px 34px;
-        position: relative;
-      }
-
-      .masthead {
-        align-items: center;
-        border-bottom: 1px solid var(--journal-graphite);
-        display: grid;
         gap: 24px;
-        grid-template-columns: 205px minmax(0, 1fr) 185px;
-        height: 96px;
-        position: relative;
-        z-index: 2;
-      }
-
-      .publication {
-        border-left: 6px solid var(--journal-emerald);
-        display: grid;
-        gap: 5px;
-        padding-left: 15px;
-      }
-
-      .publication strong,
-      .publication span,
-      .mode,
-      .plate-label span,
-      .plate-label b,
-      .plate footer,
-      [data-fixture-notice],
-      .provenance {
-        font-family: 'Capture Mono', ui-monospace, monospace;
-        text-transform: uppercase;
-      }
-
-      .publication strong {
-        font-size: 14px;
-        letter-spacing: 0.1em;
-      }
-
-      .publication span {
-        color: var(--journal-ink-muted);
-        font-size: 10px;
-        letter-spacing: 0.08em;
-      }
-
-      .heading {
-        min-width: 0;
+        grid-template-rows: auto minmax(0, 1fr);
+        padding: 32px;
       }
 
       h1 {
-        font-size: 32px;
-        letter-spacing: -0.035em;
-        line-height: 1.02;
-        margin: 0 0 7px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .heading p {
-        color: var(--journal-ink-muted);
-        font-size: 14px;
-        line-height: 1.35;
+        font-size: 40px;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        text-align: center;
         margin: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .mode {
-        align-items: center;
-        border: 2px solid var(--journal-emerald-dark);
-        color: var(--journal-emerald-dark);
-        display: flex;
-        font-size: 13px;
-        font-weight: 700;
-        justify-content: center;
-        justify-self: end;
-        letter-spacing: 0.15em;
-        min-height: 44px;
-        transform: rotate(-1.5deg);
-        width: 154px;
       }
 
       .plates {
@@ -705,49 +604,28 @@ export function renderCaptureHtml(
       }
 
       .plate {
-        background: var(--journal-white);
-        border: 1px solid var(--journal-graphite);
-        box-shadow: 4px 4px 0 var(--journal-zinc);
+        border: 2px solid var(--journal-zinc-soft);
+        border-radius: 16px;
         display: grid;
-        grid-template-rows: 41px minmax(0, 1fr) auto 24px;
+        grid-template-rows: 60px minmax(0, 1fr) auto;
         min-height: 0;
         overflow: hidden;
-        position: relative;
       }
 
       .plate-label {
+        display: flex;
         align-items: center;
-        border-bottom: 1px solid var(--journal-zinc);
-        display: grid;
-        gap: 10px;
-        grid-template-columns: 32px minmax(0, 1fr) auto;
-        padding: 0 12px;
+        border-bottom: 1px solid var(--journal-zinc-soft);
+        gap: 16px;
+        padding-inline: 22px;
+        font-size: 24px;
+        letter-spacing: -0.015em;
       }
 
       .plate-label span {
-        align-items: center;
-        background: var(--journal-emerald);
-        color: var(--journal-white);
-        display: flex;
-        font-size: 11px;
-        height: 23px;
-        justify-content: center;
-        letter-spacing: 0.08em;
-        width: 28px;
-      }
-
-      .plate-label strong {
-        font-size: 14px;
-        letter-spacing: -0.01em;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .plate-label b {
-        color: var(--journal-ink-muted);
-        font-size: 9px;
-        letter-spacing: 0.08em;
+        color: var(--journal-emerald-dark);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
       }
 
       .artifact-window {
@@ -774,6 +652,7 @@ export function renderCaptureHtml(
         object-position: center;
       }
 
+      .plate--catalog-card .artifact-window img,
       .plate--docs-section .artifact-window img,
       .plate--mobile .artifact-window img,
       .plate--source .artifact-window img {
@@ -786,96 +665,21 @@ export function renderCaptureHtml(
       }
 
       [data-fixture-notice] {
-        background: var(--journal-graphite);
-        color: var(--journal-white);
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        line-height: 20px;
-        min-height: 20px;
-        padding: 0 10px;
-      }
-
-      .plate footer {
-        align-items: center;
-        border-top: 1px solid var(--journal-zinc-soft);
         color: var(--journal-ink-muted);
-        display: flex;
-        font-size: 9px;
-        letter-spacing: 0.04em;
-        min-width: 0;
-        overflow: hidden;
-        padding: 0 10px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .provenance {
-        align-items: center;
-        border-top: 1px solid var(--journal-graphite);
-        color: var(--journal-ink-muted);
-        display: grid;
-        font-size: 10px;
-        gap: 20px;
-        grid-template-columns: 1fr auto;
-        letter-spacing: 0.07em;
-        min-width: 0;
-        position: relative;
-        z-index: 2;
-      }
-
-      .provenance span {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .provenance strong {
-        color: var(--journal-emerald-dark);
-      }
-
-      .field-grid {
-        background-image:
-          linear-gradient(var(--journal-zinc-soft) 1px, transparent 1px),
-          linear-gradient(90deg, var(--journal-zinc-soft) 1px, transparent 1px);
-        background-size: 24px 24px;
-        inset: 0;
-        opacity: 0.34;
-        pointer-events: none;
-        position: absolute;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 30px;
+        text-align: center;
       }
     </style>
   </head>
-  <body data-mode="${capture.mode}" data-series="${capture.series}">
-    <div class="field-grid" aria-hidden="true"></div>
-    <i class="crop-mark crop-mark--tl" aria-hidden="true"></i>
-    <i class="crop-mark crop-mark--tr" aria-hidden="true"></i>
-    <i class="crop-mark crop-mark--br" aria-hidden="true"></i>
-    <i class="crop-mark crop-mark--bl" aria-hidden="true"></i>
-    <i class="registration-mark" style="right: 18px; top: 50%" aria-hidden="true"></i>
-
-    <header class="masthead">
-      <div class="publication">
-        <strong>Payload Components</strong>
-        <span>${escapeHtml(seriesLabel(capture.series))} · ISSUE ${String(capture.issue).padStart(2, '0')}</span>
-      </div>
-      <div class="heading">
-        <h1>${escapeHtml(capture.title)}</h1>
-        <p>${escapeHtml(capture.deck)}</p>
-      </div>
-      <div class="mode">SEE / FIELD NOTE</div>
-    </header>
-
+  <body data-mode="${capture.mode}" data-series="${capture.series}" data-issue="${capture.issue}" data-figure="${capture.figure}">
+    <h1>${escapeHtml(capture.title)}</h1>
     <main class="plates layout-${capture.layout}">
       ${capture.panels
         .map((panel, index) => panelMarkup(panel, panelImages[index], index))
         .join('')}
     </main>
-
-    <footer class="provenance" data-journal-part="provenance">
-      <span>SOURCE / LOCAL PRODUCTION ROUTES + COMMITTED REPOSITORY FILES</span>
-      <strong data-journal-part="folio">ISSUE ${String(capture.issue).padStart(2, '0')} / ${Math.max(32, capture.issue)} · FIGURE ${String(capture.figure).padStart(2, '0')} · ${escapeHtml(capture.outputPath.replace(/^public\//, '/'))}</strong>
-    </footer>
   </body>
 </html>`
 }
@@ -979,6 +783,8 @@ const prepareRoutePage = async (
     }
     await intercepted.abort('blockedbyclient')
   })
+  // The capture browser starts with an empty profile on every run.
+  await page.addInitScript((key) => window.localStorage.setItem(key, 'denied'), consentStorageKey)
   await page.goto(new URL(route, baseURL).toString(), {
     waitUntil: 'domcontentloaded',
   })
@@ -1120,6 +926,7 @@ export function renderDocsCodeExcerptHtml(
       (line, index) => `<span
         class="code-row"
         data-code-row
+        data-anchor="${line === lines[anchorIndex]}"
         data-source-line="${line.sourceLine}"
       >
         <i aria-hidden="true">${String(line.sourceLine).padStart(3, '0')}</i>
@@ -1158,7 +965,7 @@ export function renderDocsCodeExcerptHtml(
             color: #ffffff;
             display: block;
             font-family: 'Capture Mono';
-            font-size: 15px;
+            font-size: 21px;
             font-variant-ligatures: none;
             height: ${docsCodeCanvas.height}px;
             overflow: hidden;
@@ -1168,15 +975,20 @@ export function renderDocsCodeExcerptHtml(
 
           .code-row {
             display: grid;
-            grid-template-columns: 48px minmax(0, 1fr);
+            grid-template-columns: 62px minmax(0, 1fr);
             height: ${docsCodeCanvas.rowHeight}px;
             line-height: ${docsCodeCanvas.rowHeight}px;
             min-height: ${docsCodeCanvas.rowHeight}px;
             overflow: hidden;
           }
 
+          .code-row[data-anchor="true"] {
+            background: #103a32;
+            box-shadow: -5px 0 #34d399;
+          }
+
           .code-row i {
-            color: #52525b;
+            color: #a1a1aa;
             font-style: normal;
             user-select: none;
           }
@@ -1448,10 +1260,11 @@ const captureRouteViewport = async (
   baseURL: string,
   panel: RouteViewportPanel,
 ) => {
-  const page = await prepareRoutePage(browser, baseURL, panel.route, {
-    height: 720,
-    width: 900,
-  })
+  // Match the two-column blog panels and the four wider template previews.
+  const viewport = panel.route.startsWith('/blog')
+    ? { width: 888, height: 824 }
+    : { width: 1728, height: 720 }
+  const page = await prepareRoutePage(browser, baseURL, panel.route, viewport)
 
   try {
     await page.evaluate(() => window.scrollTo(0, 0))
@@ -1510,7 +1323,6 @@ export function renderSourceExcerptHtml(
             html, body { height: 330px; margin: 0; overflow: hidden; width: 1180px; }
             body { background: #18181b; color: #ffffff; font-family: 'Capture Mono'; padding: 22px; }
             header { align-items: center; border-bottom: 1px solid #52525b; color: #d4d4d8; display: flex; font-size: 13px; height: 38px; justify-content: space-between; letter-spacing: 0.04em; }
-            header b { color: #059669; }
             main { display: grid; padding-top: 15px; }
             .line { display: grid; font-size: 15px; grid-template-columns: 48px minmax(0, 1fr); line-height: 27px; white-space: pre; }
             .line i { color: #52525b; font-style: normal; user-select: none; }
@@ -1518,7 +1330,7 @@ export function renderSourceExcerptHtml(
           </style>
         </head>
         <body>
-          <header><span>${escapeHtml(panel.sourcePath)}</span><b>COMMITTED TEST EVIDENCE</b></header>
+          <header><span>${escapeHtml(panel.sourcePath)}</span></header>
           <main>${rows}</main>
         </body>
       </html>`
@@ -1581,6 +1393,7 @@ type ArtifactWindowSize = {
 }
 
 const panelUsesContainFit = (panel: CapturePanel) =>
+  panel.kind === 'catalog-card' ||
   panel.kind === 'docs-code' ||
   panel.kind === 'docs-section' ||
   panel.kind === 'source' ||

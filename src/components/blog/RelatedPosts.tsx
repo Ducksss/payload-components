@@ -9,23 +9,19 @@ export function RelatedPosts({ page }: { page: BlogPage }) {
   if (related.length === 0) return null
 
   return (
-    <section aria-labelledby="related-posts-title" className="mt-16 border-t border-border pt-10">
-      <div className="mb-6 flex items-end justify-between gap-4">
-        <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand-600">
-            {t('keepReading')}
-          </p>
-          <h2
-            id="related-posts-title"
-            className="mt-2 text-2xl font-semibold tracking-title text-foreground"
-          >
-            {t('related')}
-          </h2>
-        </div>
-      </div>
-      <div className="grid gap-5 md:grid-cols-3">
+    <section
+      aria-labelledby="related-posts-title"
+      className="mt-20 border-t border-border pt-10 sm:pt-12"
+    >
+      <h2
+        id="related-posts-title"
+        className="text-balance text-2xl font-semibold tracking-[-0.025em] text-foreground"
+      >
+        {t('related')}
+      </h2>
+      <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-3">
         {related.map((relatedPage) => (
-          <BlogCard headingLevel={3} key={relatedPage.url} page={relatedPage} />
+          <BlogCard key={relatedPage.url} page={relatedPage} variant="related" />
         ))}
       </div>
     </section>

@@ -1,305 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="diagram-title diagram-description" class="diagram diagram--trace" data-mode="trace" data-series="production-guides" data-issue="24">
-  <title id="diagram-title">The registry narrows URLs; the application owns consequential policy</title>
-  <desc id="diagram-description">Shipped embed and form-action guards are separated from application-owned link, submission, CSP, privacy, and access decisions.</desc>
-  <defs>
-    <pattern id="journal-grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e4e4e7" stroke-width="1" />
-    </pattern>
-    <marker id="journal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
-    </marker>
-    <style>
-      .diagram {
-        background: #f7f5ef;
-        color: #18181b;
-      }
-      .paper {
-        fill: #f7f5ef;
-      }
-      .grid {
-        fill: url(#journal-grid-pattern);
-      }
-      .masthead,
-      .mode-label,
-      .folio-label,
-      .footer-label,
-      .node-index,
-      .edge-label,
-      .node-title--mono,
-      .node-body--mono,
-      .provenance-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .masthead {
-        fill: #18181b;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1.7px;
-      }
-      .kicker {
-        fill: #047857;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.5px;
-      }
-      .headline {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 28px;
-        font-weight: 720;
-        letter-spacing: -0.4px;
-      }
-      .mode-box {
-        fill: #ffffff;
-        stroke: #047857;
-        stroke-width: 2;
-      }
-      .mode-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.4px;
-      }
-      .folio-label {
-        fill: #52525b;
-        font-size: 13px;
-        font-weight: 650;
-        letter-spacing: 1.2px;
-      }
-      .journal-rule {
-        stroke: #18181b;
-        stroke-width: 1;
-      }
-      .accent-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.5;
-      }
-      .edge-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.25;
-      }
-      .diagram--join .edge-path {
-        stroke-dasharray: 7 5;
-      }
-      .diagram--inspect .edge-path {
-        stroke-width: 1.75;
-      }
-      .edge-label-paper {
-        fill: #f7f5ef;
-        stroke: #e4e4e7;
-        stroke-width: 1;
-      }
-      .edge-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-card {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1.25;
-      }
-      .diagram--inspect .node-card {
-        stroke: #18181b;
-      }
-      .node--terminal .node-card {
-        fill: #18181b;
-        stroke: #18181b;
-      }
-      .node-rule {
-        stroke: #059669;
-        stroke-width: 5;
-      }
-      .node-index {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-title {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 15px;
-        font-weight: 720;
-      }
-      .node-body {
-        fill: #52525b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 480;
-      }
-      .node--terminal .node-title,
-      .node--terminal .node-body {
-        fill: #ffffff;
-      }
-      .node--terminal .node-index {
-        fill: #059669;
-      }
-      .footer-paper {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1;
-      }
-      .footer-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-      .provenance-line,
-      .evidence-line {
-        fill: #52525b;
-        font-size: 13px;
-      }
-      .evidence-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .prompt {
-        fill: #047857;
-        font-family: Georgia, serif;
-        font-size: 16px;
-        font-style: italic;
-        font-weight: 650;
-      }
-      .registration {
-        fill: none;
-        stroke: #047857;
-        stroke-width: 1.5;
-      }
-    </style>
-  </defs>
-  <rect class="paper" width="1200" height="675" />
-  <rect class="grid" data-journal-part="grid" x="28" y="24" width="1144" height="627" />
-  <path class="journal-rule" d="M 36 62 H 1164" />
-  <g data-journal-part="masthead">
-    <text class="masthead" x="48" y="49">PRODUCTION GUIDES · ISSUE 24</text>
-  </g>
-  <g data-journal-part="mode">
-    <rect class="mode-box" x="876" y="27" width="96" height="27" rx="2" />
-    <text class="mode-label" x="924" y="46" text-anchor="middle">TRACE</text>
-  </g>
-  <g data-journal-part="folio">
-    <text class="folio-label" x="1152" y="47" text-anchor="end">FIELD NOTE 24 / 32</text>
-  </g>
-  <text class="kicker" x="48" y="86">SHIPPED GUARDS / APPLICATION POLICY</text>
-  <text class="headline" x="48" y="119">The registry narrows URLs; the application owns consequential</text>
-<text class="headline" x="48" y="150">policy</text>
-  <path class="accent-path" d="M 941 96 C 1004 83, 1054 105, 1138 81" />
-  <circle class="registration" cx="1139" cy="81" r="8" />
-  <g data-diagram-layer="edges">
-    <g class="edge">
-  <path class="edge-path" data-edge-from="input" data-edge-to="embed" data-edge-axis="vertical" d="M 600 277.5 C 600 281, 156.8 281, 156.8 284.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="input" data-edge-to="form-action" data-edge-axis="vertical" d="M 600 277.5 C 600 281, 378.40000000000003 281, 378.40000000000003 284.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="input" data-edge-to="link-policy" data-edge-axis="vertical" d="M 600 277.5 C 600 281, 600 281, 600 284.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="input" data-edge-to="handler" data-edge-axis="vertical" d="M 600 277.5 C 600 281, 821.5999999999999 281, 821.5999999999999 284.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="input" data-edge-to="browser-policy" data-edge-axis="vertical" d="M 600 277.5 C 600 281, 1043.2 281, 1043.2 284.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="embed" data-edge-to="output" data-edge-axis="vertical" d="M 156.8 415.5 C 156.8 419, 600 419, 600 422.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="form-action" data-edge-to="output" data-edge-axis="vertical" d="M 378.40000000000003 415.5 C 378.40000000000003 419, 600 419, 600 422.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="link-policy" data-edge-to="output" data-edge-axis="vertical" d="M 600 415.5 C 600 419, 600 419, 600 422.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="handler" data-edge-to="output" data-edge-axis="vertical" d="M 821.5999999999999 415.5 C 821.5999999999999 419, 600 419, 600 422.5" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="browser-policy" data-edge-to="output" data-edge-axis="vertical" d="M 1043.2 415.5 C 1043.2 419, 600 419, 600 422.5" marker-end="url(#journal-arrow)" />
-
-</g>
-  </g>
-  <g data-diagram-layer="nodes">
-    <g class="node node--standard" data-node-id="input" data-node-kind="standard">
-  <rect class="node-card" x="180" y="174" width="840" height="101.5" rx="2" />
-  <path class="node-rule" d="M 180 179 H 1020" />
-  <text class="node-index" x="196" y="200">01</text>
-  <text class="node-title" x="223" y="201">Editor-managed values</text>
-  <text class="node-body" data-role="body-line" x="196" y="231">link destination · form action · embed URL</text>
-</g>
-<g class="node node--code" data-node-id="embed" data-node-kind="code">
-  <rect class="node-card" x="52" y="291.5" width="209.6" height="122" rx="2" />
-  <path class="node-rule" d="M 52 296.5 H 261.6" />
-  <text class="node-index" x="68" y="317.5">02</text>
-  <text class="node-title node-title--mono" x="95" y="318.5">Shipped guard ·</text>
-<text class="node-title node-title--mono" x="95" y="335.5">embed</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="68" y="365.5">HTTPS + approved host</text>
-<text class="node-body node-body--mono" data-role="body-line" x="68" y="381.5">safeUrls.ts</text>
-</g>
-<g class="node node--code" data-node-id="form-action" data-node-kind="code">
-  <rect class="node-card" x="273.6" y="291.5" width="209.6" height="122" rx="2" />
-  <path class="node-rule" d="M 273.6 296.5 H 483.20000000000005" />
-  <text class="node-index" x="289.6" y="317.5">03</text>
-  <text class="node-title node-title--mono" x="316.6" y="318.5">Shipped guard ·</text>
-<text class="node-title node-title--mono" x="316.6" y="335.5">action</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="289.6" y="365.5">Same-origin relative</text>
-<text class="node-body node-body--mono" data-role="body-line" x="289.6" y="381.5">path</text>
-<text class="node-body node-body--mono" data-role="body-line" x="289.6" y="397.5">safeUrls.ts</text>
-</g>
-<g class="node node--standard" data-node-id="link-policy" data-node-kind="standard">
-  <rect class="node-card" x="495.2" y="291.5" width="209.6" height="122" rx="2" />
-  <path class="node-rule" d="M 495.2 296.5 H 704.8" />
-  <text class="node-index" x="511.2" y="317.5">04</text>
-  <text class="node-title" x="538.2" y="318.5">Application policy ·</text>
-<text class="node-title" x="538.2" y="335.5">links</text>
-  <text class="node-body" data-role="body-line" x="511.2" y="365.5">Allowed protocols +</text>
-<text class="node-body" data-role="body-line" x="511.2" y="381.5">destinations</text>
-</g>
-<g class="node node--standard" data-node-id="handler" data-node-kind="standard">
-  <rect class="node-card" x="716.8" y="291.5" width="209.6" height="122" rx="2" />
-  <path class="node-rule" d="M 716.8 296.5 H 926.4" />
-  <text class="node-index" x="732.8" y="317.5">05</text>
-  <text class="node-title" x="759.8" y="318.5">Application policy ·</text>
-<text class="node-title" x="759.8" y="335.5">forms</text>
-  <text class="node-body" data-role="body-line" x="732.8" y="365.5">Schema · access · CSRF ·</text>
-<text class="node-body" data-role="body-line" x="732.8" y="381.5">rate limit</text>
-</g>
-<g class="node node--standard" data-node-id="browser-policy" data-node-kind="standard">
-  <rect class="node-card" x="938.4" y="291.5" width="209.6" height="122" rx="2" />
-  <path class="node-rule" d="M 938.4 296.5 H 1148" />
-  <text class="node-index" x="954.4" y="317.5">06</text>
-  <text class="node-title" x="981.4" y="318.5">Application policy ·</text>
-<text class="node-title" x="981.4" y="335.5">embeds</text>
-  <text class="node-body" data-role="body-line" x="954.4" y="365.5">CSP · privacy · consent</text>
-<text class="node-body" data-role="body-line" x="954.4" y="381.5">· providers</text>
-</g>
-<g class="node node--standard" data-node-id="output" data-node-kind="standard">
-  <rect class="node-card" x="180" y="429.5" width="840" height="101.5" rx="2" />
-  <path class="node-rule" d="M 180 434.5 H 1020" />
-  <text class="node-index" x="196" y="455.5">07</text>
-  <text class="node-title" x="223" y="456.5">Explicit capabilities</text>
-  <text class="node-body" data-role="body-line" x="196" y="486.5">navigation · submission · third-party media</text>
-</g>
-  </g>
-  <rect class="footer-paper" x="36" y="546" width="1128" height="105" rx="2" />
-  <g data-journal-part="provenance" data-provenance="payload-components/source/blocks/shared/safeUrls.ts">
-    <text class="footer-label" x="48" y="571">PROVENANCE</text>
-    <text class="provenance-line" x="48" y="590">payload-components/source/blocks/shared/safeUrls.ts</text>
-  </g>
-  <g data-journal-part="evidence" data-evidence-excerpt="if (parsed.protocol !== &apos;https:&apos; || parsed.username || parsed.password) {
+  <title id="diagram-title">Which URL checks belong in your app?</title>
+  <desc id="diagram-description">Shipped guards check form paths and embed hosts. Application policy controls link destinations, submissions, CSP, privacy and access.</desc>
+  <metadata data-provenance="payload-components/source/blocks/shared/safeUrls.ts" data-prompt="Contribute the narrowest safe policy you can explain.">if (parsed.protocol !== &apos;https:&apos; || parsed.username || parsed.password) {
       return undefined
     }
 
@@ -308,14 +10,142 @@
     }
 
     return parsed.toString()
-  } catch {" data-evidence-truncated="true">
-  <text class="footer-label" x="48" y="607">EVIDENCE EXCERPT</text>
-  <text class="evidence-line" x="48" y="626">if (parsed.protocol !== &apos;https:&apos; || parsed.username ||</text>
-<text class="evidence-line" x="48" y="641">parsed.password) { · return undefined · } · if …</text>
+  } catch {</metadata>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
+    </marker>
+    <style>
+      text {
+        fill: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .headline { font-size: 36px; font-weight: 700; letter-spacing: -0.7px; }
+      .edge-path {
+        fill: none;
+        stroke: #059669;
+        stroke-linecap: round;
+        stroke-width: 3;
+      }
+      .edge-label-paper { fill: #ffffff; }
+      .edge-label { fill: #047857; font-size: 20px; font-weight: 600; }
+      .node-card { fill: #ffffff; stroke: #d4d4d8; stroke-width: 2; }
+      .node-title { font-size: 26px; font-weight: 700; }
+      .node-body { fill: #52525b; font-size: 22px; }
+      .node--narrow .node-title { font-size: 22px; }
+      .node--narrow .node-body { font-size: 20px; }
+      .node--outcome .node-card {
+        fill: #059669;
+        fill-opacity: 0.06;
+        stroke: #059669;
+      }
+      .node--outcome .node-title { fill: #047857; }
+      .node--terminal .node-card {
+        fill: #18181b;
+        fill-opacity: 1;
+        stroke: #18181b;
+      }
+      .node--terminal .node-title,
+      .node--terminal .node-body { fill: #ffffff; }
+      .node--terminal .node-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect fill="#ffffff" width="1200" height="675" />
+  <g text-anchor="middle">
+    <text class="headline" x="600" y="64">Which URL checks belong in your app?</text>
+  </g>
+  <g data-diagram-layer="edges">
+    <g class="edge">
+  <path class="edge-path" data-edge-from="input" data-edge-to="embed" data-edge-axis="vertical" d="M 600 238.5 V 242 Q 600 254, 588 254 H 147.2 Q 135.2 254, 135.2 266 V 281.5" marker-end="url(#arrow)" />
+
 </g>
-  <g data-journal-part="prompt" data-prompt="Contribute the narrowest safe policy you can explain.">
-    <text class="footer-label" x="744" y="571">QUESTION FOR THE NEXT BUILDER</text>
-    <text class="prompt" x="744" y="594">Contribute the narrowest safe policy you</text>
-<text class="prompt" x="744" y="613">can explain.</text>
+<g class="edge">
+  <path class="edge-path" data-edge-from="input" data-edge-to="form-action" data-edge-axis="vertical" d="M 600 238.5 V 242 Q 600 254, 588 254 H 379.59999999999997 Q 367.59999999999997 254, 367.59999999999997 266 V 281.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="input" data-edge-to="link-policy" data-edge-axis="vertical" d="M 600 238.5 V 281.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="input" data-edge-to="handler" data-edge-axis="vertical" d="M 600 238.5 V 242 Q 600 254, 612 254 H 820.4000000000001 Q 832.4000000000001 254, 832.4000000000001 266 V 281.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="input" data-edge-to="browser-policy" data-edge-axis="vertical" d="M 600 238.5 V 242 Q 600 254, 612 254 H 1052.8 Q 1064.8 254, 1064.8 266 V 281.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="embed" data-edge-to="output" data-edge-axis="vertical" d="M 135.2 450.5 V 454 Q 135.2 466, 147.2 466 H 588 Q 600 466, 600 478 V 493.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="form-action" data-edge-to="output" data-edge-axis="vertical" d="M 367.59999999999997 450.5 V 454 Q 367.59999999999997 466, 379.59999999999997 466 H 588 Q 600 466, 600 478 V 493.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="link-policy" data-edge-to="output" data-edge-axis="vertical" d="M 600 450.5 V 493.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="handler" data-edge-to="output" data-edge-axis="vertical" d="M 832.4000000000001 450.5 V 454 Q 832.4000000000001 466, 820.4000000000001 466 H 612 Q 600 466, 600 478 V 493.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="browser-policy" data-edge-to="output" data-edge-axis="vertical" d="M 1064.8 450.5 V 454 Q 1064.8 466, 1052.8 466 H 612 Q 600 466, 600 478 V 493.5" marker-end="url(#arrow)" />
+
+</g>
+  </g>
+  <g data-diagram-layer="nodes">
+    <g class="node node--standard" data-node-id="input" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="140" y="99" width="920" height="137.5" rx="16" />
+  <text class="node-title" x="600" y="158.55">Editor-managed values</text>
+  <text class="node-body" data-role="body-line" x="600" y="195.55">link destination · form action · embed URL</text>
+</g>
+<g class="node node--code node--narrow" data-node-id="embed" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="36" y="288.5" width="198.4" height="160" rx="16" />
+  <text class="node-title" x="135.2" y="321.3">Shipped guard</text>
+<text class="node-title" x="135.2" y="347.3">Embeds</text>
+  <text class="node-body" data-role="body-line" x="135.2" y="379.3">HTTPS + approved</text>
+<text class="node-body" data-role="body-line" x="135.2" y="404.3">host</text>
+<text class="node-body" data-role="body-line" x="135.2" y="429.3">safeUrls.ts</text>
+</g>
+<g class="node node--code node--narrow" data-node-id="form-action" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="268.4" y="288.5" width="198.4" height="160" rx="16" />
+  <text class="node-title" x="367.59999999999997" y="321.3">Shipped guard</text>
+<text class="node-title" x="367.59999999999997" y="347.3">Form actions</text>
+  <text class="node-body" data-role="body-line" x="367.59999999999997" y="379.3">Same-origin</text>
+<text class="node-body" data-role="body-line" x="367.59999999999997" y="404.3">relative path</text>
+<text class="node-body" data-role="body-line" x="367.59999999999997" y="429.3">safeUrls.ts</text>
+</g>
+<g class="node node--standard node--narrow" data-node-id="link-policy" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="500.8" y="288.5" width="198.4" height="160" rx="16" />
+  <text class="node-title" x="600" y="321.3">App policy</text>
+<text class="node-title" x="600" y="347.3">Links</text>
+  <text class="node-body" data-role="body-line" x="600" y="379.3">Allowed</text>
+<text class="node-body" data-role="body-line" x="600" y="404.3">protocols and</text>
+<text class="node-body" data-role="body-line" x="600" y="429.3">destinations</text>
+</g>
+<g class="node node--standard node--narrow" data-node-id="handler" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="733.2" y="288.5" width="198.4" height="160" rx="16" />
+  <text class="node-title" x="832.4000000000001" y="321.3">App policy</text>
+<text class="node-title" x="832.4000000000001" y="347.3">Forms</text>
+  <text class="node-body" data-role="body-line" x="832.4000000000001" y="379.3">Schema, access,</text>
+<text class="node-body" data-role="body-line" x="832.4000000000001" y="404.3">CSRF and rate</text>
+<text class="node-body" data-role="body-line" x="832.4000000000001" y="429.3">limits</text>
+</g>
+<g class="node node--standard node--narrow" data-node-id="browser-policy" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="965.6" y="288.5" width="198.4" height="160" rx="16" />
+  <text class="node-title" x="1064.8" y="321.3">App policy</text>
+<text class="node-title" x="1064.8" y="347.3">Embeds</text>
+  <text class="node-body" data-role="body-line" x="1064.8" y="379.3">CSP, consent,</text>
+<text class="node-body" data-role="body-line" x="1064.8" y="404.3">privacy and</text>
+<text class="node-body" data-role="body-line" x="1064.8" y="429.3">providers</text>
+</g>
+<g class="node node--standard node--outcome" data-node-id="output" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="140" y="500.5" width="920" height="137.5" rx="16" />
+  <text class="node-title" x="600" y="560.05">Allowed actions</text>
+  <text class="node-body" data-role="body-line" x="600" y="597.05">Navigate, submit a form or load third-party media.</text>
+</g>
   </g>
 </svg>

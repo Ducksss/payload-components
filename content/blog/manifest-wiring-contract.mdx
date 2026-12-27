@@ -1,27 +1,26 @@
 ---
 title: The Manifest as an Executable Wiring Contract
-description: See how files, dependencies, source fragments, generators, and install state turn a registry item into a recoverable Payload integration.
+description: What a Payload Components manifest declares (files, dependencies, source fragments, generators) and how install state records the result.
 author: Ducksss
 date: 2026-07-14
 series: installer-internals
 publicationOrder: 11
 cover:
   src: /blog/manifest-wiring-contract/cover.webp
-  alt: Hero Basic manifest Payload fragments beside the files, dependencies, fragments, post-install steps, and state in its install contract.
+  alt: Four staggered layers line up along a diagonal.
 tags:
   - Installer internals
   - Manifests
   - Payload CMS
 ---
 
-A registry item says what source to deliver. A Payload Components manifest says what must be true
-after that source arrives. I call it an executable wiring contract because the CLI validates and
-performs its declarations rather than treating them as descriptive metadata.
+A shadcn registry item describes which files and dependencies to deliver. It doesn't say that your
+Pages collection needs a new block config or that your renderer needs a new map entry.
 
-The manifest contract has four executable layers: owned files, public dependencies, host-file
-fragments, and post-install tasks. The CLI records their outcome separately in install state. The
-declarations say what the repository should contain; the state record says which component,
-contract version, target, result, error, and patched host files belong to the latest attempt.
+A Payload Components manifest adds that part. The CLI validates it and carries it out in four
+layers: owned files, public dependencies, edits to host files, and post-install tasks. A separate
+state record keeps what happened on the latest attempt. This post explains each piece and how to
+read a manifest before you run it.
 
 <BlogFigure
   src="/blog/manifest-wiring-contract/figure-01-manifest-layers.svg"
@@ -165,5 +164,5 @@ npx payload-components add hero-basic
 ```
 
 If they differ, that is a useful issue: include the manifest section, sanitized output, and observed
-diff. Better still, add a fixture assertion with the correction. The manifest system improves when
-real installations sharpen its executable promises.
+diff. Better still, add a fixture assertion with the correction. That turns one mismatch into a
+check for later installs.

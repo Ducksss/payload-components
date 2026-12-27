@@ -1,27 +1,27 @@
 ---
 title: Visual Regression Testing a Component Registry
-description: Capture stable preview routes, compare platform baselines, gate component coverage, and review intentional visual change without hiding skips.
+description: Screenshot component demos with Playwright, compare them with per-platform baselines, and fail the run when coverage is missing.
 author: Ducksss
 date: 2026-07-14
 series: open-source
 publicationOrder: 28
 cover:
   src: /blog/visual-regression-component-registry/cover.webp
-  alt: Component visual snapshot test beside the capture, comparison, baseline, and platform-coverage stages of the regression gate.
+  alt: Five framed shapes rise in sequence from left to right.
 tags:
   - Visual testing
   - Playwright
   - Component registry
 ---
 
-A component registry can compile while its cards overflow, headings wrap badly, or mobile order
-breaks. Visual regression tests turn representative rendering into a reviewed contract. They are
-most useful when capture is stable, baselines are platform-aware, and missing coverage cannot hide
-behind a silent skip.
+A component can typecheck and build while its cards overflow or its mobile order is wrong.
+Screenshot tests catch that, provided the captures are stable and a missing baseline isn't quietly
+skipped.
 
-This repository renders each demo twin on a chrome-free route, captures it through Playwright, and
-compares the result with committed baselines. Integration tests separately keep every installable
-source class token present in the preview.
+In this repository, each demo twin renders on a bare preview route, Playwright captures it, and the
+image is compared with a committed baseline. Separate integration tests check that the preview keeps
+the source component's class names. This post covers the setup and how to review an intended visual
+change.
 
 <BlogFigure
   src="/blog/visual-regression-component-registry/figure-01-regression-pipeline.svg"
@@ -138,7 +138,7 @@ manifest, registry, docs, and installer tests. Start with an existing item to un
 npx payload-components add feature-bento
 ```
 
-Compare the installed source with the [Feature Bento docs](/docs/components/feature-bento) and preview.
-If you find a flaky capture or uncovered platform case, contribute the minimal reproduction and
-stabilization through the [contributing guide](/docs/contributing). A visual gate earns trust when it
-makes change legible and missing evidence impossible to ignore.
+Compare the installed source with the [Feature Bento docs](/docs/components/feature-bento) and
+preview. If you find a flaky capture or uncovered platform case, contribute the minimal reproduction
+and stabilization through the [contributing guide](/docs/contributing). Include that reproduction
+with the fix so the flake doesn't return.

@@ -1,44 +1,38 @@
 ---
 title: What Is a Payload CMS Block?
-description: A practical mental model for Payload blocks, from editor input and stored data to generated types and React output.
+description: What a Payload block is, how editor input becomes stored data and generated types, and how React renders it on a page.
 author: Ducksss
 date: 2026-07-14
 series: foundations
 publicationOrder: 3
 cover:
   src: /blog/what-is-a-payload-cms-block/cover.webp
-  alt: The heroBasic slug beside separate runtime data and compile-time type paths that meet at RenderBlocks.
+  alt: A single red building block with a cream top and two shaded sides.
 tags:
   - Payload CMS
   - Blocks
   - Next.js
 ---
 
-The shortest definition is that a Payload block is a named, reusable group of fields that an editor
-can place inside a Blocks field. That definition is correct, but it misses the part that matters when
-you build a real site: a block is also a contract shared by the admin, the stored document, generated
-TypeScript, and the React component that renders the page.
+A Payload block is a named group of fields that an editor can add to a Blocks field, such as a hero
+or an FAQ. Editors can add several, reorder them, and fill in each one.
 
-I find it easier to think of a block as a small content protocol. The editor chooses a protocol by
-name, supplies the values it requires, and saves an ordered item into the page document. The frontend
-reads that item, identifies its `blockType`, and hands it to the matching renderer. When every layer
-agrees, an editor can compose a page without choosing arbitrary React props or touching source code.
+Say you’re building a library website. The editor needs to put **Summer opening hours** above
+the events list this week and move it below the list next week. A block gives them control over
+the headline, the description and the order. You decide how the section looks in React.
 
-Payload's official [Blocks field documentation](https://payloadcms.com/docs/fields/blocks) describes
-the schema and admin behavior. Here I want to connect that API to the work you actually do in a
-Payload v3 and Next.js repository. The [Payload blocks implementation guide](/docs/payload-blocks)
-applies the complete path to one real block, from config through live rendering.
+Follow that headline from the editor to a Next.js page. We’ll use a small version of
+[Hero Basic](/docs/components/hero-basic) with just two fields.
 
 <BlogFigure
   src="/blog/what-is-a-payload-cms-block/figure-01-block-lifecycle.svg"
-  alt="A split lifecycle where stored Payload data moves at runtime through RenderBlocks while generated types provide a compile-time guard"
-  caption="Stored values do not flow through generated types at runtime; config drives both the runtime editor path and the compile-time source check."
+  alt="The block config defines the fields an editor fills in and the TypeScript types used to check the renderer. At runtime React receives the saved data."
+  caption="Follow the title through the bottom row. React reads the saved value at runtime. Generated types check your code before it runs."
 />
 
-## The config defines the content contract
+## Choose the fields [#the-config-defines-the-content-contract]
 
-A block begins as a Payload `Block` configuration. At minimum, it has a `slug` and `fields`. In a
-maintainable codebase, I also make its generated interface and editor labels explicit:
+Here’s the part of the config that defines the two inputs.
 
 ```ts
 import type { Block } from 'payload'
@@ -46,151 +40,134 @@ import type { Block } from 'payload'
 export const HeroBasic: Block = {
   slug: 'heroBasic',
   interfaceName: 'HeroBasicBlock',
-  labels: {
-    singular: 'Hero',
-    plural: 'Heroes',
-  },
+  labels: { singular: 'Hero Basic', plural: 'Hero Basic Blocks' },
   fields: [
-    { name: 'eyebrow', type: 'text' },
-    { name: 'heading', type: 'text', required: true },
-    { name: 'copy', type: 'textarea' },
+    { name: 'title', type: 'text', required: true },
+    { name: 'description', type: 'textarea', required: true },
   ],
 }
 ```
 
-Those properties serve different audiences. The slug is persisted as the discriminator. The
-interface name makes generated TypeScript readable. Labels make the chooser understandable to an
-editor. Fields define what content is possible and which values are required. None is decoration;
-each removes an ambiguity somewhere else in the system.
+Three names appear here, and you’ll meet them in different places.
 
-The config should model content, not a screenshot. A heading is content. An optional eyebrow is
-content. A switch called `makeTextExactly34Pixels` is an implementation detail leaking into the
-editor. If a structural design deserves its own identity, I prefer a separate component variant.
-If it is merely content that can be present or absent, it usually belongs in the fields.
+| Name | Where you’ll see it |
+| --- | --- |
+| `Hero Basic` | The label editors see in the block picker |
+| `heroBasic` | The value Payload saves in each entry’s `blockType` |
+| `HeroBasicBlock` | The interface Payload generates for TypeScript |
 
-Our [architecture guide](/docs/architecture) goes deeper into that split and explains why structural
-variants ship as separate registry items.
+You can change the label to “Announcement” without touching existing pages. Changing the slug
+takes more work because existing entries still say `heroBasic`. Plan a data migration before
+you rename a slug.
 
-## The Blocks field makes composition possible
+## Add it to Pages [#the-blocks-field-makes-composition-possible]
 
-A block config does nothing in isolation. A collection or global needs a field with `type: 'blocks'`
-and an explicit list of allowed blocks. In a Pages collection, that usually looks like this:
+In your Pages collection, add the config to the array of allowed blocks on the
+[`layout` field](https://payloadcms.com/docs/fields/blocks). Keep any blocks you already use.
 
 ```ts
 {
   name: 'layout',
   type: 'blocks',
-  blocks: [HeroBasic, FeatureBento, ContentQuote],
+  blocks: [HeroBasic, EventsList],
 }
 ```
 
-The editor can now add those blocks, reorder them, duplicate them, or remove them. Payload stores the
-result as an array, preserving the chosen order. Each entry includes its `blockType`, its generated
-identifier when IDs are enabled, and the field values declared by that block.
+Here `EventsList` stands for an existing block on the library site. If you’re starting with an
+empty layout, use `[HeroBasic]`.
 
-That ordered array is the real page composition. It is not HTML and it is not a component tree. It
-is structured content with enough information for another layer to decide how to render it. This
-separation is useful: the same document can feed a Next.js page, an RSS description, a search index,
-or a migration without pretending the database contains presentation markup.
+In the admin, open a page, add **Hero Basic**, fill in both fields and save. Here’s the part
+of the page response that matters to the renderer.
 
-## Generated types turn the schema into feedback
+```json
+{
+  "layout": [
+    {
+      "blockType": "heroBasic",
+      "title": "Summer opening hours",
+      "description": "The library stays open until 8 pm on Thursdays."
+    },
+    { "blockType": "eventsList" }
+  ]
+}
+```
 
-Payload can generate TypeScript interfaces from the active config. Its official
-[type generation guide](https://payloadcms.com/docs/typescript/generating-types) explains the command
-and configuration. For blocks, the important outcome is a discriminated union. When the layout item
-has `blockType: 'heroBasic'`, TypeScript can narrow it to the fields defined by `HeroBasicBlock`.
+Move the announcement below the events list and save again. The entries swap places in
+`layout`. The title and description travel with the announcement. That’s all the frontend
+needs to put the sections in their new order.
 
-That feedback catches ordinary drift. Rename `copy` to `description` in the schema but forget the
-renderer, and the frontend should fail at compile time instead of quietly printing nothing. Add a
-required field and every consumer becomes visible. The types are not a parallel model that I hand
-maintain; they are generated evidence of the Payload config.
+## Check the generated types [#generated-types-turn-the-schema-into-feedback]
 
-This is also why I do not recommend masking a block with `Record<string, unknown>` or scattering
-casts around a renderer. A cast can make the red underline disappear while leaving the contract
-broken. The generated union is valuable precisely because it refuses to let the frontend invent a
-different shape.
+After changing the fields, [regenerate the types](https://payloadcms.com/docs/typescript/generating-types)
+from the project root.
 
-## RenderBlocks performs the dispatch
+<RunnableCommand command="pnpm payload generate:types" label="Copy the type generation command" />
 
-On the Next.js side, a renderer iterates over the layout array. For every entry, it looks up a React
-component by `blockType`, then renders that component with the narrowed data. The concept is small:
+Find `HeroBasicBlock` in `payload-types.ts`. Both fields are required, so `title` and
+`description` should be strings. Change the headline in the admin and those types stay the
+same. Rename the field itself and you’ll need to generate them again.
+
+## Render the announcement [#renderblocks-performs-the-dispatch]
+
+In the generated `Page` type, an entry in `layout` can be a hero or an events list. Checking
+`blockType` tells TypeScript which fields are available. Here’s the hero branch on its own.
 
 ```tsx
-const blockComponents = {
-  heroBasic: HeroBasicBlock,
-  featureBento: FeatureBentoBlock,
-  contentQuote: ContentQuoteBlock,
-}
+import type { Page } from '@/payload-types'
 
 export function RenderBlocks({ blocks }: { blocks: Page['layout'] }) {
-  return blocks?.map((block) => {
-    const Component = blockComponents[block.blockType]
-    return Component ? <Component key={block.id} {...block} /> : null
+  return blocks?.map((block, index) => {
+    if (block.blockType !== 'heroBasic') return null
+
+    return (
+      <section key={block.id ?? index}>
+        <h2>{block.title}</h2>
+        <p>{block.description}</p>
+      </section>
+    )
   })
 }
 ```
 
-Production code can add logging for unknown block types, wrapper props, preview behavior, and safer
-component-map typing. The essential job remains dispatch. The next guide on
-[how RenderBlocks works](/blog/how-renderblocks-works) explores those decisions in detail.
+This example skips the events list. The [full renderer](/blog/how-renderblocks-works) keeps
+a map of all the components and looks up each one by its slug. The entry for the installed
+hero is `heroBasic: HeroBasicBlock`. Using the CLI package name `hero-basic` as the key would
+leave a blank space where the announcement should be.
 
-Registration and rendering are intentionally separate. Adding a block to the collection makes it
-available to editors; adding it to the renderer map makes the stored value visible on the frontend.
-If only one edit lands, the system is half-wired. That is the most common source of the unnerving
-“saved successfully, rendered nothing” failure.
+## When to refresh the admin import map [#the-admin-import-map-is-a-related-contract]
 
-## The admin import map is a related contract
+The two text fields above use Payload’s built-in inputs. If you give an editor a custom
+component, such as a live preview of the announcement, Payload also needs to know which module
+to load in the admin. After changing a [component path](https://payloadcms.com/docs/custom-components/overview),
+regenerate the import map.
 
-Ordinary field definitions are available from the Payload config, but admin custom components use
-module paths that must resolve in the admin bundle. Payload generates an import map for that purpose.
-The official [custom components overview](https://payloadcms.com/docs/custom-components/overview)
-documents the path-based model and generation behavior.
+<RunnableCommand command="pnpm payload generate:importmap" label="Copy the import map generation command" />
 
-Not every block needs a custom admin component. Still, the import map belongs in the mental model
-because component installation often changes files or paths that Payload's admin must know about.
-Regenerating types but forgetting the import map can leave the frontend healthy and the editor
-broken. Regenerating the import map but not types creates a different kind of drift. A complete
-workflow updates both after schema or admin-component changes.
+If the admin can’t load your custom input but the public page works, check the import map.
+If the input works but TypeScript says `title` is missing, check the generated types.
 
-## A block is not a page section until all layers agree
+## Find a missing block [#a-block-is-not-a-page-section-until-all-layers-agree]
 
-This is the practical checklist I use:
+| What you see | Where to look first |
+| --- | --- |
+| Hero Basic is missing from the picker | Check the allowed blocks on the Pages layout field. |
+| The admin shows the announcement but the live response doesn’t | Check which version you published and which page the frontend fetched. |
+| The response has the right data but the page is blank | Compare the saved `blockType` with the key in the renderer. |
 
-1. The block config has a stable slug, explicit generated interface, useful labels, and content-first
-   fields.
-2. The owning Blocks field includes the config.
-3. The generated types reflect the new union member.
-4. The renderer map has the exact same discriminator.
-5. The React component accepts the generated data and preserves useful wrapper props.
-6. The admin import map is regenerated when component paths require it.
-7. The result is verified in both the editor and the frontend.
+The [Payload blocks implementation guide](/docs/payload-blocks) walks through all three
+checks in a starter project.
 
-The list sounds longer than “copy two files,” which is exactly the point. None of these steps is
-hard, but together they are the installation. Payload Components packages that knowledge into a
-reviewable workflow while leaving the resulting source in your repository.
+## When to use a collection instead [#what-a-block-should-not-become]
 
-## What a block should not become
+A temporary announcement belongs on this page. Opening hours that also appear in the footer,
+on the contact page and in search results need a single place to edit them. Store those hours
+in a global, or use a collection if each library branch has its own schedule. The block can
+then display the hours wherever the editor puts it.
 
-A block is not a license to put an entire application inside one schema item. If a section owns
-independent permissions, lifecycle, querying, or reuse, model that content as a collection or global
-and let the block reference it. If an interaction needs substantial client state, keep that state in
-the React boundary rather than persisting transient UI choices in Payload. If two sections share a
-heading field, that alone does not mean they need one universal block with dozens of switches.
+To try the full Hero Basic block, start with a clean branch in a
+[supported project](/docs/installation) and run the installer.
 
-This distinction keeps the page document readable. An editor sees a sequence of meaningful sections;
-the API returns data another consumer can understand; the frontend receives enough information to
-render without treating the CMS as a CSS control panel. Good blocks are deliberately smaller than a
-page and deliberately larger than a single decorative field. They represent a stable editorial idea
-with a known visual responsibility.
+<RunnableCommand command="npx payload-components add hero-basic" label="Copy the Hero Basic install command" />
 
-You can inspect the live examples in the [component catalog](/components), read the
-[installation guide](/docs/installation), or try the smallest block on a clean branch:
-
-```bash
-npx payload-components add hero-basic
-```
-
-Read the diff after it runs. You should see the source, collection registration, renderer mapping,
-and generated follow-up as one coherent change. If your starter has a shape the installer does not
-understand, open an issue with the relevant anchors removed of project-specific details. That kind
-of real repository evidence is how this community project gets more dependable.
+Open the diff and look for `heroBasic` in the config and the renderer map. Then add a hero in
+the admin, put another section above it and check the order on the published page.

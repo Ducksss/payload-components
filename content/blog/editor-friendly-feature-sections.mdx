@@ -1,33 +1,30 @@
 ---
 title: Designing Feature Sections Editors Can Actually Maintain
-description: Choose grid, split, steps, or bento structures by content rhythm and give Payload editors fields that remain coherent after launch.
+description: Pick a grid, split, steps, or bento feature section that still works when editors add items, write longer copy, or leave fields empty.
 author: Ducksss
 date: 2026-07-14
 series: component-design
 publicationOrder: 18
 cover:
   src: /blog/editor-friendly-feature-sections/cover.webp
-  alt: Feature Bento preview beside a comparison with Feature Split, Feature Steps, and Feature Grid Basic.
+  alt: Large and small groups of blocks form a modular grid.
 tags:
   - Payload CMS
   - Content design
   - Feature sections
 ---
 
-Feature sections age badly when their content model exists only to fill a launch-day mockup. Six
-perfectly balanced cards become five. One description grows to three lines. A product manager adds a
-link to one item, then asks why every other card has an empty button slot.
+A feature section can look finished with six tidy cards on launch day. Then one card is removed, a
+description grows to three lines, or one item gets a link and the others show an empty button space.
 
-Maintenance is the design test, not an edge case.
-
-An editor-friendly feature block begins with a repeatable content unit and an honest structural
-capacity. The layout should tolerate normal editorial change without asking someone to tune CSS
-through the CMS.
+Plan for those edits before choosing a layout. Decide what one item contains and how many the layout
+can hold, then pick between a grid, split, steps, or bento structure. Editors should be able to make
+ordinary changes without asking for CSS controls in the CMS.
 
 <BlogFigure
   src="/blog/editor-friendly-feature-sections/figure-01-feature-comparison.webp"
-  alt="Four structure-only repository demo fixtures comparing Feature Bento, Feature Split, Feature Steps, and Feature Grid Basic at the same capture width"
-  caption="These labeled fixtures compare reading rhythm only: uneven emphasis, two-column split, ordered steps, and peer cards. Replace the fixture copy with uneven real content before choosing."
+  alt="The same four feature layouts at a common width, with a bento grid, a split view, numbered steps and equal cards"
+  caption="Use steps when order matters and equal cards when readers can start anywhere. A bento grid gives one feature more space."
 />
 
 ## Give each structure a narrative job
@@ -182,6 +179,5 @@ test the result at mobile and desktop widths. The source is yours, so adapt the 
 editorial reality differs.
 
 If a recurring content case exposes a weakness in the shared component, bring a sanitized example
-and the expected responsive behavior to the [contributing guide](/docs/contributing). Useful
-community improvements often begin with the unglamorous fifth card, missing icon, or translated
-heading that a launch mockup never showed.
+and the expected responsive behavior to the [contributing guide](/docs/contributing). A fifth card,
+a missing icon, or a longer translated heading is exactly the kind of case worth reporting.

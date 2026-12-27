@@ -1,284 +1,116 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="diagram-title diagram-description" class="diagram diagram--trace" data-mode="trace" data-series="production-guides" data-issue="23">
-  <title id="diagram-title">The block delegates disclosure behavior to the browser</title>
+  <title id="diagram-title">How the FAQ accordion works</title>
   <desc id="diagram-description">FaqAccordionBlock is built on the details element; keyboard, expanded state, focus, and panel semantics remain behaviors to verify.</desc>
-  <defs>
-    <pattern id="journal-grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e4e4e7" stroke-width="1" />
-    </pattern>
-    <marker id="journal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
-    </marker>
-    <style>
-      .diagram {
-        background: #f7f5ef;
-        color: #18181b;
-      }
-      .paper {
-        fill: #f7f5ef;
-      }
-      .grid {
-        fill: url(#journal-grid-pattern);
-      }
-      .masthead,
-      .mode-label,
-      .folio-label,
-      .footer-label,
-      .node-index,
-      .edge-label,
-      .node-title--mono,
-      .node-body--mono,
-      .provenance-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .masthead {
-        fill: #18181b;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1.7px;
-      }
-      .kicker {
-        fill: #047857;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.5px;
-      }
-      .headline {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 28px;
-        font-weight: 720;
-        letter-spacing: -0.4px;
-      }
-      .mode-box {
-        fill: #ffffff;
-        stroke: #047857;
-        stroke-width: 2;
-      }
-      .mode-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.4px;
-      }
-      .folio-label {
-        fill: #52525b;
-        font-size: 13px;
-        font-weight: 650;
-        letter-spacing: 1.2px;
-      }
-      .journal-rule {
-        stroke: #18181b;
-        stroke-width: 1;
-      }
-      .accent-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.5;
-      }
-      .edge-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.25;
-      }
-      .diagram--join .edge-path {
-        stroke-dasharray: 7 5;
-      }
-      .diagram--inspect .edge-path {
-        stroke-width: 1.75;
-      }
-      .edge-label-paper {
-        fill: #f7f5ef;
-        stroke: #e4e4e7;
-        stroke-width: 1;
-      }
-      .edge-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-card {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1.25;
-      }
-      .diagram--inspect .node-card {
-        stroke: #18181b;
-      }
-      .node--terminal .node-card {
-        fill: #18181b;
-        stroke: #18181b;
-      }
-      .node-rule {
-        stroke: #059669;
-        stroke-width: 5;
-      }
-      .node-index {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-title {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 15px;
-        font-weight: 720;
-      }
-      .node-body {
-        fill: #52525b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 480;
-      }
-      .node--terminal .node-title,
-      .node--terminal .node-body {
-        fill: #ffffff;
-      }
-      .node--terminal .node-index {
-        fill: #059669;
-      }
-      .footer-paper {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1;
-      }
-      .footer-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-      .provenance-line,
-      .evidence-line {
-        fill: #52525b;
-        font-size: 13px;
-      }
-      .evidence-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .prompt {
-        fill: #047857;
-        font-family: Georgia, serif;
-        font-size: 16px;
-        font-style: italic;
-        font-weight: 650;
-      }
-      .registration {
-        fill: none;
-        stroke: #047857;
-        stroke-width: 1.5;
-      }
-    </style>
-  </defs>
-  <rect class="paper" width="1200" height="675" />
-  <rect class="grid" data-journal-part="grid" x="28" y="24" width="1144" height="627" />
-  <path class="journal-rule" d="M 36 62 H 1164" />
-  <g data-journal-part="masthead">
-    <text class="masthead" x="48" y="49">PRODUCTION GUIDES · ISSUE 23</text>
-  </g>
-  <g data-journal-part="mode">
-    <rect class="mode-box" x="876" y="27" width="96" height="27" rx="2" />
-    <text class="mode-label" x="924" y="46" text-anchor="middle">TRACE</text>
-  </g>
-  <g data-journal-part="folio">
-    <text class="folio-label" x="1152" y="47" text-anchor="end">FIELD NOTE 23 / 32</text>
-  </g>
-  <text class="kicker" x="48" y="86">ACCESSIBLE DISCLOSURE</text>
-  <text class="headline" x="48" y="119">The block delegates disclosure behavior to the browser</text>
-  <path class="accent-path" d="M 941 96 C 1004 83, 1054 105, 1138 81" />
-  <circle class="registration" cx="1139" cy="81" r="8" />
-  <g data-diagram-layer="edges">
-    <g class="edge">
-  <path class="edge-path" data-edge-from="block" data-edge-to="group" data-edge-axis="horizontal" d="M 404.6666666666667 197.35151515151514 C 411.16666666666663 197.35151515151514, 411.16666666666663 197.35151515151514, 417.66666666666663 197.35151515151514" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="group" data-edge-to="item" data-edge-axis="horizontal" d="M 777.3333333333334 197.35151515151514 C 783.8333333333334 197.35151515151514, 783.8333333333334 197.35151515151514, 790.3333333333334 197.35151515151514" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="item" data-edge-to="trigger" data-edge-axis="vertical" d="M 972.6666666666667 253.7030303030303 C 972.6666666666667 257.2030303030303, 320.5 257.2030303030303, 320.5 260.7030303030303" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="item" data-edge-to="panel" data-edge-axis="vertical" d="M 972.6666666666667 253.7030303030303 C 972.6666666666667 257.2030303030303, 879.5 257.2030303030303, 879.5 260.7030303030303" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="trigger" data-edge-to="verify" data-edge-axis="vertical" d="M 320.5 378.40606060606063 C 320.5 381.9060606060606, 600 381.9060606060606, 600 385.4060606060606" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="panel" data-edge-to="verify" data-edge-axis="vertical" d="M 879.5 378.40606060606063 C 879.5 381.9060606060606, 600 381.9060606060606, 600 385.4060606060606" marker-end="url(#journal-arrow)" />
-
-</g>
-  </g>
-  <g data-diagram-layer="nodes">
-    <g class="node node--code" data-node-id="block" data-node-kind="code">
-  <rect class="node-card" x="52" y="143" width="350.6666666666667" height="108.7030303030303" rx="2" />
-  <path class="node-rule" d="M 52 148 H 402.6666666666667" />
-  <text class="node-index" x="68" y="169">01</text>
-  <text class="node-title node-title--mono" x="95" y="170">FaqAccordionBlock</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="68" y="200">Maps editor items into one accordion</text>
-</g>
-<g class="node node--code" data-node-id="group" data-node-kind="code">
-  <rect class="node-card" x="424.6666666666667" y="143" width="350.6666666666667" height="108.7030303030303" rx="2" />
-  <path class="node-rule" d="M 424.6666666666667 148 H 775.3333333333334" />
-  <text class="node-index" x="440.6666666666667" y="169">02</text>
-  <text class="node-title node-title--mono" x="467.6666666666667" y="170">Shared row name</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="440.6666666666667" y="200">useId() · one row open at a time</text>
-</g>
-<g class="node node--code" data-node-id="item" data-node-kind="code">
-  <rect class="node-card" x="797.3333333333334" y="143" width="350.6666666666667" height="108.7030303030303" rx="2" />
-  <path class="node-rule" d="M 797.3333333333334 148 H 1148" />
-  <text class="node-index" x="813.3333333333334" y="169">03</text>
-  <text class="node-title node-title--mono" x="840.3333333333334" y="170">AccordionItem</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="813.3333333333334" y="200">&lt;details name={accordionName}&gt;</text>
-</g>
-<g class="node node--code" data-node-id="trigger" data-node-kind="code">
-  <rect class="node-card" x="52" y="267.7030303030303" width="537" height="108.7030303030303" rx="2" />
-  <path class="node-rule" d="M 52 272.7030303030303 H 589" />
-  <text class="node-index" x="68" y="293.7030303030303">04</text>
-  <text class="node-title node-title--mono" x="95" y="294.7030303030303">AccordionTrigger</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="68" y="324.7030303030303">&lt;summary&gt; handles state + keyboard</text>
-</g>
-<g class="node node--code" data-node-id="panel" data-node-kind="code">
-  <rect class="node-card" x="611" y="267.7030303030303" width="537" height="108.7030303030303" rx="2" />
-  <path class="node-rule" d="M 611 272.7030303030303 H 1148" />
-  <text class="node-index" x="627" y="293.7030303030303">05</text>
-  <text class="node-title node-title--mono" x="654" y="294.7030303030303">AccordionContent</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="627" y="324.7030303030303">Answer panel · Region only when useful</text>
-</g>
-<g class="node node--standard" data-node-id="verify" data-node-kind="standard">
-  <rect class="node-card" x="180" y="392.4060606060606" width="840" height="138.5939393939394" rx="2" />
-  <path class="node-rule" d="M 180 397.4060606060606 H 1020" />
-  <text class="node-index" x="196" y="418.4060606060606">06</text>
-  <text class="node-title" x="223" y="419.4060606060606">Consumer verification</text>
-  <text class="node-body" data-role="body-line" x="196" y="449.4060606060606">Keyboard · expanded state · focus · reduced motion</text>
-</g>
-  </g>
-  <rect class="footer-paper" x="36" y="546" width="1128" height="105" rx="2" />
-  <g data-journal-part="provenance" data-provenance="payload-components/source/blocks/FaqAccordion/Component.tsx">
-    <text class="footer-label" x="48" y="571">PROVENANCE</text>
-    <text class="provenance-line" x="48" y="590">payload-components/source/blocks/FaqAccordion/Component.tsx</text>
-  </g>
-  <g data-journal-part="evidence" data-evidence-excerpt="&lt;AccordionItem
+  <metadata data-provenance="payload-components/source/blocks/FaqAccordion/Component.tsx" data-prompt="Test it with a keyboard before you call it accessible.">&lt;AccordionItem
                   key={item.id ?? `${item.question}-${index}`}
                   name={accordionName}
                   className=&quot;border-border/70&quot;
                 &gt;
                   &lt;AccordionTrigger className=&quot;text-start text-base tracking-title&quot;&gt;
                     {item.question}
-                  &lt;/AccordionTrigger&gt;" data-evidence-truncated="true">
-  <text class="footer-label" x="48" y="607">EVIDENCE EXCERPT</text>
-  <text class="evidence-line" x="48" y="626">&lt;AccordionItem · key={item.id ?? `${item.question}-${index}`} ·</text>
-<text class="evidence-line" x="48" y="641">name={accordionName} · className=&quot;border-border/70&quot; · &gt; · …</text>
+                  &lt;/AccordionTrigger&gt;</metadata>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
+    </marker>
+    <style>
+      text {
+        fill: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .headline { font-size: 36px; font-weight: 700; letter-spacing: -0.7px; }
+      .edge-path {
+        fill: none;
+        stroke: #059669;
+        stroke-linecap: round;
+        stroke-width: 3;
+      }
+      .edge-label-paper { fill: #ffffff; }
+      .edge-label { fill: #047857; font-size: 20px; font-weight: 600; }
+      .node-card { fill: #ffffff; stroke: #d4d4d8; stroke-width: 2; }
+      .node-title { font-size: 26px; font-weight: 700; }
+      .node-body { fill: #52525b; font-size: 22px; }
+      .node--narrow .node-title { font-size: 22px; }
+      .node--narrow .node-body { font-size: 20px; }
+      .node--outcome .node-card {
+        fill: #059669;
+        fill-opacity: 0.06;
+        stroke: #059669;
+      }
+      .node--outcome .node-title { fill: #047857; }
+      .node--terminal .node-card {
+        fill: #18181b;
+        fill-opacity: 1;
+        stroke: #18181b;
+      }
+      .node--terminal .node-title,
+      .node--terminal .node-body { fill: #ffffff; }
+      .node--terminal .node-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect fill="#ffffff" width="1200" height="675" />
+  <g text-anchor="middle">
+    <text class="headline" x="600" y="64">How the FAQ accordion works</text>
+  </g>
+  <g data-diagram-layer="edges">
+    <g class="edge">
+  <path class="edge-path" data-edge-from="block" data-edge-to="group" data-edge-axis="horizontal" d="M 379.3333333333333 172.1 H 422.33333333333337" marker-end="url(#arrow)" />
+
 </g>
-  <g data-journal-part="prompt" data-prompt="Test it with a keyboard before you call it accessible.">
-    <text class="footer-label" x="744" y="571">QUESTION FOR THE NEXT BUILDER</text>
-    <text class="prompt" x="744" y="594">Test it with a keyboard before you call it</text>
-<text class="prompt" x="744" y="613">accessible.</text>
+<g class="edge">
+  <path class="edge-path" data-edge-from="group" data-edge-to="item" data-edge-axis="horizontal" d="M 772.6666666666666 172.1 H 815.6666666666666" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="item" data-edge-to="trigger" data-edge-axis="vertical" d="M 993.3333333333333 247.2 V 250.7 Q 993.3333333333333 262.7, 981.3333333333333 262.7 H 317 Q 305 262.7, 305 274.7 V 290.2" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="item" data-edge-to="panel" data-edge-axis="vertical" d="M 993.3333333333333 247.2 V 250.7 Q 993.3333333333333 262.7, 981.3333333333333 262.7 H 907 Q 895 262.7, 895 274.7 V 290.2" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="trigger" data-edge-to="verify" data-edge-axis="vertical" d="M 305 443.59999999999997 V 447.1 Q 305 459.1, 317 459.1 H 588 Q 600 459.1, 600 471.1 V 486.6000000000001" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="panel" data-edge-to="verify" data-edge-axis="vertical" d="M 895 443.59999999999997 V 447.1 Q 895 459.1, 883 459.1 H 612 Q 600 459.1, 600 471.1 V 486.6000000000001" marker-end="url(#arrow)" />
+
+</g>
+  </g>
+  <g data-diagram-layer="nodes">
+    <g class="node node--code" data-node-id="block" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="36" y="99" width="341.3333333333333" height="146.2" rx="16" />
+  <text class="node-title" x="206.66666666666666" y="148.9">FaqAccordionBlock</text>
+  <text class="node-body" data-role="body-line" x="206.66666666666666" y="185.9">Maps editor items into</text>
+<text class="node-body" data-role="body-line" x="206.66666666666666" y="213.9">one accordion</text>
+</g>
+<g class="node node--code" data-node-id="group" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="429.3333333333333" y="99" width="341.3333333333333" height="146.2" rx="16" />
+  <text class="node-title" x="600" y="148.9">Shared row name</text>
+  <text class="node-body" data-role="body-line" x="600" y="185.9">useId() · one row open at</text>
+<text class="node-body" data-role="body-line" x="600" y="213.9">a time</text>
+</g>
+<g class="node node--code" data-node-id="item" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="822.6666666666666" y="99" width="341.3333333333333" height="146.2" rx="16" />
+  <text class="node-title" x="993.3333333333333" y="148.9">AccordionItem</text>
+  <text class="node-body" data-role="body-line" x="993.3333333333333" y="185.9">&lt;details</text>
+<text class="node-body" data-role="body-line" x="993.3333333333333" y="213.9">name={accordionName}&gt;</text>
+</g>
+<g class="node node--code" data-node-id="trigger" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="36" y="297.2" width="538" height="144.4" rx="16" />
+  <text class="node-title" x="305" y="360.2">AccordionTrigger</text>
+  <text class="node-body" data-role="body-line" x="305" y="397.2">&lt;summary&gt; handles state + keyboard</text>
+</g>
+<g class="node node--code" data-node-id="panel" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="626" y="297.2" width="538" height="144.4" rx="16" />
+  <text class="node-title" x="895" y="360.2">AccordionContent</text>
+  <text class="node-body" data-role="body-line" x="895" y="397.2">Answer panel · Region only when useful</text>
+</g>
+<g class="node node--standard node--outcome" data-node-id="verify" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="140" y="493.6" width="920" height="144.4" rx="16" />
+  <text class="node-title" x="600" y="556.6">Consumer verification</text>
+  <text class="node-body" data-role="body-line" x="600" y="593.6">Keyboard · expanded state · focus · reduced motion</text>
+</g>
   </g>
 </svg>

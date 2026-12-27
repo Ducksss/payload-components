@@ -1,251 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="diagram-title diagram-description" class="diagram diagram--trace" data-mode="trace" data-series="production-guides" data-issue="25">
-  <title id="diagram-title">The same duplicated row either translates on x or stays static</title>
+  <title id="diagram-title">How the logo slider handles reduced motion</title>
   <desc id="diagram-description">InfiniteSlider renders the content first, then branches between an x-axis loop and an early reduced-motion return.</desc>
-  <defs>
-    <pattern id="journal-grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e4e4e7" stroke-width="1" />
-    </pattern>
-    <marker id="journal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
-    </marker>
-    <style>
-      .diagram {
-        background: #f7f5ef;
-        color: #18181b;
-      }
-      .paper {
-        fill: #f7f5ef;
-      }
-      .grid {
-        fill: url(#journal-grid-pattern);
-      }
-      .masthead,
-      .mode-label,
-      .folio-label,
-      .footer-label,
-      .node-index,
-      .edge-label,
-      .node-title--mono,
-      .node-body--mono,
-      .provenance-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .masthead {
-        fill: #18181b;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1.7px;
-      }
-      .kicker {
-        fill: #047857;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.5px;
-      }
-      .headline {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 28px;
-        font-weight: 720;
-        letter-spacing: -0.4px;
-      }
-      .mode-box {
-        fill: #ffffff;
-        stroke: #047857;
-        stroke-width: 2;
-      }
-      .mode-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.4px;
-      }
-      .folio-label {
-        fill: #52525b;
-        font-size: 13px;
-        font-weight: 650;
-        letter-spacing: 1.2px;
-      }
-      .journal-rule {
-        stroke: #18181b;
-        stroke-width: 1;
-      }
-      .accent-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.5;
-      }
-      .edge-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.25;
-      }
-      .diagram--join .edge-path {
-        stroke-dasharray: 7 5;
-      }
-      .diagram--inspect .edge-path {
-        stroke-width: 1.75;
-      }
-      .edge-label-paper {
-        fill: #f7f5ef;
-        stroke: #e4e4e7;
-        stroke-width: 1;
-      }
-      .edge-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-card {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1.25;
-      }
-      .diagram--inspect .node-card {
-        stroke: #18181b;
-      }
-      .node--terminal .node-card {
-        fill: #18181b;
-        stroke: #18181b;
-      }
-      .node-rule {
-        stroke: #059669;
-        stroke-width: 5;
-      }
-      .node-index {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-title {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 15px;
-        font-weight: 720;
-      }
-      .node-body {
-        fill: #52525b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 480;
-      }
-      .node--terminal .node-title,
-      .node--terminal .node-body {
-        fill: #ffffff;
-      }
-      .node--terminal .node-index {
-        fill: #059669;
-      }
-      .footer-paper {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1;
-      }
-      .footer-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-      .provenance-line,
-      .evidence-line {
-        fill: #52525b;
-        font-size: 13px;
-      }
-      .evidence-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .prompt {
-        fill: #047857;
-        font-family: Georgia, serif;
-        font-size: 16px;
-        font-style: italic;
-        font-weight: 650;
-      }
-      .registration {
-        fill: none;
-        stroke: #047857;
-        stroke-width: 1.5;
-      }
-    </style>
-  </defs>
-  <rect class="paper" width="1200" height="675" />
-  <rect class="grid" data-journal-part="grid" x="28" y="24" width="1144" height="627" />
-  <path class="journal-rule" d="M 36 62 H 1164" />
-  <g data-journal-part="masthead">
-    <text class="masthead" x="48" y="49">PRODUCTION GUIDES · ISSUE 25</text>
-  </g>
-  <g data-journal-part="mode">
-    <rect class="mode-box" x="876" y="27" width="96" height="27" rx="2" />
-    <text class="mode-label" x="924" y="46" text-anchor="middle">TRACE</text>
-  </g>
-  <g data-journal-part="folio">
-    <text class="folio-label" x="1152" y="47" text-anchor="end">FIELD NOTE 25 / 32</text>
-  </g>
-  <text class="kicker" x="48" y="86">REAL REDUCED-MOTION BRANCH</text>
-  <text class="headline" x="48" y="119">The same duplicated row either translates on x or stays static</text>
-  <path class="accent-path" d="M 941 96 C 1004 83, 1054 105, 1138 81" />
-  <circle class="registration" cx="1139" cy="81" r="8" />
-  <g data-diagram-layer="edges">
-    <g class="edge">
-  <path class="edge-path" data-edge-from="content" data-edge-to="motion" data-edge-axis="vertical" d="M 600 273.14201183431953 C 600 276.64201183431953, 320.5 276.64201183431953, 320.5 280.14201183431953" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="content" data-edge-to="reduced" data-edge-axis="vertical" d="M 600 273.14201183431953 C 600 276.64201183431953, 879.5 276.64201183431953, 879.5 280.14201183431953" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="motion" data-edge-to="result" data-edge-axis="vertical" d="M 320.5 394.91715976331363 C 320.5 398.41715976331363, 600 398.41715976331363, 600 401.91715976331363" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="reduced" data-edge-to="result" data-edge-axis="vertical" d="M 879.5 394.91715976331363 C 879.5 398.41715976331363, 600 398.41715976331363, 600 401.91715976331363" marker-end="url(#journal-arrow)" />
-
-</g>
-  </g>
-  <g data-diagram-layer="nodes">
-    <g class="node node--code" data-node-id="content" data-node-kind="code">
-  <rect class="node-card" x="180" y="143" width="840" height="128.14201183431953" rx="2" />
-  <path class="node-rule" d="M 180 148 H 1020" />
-  <text class="node-index" x="196" y="169">01</text>
-  <text class="node-title node-title--mono" x="223" y="170">Rendered row</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="196" y="200">children + children</text>
-<text class="node-body node-body--mono" data-role="body-line" x="196" y="216">translation starts at 0</text>
-</g>
-<g class="node node--code" data-node-id="motion" data-node-kind="code">
-  <rect class="node-card" x="52" y="287.14201183431953" width="537" height="105.77514792899407" rx="2" />
-  <path class="node-rule" d="M 52 292.14201183431953 H 589" />
-  <text class="node-index" x="68" y="313.14201183431953">02</text>
-  <text class="node-title node-title--mono" x="95" y="314.14201183431953">Motion allowed</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="68" y="344.14201183431953">x: 0 → -contentSize / 2</text>
-<text class="node-body node-body--mono" data-role="body-line" x="68" y="360.14201183431953">linear · repeat Infinity</text>
-</g>
-<g class="node node--code" data-node-id="reduced" data-node-kind="code">
-  <rect class="node-card" x="611" y="287.14201183431953" width="537" height="105.77514792899407" rx="2" />
-  <path class="node-rule" d="M 611 292.14201183431953 H 1148" />
-  <text class="node-index" x="627" y="313.14201183431953">03</text>
-  <text class="node-title node-title--mono" x="654" y="314.14201183431953">Reduced motion</text>
-  <text class="node-body node-body--mono" data-role="body-line" x="627" y="344.14201183431953">effect returns; row stays static</text>
-<text class="node-body node-body--mono" data-role="body-line" x="627" y="360.14201183431953">hover speed handlers omitted</text>
-</g>
-<g class="node node--standard" data-node-id="result" data-node-kind="standard">
-  <rect class="node-card" x="180" y="408.91715976331363" width="840" height="122.0828402366864" rx="2" />
-  <path class="node-rule" d="M 180 413.91715976331363 H 1020" />
-  <text class="node-index" x="196" y="434.91715976331363">04</text>
-  <text class="node-title" x="223" y="435.91715976331363">Same content remains</text>
-  <text class="node-body" data-role="body-line" x="196" y="465.91715976331363">Preference changes movement, not the rendered children</text>
-</g>
-  </g>
-  <rect class="footer-paper" x="36" y="546" width="1128" height="105" rx="2" />
-  <g data-journal-part="provenance" data-provenance="payload-components/source/components/ui/infinite-slider.tsx">
-    <text class="footer-label" x="48" y="571">PROVENANCE</text>
-    <text class="provenance-line" x="48" y="590">payload-components/source/components/ui/infinite-slider.tsx</text>
-  </g>
-  <g data-journal-part="evidence" data-evidence-excerpt="useReducedMotion()
+  <metadata data-provenance="payload-components/source/components/ui/infinite-slider.tsx" data-prompt="Verify the same content survives reduced motion.">useReducedMotion()
 
   useEffect(() =&gt; {
     // Respect the user&apos;s reduced-motion preference: skip the infinite scroll
@@ -256,14 +12,91 @@
     }
 
     // IntersectionObserver-backed `useInView` stops the animation controls
-    // while the slider is off-screen. Restarting from the motion value avoids" data-evidence-truncated="true">
-  <text class="footer-label" x="48" y="607">EVIDENCE EXCERPT</text>
-  <text class="evidence-line" x="48" y="626">useReducedMotion() · useEffect(() =&gt; { · // Respect the user&apos;s</text>
-<text class="evidence-line" x="48" y="641">reduced-motion preference: skip the infinite scroll · // and leav …</text>
+    // while the slider is off-screen. Restarting from the motion value avoids</metadata>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
+    </marker>
+    <style>
+      text {
+        fill: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .headline { font-size: 36px; font-weight: 700; letter-spacing: -0.7px; }
+      .edge-path {
+        fill: none;
+        stroke: #059669;
+        stroke-linecap: round;
+        stroke-width: 3;
+      }
+      .edge-label-paper { fill: #ffffff; }
+      .edge-label { fill: #047857; font-size: 20px; font-weight: 600; }
+      .node-card { fill: #ffffff; stroke: #d4d4d8; stroke-width: 2; }
+      .node-title { font-size: 26px; font-weight: 700; }
+      .node-body { fill: #52525b; font-size: 22px; }
+      .node--narrow .node-title { font-size: 22px; }
+      .node--narrow .node-body { font-size: 20px; }
+      .node--outcome .node-card {
+        fill: #059669;
+        fill-opacity: 0.06;
+        stroke: #059669;
+      }
+      .node--outcome .node-title { fill: #047857; }
+      .node--terminal .node-card {
+        fill: #18181b;
+        fill-opacity: 1;
+        stroke: #18181b;
+      }
+      .node--terminal .node-title,
+      .node--terminal .node-body { fill: #ffffff; }
+      .node--terminal .node-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect fill="#ffffff" width="1200" height="675" />
+  <g text-anchor="middle">
+    <text class="headline" x="600" y="64">How the logo slider handles reduced motion</text>
+  </g>
+  <g data-diagram-layer="edges">
+    <g class="edge">
+  <path class="edge-path" data-edge-from="content" data-edge-to="motion" data-edge-axis="vertical" d="M 600 246.75 V 250.25 Q 600 262.25, 588 262.25 H 317 Q 305 262.25, 305 274.25 V 289.75" marker-end="url(#arrow)" />
+
 </g>
-  <g data-journal-part="prompt" data-prompt="Verify the same content survives reduced motion.">
-    <text class="footer-label" x="744" y="571">QUESTION FOR THE NEXT BUILDER</text>
-    <text class="prompt" x="744" y="594">Verify the same content survives reduced</text>
-<text class="prompt" x="744" y="613">motion.</text>
+<g class="edge">
+  <path class="edge-path" data-edge-from="content" data-edge-to="reduced" data-edge-axis="vertical" d="M 600 246.75 V 250.25 Q 600 262.25, 612 262.25 H 883 Q 895 262.25, 895 274.25 V 289.75" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="motion" data-edge-to="result" data-edge-axis="vertical" d="M 305 444.5 V 448 Q 305 460, 317 460 H 588 Q 600 460, 600 472 V 487.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="reduced" data-edge-to="result" data-edge-axis="vertical" d="M 895 444.5 V 448 Q 895 460, 883 460 H 612 Q 600 460, 600 472 V 487.5" marker-end="url(#arrow)" />
+
+</g>
+  </g>
+  <g data-diagram-layer="nodes">
+    <g class="node node--code" data-node-id="content" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="140" y="99" width="920" height="145.75" rx="16" />
+  <text class="node-title" x="600" y="148.675">Rendered row</text>
+  <text class="node-body" data-role="body-line" x="600" y="185.675">children + children</text>
+<text class="node-body" data-role="body-line" x="600" y="213.675">translation starts at 0</text>
+</g>
+<g class="node node--code" data-node-id="motion" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="36" y="296.75" width="538" height="145.75" rx="16" />
+  <text class="node-title" x="305" y="346.425">Motion allowed</text>
+  <text class="node-body" data-role="body-line" x="305" y="383.425">x: 0 → -contentSize / 2</text>
+<text class="node-body" data-role="body-line" x="305" y="411.425">linear · repeat Infinity</text>
+</g>
+<g class="node node--code" data-node-id="reduced" data-node-kind="code" text-anchor="middle">
+  <rect class="node-card" x="626" y="296.75" width="538" height="145.75" rx="16" />
+  <text class="node-title" x="895" y="346.425">Reduced motion</text>
+  <text class="node-body" data-role="body-line" x="895" y="383.425">effect returns; row stays static</text>
+<text class="node-body" data-role="body-line" x="895" y="411.425">hover speed handlers omitted</text>
+</g>
+<g class="node node--standard node--outcome" data-node-id="result" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="140" y="494.5" width="920" height="143.5" rx="16" />
+  <text class="node-title" x="600" y="557.05">Same content remains</text>
+  <text class="node-body" data-role="body-line" x="600" y="594.05">Preference changes movement, not the rendered children</text>
+</g>
   </g>
 </svg>

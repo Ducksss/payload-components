@@ -1,27 +1,26 @@
 ---
 title: Why Payload Types and the Admin Import Map Must Stay in Sync
-description: Understand the two generated artifacts that keep a Payload schema, typed frontend, and admin component graph aligned.
+description: What Payload's generated types and admin import map each do, why one can be stale while the other is fine, and how to check both.
 author: Ducksss
 date: 2026-07-14
 series: foundations
 publicationOrder: 7
 cover:
   src: /blog/payload-types-and-import-map/cover.webp
-  alt: Hero Basic manifest post-install generators beside the paths from config to frontend types and from config to the admin import map.
+  alt: Matching orange blocks rise above the two halves of a base.
 tags:
   - Payload CMS
   - TypeScript
   - Admin UI
 ---
 
-Payload has two generated artifacts that are easy to mention in the same breath and easy to confuse:
-TypeScript interfaces and the admin import map. They solve different problems. Types describe data
-shapes to the compiler. The import map tells the admin bundle how configured component paths resolve
-to modules. A complete schema or component change may require both.
+Payload generates two things from your config that are easy to mix up. TypeScript types tell your
+application code what a document looks like. The admin import map tells the admin bundle which
+module sits behind each configured component path.
 
-I think of them as two projections of the same Payload config. One points toward the application
-code that reads documents. The other points toward the admin UI that authors them. When only one is
-fresh, the repository can look healthy from one side while failing from the other.
+That's why a repo can typecheck while the admin is missing a custom component, or the admin can work
+while your renderer still uses old types. This post explains when to regenerate each one and how to
+review the diff.
 
 <BlogFigure
   src="/blog/payload-types-and-import-map/figure-01-generation-pipelines.svg"
@@ -160,5 +159,5 @@ npx payload-components add hero-basic
 
 Afterward, search the generated types for `heroBasic`, inspect the import-map diff, typecheck, and
 open the admin. If a supported starter produces unstable or incomplete output, bring the command,
-sanitized paths, and generated diff to the repository. Those concrete reports help improve the
-manifest and project-detection contracts for everyone using the [open registry](/docs/registry).
+sanitized paths, and generated diff to the repository. Those reports help fix the manifests and
+project detection behind the [open registry](/docs/registry).

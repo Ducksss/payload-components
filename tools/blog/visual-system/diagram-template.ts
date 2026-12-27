@@ -3,20 +3,10 @@ import path from 'node:path'
 import { journalTheme } from './theme'
 
 import type { DiagramDefinition, DiagramEdge, DiagramNode, HydratedDiagram } from './diagram-data'
-import type { BlogVisualSeries } from './types'
 
 const VIEWBOX = '0 0 1200 675'
 const MAX_BODY_LINE_LENGTH = 68
 const MAX_SVG_BYTES = 153_600
-
-const seriesLabels: Record<BlogVisualSeries, string> = {
-  'component-design': 'COMPONENT DESIGN',
-  foundations: 'FOUNDATIONS',
-  'installer-internals': 'INSTALLER INTERNALS',
-  'open-source': 'OPEN SOURCE',
-  'production-guides': 'PRODUCTION GUIDES',
-  'project-notes': 'PROJECT NOTES',
-}
 
 type NodePosition = {
   height: number
@@ -89,7 +79,6 @@ export const validateDiagramDefinitions = (definitions: readonly DiagramDefiniti
 
     for (const [field, value] of [
       ['description', definition.description],
-      ['kicker', definition.kicker],
       ['title', definition.title],
     ] as const) {
       if (value.trim() === '') {
@@ -229,29 +218,30 @@ const renderTextLines = ({
     )
     .join('\n')
 
-const nodeTextLimit = (width: number) =>
-  Math.min(MAX_BODY_LINE_LENGTH, Math.max(15, Math.floor((width - 32) / 7.2)))
-
-const nodeTextHeight = (node: DiagramNode, width: number) => {
-  const titleLimit = Math.min(38, Math.max(13, Math.floor((width - 46) / 8)))
-  const titleLines = wrapDiagramText(node.title, titleLimit)
-  const bodyLines = wrapDiagramText(node.body, nodeTextLimit(width))
-  const bodyLineHeight = node.kind === 'terminal' ? 17 : 16
-
-  // Mirrors renderNode's baselines and reserves 13px below the final glyph
-  // descent. Keeping this calculation beside layout prevents prose changes
-  // from silently overflowing a fixed-height card.
-  return 40 + titleLines.length * 17 + bodyLines.length * bodyLineHeight
+// Use the same line breaks for measuring and painting. The densest diagrams have
+// five columns, while the single-column terminal transcript needs a full line.
+const nodeText = (node: DiagramNode, width: number) => {
+  const narrow = width < 300
+  const terminal = node.kind === 'terminal'
+  const available = width - (narrow ? 24 : 40)
+  const titleLines = wrapDiagramText(node.title, Math.floor(available / (narrow ? 10 : 14)))
+  const bodyLines = wrapDiagramText(
+    node.body,
+    Math.min(MAX_BODY_LINE_LENGTH, Math.floor(available / (terminal ? 14 : narrow ? 10.5 : 11.8))),
+  )
+  const titleLineHeight = narrow ? 26 : 31
+  const bodyLineHeight = narrow ? 25 : 28
+  const height = titleLines.length * titleLineHeight + 9 + bodyLines.length * bodyLineHeight
+  return { bodyLineHeight, bodyLines, height, titleLineHeight, titleLines }
 }
 
 const rowHorizontalGeometry = (row: readonly DiagramNode[]) => {
-  const terminalRow = row.length === 1 && row[0].kind === 'terminal'
-  const gap = row.length >= 5 ? 12 : row.length === 4 ? 16 : 22
-  const maxWidth = row.length === 1 ? (terminalRow ? 1040 : 840) : 1096
-  const width = (maxWidth - gap * Math.max(0, row.length - 1)) / row.length
+  const gap = row.length > 3 ? 34 : 52
+  const maxWidth = row.length > 1 ? 1128 : row[0].kind === 'terminal' ? 1080 : 920
+  const width = (maxWidth - gap * (row.length - 1)) / row.length
   const xStart = (1200 - maxWidth) / 2
 
-  return { gap, terminalRow, width, xStart }
+  return { gap, width, xStart }
 }
 
 const layoutDiagramRows = ({
@@ -265,21 +255,21 @@ const layoutDiagramRows = ({
   edges: readonly DiagramEdge[]
   rows: readonly (readonly DiagramNode[])[]
 }) => {
-  const contentBottom = 531
-  const baseRowGap = rows.length === 3 ? 16 : 22
+  const contentBottom = 638
+  const baseRowGap = rows.length === 3 ? 52 : 74
   const tallestLabel = Math.max(
     0,
     ...edges
       .filter((edge) => edge.label)
-      .map((edge) => (wrapDiagramText(edge.label ?? '', 25).length - 1) * 15 + 22),
+      .map((edge) => (wrapDiagramText(edge.label ?? '', 25).length - 1) * 24 + 32),
   )
   const rowGap = Math.max(baseRowGap, tallestLabel > 0 ? tallestLabel + 6 : 0)
   const horizontal = rows.map(rowHorizontalGeometry)
   const requiredHeights = rows.map((row, rowIndex) =>
-    Math.max(...row.map((node) => nodeTextHeight(node, horizontal[rowIndex].width))),
+    Math.max(...row.map((node) => nodeText(node, horizontal[rowIndex].width).height + 24)),
   )
-  const preferredHeights = rows.map((row, rowIndex) => {
-    const preferred = horizontal[rowIndex].terminalRow ? 152 : row.length === 1 ? 152 : 116
+  const preferredHeights = rows.map((_, rowIndex) => {
+    const preferred = rows.length === 1 ? 440 : rows.length === 2 ? 202 : 148
 
     return Math.max(preferred, requiredHeights[rowIndex])
   })
@@ -318,41 +308,40 @@ const layoutDiagramRows = ({
   })
 }
 
-const renderNode = (node: DiagramNode, position: NodePosition, ordinal: number) => {
-  const code = node.kind === 'code' || node.kind === 'terminal'
-  const titleLimit = Math.min(38, Math.max(13, Math.floor((position.width - 46) / 8)))
-  const titleLines = wrapDiagramText(node.title, titleLimit)
-  const bodyLines = wrapDiagramText(node.body, nodeTextLimit(position.width))
-  const titleLineHeight = 17
-  const bodyLineHeight = node.kind === 'terminal' ? 17 : 16
-  const titleY = position.y + 27
-  const bodyY = titleY + titleLines.length * titleLineHeight + 13
+const renderNode = (node: DiagramNode, position: NodePosition, outcome: boolean) => {
+  const { titleLines, bodyLines, titleLineHeight, bodyLineHeight, height } = nodeText(
+    node,
+    position.width,
+  )
+  const terminal = node.kind === 'terminal'
+  const titleY = position.y + (position.height - height) / 2 + titleLineHeight * 0.8
+  const bodyY = titleY + titleLines.length * titleLineHeight + 6
+  const x = position.x + (terminal ? 32 : position.width / 2)
   const kind = node.kind ?? 'standard'
+  const classes = [
+    'node',
+    'node--' + kind,
+    position.width < 300 && 'node--narrow',
+    outcome && 'node--outcome',
+  ]
+    .filter(Boolean)
+    .join(' ')
 
-  return `<g class="node node--${kind}" data-node-id="${escapeXml(
-    node.id,
-  )}" data-node-kind="${kind}">
-  <rect class="node-card" x="${position.x}" y="${position.y}" width="${
-    position.width
-  }" height="${position.height}" rx="${node.kind === 'terminal' ? 4 : 2}" />
-  <path class="node-rule" d="M ${position.x} ${position.y + 5} H ${position.x + position.width}" />
-  <text class="node-index" x="${position.x + 16}" y="${position.y + 26}">${String(ordinal).padStart(
-    2,
-    '0',
-  )}</text>
+  return `<g class="${classes}" data-node-id="${escapeXml(node.id)}" data-node-kind="${kind}" text-anchor="${terminal ? 'start' : 'middle'}">
+  <rect class="node-card" x="${position.x}" y="${position.y}" width="${position.width}" height="${position.height}" rx="16" />
   ${renderTextLines({
-    className: code ? 'node-title node-title--mono' : 'node-title',
+    className: 'node-title',
     lineHeight: titleLineHeight,
     lines: titleLines,
-    x: position.x + 43,
+    x,
     y: titleY,
   })}
   ${renderTextLines({
-    className: code ? 'node-body node-body--mono' : 'node-body',
+    className: 'node-body',
     lineHeight: bodyLineHeight,
     lines: bodyLines,
     role: 'body-line',
-    x: position.x + 16,
+    x,
     y: bodyY,
   })}
 </g>`
@@ -400,6 +389,27 @@ const edgePoints = (from: NodePosition, to: NodePosition) => {
   }
 }
 
+const connectorPath = ({ axis, start, end }: ReturnType<typeof edgePoints>) => {
+  const origin = `M ${start.x} ${start.y}`
+  if (axis === 'horizontal') return `${origin} H ${end.x}`
+  if (Math.abs(start.x - end.x) < 0.01) return `${origin} V ${end.y}`
+
+  // Route branches along a shared rail. Reserve a straight approach for the
+  // arrowhead so it stays clear of the corner even on the longest return.
+  const radius = Math.min(12, Math.abs(start.x - end.x) / 2)
+  const dx = Math.sign(end.x - start.x) * radius
+  const dy = Math.sign(end.y - start.y) * radius
+  const railY = (start.y + end.y) / 2 - Math.sign(dy) * 6
+  return [
+    origin,
+    `V ${railY - dy}`,
+    `Q ${start.x} ${railY}, ${start.x + dx} ${railY}`,
+    `H ${end.x - dx}`,
+    `Q ${end.x} ${railY}, ${end.x} ${railY + dy}`,
+    `V ${end.y}`,
+  ].join(' ')
+}
+
 const renderEdge = (edge: DiagramEdge, positions: ReadonlyMap<string, NodePosition>) => {
   const from = positions.get(edge.from)
   const to = positions.get(edge.to)
@@ -410,18 +420,14 @@ const renderEdge = (edge: DiagramEdge, positions: ReadonlyMap<string, NodePositi
 
   const { axis, end, start } = edgePoints(from, to)
   const midX = (start.x + end.x) / 2
-  const midY = (start.y + end.y) / 2
-  const curve =
-    axis === 'horizontal'
-      ? `M ${start.x} ${start.y} C ${midX} ${start.y}, ${midX} ${end.y}, ${end.x} ${end.y}`
-      : `M ${start.x} ${start.y} C ${start.x} ${midY}, ${end.x} ${midY}, ${end.x} ${end.y}`
+  const curve = connectorPath({ axis, start, end })
   const labelLines = edge.label ? wrapDiagramText(edge.label, 25) : []
-  const labelLineHeight = 15
+  const labelLineHeight = 24
   const labelWidth = Math.min(
-    240,
-    Math.max(88, Math.max(0, ...labelLines.map((line) => [...line].length)) * 7.8 + 20),
+    340,
+    Math.max(88, Math.max(0, ...labelLines.map((line) => [...line].length)) * 12.5 + 20),
   )
-  const labelHeight = (labelLines.length - 1) * labelLineHeight + 22
+  const labelHeight = (labelLines.length - 1) * labelLineHeight + 32
   const pathCenterX =
     axis === 'horizontal'
       ? (from.x < to.x ? from.x + from.width + to.x : to.x + to.width + from.x) / 2
@@ -440,12 +446,12 @@ const renderEdge = (edge: DiagramEdge, positions: ReadonlyMap<string, NodePositi
       : pathCenterX - labelWidth / 2
   const labelPaperY = labelCenterY - labelHeight / 2
   const labelTextX = labelPaperX + labelWidth / 2
-  const firstLabelBaseline = labelPaperY + 15
+  const firstLabelBaseline = labelPaperY + 23
 
   return `<g class="edge"${edge.label ? ` data-edge-label="${escapeXml(edge.label)}"` : ''}>
   <path class="edge-path" data-edge-from="${escapeXml(
     edge.from,
-  )}" data-edge-to="${escapeXml(edge.to)}" data-edge-axis="${axis}" d="${curve}" marker-end="url(#journal-arrow)" />
+  )}" data-edge-to="${escapeXml(edge.to)}" data-edge-axis="${axis}" d="${curve}" marker-end="url(#arrow)" />
   ${
     edge.label
       ? `<rect class="edge-label-paper" x="${labelPaperX}" y="${labelPaperY}" width="${labelWidth}" height="${labelHeight}" rx="2" />
@@ -463,42 +469,16 @@ const renderEdge = (edge: DiagramEdge, positions: ReadonlyMap<string, NodePositi
 </g>`
 }
 
-const renderEvidence = (diagram: HydratedDiagram) => {
-  if (!diagram.evidenceExcerpt) return ''
-
-  const excerpt = diagram.evidenceExcerpt
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .join(' · ')
-  const wrappedLines = wrapDiagramText(excerpt, 68)
-  const truncated = wrappedLines.length > 2
-  const lines = wrappedLines.slice(0, 2)
-
-  if (truncated) {
-    const lastLine = [...(lines.at(-1) ?? '')].slice(0, 65).join('').trimEnd()
-    lines[lines.length - 1] = `${lastLine} …`
-  }
-
-  return `<g data-journal-part="evidence" data-evidence-excerpt="${escapeXml(
-    diagram.evidenceExcerpt,
-  )}"${truncated ? ' data-evidence-truncated="true"' : ''}>
-  <text class="footer-label" x="48" y="607">EVIDENCE EXCERPT</text>
-  ${renderTextLines({
-    className: 'evidence-line',
-    lineHeight: 15,
-    lines,
-    x: 48,
-    y: 626,
-  })}
-</g>`
-}
+// Preserve the exact source excerpt for inspection without crowding the figure
+// with file paths, editorial prompts or truncated pieces of code.
+const sourceMetadata = (diagram: HydratedDiagram) =>
+  `<metadata data-provenance="${escapeXml(diagram.provenance)}" data-prompt="${escapeXml(diagram.prompt)}">${escapeXml(diagram.evidenceExcerpt ?? '')}</metadata>`
 
 export const renderDiagramSvg = (diagram: HydratedDiagram): string => {
   validateDiagramDefinitions([diagram])
 
-  const titleLines = wrapDiagramText(diagram.title, 62).slice(0, 2)
-  const contentTop = titleLines.length > 1 ? 174 : 143
+  const titleLines = wrapDiagramText(diagram.title, 53)
+  const contentTop = 99 + (titleLines.length - 1) * 44
   const diagramEdges = effectiveDiagramEdges(diagram)
   const positions = new Map<string, NodePosition>()
   const nodes: string[] = []
@@ -508,7 +488,7 @@ export const renderDiagramSvg = (diagram: HydratedDiagram): string => {
     edges: diagramEdges,
     rows: diagram.rows,
   })
-  let ordinal = 1
+  const sources = new Set(diagramEdges.map((edge) => edge.from))
 
   for (const [rowIndex, row] of diagram.rows.entries()) {
     const geometry = rowGeometries[rowIndex]
@@ -521,242 +501,70 @@ export const renderDiagramSvg = (diagram: HydratedDiagram): string => {
         y: geometry.y,
       }
       positions.set(node.id, position)
-      nodes.push(renderNode(node, position, ordinal))
-      ordinal += 1
+      nodes.push(renderNode(node, position, !sources.has(node.id)))
     })
   }
 
   const edges = diagramEdges.map((edge) => renderEdge(edge, positions))
   const issue = String(diagram.order).padStart(2, '0')
-  const mode = diagram.mode.toUpperCase()
-  const seriesLabel = seriesLabels[diagram.series]
-  const promptLines = wrapDiagramText(diagram.prompt, 42).slice(0, 2)
-  const provenanceLines = wrapDiagramText(diagram.provenance, 68).slice(0, 2)
-
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" role="img" aria-labelledby="diagram-title diagram-description" class="diagram diagram--${diagram.mode}" data-mode="${diagram.mode}" data-series="${diagram.series}" data-issue="${issue}">
   <title id="diagram-title">${escapeXml(diagram.title)}</title>
   <desc id="diagram-description">${escapeXml(diagram.description)}</desc>
+  ${sourceMetadata(diagram)}
   <defs>
-    <pattern id="journal-grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${journalTheme.zincSoft}" stroke-width="1" />
-    </pattern>
-    <marker id="journal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="${journalTheme.emerald}" />
     </marker>
     <style>
-      .diagram {
-        background: ${journalTheme.paper};
-        color: ${journalTheme.graphite};
-      }
-      .paper {
-        fill: ${journalTheme.paper};
-      }
-      .grid {
-        fill: url(#journal-grid-pattern);
-      }
-      .masthead,
-      .mode-label,
-      .folio-label,
-      .footer-label,
-      .node-index,
-      .edge-label,
-      .node-title--mono,
-      .node-body--mono,
-      .provenance-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .masthead {
+      text {
         fill: ${journalTheme.graphite};
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1.7px;
+        font-family: Arial, Helvetica, sans-serif;
       }
-      .kicker {
-        fill: ${journalTheme.emeraldDark};
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.5px;
-      }
-      .headline {
-        fill: ${journalTheme.graphite};
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 28px;
-        font-weight: 720;
-        letter-spacing: -0.4px;
-      }
-      .mode-box {
-        fill: ${journalTheme.white};
-        stroke: ${journalTheme.emeraldDark};
-        stroke-width: 2;
-      }
-      .mode-label {
-        fill: ${journalTheme.emeraldDark};
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.4px;
-      }
-      .folio-label {
-        fill: ${journalTheme.inkMuted};
-        font-size: 13px;
-        font-weight: 650;
-        letter-spacing: 1.2px;
-      }
-      .journal-rule {
-        stroke: ${journalTheme.graphite};
-        stroke-width: 1;
-      }
-      .accent-path {
-        fill: none;
-        stroke: ${journalTheme.emerald};
-        stroke-linecap: round;
-        stroke-width: 2.5;
-      }
+      .headline { font-size: 36px; font-weight: 700; letter-spacing: -0.7px; }
       .edge-path {
         fill: none;
         stroke: ${journalTheme.emerald};
         stroke-linecap: round;
-        stroke-width: 2.25;
+        stroke-width: 3;
       }
-      .diagram--join .edge-path {
-        stroke-dasharray: 7 5;
+      .edge-label-paper { fill: ${journalTheme.white}; }
+      .edge-label { fill: ${journalTheme.emeraldDark}; font-size: 20px; font-weight: 600; }
+      .node-card { fill: ${journalTheme.white}; stroke: ${journalTheme.zinc}; stroke-width: 2; }
+      .node-title { font-size: 26px; font-weight: 700; }
+      .node-body { fill: ${journalTheme.inkMuted}; font-size: 22px; }
+      .node--narrow .node-title { font-size: 22px; }
+      .node--narrow .node-body { font-size: 20px; }
+      .node--outcome .node-card {
+        fill: ${journalTheme.emerald};
+        fill-opacity: 0.06;
+        stroke: ${journalTheme.emerald};
       }
-      .diagram--inspect .edge-path {
-        stroke-width: 1.75;
-      }
-      .edge-label-paper {
-        fill: ${journalTheme.paper};
-        stroke: ${journalTheme.zincSoft};
-        stroke-width: 1;
-      }
-      .edge-label {
-        fill: ${journalTheme.emeraldDark};
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-card {
-        fill: ${journalTheme.white};
-        stroke: ${journalTheme.zinc};
-        stroke-width: 1.25;
-      }
-      .diagram--inspect .node-card {
-        stroke: ${journalTheme.graphite};
-      }
+      .node--outcome .node-title { fill: ${journalTheme.emeraldDark}; }
       .node--terminal .node-card {
         fill: ${journalTheme.graphite};
+        fill-opacity: 1;
         stroke: ${journalTheme.graphite};
       }
-      .node-rule {
-        stroke: ${journalTheme.emerald};
-        stroke-width: 5;
-      }
-      .node-index {
-        fill: ${journalTheme.emeraldDark};
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-title {
-        fill: ${journalTheme.graphite};
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 15px;
-        font-weight: 720;
-      }
-      .node-body {
-        fill: ${journalTheme.inkMuted};
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 480;
-      }
       .node--terminal .node-title,
-      .node--terminal .node-body {
-        fill: ${journalTheme.white};
-      }
-      .node--terminal .node-index {
-        fill: ${journalTheme.emerald};
-      }
-      .footer-paper {
-        fill: ${journalTheme.white};
-        stroke: ${journalTheme.zinc};
-        stroke-width: 1;
-      }
-      .footer-label {
-        fill: ${journalTheme.emeraldDark};
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-      .provenance-line,
-      .evidence-line {
-        fill: ${journalTheme.inkMuted};
-        font-size: 13px;
-      }
-      .evidence-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .prompt {
-        fill: ${journalTheme.emeraldDark};
-        font-family: Georgia, serif;
-        font-size: 16px;
-        font-style: italic;
-        font-weight: 650;
-      }
-      .registration {
-        fill: none;
-        stroke: ${journalTheme.emeraldDark};
-        stroke-width: 1.5;
-      }
+      .node--terminal .node-body { fill: ${journalTheme.white}; }
+      .node--terminal .node-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     </style>
   </defs>
-  <rect class="paper" width="1200" height="675" />
-  <rect class="grid" data-journal-part="grid" x="28" y="24" width="1144" height="627" />
-  <path class="journal-rule" d="M 36 62 H 1164" />
-  <g data-journal-part="masthead">
-    <text class="masthead" x="48" y="49">${seriesLabel} · ISSUE ${issue}</text>
+  <rect fill="${journalTheme.white}" width="1200" height="675" />
+  <g text-anchor="middle">
+    ${renderTextLines({
+      className: 'headline',
+      lineHeight: 44,
+      lines: titleLines,
+      x: 600,
+      y: 64,
+    })}
   </g>
-  <g data-journal-part="mode">
-    <rect class="mode-box" x="876" y="27" width="96" height="27" rx="2" />
-    <text class="mode-label" x="924" y="46" text-anchor="middle">${mode}</text>
-  </g>
-  <g data-journal-part="folio">
-    <text class="folio-label" x="1152" y="47" text-anchor="end">FIELD NOTE ${issue} / ${Math.max(32, Number(issue))}</text>
-  </g>
-  <text class="kicker" x="48" y="86">${escapeXml(diagram.kicker)}</text>
-  ${renderTextLines({
-    className: 'headline',
-    lineHeight: 31,
-    lines: titleLines,
-    x: 48,
-    y: 119,
-  })}
-  <path class="accent-path" d="M 941 96 C 1004 83, 1054 105, 1138 81" />
-  <circle class="registration" cx="1139" cy="81" r="8" />
   <g data-diagram-layer="edges">
     ${edges.join('\n')}
   </g>
   <g data-diagram-layer="nodes">
     ${nodes.join('\n')}
-  </g>
-  <rect class="footer-paper" x="36" y="546" width="1128" height="105" rx="2" />
-  <g data-journal-part="provenance" data-provenance="${escapeXml(diagram.provenance)}">
-    <text class="footer-label" x="48" y="571">PROVENANCE</text>
-    ${renderTextLines({
-      className: 'provenance-line',
-      lineHeight: 15,
-      lines: provenanceLines,
-      x: 48,
-      y: 590,
-    })}
-  </g>
-  ${renderEvidence(diagram)}
-  <g data-journal-part="prompt" data-prompt="${escapeXml(diagram.prompt)}">
-    <text class="footer-label" x="744" y="571">QUESTION FOR THE NEXT BUILDER</text>
-    ${renderTextLines({
-      className: 'prompt',
-      lineHeight: 19,
-      lines: promptLines,
-      x: 744,
-      y: 594,
-    })}
   </g>
 </svg>
 `
@@ -787,11 +595,8 @@ const validateRenderedDiagram = ({ diagram, svg }: RenderedDiagram): void => {
     throw new Error(`${context} does not expose an accessible title and description.`)
   }
 
-  for (const part of ['grid', 'masthead', 'mode', 'folio', 'provenance', 'prompt']) {
-    const count = svg.match(new RegExp(`data-journal-part="${part}"`, 'g'))?.length ?? 0
-    if (count !== 1) {
-      throw new Error(`${context} must render journal part "${part}" exactly once.`)
-    }
+  if (!svg.includes(sourceMetadata(diagram))) {
+    throw new Error(`${context} must preserve catalog provenance and unabridged source excerpts.`)
   }
 
   if (/<script\b|<foreignObject\b|<image\b|@import\b|@font-face\b/i.test(svg)) {
@@ -819,8 +624,8 @@ const validateRenderedDiagram = ({ diagram, svg }: RenderedDiagram): void => {
     ...[...svg.matchAll(/\bfont-size=["']([\d.]+)(?:px)?["']/gi)].map((match) => Number(match[1])),
     ...[...svg.matchAll(/font-size\s*:\s*([\d.]+)px/gi)].map((match) => Number(match[1])),
   ]
-  if (fontSizes.length === 0 || Math.min(...fontSizes) < 13) {
-    throw new Error(`${context} renders text smaller than 13px.`)
+  if (fontSizes.length === 0 || Math.min(...fontSizes) < 20) {
+    throw new Error(`${context} renders text smaller than 20px.`)
   }
   if (/<text\b[^>]*\btransform=["'][^"']*\bscale\(\s*(?:0(?:\.\d+)?|\.\d+)/i.test(svg)) {
     throw new Error(`${context} scales text below its declared size.`)

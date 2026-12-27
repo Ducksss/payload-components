@@ -1,35 +1,32 @@
 ---
 title: How to Choose the Right Hero for a Payload Site
-description: Choose hero structure by message, media, action, and editorial constraints—not by whichever screenshot happens to look most dramatic.
+description: Choose a Payload hero block from the message, media, actions, and editing needs of the page, then test it with awkward real content.
 author: Ducksss
 date: 2026-07-14
 series: component-design
 publicationOrder: 17
 cover:
   src: /blog/choosing-payload-hero/cover.webp
-  alt: Hero description and CTA field constraints beside the article's message, media, action, and editor-workflow checklist.
+  alt: A red flag marks a snowy mountain summit above a blue valley.
 tags:
   - Payload CMS
   - Hero sections
   - Content design
 ---
 
-The right hero is the smallest structure that communicates the page's first decision. That may be a
-heading, a sentence, and one link. It may need proof, product media, or a second path. It rarely needs
-every option a design system can imagine.
+A hero might need only a heading, one sentence, and a link. Another page might need product
+screenshots, proof, or a second action. Picking from screenshots makes it easy to install a layout
+with slots your content can't fill.
 
-I choose hero structure from content constraints before visual treatment. What must a visitor
-understand? What can they do next? Is media evidence or decoration? Who will maintain the content?
-Those answers produce a more durable Payload model than starting with a fashionable screenshot.
-
-The current registry ships `hero-basic` as the stable baseline. The same decision framework applies
-as the family grows: every materially different structure should become a suffixed item with its own
-schema, preview, and tests—not another mode hidden inside one overloaded block.
+Start with four questions: what does the visitor need to understand, what can they do next, does the
+image prove anything, and who will maintain the copy? The registry's `hero-basic` block is the
+baseline used here. When a page needs a different structure, it should become its own variant with
+its own fields, preview, and tests, so one block doesn't fill up with mode switches.
 
 <BlogFigure
   src="/blog/choosing-payload-hero/figure-01-hero-preview.webp"
-  alt="Hero Basic’s repository demo fixture at desktop and mobile widths, its catalog card, and the source-backed config shown in the Hero Basic documentation"
-  caption="Fixture labels separate responsive layout evidence from real project claims; the catalog identifies the shipped item, and the Code tab exposes the Payload field contract behind it."
+  alt="Hero Basic on desktop and mobile, its catalog entry and the Payload fields that control it"
+  caption="Compare where the headline wraps and how far the first button moves down the screen on mobile. Try it with your longest headline."
 />
 
 ## Begin with the message hierarchy
@@ -167,7 +164,7 @@ Start with the baseline and customize its owned source in your project:
 npx payload-components add hero-basic
 ```
 
-Read the [Hero Basic docs](/docs/components/hero-basic), publish it with your actual message, and test
-the awkward states. If a structural need keeps recurring, open a proposal through the
-[contributing guide](/docs/contributing) with evidence from real content. That is how a hero family
-grows without turning one block into a matrix of switches.
+Read the [Hero Basic docs](/docs/components/hero-basic), publish it with your actual message, and
+test the awkward states. If a structural need keeps recurring, open a proposal through the
+[contributing guide](/docs/contributing) with evidence from real content. A concrete case makes it
+much easier to tell whether a new variant is needed.

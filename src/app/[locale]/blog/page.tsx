@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from '@/i18n/Link'
 import { getTranslations } from 'next-intl/server'
 
-import { ArrowRight, Blocks, TerminalSquare, Wrench } from 'lucide-react'
+import { ArrowRight, Rss } from 'lucide-react'
 
 import { BlogCard } from '@/components/blog/BlogCard'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -52,28 +52,25 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const featuredGuides = [
   {
-    description:
-      'Add a real block with the supported CLI, then review every file and wiring change that lands.',
     href: '/docs/installation',
-    icon: TerminalSquare,
-    label: 'Installation guide',
-    title: 'Install a wired Payload block',
+    labelKey: 'installationLabel',
+    titleKey: 'installationTitle',
+    descriptionKey: 'installationDescription',
+    actionKey: 'installationAction',
   },
   {
-    description:
-      'Follow a Payload CMS v3 block from config through registration, rendering, generated types, and the admin import map.',
     href: '/docs/payload-blocks',
-    icon: Blocks,
-    label: 'Block wiring guide',
-    title: 'Wire a reusable block',
+    labelKey: 'wiringLabel',
+    titleKey: 'wiringTitle',
+    descriptionKey: 'wiringDescription',
+    actionKey: 'readGuide',
   },
   {
-    description:
-      'Check the four places that usually explain why a saved block does not appear on the page.',
     href: '/blog/anatomy-of-an-install',
-    icon: Wrench,
-    label: 'Troubleshooting guide',
-    title: 'Fix a block that will not render',
+    labelKey: 'troubleshootingLabel',
+    titleKey: 'troubleshootingTitle',
+    descriptionKey: 'troubleshootingDescription',
+    actionKey: 'readGuide',
   },
 ] as const
 
@@ -86,6 +83,10 @@ export default async function BlogIndex() {
     namespace: 'Common',
   })
   const posts = sortBlogPages(blogSource.getPages(publication.contentLocale))
+  const [leadPost, ...restPosts] = posts
+  const highlightPosts = restPosts.slice(0, 2)
+  const archivePosts = restPosts.slice(2)
+
   const blogStructuredData = graph(
     breadcrumbNode([
       { name: commonT('home'), path: localizeHref('/', locale) },
@@ -102,138 +103,103 @@ export default async function BlogIndex() {
     <main
       {...publicationContentAttributes(publication)}
       id="main"
-      className="mx-auto w-full max-w-7xl px-4 py-12 md:px-8 md:py-16"
+      className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 md:py-12"
     >
       <JsonLd data={blogStructuredData} />
-      <header className="max-w-4xl">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand-600">
-          {t('eyebrow')}
-        </p>
-        <h1 className="mt-3 text-balance text-4xl font-semibold tracking-display text-foreground sm:text-5xl">
-          {t('metadataTitle')}
-        </h1>
-        <p className="mt-4 max-w-3xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-          {t('metadataDescription')}
-        </p>
+
+      <header className="flex items-baseline justify-between gap-5 pb-7 sm:pb-9">
+        <div>
+          <h1 className="text-4xl font-semibold tracking-display sm:text-5xl">{commonT('blog')}</h1>
+          <p className="mt-2 text-pretty text-base text-muted-foreground sm:text-lg">
+            {t('eyebrow')}
+          </p>
+        </div>
+        <a
+          href="/blog/rss.xml"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-brand-600"
+        >
+          <Rss aria-hidden="true" className="size-4" />
+          {t('rss')}
+        </a>
       </header>
+
+      {!leadPost ? (
+        <p className="border-t border-border pt-10 text-muted-foreground">{t('empty')}</p>
+      ) : (
+        <section aria-label={t('notesEyebrow')} className="border-t border-border pt-8 sm:pt-10">
+          <BlogCard page={leadPost} variant="featured" />
+
+          {highlightPosts.length > 0 ? (
+            <div className="mt-10 grid gap-x-8 gap-y-10 border-t border-border pt-10 sm:grid-cols-2 lg:mt-12 lg:gap-x-10 lg:pt-12">
+              {highlightPosts.map((post) => (
+                <BlogCard key={post.url} page={post} variant="highlight" />
+              ))}
+            </div>
+          ) : null}
+        </section>
+      )}
 
       <section
         aria-labelledby="featured-guides-title"
-        className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)]"
+        className="mt-14 border-y border-border lg:mt-16"
         data-guide-gateway
       >
         <h2 id="featured-guides-title" className="sr-only">
           {t('featured')}
         </h2>
 
-        {featuredGuides.slice(0, 1).map((guide) => {
-          const Icon = guide.icon
-
-          return (
+        <div className="grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+          {featuredGuides.map((guide) => (
             <Link
               key={guide.href}
               href={guide.href}
-              className="group flex min-h-72 flex-col justify-between rounded-card bg-foreground p-6 text-background shadow-frame transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:p-8"
+              className="group flex flex-col justify-between gap-5 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600 md:px-7 md:py-8 md:first:ps-0 md:last:pe-0"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-background/65">
-                  {t('installationLabel')}
-                </span>
-                <span className="grid size-11 place-items-center rounded-full border border-background/15 bg-background/5">
-                  <Icon className="size-5 text-success" aria-hidden="true" />
-                </span>
-              </div>
-
               <div>
-                <p className="font-mono text-xs text-success">
-                  npx payload-components add hero-basic
-                </p>
-                <h3 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-heading sm:text-4xl">
-                  {t('installationTitle')}
+                <p className="text-xs font-medium text-brand-600">{t(guide.labelKey)}</p>
+                <h3 className="mt-2 text-balance text-lg font-semibold leading-[1.25] tracking-[-0.015em] text-foreground transition-colors group-hover:text-brand-600">
+                  {t(guide.titleKey)}
                 </h3>
-                <p className="mt-4 max-w-2xl text-pretty text-sm leading-6 text-background/70 sm:text-base sm:leading-7">
-                  {t('installationDescription')}
+                <p className="mt-2 text-pretty text-sm leading-[1.58] text-muted-foreground">
+                  {t(guide.descriptionKey)}
                 </p>
-                <span className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-background">
-                  {t('installationAction')}
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
               </div>
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+                {t(guide.actionKey)}
+                <ArrowRight
+                  className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-brand-600 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </span>
             </Link>
-          )
-        })}
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          {featuredGuides.slice(1).map((guide) => {
-            const Icon = guide.icon
-
-            return (
-              <Link
-                key={guide.href}
-                href={guide.href}
-                className="group flex min-h-52 flex-col justify-between rounded-card border border-border bg-card p-6 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-frame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand-600">
-                    {guide === featuredGuides[1] ? t('wiringLabel') : t('troubleshootingLabel')}
-                  </span>
-                  <Icon className="size-5 text-brand" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-balance text-xl font-semibold tracking-heading text-foreground">
-                    {guide === featuredGuides[1] ? t('wiringTitle') : t('troubleshootingTitle')}
-                  </h3>
-                  <p className="mt-2 text-pretty text-sm leading-6 text-muted-foreground">
-                    {guide === featuredGuides[1]
-                      ? t('wiringDescription')
-                      : t('troubleshootingDescription')}
-                  </p>
-                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground">
-                    {t('readGuide')}
-                    <ArrowRight
-                      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </div>
-              </Link>
-            )
-          })}
+          ))}
         </div>
       </section>
 
-      <div className="mb-8 mt-16 flex flex-col gap-4 border-t border-border pt-10 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand-600">
-            {t('notesEyebrow')}
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-heading text-foreground sm:text-3xl">
+      <section aria-labelledby="blog-archive-title" className="mt-14 lg:mt-20">
+        <div className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <h2
+            id="blog-archive-title"
+            className="text-balance text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-[1.75rem]"
+          >
             {t('notesTitle')}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            {t('notesDescription')}
-          </p>
+          <Link
+            href="/components"
+            className="inline-flex min-h-10 shrink-0 items-center text-sm font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+          >
+            {t('browseComponents', { count: componentEntries.length })}
+          </Link>
         </div>
-        <Link
-          href="/components"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-        >
-          {t('browseComponents', { count: componentEntries.length })}
-        </Link>
-      </div>
 
-      {posts.length === 0 ? (
-        <p className="text-muted-foreground">{t('empty')}</p>
-      ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, index) => (
-            <BlogCard key={post.url} page={post} priority={index < 3} compact />
-          ))}
-        </div>
-      )}
+        {archivePosts.length > 0 ? (
+          <div>
+            {archivePosts.map((post) => (
+              <BlogCard key={post.url} page={post} variant="row" />
+            ))}
+          </div>
+        ) : null}
+      </section>
     </main>
   )
 }

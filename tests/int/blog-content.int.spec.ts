@@ -183,7 +183,8 @@ async function expectInternalLinkToResolve(link: string) {
   if (link.startsWith('#') || link.startsWith('/r/')) return
 
   const pathname = link.split(/[?#]/)[0]
-  if (pathname === '/' || ['/about', '/brand-guide', '/components'].includes(pathname)) return
+  if (['/', '/about', '/brand-guide', '/components', '/blog', '/blog/rss.xml'].includes(pathname))
+    return
 
   if (pathname.startsWith('/blog/')) {
     expect(expectedSlugs, link).toContain(pathname.slice('/blog/'.length))
@@ -300,6 +301,7 @@ describe('blog editorial contract', () => {
       await readFile(path.join(repoRoot, 'payload-components', 'registry.json'), 'utf8'),
     ) as { items: Array<{ name: string }> }
     const registryItems = new Set(registry.items.map((item) => item.name))
+    const templates = new Set(await readdir(path.join(repoRoot, 'payload-components', 'templates')))
 
     for (const { slug, source } of await getBlogFiles()) {
       const links = internalLinks(source)
@@ -313,6 +315,10 @@ describe('blog editorial contract', () => {
 
       for (const item of installItems)
         expect(registryItems.has(item), `${slug}: ${item}`).toBe(true)
+      for (const [, template] of source.matchAll(
+        /npx payload-components add-template ([a-z0-9-]+)/g,
+      ))
+        expect(templates.has(`${template}.json`), `${slug}: ${template}`).toBe(true)
       for (const link of links) await expectInternalLinkToResolve(link)
     }
   })

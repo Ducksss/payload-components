@@ -1,37 +1,26 @@
 ---
 title: Type-Safe Block Rendering Patterns for Payload and Next.js
-description: Use Payload's discriminated unions, typed renderer maps, exhaustive checks, relationship narrowing, and wrapper contracts without spreading casts.
+description: Keep Payload's generated block types intact through a Next.js renderer map, with exhaustive checks and as few casts as possible.
 author: Ducksss
 date: 2026-07-14
 series: production-guides
 publicationOrder: 26
 cover:
   src: /blog/type-safe-block-rendering/cover.webp
-  alt: Hero Basic render-props type beside the path from a block union and blockType through the renderer map and wrapper props to output.
+  alt: The center panel lifts away from a row of five.
 tags:
   - TypeScript
   - Payload CMS
   - Next.js
 ---
 
-Payload already knows the shape of every block. When generated types reach the Next.js renderer
-intact, `blockType` can narrow each layout item to the fields its React component expects. The main
-engineering task is preserving that knowledge across a heterogeneous component map without filling
-the codebase with `any` and assertions.
+Payload generates a union of your block types, and checking `blockType` narrows it to one of them.
+That information often gets lost at the renderer map, where components with different props sit in
+one object and `any` or a cast creeps in.
 
-There is no single perfect pattern for every application. A closed renderer that owns every schema
-member can be exhaustive. A registry-aware renderer may intentionally support a subset during
-migration. Both can keep uncertainty localized and observable.
-
-The target is not a clever generic with zero visible repetition. The target is a change where adding
-one block produces useful compiler feedback in the config, component props, renderer inventory, and
-fixtures. If a type abstraction makes an error shorter but the mapping harder to review, it has moved
-complexity rather than removed it. Prefer the smallest pattern your team can explain while looking at
-the generated union and one component addition.
-
-That restraint matters for distributed source. Consumers will customize the renderer after install,
-often without the original author's context. Ordinary TypeScript utilities and explicit keys are a
-more durable public interface than a local type puzzle.
+This post compares ways to keep the types: a closed renderer that must handle every block, and a
+partial one for gradual migration. It also covers relationship fields and wrappers. Prefer a pattern
+your team can read at a glance, especially for installed source that someone else will later edit.
 
 <BlogFigure
   src="/blog/type-safe-block-rendering/figure-01-type-safe-rendering.svg"
@@ -229,7 +218,6 @@ npx payload-components add hero-basic
 ```
 
 Use the [Hero Basic docs](/docs/components/hero-basic) to compare the content model and installed
-files, and read the [architecture guide](/docs/architecture) for the source/runtime boundary. If your
-renderer needs a common typed shape the current fragments do not support, contribute a minimal
-fixture and compile-time test. A type-safe pattern earns its place when it makes real component adds
-clearer without hiding runtime uncertainty behind a more elaborate generic.
+files, and read the [architecture guide](/docs/architecture) for the source/runtime boundary. If
+your renderer needs a common typed shape the current fragments do not support, contribute a minimal
+fixture and compile-time test. Keep the pattern only if it makes adding a component clearer.

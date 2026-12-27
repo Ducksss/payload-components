@@ -60,7 +60,11 @@ test.beforeEach(async ({ context }) => grantConsent(context))
 test.describe('Blog editorial library', () => {
   test('the index publishes all posts in deterministic order', async ({ page }) => {
     await page.goto(`${baseURL}/blog`)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(blogTitle)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Blog')
+    await expect(page.getByRole('link', { name: 'RSS feed', exact: true }).first()).toHaveAttribute(
+      'href',
+      '/blog/rss.xml',
+    )
     await expect(page).toHaveTitle(new RegExp(blogTitle))
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
@@ -100,7 +104,7 @@ test.describe('Blog editorial library', () => {
         'href',
         `${baseURL}/blog/${post.slug}`,
       )
-      await expect(page.locator('[data-blog-cover]')).toHaveAttribute('src', /cover\.webp/)
+      await expect(page.locator('[data-blog-cover]')).toHaveAttribute('src', /cover\.[\w-]+\.webp/)
       await expect(page.locator('[data-blog-cover]')).toHaveJSProperty('complete', true)
 
       const figures = page.locator('article [data-blog-figure]')
@@ -154,6 +158,44 @@ test.describe('Blog editorial library', () => {
       expect(response.headers()['content-type'], asset).toMatch(/^image\/(?:svg\+xml|webp)/)
     }
   })
+
+  for (const width of [375, 1440]) {
+    test(`the upgrade guide fits at ${width}px and its diagram opens by keyboard`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 850 })
+      const route = '/blog/upgrade-payload-3-to-4'
+      await page.goto(`${baseURL}${route}`)
+      const figure = page.locator('[data-blog-figure]').first()
+      await figure.scrollIntoViewIfNeeded()
+      const image = figure.getByRole('img')
+      await expect(image).toBeVisible()
+      await expect
+        .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+        .toBeGreaterThan(0)
+      const figureWidth = await figure.evaluate((node) => node.clientWidth)
+      expect(await image.evaluate((node) => node.clientWidth)).toBeGreaterThanOrEqual(
+        figureWidth - 2,
+      )
+
+      const commands = page.locator('.blog-prose code[tabindex="0"]')
+      await expect(commands.first()).toContainText('@payloadcms/codemod')
+      expect(
+        await commands.evaluateAll((nodes) =>
+          nodes.every((node) => node.scrollWidth <= node.clientWidth + 1),
+        ),
+      ).toBe(true)
+      const overflow = await expectNoHorizontalOverflow(page, route)
+      expect(overflow.offenders, overflow.message).toEqual([])
+
+      const trigger = figure.getByRole('button')
+      await trigger.press('Enter')
+      const viewer = page.getByRole('dialog', { name: 'Image Viewer' })
+      await expect(viewer).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(viewer).toBeHidden()
+    })
+  }
 
   test('RSS contains 34 unique canonical entries in publication order', async ({ request }) => {
     const response = await request.get(`${baseURL}/blog/rss.xml`)

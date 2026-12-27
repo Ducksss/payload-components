@@ -1,32 +1,32 @@
 ---
 title: Modeling Pricing Pages in Payload Without Hard-Coding the Design
-description: Separate plan data, comparison content, calls to action, and structural pricing variants so editors can maintain the page safely.
+description: Model plans, prices, features, comparisons, and calls to action in Payload so editors can update pricing without controlling the CSS.
 author: Ducksss
 date: 2026-07-14
 series: component-design
 publicationOrder: 19
 cover:
   src: /blog/modeling-pricing-pages/cover.webp
-  alt: Pricing Cards preview beside a field-and-preview comparison with Pricing Cards Muted, Pricing Split, and Pricing Enterprise.
+  alt: Three tiers of blocks stand side by side.
 tags:
   - Payload CMS
   - Pricing pages
   - Content modeling
 ---
 
-Pricing pages look like grids, but their content is closer to a small product model. A plan has a
-name, price presentation, billing context, description, features, action, and sometimes a badge or
-comparison role. If those values are hard-coded in JSX, every copy change becomes a deployment. If
-every CSS decision becomes a CMS field, editors inherit a fragile layout tool.
+Pricing content changes often. A price, billing note, feature line, or badge that's hard-coded in
+JSX needs a deploy to fix. Turning every visual choice into a CMS field has its own cost, because
+editors end up managing the layout.
 
-The useful middle is a content model that describes plans and evidence while structural variants
-own the presentation. Payload manages the values. React owns card geometry, responsive behavior,
-semantics, and safe link rendering.
+A better split is to store the plan data in Payload (name, price wording, billing context, features,
+action, comparison role) and let the block variant handle card layout, responsive behaviour,
+semantics, and link rendering. This post goes through that model and the states worth testing before
+you publish.
 
 <BlogFigure
   src="/blog/modeling-pricing-pages/figure-01-pricing-montage.webp"
-  alt="Source-backed documentation and config panels comparing Pricing Cards, Pricing Cards Muted, Pricing Split, and Pricing Enterprise without displaying fictional prices"
-  caption="The contracts reveal the structural differences: cards and muted cards allow two to four plans, split requires two, and enterprise adds a single-plan layout with optional logos."
+  alt="Plan limits in the Payload configs for Pricing Cards, Pricing Cards Muted, Pricing Split and Pricing Enterprise"
+  caption="Both card layouts allow two to four plans. Split needs exactly two. Use Enterprise for one plan with optional logos."
 />
 
 ## Decide where plan data belongs
@@ -185,5 +185,5 @@ npx payload-components add pricing-cards
 Review the [pricing component docs](/docs/components/pricing-cards), enter actual plan content, and
 test the non-ideal states before publishing. If a repeated pricing structure is missing, propose it
 through the [contributing guide](/docs/contributing) with its content model, responsive behavior,
-accessibility rules, and distinction from existing variants. A useful registry family grows from
-real plan structures, not from collecting cosmetic permutations.
+accessibility rules, and distinction from existing variants. Real plan structures are a better
+reason for a new variant than a cosmetic change.

@@ -1,31 +1,27 @@
 ---
 title: Designing an Accessible FAQ Block for Payload CMS
-description: Build a maintainable FAQ content model with semantic disclosure controls, keyboard behavior, resilient state, and useful testing.
+description: How to model FAQ content in Payload and build answers people can open by keyboard, with notes on native details elements, rich text, motion, and testing.
 author: Ducksss
 date: 2026-07-14
 series: production-guides
 publicationOrder: 23
 cover:
   src: /blog/accessible-faq-blocks/cover.webp
-  alt: FAQ Accordion component source beside the article's accessibility checklist for buttons, expanded state, answer panels, keyboard handling, and reduced motion.
+  alt: Five alternating panels form an accordion fold.
 tags:
   - Accessibility
   - Payload CMS
   - FAQ
 ---
 
-An FAQ block looks simple because its visual vocabulary is familiar: question, chevron, answer.
-The implementation still has several contracts. Editors need a content model that discourages a
-dumping ground. Readers need keyboard controls, visible focus, truthful expanded state, and answers that
-remain available without fragile animation.
+An FAQ block is a list of questions that open to show answers. The parts that tend to go wrong are
+less visible: a field that collects any leftover text, a toggle that only works with a mouse, or an
+animation that leaves an answer clipped.
 
-Accessibility here is not an extra component feature. It is the relationship between the Payload
-schema, DOM semantics, keyboard behavior, state, motion, and tests.
-
-It is also an editorial quality. A precise question, a self-contained answer, and a predictable
-control reduce cognitive work for everyone. Semantic implementation cannot rescue vague content,
-and polished content cannot rescue a control that keyboard users cannot operate. Review both halves
-together.
+This post covers how to model the questions in Payload, how the shipped FAQ Accordion uses the
+browser's `<details>` element, and what to check for focus, expanded state, long answers, and
+reduced motion. It's worth reviewing the writing at the same time, since good markup won't fix a
+vague question.
 
 <BlogFigure
   src="/blog/accessible-faq-blocks/figure-01-faq-anatomy.svg"
@@ -205,8 +201,8 @@ source, and run it with real content:
 npx payload-components add faq-accordion
 ```
 
-Review the [FAQ Accordion docs](/docs/components/faq-accordion) and verify the result in your own page
-heading hierarchy. If you find a keyboard, focus, rich-content, or long-text state the component does
-not handle, contribute the failing test with the fix through the [contributing guide](/docs/contributing).
-An FAQ block is finished when the questions remain easy to author and the answers remain easy to
-reach—regardless of how a reader operates the page.
+Review the [FAQ Accordion docs](/docs/components/faq-accordion) and verify the result in your own
+page heading hierarchy. If you find a keyboard, focus, rich-content, or long-text state the
+component does not handle, contribute the failing test with the fix through the [contributing
+guide](/docs/contributing). Before you publish, add a long answer in the admin and open it on the
+page using only the keyboard.

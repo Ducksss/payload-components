@@ -1,26 +1,26 @@
 ---
 title: Making Motion Feel Good Without Sacrificing Performance
-description: Build progressive component motion with stable layout, compositor-friendly effects, reduced-motion completeness, and measured browser behavior.
+description: Add motion to Payload components without layout shift or hidden content, with reduced-motion handling and browser checks.
 author: Ducksss
 date: 2026-07-14
 series: production-guides
 publicationOrder: 25
 cover:
   src: /blog/motion-without-performance-cost/cover.webp
-  alt: Infinite Slider source beside the default x-axis movement from 0 to negative half the content size and the reduced-motion early return that leaves the row static.
+  alt: A trail of overlapping rings traces a wave across the sky.
 tags:
   - Performance
   - Accessibility
   - Motion design
 ---
 
-Good interface motion explains change, establishes hierarchy, or preserves spatial context. Bad
-motion delays content, shifts layout, competes for attention, and consumes device resources after the
-reader has understood the point.
+An entrance animation or logo marquee can draw the eye to the right place. It can also delay text,
+shift the layout, or keep using the device's resources long after the reader has moved on.
 
-For CMS-managed components, the content must remain complete without animation. Editors control copy
-length and item count; users control motion preferences and device conditions. The safest architecture
-renders the final semantic result first and treats movement as a progressive visual layer.
+With CMS content you don't control how long the copy is or how many items there are, so the section
+has to be complete and readable before anything moves. This post covers that approach: stable
+layout, transforms that are cheap to animate, a real reduced-motion state, and measuring the result
+in the browser, with `InfiniteSlider` as the worked example.
 
 <BlogFigure
   src="/blog/motion-without-performance-cost/figure-01-motion-timeline.svg"
@@ -198,6 +198,5 @@ duplicate track, reduced-motion state, pause behavior, and performance beside ot
 Compare it with a stable logo grid in the [catalog](/components).
 
 If a motion regression appears, contribute a reproducible browser test or performance trace with the
-source change through the [contributing guide](/docs/contributing). The best motion work is not the
-most elaborate effect; it is the effect whose purpose, fallback, and cost remain clear after the
-demo becomes a real page.
+source change through the [contributing guide](/docs/contributing). If you can't say what an effect
+is for or how the section looks without it, simplify it.

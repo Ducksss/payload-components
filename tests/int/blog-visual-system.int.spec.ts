@@ -8,7 +8,6 @@ import {
   symlink,
   writeFile,
 } from 'node:fs/promises'
-import { createHash } from 'node:crypto'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -22,13 +21,13 @@ import {
   renderCaptureHtml,
   type CapturePanel,
 } from '../../tools/blog/capture-figures'
-import { parseCoverRenderArgs, waitForDocumentAssets } from '../../tools/blog/render-covers'
+import { parseCoverRenderArgs, renderCover } from '../../tools/blog/render-covers'
 import { blogVisualCatalog } from '../../tools/blog/visual-system/catalog'
 import {
   resolveArtifact,
   validateBlogVisualCatalog,
 } from '../../tools/blog/visual-system/artifacts'
-import { renderCoverHtml } from '../../tools/blog/visual-system/cover-template'
+import { renderCoverSvg } from '../../tools/blog/visual-system/cover-template'
 import type { Artifact, ResolvedArtifact } from '../../tools/blog/visual-system/types'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
@@ -46,13 +45,6 @@ const approvedPalette = new Set([
   '#059669',
   '#047857',
 ])
-
-const fontPaths = [
-  'src/app/_fonts/Geist-Regular.ttf',
-  'src/app/_fonts/Geist-Bold.ttf',
-  'src/app/_fonts/GeistMono-Regular.ttf',
-  'src/app/_fonts/InstrumentSerif-Italic.ttf',
-] as const
 
 const makeDocsCodeFixtureLines = () =>
   Array.from({ length: 14 }, (_, index) => {
@@ -109,18 +101,18 @@ describe('Field Journal real UI capture contract', () => {
         panels: [
           {
             anchor: undefined,
-            fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+            fixture: 'Sample content for layout only',
             kind: 'preview',
-            label: 'Hero Basic · structure',
+            label: 'Hero Basic',
             registryItem: 'hero-basic',
             route: '/components/preview/hero-basic',
             sourcePath: undefined,
           },
           {
             anchor: undefined,
-            fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+            fixture: 'Sample content for layout only',
             kind: 'preview',
-            label: 'Feature Bento · structure',
+            label: 'Feature Bento',
             registryItem: 'feature-bento',
             route: '/components/preview/feature-bento',
             sourcePath: undefined,
@@ -129,16 +121,16 @@ describe('Field Journal real UI capture contract', () => {
             anchor: "name: 'testimonials'",
             fixture: undefined,
             kind: 'docs-code',
-            label: 'Testimonials Grid · config contract',
+            label: 'Testimonials Grid fields',
             registryItem: 'testimonials-grid',
             route: '/docs/components/testimonials-grid',
             sourcePath: undefined,
           },
           {
             anchor: undefined,
-            fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+            fixture: 'Sample content for layout only',
             kind: 'preview',
-            label: 'Call To Action Centered · structure',
+            label: 'Call To Action Centered',
             registryItem: 'call-to-action-centered',
             route: '/components/preview/call-to-action-centered',
             sourcePath: undefined,
@@ -153,27 +145,27 @@ describe('Field Journal real UI capture contract', () => {
         panels: [
           {
             anchor: undefined,
-            fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+            fixture: 'Sample content for layout only',
             kind: 'preview',
-            label: 'Hero Basic · desktop structure',
+            label: 'Desktop preview',
             registryItem: 'hero-basic',
             route: '/components/preview/hero-basic',
             sourcePath: undefined,
           },
           {
             anchor: undefined,
-            fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+            fixture: 'Sample content for layout only',
             kind: 'preview',
-            label: 'Hero Basic · mobile structure',
+            label: 'Mobile preview',
             registryItem: 'hero-basic',
             route: '/components/preview/hero-basic',
             sourcePath: undefined,
           },
           {
             anchor: undefined,
-            fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+            fixture: 'Sample content for layout only',
             kind: 'catalog-card',
-            label: 'Catalog · shipped hero-basic item',
+            label: 'Catalog card',
             registryItem: 'hero-basic',
             route: '/components?q=hero-basic',
             sourcePath: undefined,
@@ -182,7 +174,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: 'export const HeroBasic',
             fixture: undefined,
             kind: 'docs-code',
-            label: 'Documentation · Payload config',
+            label: 'Payload configuration',
             registryItem: 'hero-basic',
             route: '/docs/components/hero-basic',
             sourcePath: undefined,
@@ -196,13 +188,13 @@ describe('Field Journal real UI capture contract', () => {
         outputPath:
           'public/blog/editor-friendly-feature-sections/figure-01-feature-comparison.webp',
         panels: [
-          ['feature-bento', 'Feature Bento · uneven emphasis'],
-          ['feature-split', 'Feature Split · paired reading'],
-          ['feature-steps', 'Feature Steps · ordered sequence'],
-          ['feature-grid-basic', 'Feature Grid Basic · peer cards'],
+          ['feature-bento', 'Feature Bento · one featured item'],
+          ['feature-split', 'Feature Split · two columns'],
+          ['feature-steps', 'Feature Steps · numbered steps'],
+          ['feature-grid-basic', 'Feature Grid Basic · equal cards'],
         ].map(([registryItem, label]) => ({
           anchor: undefined,
-          fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+          fixture: 'Sample content for layout only',
           kind: 'preview',
           label,
           registryItem,
@@ -216,10 +208,10 @@ describe('Field Journal real UI capture contract', () => {
         mode: 'see',
         outputPath: 'public/blog/modeling-pricing-pages/figure-01-pricing-montage.webp',
         panels: [
-          ['pricing-cards', 'Pricing Cards · two-to-four plan contract', 'minRows: 2'],
-          ['pricing-cards-muted', 'Pricing Cards Muted · two-to-four plan contract', 'minRows: 2'],
-          ['pricing-split', 'Pricing Split · exact two-plan contract', 'maxRows: 2'],
-          ['pricing-enterprise', 'Pricing Enterprise · logo field contract', "name: 'logos'"],
+          ['pricing-cards', 'Pricing Cards · 2–4 plans', 'minRows: 2'],
+          ['pricing-cards-muted', 'Pricing Cards Muted · 2–4 plans', 'minRows: 2'],
+          ['pricing-split', 'Pricing Split · exactly 2 plans', 'maxRows: 2'],
+          ['pricing-enterprise', 'Pricing Enterprise · 1 plan, optional logos', "name: 'logos'"],
         ].map(([registryItem, label, anchor]) => ({
           anchor,
           fixture: undefined,
@@ -236,18 +228,10 @@ describe('Field Journal real UI capture contract', () => {
         mode: 'see',
         outputPath: 'public/blog/social-proof-sections/figure-01-social-proof-montage.webp',
         panels: [
-          ['logo-cloud-grid', 'Logo Cloud Grid · editable logo records', '...logoCloudFields'],
-          [
-            'testimonials-grid',
-            'Testimonials Grid · attributed quote array',
-            "name: 'testimonials'",
-          ],
-          ['testimonials-rating', 'Testimonials Rating · bounded rating field', "name: 'rating'"],
-          [
-            'testimonials-quote',
-            'Testimonials Quote · featured quote contract',
-            '...testimonialItemFields',
-          ],
+          ['logo-cloud-grid', 'Logo Cloud Grid · logos', '...logoCloudFields'],
+          ['testimonials-grid', 'Testimonials Grid · multiple quotes', "name: 'testimonials'"],
+          ['testimonials-rating', 'Testimonials Rating · 1–5 stars', "name: 'rating'"],
+          ['testimonials-quote', 'Testimonials Quote · one quote', '...testimonialItemFields'],
         ].map(([registryItem, label, anchor]) => ({
           anchor,
           fixture: undefined,
@@ -264,10 +248,10 @@ describe('Field Journal real UI capture contract', () => {
         mode: 'see',
         outputPath: 'public/blog/build-saas-homepage/figure-02-component-montage.webp',
         panels: [
-          ['hero-basic', 'Promise · Hero Basic content model'],
-          ['logo-cloud-grid', 'Proof slot · Logo Cloud Grid content model'],
-          ['feature-bento', 'Explanation · Feature Bento content model'],
-          ['pricing-cards', 'Commitment · Pricing Cards content model'],
+          ['hero-basic', 'Hero Basic · headline and links'],
+          ['logo-cloud-grid', 'Logo Cloud Grid · customers'],
+          ['feature-bento', 'Feature Bento · feature list'],
+          ['pricing-cards', 'Pricing Cards · plans'],
         ].map(([registryItem, label]) => ({
           anchor: undefined,
           fixture: undefined,
@@ -288,7 +272,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: undefined,
             fixture: undefined,
             kind: 'route-viewport',
-            label: 'Blog index · /blog',
+            label: 'Blog index',
             registryItem: undefined,
             route: '/blog',
             sourcePath: undefined,
@@ -297,7 +281,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: undefined,
             fixture: undefined,
             kind: 'route-viewport',
-            label: 'Article · Payload block primer',
+            label: 'Article',
             registryItem: undefined,
             route: '/blog/what-is-a-payload-cms-block',
             sourcePath: undefined,
@@ -314,7 +298,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: undefined,
             fixture: undefined,
             kind: 'route-viewport',
-            label: 'Templates · all six concepts',
+            label: 'Templates gallery',
             registryItem: undefined,
             route: '/templates',
             sourcePath: undefined,
@@ -323,7 +307,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: undefined,
             fixture: undefined,
             kind: 'route-viewport',
-            label: 'SaaS Launch · live home page',
+            label: 'SaaS Launch',
             registryItem: undefined,
             route: '/templates/saas-launch/preview',
             sourcePath: undefined,
@@ -332,7 +316,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: undefined,
             fixture: undefined,
             kind: 'route-viewport',
-            label: 'Event Conference · live home page',
+            label: 'Event Conference',
             registryItem: undefined,
             route: '/templates/event-conference/preview',
             sourcePath: undefined,
@@ -341,7 +325,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: undefined,
             fixture: undefined,
             kind: 'route-viewport',
-            label: 'Portfolio Solo · live home page',
+            label: 'Portfolio Solo',
             registryItem: undefined,
             route: '/templates/portfolio-solo/preview',
             sourcePath: undefined,
@@ -356,9 +340,9 @@ describe('Field Journal real UI capture contract', () => {
         panels: [
           {
             anchor: undefined,
-            fixture: 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY',
+            fixture: 'Sample content for layout only',
             kind: 'preview',
-            label: 'Hero Basic · site-only demo twin',
+            label: 'Hero Basic preview',
             registryItem: 'hero-basic',
             route: '/components/preview/hero-basic',
             sourcePath: undefined,
@@ -367,7 +351,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: 'overflow-hidden',
             fixture: undefined,
             kind: 'docs-code',
-            label: 'Documentation · shipped Component.tsx',
+            label: 'Installed component',
             registryItem: 'hero-basic',
             route: '/docs/components/hero-basic',
             sourcePath: undefined,
@@ -376,7 +360,7 @@ describe('Field Journal real UI capture contract', () => {
             anchor: 'const missing = literals.filter',
             fixture: undefined,
             kind: 'source',
-            label: 'Integration test · per-element class mirror',
+            label: 'Test for matching CSS classes',
             registryItem: undefined,
             route: undefined,
             sourcePath: 'tests/int/demo-twins.int.spec.ts',
@@ -439,7 +423,7 @@ describe('Field Journal real UI capture contract', () => {
   })
 
   it('marks only panels that contain repository demo pixels as structure-only fixtures', () => {
-    const fixtureNotice = 'REPOSITORY DEMO FIXTURE · STRUCTURE ONLY'
+    const fixtureNotice = 'Sample content for layout only'
     const panels = captures.flatMap(
       (capture) => Reflect.get(capture, 'panels') as unknown as readonly Record<string, unknown>[],
     )
@@ -459,7 +443,7 @@ describe('Field Journal real UI capture contract', () => {
     ).toBe(true)
   })
 
-  it('renders a 1600 by 900 SEE frame with labels, folio, provenance, and escaped copy', () => {
+  it('renders a 1600 by 900 comparison with source labels and escaped copy', () => {
     const capture = {
       ...captures[0],
       title: '<script>not allowed</script>',
@@ -484,11 +468,11 @@ describe('Field Journal real UI capture contract', () => {
     expect(html).toContain('data-mode="see"')
     expect(html).toContain('data-canvas-width="1600"')
     expect(html).toContain('data-canvas-height="900"')
-    expect(html).toMatch(/\.masthead\s*\{[^}]*height:\s*96px/s)
-    expect(html).toContain('data-journal-part="folio"')
-    expect(html).toContain('data-journal-part="provenance"')
+    expect(html).toContain('data-source="/components/preview/hero-basic')
+    expect(html).toContain('data-issue="4"')
+    expect(html).not.toMatch(/FIELD NOTE|crop-mark|field-grid|data-journal-part/)
     expect(html).toContain('data-callout="01"')
-    expect(html).toContain('REPOSITORY DEMO FIXTURE · STRUCTURE ONLY')
+    expect(html).toContain('Sample content for layout only')
     expect(html).toContain('Hero &amp; &lt;proof&gt;')
     expect(html).toContain('&lt;script&gt;not allowed&lt;/script&gt;')
     expect(html).not.toContain('<script>not allowed</script>')
@@ -685,6 +669,7 @@ describe('Field Journal real UI capture contract', () => {
         topInset: 30,
       })
 
+      expect(await page.locator('[data-anchor="true"]').getAttribute('data-source-line')).toBe('8')
       const longLine = page.locator('[data-source-line="8"] [data-code-source]')
       expect(
         await longLine.evaluate((line) => {
@@ -1302,6 +1287,7 @@ describe('Field Journal real UI capture contract', () => {
       return all
     }, [])
     const docsCodePanel = panels.find((panel) => panel.kind === 'docs-code')
+    const cardPanel = panels.find((panel) => panel.kind === 'catalog-card')
     const mobilePanel = panels.find(
       (panel) => panel.kind === 'preview' && panel.viewport === 'mobile',
     )
@@ -1309,11 +1295,20 @@ describe('Field Journal real UI capture contract', () => {
     const sourcePanel = panels.find((panel) => panel.kind === 'source')
     const coverPanel = panels.find((panel) => panel.kind === 'route-viewport')
     expect(docsCodePanel).toBeDefined()
+    expect(cardPanel).toBeDefined()
     expect(mobilePanel).toBeDefined()
     expect(docsSectionPanel).toBeDefined()
     expect(sourcePanel).toBeDefined()
     expect(coverPanel).toBeDefined()
-    if (!docsCodePanel || !mobilePanel || !docsSectionPanel || !sourcePanel || !coverPanel) return
+    if (
+      !docsCodePanel ||
+      !cardPanel ||
+      !mobilePanel ||
+      !docsSectionPanel ||
+      !sourcePanel ||
+      !coverPanel
+    )
+      return
 
     const pixelAt = async (image: Buffer, left: number, top: number) => [
       ...(await sharp(image)
@@ -1338,6 +1333,7 @@ describe('Field Journal real UI capture contract', () => {
       },
       ...(
         [
+          ['catalog card · contain/north', cardPanel],
           ['mobile preview · contain/north', mobilePanel],
           ['docs section · contain/north', docsSectionPanel],
           ['repository source · contain/north', sourcePanel],
@@ -1544,33 +1540,6 @@ function expectNoFabricatedPresentation(value: string, context: string) {
   }
 }
 
-async function getCoverFontData() {
-  return {
-    [fontPaths[0]]: (await readFile(path.join(repoRoot, fontPaths[0]))).toString('base64'),
-    [fontPaths[1]]: (await readFile(path.join(repoRoot, fontPaths[1]))).toString('base64'),
-    [fontPaths[2]]: (await readFile(path.join(repoRoot, fontPaths[2]))).toString('base64'),
-    [fontPaths[3]]: (await readFile(path.join(repoRoot, fontPaths[3]))).toString('base64'),
-  }
-}
-
-async function renderCatalogCover(slug: string) {
-  const entry = blogVisualCatalog.find((candidate) => candidate.slug === slug)
-  expect(entry, slug).toBeDefined()
-
-  if (!entry) throw new Error(`Missing visual catalog entry for ${slug}.`)
-
-  const artifacts = {
-    primary: await resolveArtifact(entry.primary),
-    secondary: await resolveArtifact(entry.secondary),
-  }
-
-  return {
-    artifacts,
-    entry,
-    html: renderCoverHtml(entry, artifacts, await getCoverFontData()),
-  }
-}
-
 async function getCoverAlt(slug: string) {
   const source = await readFile(path.join(blogRoot, `${slug}.mdx`), 'utf8')
   const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ''
@@ -1624,10 +1593,6 @@ const normaliseTeachingCopy = (value: string) =>
     .toLocaleLowerCase('en-US')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
-
-function coverPartCount(html: string, part: string) {
-  return html.match(new RegExp(`data-cover-part="${part}"`, 'g'))?.length ?? 0
-}
 
 async function getDiagramVisuals() {
   const diagrams = blogVisualCatalog.flatMap((entry) =>
@@ -1684,7 +1649,7 @@ describe('Field Journal accessible teaching pairs', () => {
 })
 
 describe('Field Journal deterministic diagram assets', () => {
-  it('covers the exact catalog SVG set with one accessible journal document each', async () => {
+  it('publishes an accessible, self-contained figure for each catalog diagram', async () => {
     const diagrams = await getDiagramVisuals()
 
     expect(diagrams).toHaveLength(28)
@@ -1704,29 +1669,14 @@ describe('Field Journal deterministic diagram assets', () => {
         /<desc id="diagram-description">[^<]+<\/desc>/,
       )
 
-      for (const part of ['grid', 'masthead', 'mode', 'folio', 'provenance', 'prompt']) {
-        expect(
-          source.match(new RegExp(`data-journal-part="${part}"`, 'g')) ?? [],
-          `${context}: ${part}`,
-        ).toHaveLength(1)
-      }
-
-      const seriesLabel = {
-        'component-design': 'COMPONENT DESIGN',
-        foundations: 'FOUNDATIONS',
-        'installer-internals': 'INSTALLER INTERNALS',
-        'open-source': 'OPEN SOURCE',
-        'production-guides': 'PRODUCTION GUIDES',
-        'project-notes': 'PROJECT NOTES',
-      }[entry.series]
+      expect(source, `${context}: figure title`).toContain('<text class="headline"')
+      expect(source, `${context}: content only`).not.toMatch(
+        /FIELD NOTE|QUESTION FOR THE NEXT BUILDER|EVIDENCE EXCERPT|class="(?:masthead|folio-label|mode-box)"/,
+      )
       expect(source, `${context}: catalog series`).toContain(`data-series="${entry.series}"`)
       expect(source, `${context}: catalog issue`).toContain(
         `data-issue="${String(entry.order).padStart(2, '0')}"`,
       )
-      expect(source, `${context}: masthead text`).toContain(
-        `${seriesLabel} · ISSUE ${String(entry.order).padStart(2, '0')}`,
-      )
-      expect(source, `${context}: mode marker`).toContain(`>${figure.mode.toUpperCase()}</text>`)
       expect(source, `${context}: exact catalog prompt`).toContain(
         entry.prompt
           .replaceAll('&', '&amp;')
@@ -1771,7 +1721,7 @@ describe('Field Journal deterministic diagram assets', () => {
         ),
       ]
       expect(fontSizes.length, `${entry.slug}: declared text sizes`).toBeGreaterThan(0)
-      expect(Math.min(...fontSizes), `${entry.slug}: minimum text size`).toBeGreaterThanOrEqual(13)
+      expect(Math.min(...fontSizes), `${entry.slug}: minimum text size`).toBeGreaterThanOrEqual(20)
       expect(source, `${entry.slug}: text scaling`).not.toMatch(
         /<text\b[^>]*\btransform=["'][^"']*\bscale\(\s*(?:0(?:\.\d+)?|\.\d+)/i,
       )
@@ -1966,9 +1916,22 @@ describe('Field Journal diagram renderer', () => {
     expect(text('demo-twins/figure-01-architecture-mirror.svg')).toContain(
       'one-way class containment',
     )
-    expect(
-      text('visual-regression-component-registry/figure-01-regression-pipeline.svg'),
-    ).toContain('Zero baselines: bootstrap skip')
+    const visualGate = text(
+      'visual-regression-component-registry/figure-01-regression-pipeline.svg',
+    )
+    expect(visualGate).toContain('skip comparisons until its first baseline')
+    expect(visualGate).toContain('Linux CI requires baselines for every demo')
+
+    const upgrade = diagramDefinitions.find((candidate) =>
+      candidate.path.endsWith('upgrade-payload-3-to-4/figure-01-upgrade-path.svg'),
+    )
+    const steps = upgrade?.rows.flat().map((node) => node.body)
+    expect(steps).toHaveLength(7)
+    expect(steps?.[1]).toContain('--dry')
+    expect(steps?.[2]).toContain('overrideAccess')
+    expect(steps?.[3]).toContain('readVersions')
+    expect(steps?.[4]).toContain('sizes-to-variants')
+    expect(steps?.[5]).toContain('SQL migrations')
 
     const contribution = text('contribute-payload-component/figure-01-contribution-workflow.svg')
     for (const surface of [
@@ -2065,8 +2028,8 @@ describe('Field Journal diagram renderer', () => {
         caption: ['bootstrap exception'],
       },
       'what-is-a-payload-cms-block': {
-        alt: ['runtime', 'compile-time'],
-        caption: ['do not flow through generated types at runtime'],
+        alt: ['TypeScript types', 'At runtime React receives the saved data'],
+        caption: ['React reads the saved value at runtime', 'Generated types check your code'],
       },
     } as const
 
@@ -2268,9 +2231,6 @@ describe('Field Journal diagram renderer', () => {
       const cardTops = [...svg.matchAll(/<rect class="node-card"[^>]*\by="([\d.]+)"/g)].map(
         (match) => Number(match[1]),
       )
-      const modeBox = svg.match(/<rect class="mode-box" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/)
-      const folio = svg.match(/<text class="folio-label" x="([\d.]+)"[^>]*>([^<]+)<\/text>/)
-
       expect(root, diagram.path).toContain('viewBox="0 0 1200 675"')
       expect(root, diagram.path).toContain(`data-mode="${diagram.mode}"`)
       expect(root, diagram.path).toContain('aria-labelledby="diagram-title diagram-description"')
@@ -2280,15 +2240,6 @@ describe('Field Journal diagram renderer', () => {
       expect(Math.min(...cardTops), `${diagram.path}: headline/card clearance`).toBeGreaterThan(
         Math.max(...headlineBaselines) + 8,
       )
-      expect(modeBox, `${diagram.path}: mode stamp`).toBeTruthy()
-      expect(folio, `${diagram.path}: folio`).toBeTruthy()
-      if (modeBox && folio) {
-        const modeRight = Number(modeBox[1]) + Number(modeBox[2])
-        const conservativeFolioLeft = Number(folio[1]) - [...folio[2]].length * 8
-        expect(modeRight + 16, `${diagram.path}: mode/folio clearance`).toBeLessThanOrEqual(
-          conservativeFolioLeft,
-        )
-      }
       expect(renderedEdges, `${diagram.path}: effective edge order`).toEqual(
         effectiveEdges.map(({ from, to }) => ({ from, to })),
       )
@@ -2383,202 +2334,118 @@ describe('Field Journal diagram renderer', () => {
     }
   })
 
-  it('anchors cross-row edges vertically and keeps every label paper out of cards', async () => {
+  it('keeps source evidence, legible node text and clear connections in the rendered SVG', async () => {
     const { hydrateDiagramDefinitions } =
       await import('../../tools/blog/visual-system/diagram-data')
     const { renderDiagramSvg } = await import('../../tools/blog/visual-system/diagram-template')
-    const intersects = (
-      left: { height: number; width: number; x: number; y: number },
-      right: { height: number; width: number; x: number; y: number },
-    ) =>
-      left.x < right.x + right.width &&
-      left.x + left.width > right.x &&
-      left.y < right.y + right.height &&
-      left.y + left.height > right.y
-
-    for (const diagram of await hydrateDiagramDefinitions()) {
-      const svg = renderDiagramSvg(diagram)
-      const positions = new Map(
-        [
-          ...svg.matchAll(
-            /<g class="node [^"]+" data-node-id="([^"]+)"[\s\S]*?<rect class="node-card" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g,
-          ),
-        ].map((match) => [
-          match[1],
-          {
-            height: Number(match[5]),
-            width: Number(match[4]),
-            x: Number(match[2]),
-            y: Number(match[3]),
-          },
-        ]),
-      )
-      const rowByNode = new Map(
-        diagram.rows.flatMap((row, rowIndex) => row.map((node) => [node.id, rowIndex] as const)),
-      )
-
-      for (const match of svg.matchAll(
-        /<path class="edge-path" data-edge-from="([^"]+)" data-edge-to="([^"]+)" data-edge-axis="([^"]+)" d="M (-?[\d.]+) (-?[\d.]+) C (-?[\d.]+) (-?[\d.]+), (-?[\d.]+) (-?[\d.]+), (-?[\d.]+) (-?[\d.]+)"[^>]*\/>/g,
-      )) {
-        const [
-          ,
-          fromId,
-          toId,
-          axis,
-          startX,
-          startY,
-          control1X,
-          control1Y,
-          control2X,
-          control2Y,
-          endX,
-          endY,
-        ] = match
-        const from = positions.get(fromId)
-        const to = positions.get(toId)
-        expect(from, `${diagram.path}: ${fromId}`).toBeDefined()
-        expect(to, `${diagram.path}: ${toId}`).toBeDefined()
-        if (!from || !to) continue
-
-        const crossRow = rowByNode.get(fromId) !== rowByNode.get(toId)
-        expect(axis, `${diagram.path}: ${fromId} → ${toId}`).toBe(
-          crossRow ? 'vertical' : 'horizontal',
-        )
-
-        if (crossRow) {
-          expect(
-            Number(control1X),
-            `${diagram.path}: ${fromId} vertical start tangent`,
-          ).toBeCloseTo(Number(startX))
-          expect(Number(control2X), `${diagram.path}: ${toId} vertical end tangent`).toBeCloseTo(
-            Number(endX),
-          )
-          expect(Number(startX), `${diagram.path}: ${fromId} start center`).toBeCloseTo(
-            from.x + from.width / 2,
-          )
-          expect(Number(endX), `${diagram.path}: ${toId} end center`).toBeCloseTo(
-            to.x + to.width / 2,
-          )
-          if (to.y > from.y) {
-            expect(Number(startY), `${diagram.path}: ${fromId} bottom exit`).toBeCloseTo(
-              from.y + from.height + 2,
-            )
-            expect(Number(endY), `${diagram.path}: ${toId} top entry`).toBeCloseTo(to.y - 7)
-          } else {
-            expect(Number(startY), `${diagram.path}: ${fromId} top exit`).toBeCloseTo(from.y - 2)
-            expect(Number(endY), `${diagram.path}: ${toId} bottom entry`).toBeCloseTo(
-              to.y + to.height + 7,
-            )
+    const browser = await chromium.launch({ headless: true })
+    try {
+      const page = await browser.newPage({ viewport: { width: 1200, height: 675 } })
+      for (const diagram of await hydrateDiagramDefinitions()) {
+        const svg = renderDiagramSvg(diagram)
+        await page.setContent(`<body style="margin:0">${svg}</body>`)
+        const layout = await page.evaluate(() => {
+          const issues: string[] = []
+          // SVGRect in Chromium only has x, y, width and height.
+          const bounds = (element: SVGGraphicsElement) => DOMRect.fromRect(element.getBBox())
+          const cards = new Map<string, DOMRect>()
+          for (const node of document.querySelectorAll<SVGGElement>('g.node')) {
+            const card = bounds(node.querySelector<SVGRectElement>('.node-card')!)
+            cards.set(node.dataset.nodeId!, card)
+            for (const text of node.querySelectorAll('text')) {
+              const box = bounds(text)
+              if (
+                box.left < card.left + 4 ||
+                box.top < card.top + 4 ||
+                box.right > card.right - 4 ||
+                box.bottom > card.bottom - 4
+              ) {
+                issues.push(`${node.dataset.nodeId} clips ${text.textContent}`)
+              }
+            }
           }
-        } else {
-          expect(
-            Number(control1Y),
-            `${diagram.path}: ${fromId} horizontal start tangent`,
-          ).toBeCloseTo(Number(startY))
-          expect(Number(control2Y), `${diagram.path}: ${toId} horizontal end tangent`).toBeCloseTo(
-            Number(endY),
-          )
-          expect(Number(startY), `${diagram.path}: ${fromId} side exit`).toBeCloseTo(
-            from.y + from.height / 2,
-          )
-          expect(Number(endY), `${diagram.path}: ${toId} side entry`).toBeCloseTo(
-            to.y + to.height / 2,
-          )
-        }
+
+          const labels: DOMRect[] = []
+          const routes = document.querySelectorAll<SVGPathElement>('.edge-path')
+          for (const route of routes) {
+            const { edgeFrom, edgeTo, edgeAxis } = route.dataset
+            const context = `${edgeFrom} to ${edgeTo}`
+            const from = cards.get(edgeFrom!)!
+            const to = cards.get(edgeTo!)!
+            const vertical = from.y !== to.y
+            const axis = vertical ? 'vertical' : 'horizontal'
+            if (edgeAxis !== axis) issues.push(`${context}: expected ${axis} connector`)
+
+            // Verify the visible path, including its end tangents, independent of the
+            // SVG commands used to route it. A browser reports SVG units as floats.
+            const length = route.getTotalLength()
+            const start = route.getPointAtLength(0)
+            const end = route.getPointAtLength(length)
+            const cross = vertical ? 'x' : 'y'
+            const along = vertical ? 'y' : 'x'
+            const across = vertical ? 'width' : 'height'
+            const forward = to[along] > from[along]
+            const span = vertical ? 'height' : 'width'
+            const exit = from[along] + (forward ? from[span] + 2 : -2)
+            const entry = to[along] + (forward ? -7 : to[span] + 7)
+            if (
+              Math.abs(start[cross] - (from[cross] + from[across] / 2)) > 0.1 ||
+              Math.abs(end[cross] - (to[cross] + to[across] / 2)) > 0.1 ||
+              Math.abs(start[along] - exit) > 0.1 ||
+              Math.abs(end[along] - entry) > 0.1 ||
+              Math.abs(route.getPointAtLength(1)[cross] - start[cross]) > 0.1 ||
+              Math.abs(route.getPointAtLength(length - 1)[cross] - end[cross]) > 0.1
+            )
+              issues.push(`${context}: connector misses its anchor`)
+
+            const box = bounds(route)
+            for (const card of cards.values()) {
+              if (
+                box.left < card.right &&
+                box.right > card.left &&
+                box.top < card.bottom &&
+                box.bottom > card.top
+              ) {
+                issues.push(`${context}: connector crosses a node`)
+              }
+            }
+            const paper = route.parentElement?.querySelector<SVGRectElement>('.edge-label-paper')
+            if (!paper) continue
+            const label = bounds(paper)
+            const clear = vertical
+              ? label.left >= box.right + 8 || label.right <= box.left - 8
+              : label.top >= box.bottom + 8 || label.bottom <= box.top - 8
+            if (!clear) issues.push(`${context}: label overlaps the connector`)
+            for (const other of [...cards.values(), ...labels]) {
+              if (
+                label.left < other.right &&
+                label.right > other.left &&
+                label.top < other.bottom &&
+                label.bottom > other.top
+              )
+                issues.push(`${context}: label overlaps a node or another label`)
+            }
+            labels.push(label)
+          }
+          const metadata = document.querySelector('svg > metadata')
+          return {
+            evidence: metadata?.textContent,
+            provenance: metadata?.getAttribute('data-provenance'),
+            nodes: cards.size,
+            connectors: routes.length,
+            issues,
+          }
+        })
+        expect(layout.issues, diagram.path).toEqual([])
+        expect(layout.nodes, diagram.path).toBe(diagram.rows.flat().length)
+        expect(layout.connectors, diagram.path).toBe(diagram.edges?.length ?? layout.nodes - 1)
+        expect(layout.evidence, diagram.path).toBe(diagram.evidenceExcerpt ?? '')
+        expect(layout.provenance, diagram.path).toBe(diagram.provenance)
       }
-
-      const cards = [...positions.values()]
-      const labels = [
-        ...svg.matchAll(
-          /<rect class="edge-label-paper" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g,
-        ),
-      ].map((match) => ({
-        height: Number(match[4]),
-        width: Number(match[3]),
-        x: Number(match[1]),
-        y: Number(match[2]),
-      }))
-
-      for (const [labelIndex, label] of labels.entries()) {
-        for (const card of cards) {
-          expect(
-            intersects(label, card),
-            `${diagram.path}: edge label ${labelIndex + 1} intersects a node card`,
-          ).toBe(false)
-        }
-        for (const other of labels.slice(labelIndex + 1)) {
-          expect(intersects(label, other), `${diagram.path}: edge labels overlap`).toBe(false)
-        }
-      }
-
-      for (const match of svg.matchAll(
-        /<g class="edge" data-edge-label="[^"]+">[\s\S]*?<path class="edge-path"[^>]*data-edge-axis="([^"]+)" d="M (-?[\d.]+) (-?[\d.]+) C (-?[\d.]+) (-?[\d.]+), (-?[\d.]+) (-?[\d.]+), (-?[\d.]+) (-?[\d.]+)"[^>]*\/>[\s\S]*?<rect class="edge-label-paper" x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)"/g,
-      )) {
-        const [
-          ,
-          axis,
-          startX,
-          startY,
-          control1X,
-          control1Y,
-          control2X,
-          control2Y,
-          endX,
-          endY,
-          paperX,
-          paperY,
-          paperWidth,
-          paperHeight,
-        ] = match
-        const pathXs = [startX, control1X, control2X, endX].map(Number)
-        const pathYs = [startY, control1Y, control2Y, endY].map(Number)
-        const paper = {
-          bottom: Number(paperY) + Number(paperHeight),
-          left: Number(paperX),
-          right: Number(paperX) + Number(paperWidth),
-          top: Number(paperY),
-        }
-
-        if (axis === 'vertical') {
-          expect(
-            paper.left >= Math.max(...pathXs) + 8 || paper.right <= Math.min(...pathXs) - 8,
-            `${diagram.path}: vertical label clears its arrow spine`,
-          ).toBe(true)
-        } else {
-          expect(
-            paper.bottom <= Math.min(...pathYs) - 8 || paper.top >= Math.max(...pathYs) + 8,
-            `${diagram.path}: horizontal label clears its arrow path`,
-          ).toBe(true)
-        }
-      }
+    } finally {
+      await browser.close()
     }
-  })
-
-  it('marks every visibly shortened evidence excerpt with an ellipsis', async () => {
-    const { hydrateDiagramDefinitions } =
-      await import('../../tools/blog/visual-system/diagram-data')
-    const { renderDiagramSvg, wrapDiagramText } =
-      await import('../../tools/blog/visual-system/diagram-template')
-
-    for (const diagram of await hydrateDiagramDefinitions()) {
-      if (!diagram.evidenceExcerpt) continue
-
-      const excerpt = diagram.evidenceExcerpt
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .join(' · ')
-      const wrapped = wrapDiagramText(excerpt, 68)
-      if (wrapped.length <= 2) continue
-
-      const svg = renderDiagramSvg(diagram)
-      expect(svg, diagram.path).toContain('data-evidence-truncated="true"')
-      const evidenceLines = [
-        ...svg.matchAll(/<text class="evidence-line"[^>]*>([^<]*)<\/text>/g),
-      ].map((match) => match[1])
-      expect(evidenceLines.at(-1), diagram.path).toMatch(/…$/)
-    }
-  })
+  }, 15_000)
 
   it('renders every output before the first write and reports exact deterministic stdout', async () => {
     const { diagramDefinitions } = await import('../../tools/blog/visual-system/diagram-data')
@@ -2811,35 +2678,50 @@ describe('Field Journal reproduction tooling', () => {
     }
   }, 15_000)
 
-  it('keeps a representative cover pixel-stable and validates the complete asset inventory', async () => {
+  it('renders the upgrade illustration deterministically and checks the asset inventory', async () => {
     const { validateBlogVisualAssets } = await import('../../tools/blog/render-visuals')
-    const { html } = await renderCatalogCover('hello')
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const pixelHash = async () => {
-        const page = await browser.newPage({ viewport: { height: 630, width: 1200 } })
-        try {
-          await page.setContent(html)
-          await page.evaluate(async () => await document.fonts.ready)
-          const png = await page.screenshot({ animations: 'disabled', type: 'png' })
-          const pixels = await sharp(png).ensureAlpha().raw().toBuffer()
-          return createHash('sha256').update(pixels).digest('hex')
-        } finally {
-          await page.close()
-        }
-      }
-
-      expect(await pixelHash()).toBe(await pixelHash())
-      await expect(validateBlogVisualAssets()).resolves.toEqual({
-        covers: 34,
-        figures: 37,
-        total: 71,
-      })
-    } finally {
-      await browser.close()
-    }
+    const { cover } = blogVisualCatalog.find(({ slug }) => slug === 'upgrade-payload-3-to-4')!
+    expect(cover.motif).toBe('crossing')
+    expect(await getCoverAlt('upgrade-payload-3-to-4')).toMatch(/3 and 4/)
+    const first = await renderCover(cover)
+    expect(first.equals(await renderCover(cover))).toBe(true)
+    await expect(validateBlogVisualAssets()).resolves.toEqual({
+      covers: 34,
+      figures: 37,
+      total: 71,
+    })
   })
+
+  it('ships distinct, text-free artwork that matches each local recipe at thumbnail size', async () => {
+    const thumbnails = new Set<string>()
+    const descriptions = new Set<string>()
+    // A small comparison tolerates codec and antialiasing differences across platforms.
+    const thumbnail = (input: Buffer | string) =>
+      sharp(input).resize(80, 42).removeAlpha().raw().toBuffer()
+    for (const { cover, slug } of blogVisualCatalog) {
+      const svg = renderCoverSvg(cover)
+      expect(svg, slug).not.toMatch(
+        /<(?:text|script|image|foreignObject)\b|(?:href|src)=|NaN|undefined|Infinity/i,
+      )
+      expect(svg, slug).toContain('viewBox="0 0 1200 630"')
+      const [expected, actual, alt] = await Promise.all([
+        thumbnail(Buffer.from(svg)),
+        thumbnail(path.join(repoRoot, 'public', 'blog', slug, 'cover.webp')),
+        getCoverAlt(slug),
+      ])
+      const error = actual.reduce(
+        (sum, channel, index) => sum + Math.abs(channel - expected[index]),
+        0,
+      )
+      expect(error / actual.length, slug).toBeLessThan(5)
+      expect(thumbnails.has(actual.toString('base64')), slug).toBe(false)
+      thumbnails.add(actual.toString('base64'))
+      expect(alt, slug).toBeTruthy()
+      expect(alt, slug).not.toMatch(/(?:field journal|repository evidence)/i)
+      expect(descriptions.has(alt!), slug).toBe(false)
+      descriptions.add(alt!)
+    }
+  }, 15000)
 })
 
 describe('Community Field Journal visual catalog', () => {
@@ -2866,7 +2748,6 @@ describe('Community Field Journal visual catalog', () => {
     )
 
     for (const entry of blogVisualCatalog) {
-      expect(entry.thesis.trim(), entry.slug).not.toBe('')
       expect(entry.prompt.trim(), entry.slug).not.toBe('')
       expect(entry.primary.kind, entry.slug).not.toBe(entry.secondary.kind)
       expect(entry.figures.length, entry.slug).toBeGreaterThanOrEqual(1)
@@ -2948,83 +2829,7 @@ describe('Community Field Journal visual catalog', () => {
     }
   })
 
-  it('renders the complete field-journal hierarchy exactly once', async () => {
-    for (const slug of ['hello', 'anatomy-of-an-install']) {
-      const { artifacts, entry, html } = await renderCatalogCover(slug)
-
-      for (const part of [
-        'masthead',
-        'issue',
-        'thesis',
-        'primary',
-        'secondary',
-        'prompt',
-        'folio',
-        'provenance',
-      ]) {
-        expect(coverPartCount(html, part), `${slug}: ${part}`).toBe(1)
-      }
-
-      expect(html, `${slug}: thesis`).toContain(entry.thesis)
-      expect(html, `${slug}: prompt`).toContain(entry.prompt)
-      expect(html, `${slug}: primary label`).toContain(artifacts.primary.label)
-      expect(html, `${slug}: secondary label`).toContain(artifacts.secondary.label)
-
-      const primaryRegion = html.match(/<section[^>]+data-cover-part="primary"[^>]*>/)?.[0]
-      const secondaryRegion = html.match(/<section[^>]+data-cover-part="secondary"[^>]*>/)?.[0]
-      expect(primaryRegion, `${slug}: primary artifact kind`).toContain(
-        `data-artifact-kind="${entry.primary.kind}"`,
-      )
-      expect(secondaryRegion, `${slug}: secondary artifact kind`).toContain(
-        `data-artifact-kind="${entry.secondary.kind}"`,
-      )
-      expect(entry.primary.kind, slug).not.toBe(entry.secondary.kind)
-    }
-  })
-
-  it('embeds all four vendored fonts as self-contained data URLs', async () => {
-    const fontData = await getCoverFontData()
-    const { html } = await renderCatalogCover('hello')
-    const styles = html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? ''
-
-    expect(styles.match(/@font-face\s*{/g)).toHaveLength(4)
-
-    for (const fontPath of fontPaths) {
-      expect(styles, fontPath).toContain(`/* ${fontPath} */`)
-      expect(styles, fontPath).toContain(`data:font/ttf;base64,${fontData[fontPath]}`)
-    }
-
-    expect(styles).not.toMatch(/@import|https?:\/\/|fonts\.(?:googleapis|gstatic)\.com/i)
-  })
-
-  it('uses only the approved palette and safe self-contained markup', async () => {
-    for (const slug of ['hello', 'anatomy-of-an-install']) {
-      const { html } = await renderCatalogCover(slug)
-      const styles = html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? ''
-      const colors = styles.match(/#[\da-f]{6}\b/gi) ?? []
-
-      expect(colors.length, `${slug}: palette usage`).toBeGreaterThan(0)
-      for (const color of colors) {
-        expect(approvedPalette.has(color.toLowerCase()), `${slug}: ${color}`).toBe(true)
-      }
-
-      expect(styles, `${slug}: alternate color syntax`).not.toMatch(/\b(?:rgb|hsl)a?\(/i)
-      expect(html, `${slug}: external URL`).not.toMatch(/https?:\/\/|(?:src|href)="\/\//i)
-      expect(html, `${slug}: remote font`).not.toMatch(
-        /@import|fonts\.(?:googleapis|gstatic)\.com/i,
-      )
-
-      for (const image of html.match(/<img\b[^>]*>/gi) ?? []) {
-        expect(image, `${slug}: image alt`).toMatch(/\balt="[^"]+"/i)
-      }
-
-      expect(html, `${slug}: fabricated social proof`).not.toMatch(
-        /\b(?:\d[\d,]*\+?\s+(?:stars?|likes?|reactions?|forks?|contributors?)|merged by|avatar(?:url|_url|-url)?\s*[:=]|testimonial\s+(?:by|from)|(?:issue|pull request)\s*#\d+)\b/i,
-      )
-    }
-  })
-
-  it('uses structural source evidence instead of fictional testimonial claims', async () => {
+  it('uses structural source evidence instead of fictional testimonial claims', () => {
     const socialProof = blogVisualCatalog.find((entry) => entry.slug === 'social-proof-sections')
 
     expect(socialProof?.primary).toMatchObject({
@@ -3039,14 +2844,9 @@ describe('Community Field Journal visual catalog', () => {
       label: 'Registry structure choices',
       items: ['logo-cloud-grid', 'testimonials-grid', 'testimonials-rating', 'testimonials-quote'],
     })
-
-    const { html } = await renderCatalogCover('social-proof-sections')
-    expect(html).not.toMatch(
-      /\b(?:Acme|What our customers say|Loved by teams|Henry Lee|Isabella Garcia|Liam Brown)\b/i,
-    )
   })
 
-  it('keeps explicitly fictional hero demo claims out of every published cover', async () => {
+  it('grounds hero and demo-twin examples in source and registry data', () => {
     const landing = blogVisualCatalog.find(
       (entry) => entry.slug === 'build-first-payload-v3-landing-page',
     )
@@ -3075,42 +2875,21 @@ describe('Community Field Journal visual catalog', () => {
       kind: 'sequence',
       label: 'Presentational twin guard',
     })
-
-    expect(await getCoverAlt('build-first-payload-v3-landing-page')).toBe(
-      'Hero Basic registry files beside a fail-fast shell loop that installs the hero, logo cloud, feature, FAQ, and call-to-action blocks.',
-    )
-    expect(await getCoverAlt('choosing-payload-hero')).toBe(
-      "Hero description and CTA field constraints beside the article's message, media, action, and editor-workflow checklist.",
-    )
-    expect(await getCoverAlt('demo-twins')).toBe(
-      'Class-name fidelity assertion beside the aria-hidden, no-links, no-buttons, and no-headings guard for presentational demo twins.',
-    )
-
-    for (const entry of blogVisualCatalog) {
-      const { html } = await renderCatalogCover(entry.slug)
-      expect(html, entry.slug).not.toMatch(
-        /Acme Cloud|Ship customer dashboards in days, not quarters|Acme gives product teams/i,
-      )
-    }
   })
 
-  it('names all seven contribution surfaces shown by the source excerpt', async () => {
+  it('names all seven contribution surfaces shown by the source excerpt', () => {
     const contribution = blogVisualCatalog.find(
       (entry) => entry.slug === 'contribute-payload-component',
     )
 
-    expect(contribution?.thesis).toBe('A component ships as one connected bundle.')
     expect(contribution?.secondary).toMatchObject({
       items: ['source', 'manifest', 'registry', 'demo twin', 'catalog + ledgers', 'docs', 'tests'],
       kind: 'sequence',
       label: 'Seven contribution surfaces',
     })
-    expect(await getCoverAlt('contribute-payload-component')).toBe(
-      'Add-a-component workflow beside seven required surfaces: source, manifest, registry, demo twin, catalog and ledgers, docs, and installer tests.',
-    )
   })
 
-  it('frames the registry comparison check within the broader build pipeline', async () => {
+  it('frames the registry comparison check within the broader build pipeline', () => {
     const reproducibility = blogVisualCatalog.find(
       (entry) => entry.slug === 'reproducible-shadcn-registry',
     )
@@ -3126,12 +2905,9 @@ describe('Community Field Journal visual catalog', () => {
       kind: 'sequence',
       label: 'Broader registry pipeline',
     })
-    expect(await getCoverAlt('reproducible-shadcn-registry')).toBe(
-      'Generated registry comparison check shown within the broader checkout, build, validation, and comparison pipeline.',
-    )
   })
 
-  it('labels answer-panel and reduced-motion checks as guidance around the FAQ blocks', async () => {
+  it('labels answer-panel and reduced-motion checks as guidance around the FAQ blocks', () => {
     const faq = blogVisualCatalog.find((entry) => entry.slug === 'accessible-faq-blocks')
 
     expect(faq?.secondary).toMatchObject({
@@ -3139,9 +2915,6 @@ describe('Community Field Journal visual catalog', () => {
       kind: 'sequence',
       label: 'Article accessibility checklist',
     })
-    expect(await getCoverAlt('accessible-faq-blocks')).toBe(
-      "FAQ Accordion component source beside the article's accessibility checklist for buttons, expanded state, answer panels, keyboard handling, and reduced motion.",
-    )
   })
 
   it('keeps diagram-backed catalog sequences aligned with repository truth', () => {
@@ -3168,7 +2941,7 @@ describe('Community Field Journal visual catalog', () => {
     }
   })
 
-  it('uses the same homepage-stage vocabulary in cover text and alt copy', async () => {
+  it('keeps the homepage blueprint aligned with the article', () => {
     const homepage = blogVisualCatalog.find((entry) => entry.slug === 'build-saas-homepage')
 
     expect(homepage?.secondary).toMatchObject({
@@ -3177,72 +2950,6 @@ describe('Community Field Journal visual catalog', () => {
       label: 'Homepage blueprint',
     })
     expect(homepage?.prompt).toBe("Map the smallest sequence that makes the page's argument clear.")
-    expect(await getCoverAlt('build-saas-homepage')).toBe(
-      'Hero Basic, Logo Cloud Grid, Feature Bento, and Pricing Cards catalog results beside a homepage sequence from promise through proof, explanation, trust, and action.',
-    )
-  })
-
-  it('varies the twelve-column composition without weakening evidence hierarchy', async () => {
-    const hello = await renderCatalogCover('hello')
-    const anatomy = await renderCatalogCover('anatomy-of-an-install')
-
-    expect(hello.html).toContain('data-cover-layout="layout-1"')
-    expect(anatomy.html).toContain('data-cover-layout="layout-2"')
-    expect(hello.html).not.toBe(anatomy.html)
-
-    for (const { entry, html } of [hello, anatomy]) {
-      const styles = html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? ''
-      expect(styles, `${entry.slug}: canvas dimensions`).toMatch(
-        /width:\s*1200px[\s\S]*height:\s*630px/,
-      )
-      expect(styles, `${entry.slug}: outer margin`).toContain('inset: 48px')
-      expect(styles, `${entry.slug}: editorial grid`).toMatch(
-        /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/,
-      )
-
-      const primaryStack = Number(styles.match(/\.artifact--primary\s*{[^}]*z-index:\s*(\d+)/)?.[1])
-      const secondaryStack = Number(
-        styles.match(/\.artifact--secondary\s*{[^}]*z-index:\s*(\d+)/)?.[1],
-      )
-      expect(primaryStack, `${entry.slug}: primary evidence stack`).toBeGreaterThan(secondaryStack)
-
-      const overlap = Number(html.match(/data-overlap-percent="(\d+)"/)?.[1])
-      expect(overlap, `${entry.slug}: unobscured secondary evidence`).toBe(0)
-      expect(overlap, `${entry.slug}: secondary overlap`).toBeLessThanOrEqual(12)
-    }
-  })
-
-  it('keeps command evidence fully inside its artifact card', async () => {
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 630, width: 1200 } })
-
-      for (const slug of [
-        'build-first-payload-v3-landing-page',
-        'shared-fields-across-component-families',
-      ]) {
-        const { html } = await renderCatalogCover(slug)
-        await page.setContent(html)
-        await page.evaluate(async () => await document.fonts.ready)
-
-        const bounds = await page
-          .locator('[data-artifact-kind="command"] .command-sheet')
-          .evaluate((element) => ({
-            clientHeight: element.clientHeight,
-            clientWidth: element.clientWidth,
-            scrollHeight: element.scrollHeight,
-            scrollWidth: element.scrollWidth,
-          }))
-
-        expect(bounds.scrollHeight, `${slug}: command height`).toBeLessThanOrEqual(
-          bounds.clientHeight,
-        )
-        expect(bounds.scrollWidth, `${slug}: command width`).toBeLessThanOrEqual(bounds.clientWidth)
-      }
-    } finally {
-      await browser.close()
-    }
   })
 
   it('makes every multi-component install loop fail fast', () => {
@@ -3294,605 +3001,6 @@ describe('Community Field Journal visual catalog', () => {
     })
   })
 
-  it('keeps every sequence cell readable without fracturing words', async () => {
-    const browser = await chromium.launch({ headless: true })
-    const violations: string[] = []
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 630, width: 1200 } })
-
-      for (const entry of blogVisualCatalog) {
-        const { artifacts, html } = await renderCatalogCover(entry.slug)
-        await page.setContent(html)
-        await page.evaluate(async () => await document.fonts.ready)
-
-        for (const role of ['primary', 'secondary'] as const) {
-          const artifact = artifacts[role]
-          if (artifact.kind !== 'sequence') continue
-
-          const region = page.locator(`[data-cover-part="${role}"][data-artifact-kind="sequence"]`)
-          const matches = await region.count()
-
-          if (matches !== 1) {
-            violations.push(`${entry.slug}:${role} matched ${matches} sequence cards`)
-            continue
-          }
-
-          const layout = await region.evaluate((element) => {
-            const flow = element.querySelector<HTMLElement>('.sequence-flow')
-            const cells = [...element.querySelectorAll<HTMLElement>('.sequence-item')]
-
-            if (!flow) {
-              return {
-                cellOverflow: ['missing'],
-                clippedCells: ['missing'],
-                fontSize: 0,
-                fracturedAtoms: ['missing'],
-                renderedItems: [] as string[],
-                scroll: 'missing',
-              }
-            }
-
-            const flowRect = flow.getBoundingClientRect()
-            const tolerance = 0.5
-            const clippedCells: Array<number | 'missing'> = []
-            const cellOverflow: Array<number | 'missing'> = []
-            const fracturedAtoms: string[] = []
-            const fontSizes: number[] = []
-            const renderedItems: string[] = []
-
-            cells.forEach((cell, cellIndex) => {
-              const cellRect = cell.getBoundingClientRect()
-              const strong = cell.querySelector<HTMLElement>('strong')
-              const textNode = strong?.firstChild
-
-              if (
-                cellRect.left < flowRect.left - tolerance ||
-                cellRect.right > flowRect.right + tolerance ||
-                cellRect.top < flowRect.top - tolerance ||
-                cellRect.bottom > flowRect.bottom + tolerance
-              ) {
-                clippedCells.push(cellIndex + 1)
-              }
-              if (cell.scrollWidth > cell.clientWidth || cell.scrollHeight > cell.clientHeight) {
-                cellOverflow.push(cellIndex + 1)
-              }
-              if (!strong || !textNode || textNode.nodeType !== Node.TEXT_NODE) {
-                fracturedAtoms.push(`${cellIndex + 1}:missing`)
-                return
-              }
-
-              renderedItems.push(strong.textContent ?? '')
-              fontSizes.push(Number.parseFloat(getComputedStyle(strong).fontSize))
-
-              for (const atom of (strong.textContent ?? '').matchAll(/[\p{L}\p{N}]+/gu)) {
-                const tops = new Set<number>()
-                let offset = atom.index
-
-                for (const character of atom[0]) {
-                  const range = document.createRange()
-                  const nextOffset = offset + character.length
-                  range.setStart(textNode, offset)
-                  range.setEnd(textNode, nextOffset)
-                  const rect = range.getBoundingClientRect()
-                  tops.add(Math.round(rect.top * 10) / 10)
-                  offset = nextOffset
-                }
-
-                if (tops.size > 1) {
-                  fracturedAtoms.push(`${cellIndex + 1}:${atom[0]}`)
-                }
-              }
-            })
-
-            return {
-              cellOverflow,
-              clippedCells,
-              fontSize: fontSizes.length > 0 ? Math.min(...fontSizes) : 0,
-              fracturedAtoms,
-              renderedItems,
-              scroll: `${flow.scrollWidth - flow.clientWidth}x${
-                flow.scrollHeight - flow.clientHeight
-              }`,
-            }
-          })
-          const context = `${entry.slug}:${role}`
-
-          if (layout.scroll !== '0x0') {
-            violations.push(`${context} flow scroll ${layout.scroll}`)
-          }
-          if (layout.clippedCells.length > 0) {
-            violations.push(`${context} clipped cells ${layout.clippedCells.join(',')}`)
-          }
-          if (layout.cellOverflow.length > 0) {
-            violations.push(`${context} overflowing cells ${layout.cellOverflow.join(',')}`)
-          }
-          if (layout.fontSize < 12) {
-            violations.push(`${context} font ${layout.fontSize}px`)
-          }
-          if (layout.fracturedAtoms.length > 0) {
-            violations.push(`${context} fractured atoms ${layout.fracturedAtoms.join(',')}`)
-          }
-          if (JSON.stringify(layout.renderedItems) !== JSON.stringify(artifact.items)) {
-            violations.push(`${context} rendered text differs from sequence items`)
-          }
-        }
-      }
-    } finally {
-      await browser.close()
-    }
-
-    expect(violations).toEqual([])
-  }, 30_000)
-
-  it('targets article-specific catalog evidence instead of the generic route intro', () => {
-    const variants = blogVisualCatalog.find(
-      (entry) => entry.slug === 'component-variants-without-prop-explosion',
-    )
-    const homepage = blogVisualCatalog.find((entry) => entry.slug === 'build-saas-homepage')
-
-    expect(variants?.primary).toMatchObject({
-      capture: {
-        columns: 2,
-        position: 'bottom',
-        selectors: ['#feature-bento', '#feature-split', '#feature-steps', '#feature-grid-basic'],
-      },
-      kind: 'route',
-      label: 'Feature family catalog results',
-      route: '/components?category=features',
-    })
-    expect(homepage?.primary).toMatchObject({
-      capture: {
-        columns: 2,
-        position: 'bottom',
-        selectors: ['#hero-basic', '#logo-cloud-grid', '#feature-bento', '#pricing-cards'],
-      },
-      kind: 'route',
-      label: 'Homepage component inventory',
-      route: '/components',
-    })
-  })
-
-  it('composes explicitly selected route artifacts in selector order', async () => {
-    const renderModule = await import('../../tools/blog/render-covers')
-    const captureRouteRegion = Reflect.get(renderModule, 'captureRouteRegion')
-
-    expect(captureRouteRegion).toBeTypeOf('function')
-    if (typeof captureRouteRegion !== 'function') return
-
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 600, width: 960 } })
-      await page.setContent(`
-        <div style="height: 900px; background: rgb(24, 24, 27)">Generic route intro</div>
-        <article
-          id="feature-bento"
-          style="height: 240px; width: 480px; background: rgb(220, 38, 38)"
-        >
-          Feature Bento catalog result
-        </article>
-        <article
-          id="pricing-cards"
-          style="height: 240px; width: 480px; background: rgb(5, 150, 105)"
-        >
-          Pricing Cards catalog result
-        </article>
-        <article
-          id="hero-basic"
-          style="height: 240px; width: 480px; background: rgb(37, 99, 235)"
-        >
-          Hero Basic catalog result
-        </article>
-        <article
-          id="logo-cloud-grid"
-          style="height: 240px; width: 480px; background: rgb(234, 179, 8)"
-        >
-          Logo Cloud Grid catalog result
-        </article>
-      `)
-
-      const png = (await captureRouteRegion(page, {
-        capture: {
-          columns: 2,
-          position: 'bottom',
-          selectors: ['#feature-bento', '#pricing-cards', '#hero-basic', '#logo-cloud-grid'],
-        },
-        evidence: 'Local route fixture',
-        kind: 'route',
-        label: 'Feature Bento catalog result',
-        provenance: '/components?q=feature',
-        route: '/components?q=feature',
-      })) as Buffer
-      const [{ height, width }, pixels] = await Promise.all([
-        sharp(png).metadata(),
-        sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true }),
-      ])
-      const pixelAt = (x: number, y: number) => {
-        const offset = (y * pixels.info.width + x) * pixels.info.channels
-        return [...pixels.data.subarray(offset, offset + 3)]
-      }
-
-      expect({ height, width }).toEqual({ height: 264, width: 960 })
-      expect(pixelAt(240, 66)).toEqual([220, 38, 38])
-      expect(pixelAt(720, 66)).toEqual([5, 150, 105])
-      expect(pixelAt(240, 198)).toEqual([37, 99, 235])
-      expect(pixelAt(720, 198)).toEqual([234, 179, 8])
-    } finally {
-      await browser.close()
-    }
-  })
-
-  it('rejects duplicate route capture selectors', async () => {
-    const renderModule = await import('../../tools/blog/render-covers')
-    const captureRouteRegion = Reflect.get(renderModule, 'captureRouteRegion')
-
-    expect(captureRouteRegion).toBeTypeOf('function')
-    if (typeof captureRouteRegion !== 'function') return
-
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 600, width: 960 } })
-      await page.setContent('<article id="hero-basic">Hero Basic</article>')
-
-      await expect(
-        captureRouteRegion(page, {
-          capture: {
-            columns: 2,
-            position: 'bottom',
-            selectors: ['#hero-basic', '#hero-basic'],
-          },
-          evidence: 'Local route fixture',
-          kind: 'route',
-          label: 'Duplicate fixture',
-          provenance: '/components',
-          route: '/components',
-        }),
-      ).rejects.toThrow(/duplicate route capture selector.*#hero-basic/i)
-    } finally {
-      await browser.close()
-    }
-  })
-
-  it('rejects missing route targets and invalid route-capture columns', async () => {
-    const renderModule = await import('../../tools/blog/render-covers')
-    const captureRouteRegion = Reflect.get(renderModule, 'captureRouteRegion')
-
-    expect(captureRouteRegion).toBeTypeOf('function')
-    if (typeof captureRouteRegion !== 'function') return
-
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 600, width: 960 } })
-      await page.setContent('<article id="hero-basic">Hero Basic</article>')
-      const artifact = {
-        evidence: 'Local route fixture',
-        kind: 'route' as const,
-        label: 'Validation fixture',
-        provenance: '/components',
-        route: '/components',
-      }
-
-      await expect(
-        captureRouteRegion(page, {
-          ...artifact,
-          capture: {
-            columns: 1,
-            position: 'bottom',
-            selectors: ['#missing-card'],
-          },
-        }),
-      ).rejects.toThrow(/matched 0 elements.*expected exactly one/i)
-      await expect(
-        captureRouteRegion(page, {
-          ...artifact,
-          capture: {
-            columns: 0,
-            position: 'bottom',
-            selectors: ['#hero-basic'],
-          },
-        }),
-      ).rejects.toThrow(/at least one column/i)
-    } finally {
-      await browser.close()
-    }
-  })
-
-  it('rejects unreadable source cards before production screenshots', async () => {
-    const renderModule = await import('../../tools/blog/render-covers')
-    const assertCodeArtifactCardsFit = Reflect.get(renderModule, 'assertCodeArtifactCardsFit')
-
-    expect(assertCodeArtifactCardsFit).toBeTypeOf('function')
-    if (typeof assertCodeArtifactCardsFit !== 'function') return
-
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 630, width: 1200 } })
-      await page.setContent(`
-        <section data-cover-part="primary" data-artifact-kind="source">
-          <div class="artifact-body" style="height: 20px; overflow: hidden">
-            <div class="code-sheet">
-              <span class="code-line"><code style="font-size: 8px">first</code></span>
-              <span class="code-line"><code style="font-size: 8px">second</code></span>
-            </div>
-          </div>
-        </section>
-      `)
-
-      await expect(
-        assertCodeArtifactCardsFit(page, 'source-preflight-fixture', {
-          primary: {
-            anchor: 'first',
-            evidence: 'first\nsecond',
-            kind: 'source',
-            label: 'Unreadable source',
-            path: 'fixture.ts',
-            provenance: 'fixture.ts:1-2',
-            take: 2,
-          },
-          secondary: {
-            evidence: 'done',
-            items: ['done'],
-            kind: 'sequence',
-            label: 'Fixture sequence',
-            provenance: 'tools/blog/visual-system/catalog.ts',
-          },
-        }),
-      ).rejects.toThrow(/source-preflight-fixture:primary.*font 8px/s)
-    } finally {
-      await browser.close()
-    }
-  })
-
-  it('rejects clipped diff cards before production screenshots', async () => {
-    const renderModule = await import('../../tools/blog/render-covers')
-    const assertCodeArtifactCardsFit = Reflect.get(renderModule, 'assertCodeArtifactCardsFit')
-
-    expect(assertCodeArtifactCardsFit).toBeTypeOf('function')
-    if (typeof assertCodeArtifactCardsFit !== 'function') return
-
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 630, width: 1200 } })
-      await page.setContent(`
-        <section data-cover-part="secondary" data-artifact-kind="diff">
-          <div class="artifact-body" style="height: 20px; overflow: hidden">
-            <div class="code-sheet" style="height: 48px; width: 200px">
-              <span class="code-line" style="display: block; height: 24px">
-                <code style="font-size: 12px; line-height: 24px">before</code>
-              </span>
-              <span class="code-line" style="display: block; height: 24px">
-                <code style="font-size: 12px; line-height: 24px">after</code>
-              </span>
-            </div>
-          </div>
-        </section>
-      `)
-
-      await expect(
-        assertCodeArtifactCardsFit(page, 'diff-preflight-fixture', {
-          primary: {
-            evidence: 'done',
-            items: ['done'],
-            kind: 'sequence',
-            label: 'Fixture sequence',
-            provenance: 'tools/blog/visual-system/catalog.ts',
-          },
-          secondary: {
-            after: ['after'],
-            anchor: 'after',
-            before: ['before'],
-            evidence: 'before\nafter',
-            kind: 'diff',
-            label: 'Clipped diff',
-            path: 'fixture.ts',
-            provenance: 'fixture.ts',
-          },
-        }),
-      ).rejects.toThrow(
-        /diff-preflight-fixture:secondary \[diff\] body scroll 0x28.*diff-preflight-fixture:secondary \[diff\] clipped lines 1,2/s,
-      )
-    } finally {
-      await browser.close()
-    }
-  })
-
-  it('fits the complete text-anchor Before and After mapping inside its diff card', async () => {
-    const { artifacts, html } = await renderCatalogCover('text-anchors-vs-ast')
-    const artifact = artifacts.secondary
-
-    expect(artifact.kind).toBe('diff')
-    if (artifact.kind !== 'diff') return
-
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 630, width: 1200 } })
-      await page.setContent(html)
-      await page.evaluate(async () => await document.fonts.ready)
-
-      const region = page.locator('[data-cover-part="secondary"][data-artifact-kind="diff"]')
-      expect(await region.count()).toBe(1)
-
-      const layout = await region.evaluate((element) => {
-        const body = element.querySelector<HTMLElement>('.artifact-body')
-        const sheet = element.querySelector<HTMLElement>('.code-sheet, .diff-sheet')
-        const lines = [...element.querySelectorAll<HTMLElement>('.code-line, .diff-line')]
-
-        if (!body || !sheet) {
-          return {
-            bodyScroll: 'missing',
-            clipped: ['missing'] as Array<number | 'missing'>,
-            fontSize: 0,
-            renderedLines: [] as string[],
-            sheetScroll: 'missing',
-          }
-        }
-
-        const bodyRect = body.getBoundingClientRect()
-        const sheetRect = sheet.getBoundingClientRect()
-        const tolerance = 0.5
-        const clipped = lines.flatMap((line, index) => {
-          const rect = line.getBoundingClientRect()
-          const insideBody =
-            rect.left >= bodyRect.left - tolerance &&
-            rect.right <= bodyRect.right + tolerance &&
-            rect.top >= bodyRect.top - tolerance &&
-            rect.bottom <= bodyRect.bottom + tolerance
-          const insideSheet =
-            rect.left >= sheetRect.left - tolerance &&
-            rect.right <= sheetRect.right + tolerance &&
-            rect.top >= sheetRect.top - tolerance &&
-            rect.bottom <= sheetRect.bottom + tolerance
-
-          return insideBody && insideSheet ? [] : [index + 1]
-        })
-        const fontSizes = lines.map((line) => {
-          const code = line.querySelector('code')
-          return code ? Number.parseFloat(getComputedStyle(code).fontSize) : 0
-        })
-
-        return {
-          bodyScroll: `${body.scrollWidth - body.clientWidth}x${
-            body.scrollHeight - body.clientHeight
-          }`,
-          clipped,
-          fontSize: fontSizes.length > 0 ? Math.min(...fontSizes) : 0,
-          renderedLines: lines.map((line) => line.querySelector('code')?.textContent ?? ''),
-          sheetScroll: `${sheet.scrollWidth - sheet.clientWidth}x${
-            sheet.scrollHeight - sheet.clientHeight
-          }`,
-        }
-      })
-
-      expect(layout.bodyScroll).toBe('0x0')
-      expect(layout.sheetScroll).toBe('0x0')
-      expect(layout.clipped).toEqual([])
-      expect(layout.fontSize).toBeGreaterThanOrEqual(12)
-      expect(layout.renderedLines).toEqual([...artifact.before, ...artifact.after])
-      expect(await region.locator('.diff-panel--before').count()).toBe(1)
-      expect(await region.locator('.diff-panel--after').count()).toBe(1)
-    } finally {
-      await browser.close()
-    }
-  })
-
-  it('keeps every code-artifact line readable and fully inside its card', async () => {
-    const browser = await chromium.launch({ headless: true })
-    const violations: string[] = []
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 630, width: 1200 } })
-
-      for (const entry of blogVisualCatalog) {
-        const { artifacts, html } = await renderCatalogCover(entry.slug)
-        await page.setContent(html)
-        await page.evaluate(async () => await document.fonts.ready)
-
-        for (const role of ['primary', 'secondary'] as const) {
-          const artifact = artifacts[role]
-          if (
-            artifact.kind !== 'source' &&
-            artifact.kind !== 'registry-item' &&
-            artifact.kind !== 'diff'
-          ) {
-            continue
-          }
-
-          const region = page.locator(
-            `[data-cover-part="${role}"][data-artifact-kind="${artifact.kind}"]`,
-          )
-          const matches = await region.count()
-          const context = `${entry.slug}:${role} [${artifact.kind}]`
-
-          if (matches !== 1) {
-            violations.push(`${context} matched ${matches} code-artifact cards`)
-            continue
-          }
-
-          const layout = await region.evaluate((element) => {
-            const body = element.querySelector<HTMLElement>('.artifact-body')
-            const sheet = element.querySelector<HTMLElement>('.code-sheet, .diff-sheet')
-            const lines = [...element.querySelectorAll<HTMLElement>('.code-line, .diff-line')]
-
-            if (!body || !sheet) {
-              return {
-                bodyScroll: 'missing',
-                clipped: ['missing'],
-                fontSize: 0,
-                renderedLines: [] as string[],
-                sheetScroll: 'missing',
-              }
-            }
-
-            const bodyRect = body.getBoundingClientRect()
-            const sheetRect = sheet.getBoundingClientRect()
-            const tolerance = 0.5
-            const clipped = lines.flatMap((line, index) => {
-              const rect = line.getBoundingClientRect()
-              const insideBody =
-                rect.left >= bodyRect.left - tolerance &&
-                rect.right <= bodyRect.right + tolerance &&
-                rect.top >= bodyRect.top - tolerance &&
-                rect.bottom <= bodyRect.bottom + tolerance
-              const insideSheet =
-                rect.left >= sheetRect.left - tolerance &&
-                rect.right <= sheetRect.right + tolerance &&
-                rect.top >= sheetRect.top - tolerance &&
-                rect.bottom <= sheetRect.bottom + tolerance
-
-              return insideBody && insideSheet ? [] : [index + 1]
-            })
-            const fontSizes = lines.map((line) => {
-              const code = line.querySelector('code')
-              return code ? Number.parseFloat(getComputedStyle(code).fontSize) : 0
-            })
-
-            return {
-              bodyScroll: `${body.scrollWidth - body.clientWidth}x${
-                body.scrollHeight - body.clientHeight
-              }`,
-              clipped,
-              fontSize: Math.min(...fontSizes),
-              renderedLines: lines.map((line) => line.querySelector('code')?.textContent ?? ''),
-              sheetScroll: `${sheet.scrollWidth - sheet.clientWidth}x${
-                sheet.scrollHeight - sheet.clientHeight
-              }`,
-            }
-          })
-          const expectedLines =
-            artifact.kind === 'diff'
-              ? [...artifact.before, ...artifact.after]
-              : artifact.evidence.split(/\r?\n/).map((line) => line || ' ')
-
-          if (layout.bodyScroll !== '0x0') {
-            violations.push(`${context} body scroll ${layout.bodyScroll}`)
-          }
-          if (layout.sheetScroll !== '0x0') {
-            violations.push(`${context} sheet scroll ${layout.sheetScroll}`)
-          }
-          if (layout.clipped.length > 0) {
-            violations.push(`${context} clipped lines ${layout.clipped.join(',')}`)
-          }
-          if (layout.fontSize < 12) {
-            violations.push(`${context} font ${layout.fontSize}px`)
-          }
-          if (JSON.stringify(layout.renderedLines) !== JSON.stringify(expectedLines)) {
-            violations.push(`${context} rendered text differs from evidence`)
-          }
-        }
-      }
-    } finally {
-      await browser.close()
-    }
-
-    expect(violations).toEqual([])
-  }, 30_000)
-
   it('selects deterministic cover batches and a local capture origin', () => {
     const all = parseCoverRenderArgs([], {})
     expect(all.entries.map((entry) => entry.slug)).toEqual(
@@ -3929,42 +3037,5 @@ describe('Community Field Journal visual catalog', () => {
     expect(() =>
       parseCoverRenderArgs([], { BLOG_CAPTURE_BASE_URL: 'https://example.com' }),
     ).toThrow(/localhost/i)
-  })
-
-  it('does not wait for offscreen lazy images before capturing a route', async () => {
-    const browser = await chromium.launch({ headless: true })
-
-    try {
-      const page = await browser.newPage({ viewport: { height: 600, width: 960 } })
-      await page.setContent(`
-        <main style="height: 10000px">Route content in the capture viewport.</main>
-        <img
-          alt="Offscreen lazy cover"
-          height="630"
-          loading="lazy"
-          src="http://127.0.0.1:65534/never-loads.webp"
-          width="1200"
-        />
-      `)
-
-      const imageState = await page.locator('img').evaluate((image) => ({
-        complete: (image as HTMLImageElement).complete,
-        top: image.getBoundingClientRect().top,
-        viewportHeight: window.innerHeight,
-      }))
-      expect(imageState.complete).toBe(false)
-      expect(imageState.top).toBeGreaterThan(imageState.viewportHeight)
-
-      await expect(
-        Promise.race([
-          waitForDocumentAssets(page),
-          new Promise((_, reject) => {
-            setTimeout(() => reject(new Error('Offscreen lazy image blocked route capture.')), 500)
-          }),
-        ]),
-      ).resolves.toBeUndefined()
-    } finally {
-      await browser.close()
-    }
   })
 })

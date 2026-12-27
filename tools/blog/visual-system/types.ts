@@ -1,3 +1,5 @@
+import type { CoverArt } from './cover-template'
+
 export type BlogVisualSeries =
   | 'project-notes'
   | 'foundations'
@@ -8,16 +10,10 @@ export type BlogVisualSeries =
 
 export type FigureMode = 'see' | 'trace' | 'inspect' | 'join'
 
-type RouteCapture = {
-  columns: number
-  position: 'bottom' | 'center' | 'top'
-  selectors: readonly string[]
-}
-
 export type Artifact =
   | { kind: 'source'; label: string; path: string; anchor: string; take: number }
   | { kind: 'registry-item'; label: string; name: string }
-  | { kind: 'route'; label: string; route: string; capture?: RouteCapture }
+  | { kind: 'route'; label: string; route: string }
   | { kind: 'sequence'; label: string; items: readonly string[] }
   | { kind: 'command'; label: string; command: string; registryItems?: readonly string[] }
   | {
@@ -38,7 +34,7 @@ export type BlogVisualEntry = {
   slug: string
   order: number
   series: BlogVisualSeries
-  thesis: string
+  cover: CoverArt
   prompt: string
   primary: Artifact
   secondary: Artifact

@@ -1,26 +1,26 @@
 ---
 title: Building Credible Social-Proof Sections
-description: Model logos, testimonials, ratings, quotes, and outcomes in Payload without turning trust into an unsupported wall of decoration.
+description: Model logos, testimonials, ratings, and outcome claims in Payload with sources, consent, and review dates your team can keep current.
 author: Ducksss
 date: 2026-07-14
 series: component-design
 publicationOrder: 20
 cover:
   src: /blog/social-proof-sections/cover.webp
-  alt: Testimonials Grid array contract beside the Logo Cloud Grid, Testimonials Grid, Testimonials Rating, and Testimonials Quote registry structures.
+  alt: Concentric rings surround a single orange point.
 tags:
   - Payload CMS
   - Social proof
   - Content design
 ---
 
-Social proof works when it helps a reader evaluate a claim. A recognizable organization can show
-adoption. A detailed testimonial can show an outcome in context. A rating can summarize a real
-source. A quotation can reveal how a person experienced the product. Without provenance, those same
-elements are decoration dressed as evidence.
+Social proof should help a reader check a claim. A recognizable organization can show adoption. A
+detailed testimonial can show an outcome in context. A rating can summarize a real source. A
+quotation can reveal how a person experienced the product. Without a source, the reader has no way
+to judge any of them.
 
-A good Payload model makes proof maintainable and attributable. The component gives the evidence a
-clear hierarchy without inventing credibility the content does not contain.
+This post covers how to model each kind of proof in Payload so its source, consent, and review date
+can be tracked, and how to show it without implying more than you know.
 
 Before designing a section, write a tiny evidence ledger: the exact claim, the source that supports
 it, the person responsible for verification, and the date it should be reviewed. That ledger may
@@ -31,8 +31,8 @@ changes.
 
 <BlogFigure
   src="/blog/social-proof-sections/figure-01-social-proof-montage.webp"
-  alt="Source-backed documentation and config panels for Logo Cloud Grid, Testimonials Grid, Testimonials Rating, and Testimonials Quote without displaying fictional endorsements"
-  caption="The contracts separate editable logo records, a grid of attributed quotes, bounded one-to-five ratings, and a single featured quote; credibility still comes from verified content."
+  alt="Logo Cloud Grid, Testimonials Grid, Testimonials Rating and Testimonials Quote fields in Payload"
+  caption="Compare what you can publish with permission. A logo needs an image, a quote needs attribution and a rating needs a score from one to five."
 />
 
 ## Match the proof to the claim
@@ -175,6 +175,6 @@ npx payload-components add testimonials-grid
 
 Read the [Testimonials Grid docs](/docs/components/testimonials-grid), replace every fixture with
 verified content, and test missing portraits and long quotes. If your real proof needs a structure
-the family lacks, contribute the content model and provenance rules alongside the visual idea through
-the [contributing guide](/docs/contributing). Credibility comes from the evidence and its care; the
-component's job is to present that care clearly.
+the family lacks, contribute the content model and provenance rules alongside the visual idea
+through the [contributing guide](/docs/contributing). The component can lay out the evidence, but
+your team still has to keep it true.

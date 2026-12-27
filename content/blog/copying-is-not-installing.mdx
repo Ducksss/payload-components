@@ -1,27 +1,27 @@
 ---
 title: Copying a Component Is Not the Same as Installing It
-description: See why Payload components need registration, renderer mapping, generators, and recovery state in addition to copied source files.
+description: Copying block files leaves registration, renderer mapping, and type generation undone. Compare a direct shadcn add with a wired install.
 author: Ducksss
 date: 2026-07-14
 series: installer-internals
 publicationOrder: 9
 cover:
   src: /blog/copying-is-not-installing/cover.webp
-  alt: Hero Basic registry item beside the copied files, manifest fragments, generators, and install state that complete its wiring.
+  alt: Two identical square plates float apart.
 tags:
   - Installer internals
   - Payload CMS
   - shadcn
 ---
 
-Copying source is valuable. You can read it, edit it, review it in git, and keep running the component
-without depending on a remote runtime. That is why Payload Components uses a shadcn-compatible
-registry for delivery. But file delivery and application installation are different promises.
+You've copied a block's `config.ts` and `Component.tsx` into your project, and nothing has changed
+in the admin or on the page. The files are there, but nothing uses them yet.
 
-For a Payload block, the copied files are inert until the host repository knows about them. The
-Pages collection must allow the block. The frontend renderer must map its discriminator. Generated
-types must reflect the schema. Admin component paths may require a fresh import map. Dependencies
-must exist. If any part is missing, “the files are there” does not mean “the feature works.”
+The Pages collection has to allow the block, the renderer has to map its `blockType`, generated
+types have to include it, the admin import map may need regenerating, and any dependencies have to
+be installed. A direct `shadcn add` delivers source. The `payload-components` CLI also does the
+wiring and records what happened so a failed run can be recovered. This post compares the two so you
+can pick the one you need.
 
 <BlogFigure
   src="/blog/copying-is-not-installing/figure-01-copy-vs-install.svg"
@@ -152,9 +152,8 @@ wiring contract:
 npx payload-components add hero-basic
 ```
 
-In both cases, work on a branch and read the diff. The difference is not “open source versus
-installer”; both routes deliver open source. The difference is whether the command promises files
-or a working Payload integration.
+In both cases, work on a branch and read the diff. Both routes give you the source. One stops at the
+files, and the other also wires them into Payload.
 
 If your repository has a common RenderBlocks or collection shape the installer does not recognize,
 share a minimal fixture and expected diff. That contribution is more useful than a one-off workaround

@@ -1,28 +1,28 @@
 ---
 title: Build an Editorial Blog Frontend with Payload Post Components
-description: Design a typed editorial source and compose index, article, related-content, metadata, and syndication surfaces in Next.js.
+description: Use one Post record to drive a Next.js blog index, article pages, related posts, metadata, sitemap, and RSS, with drafts kept private.
 author: Ducksss
 date: 2026-07-14
 series: production-guides
 publicationOrder: 22
 cover:
   src: /blog/build-payload-blog-frontend/cover.webp
-  alt: Blog index and article preview beside the paths from a validated MDX entry to the full article index, related posts, RSS, Open Graph images, and sitemap.
+  alt: An open book fans out beneath a pale sun, with a ribbon marking a page.
 tags:
   - Payload CMS
   - Next.js
   - Editorial
 ---
 
-A blog frontend is more than an article template. One editorial record feeds the index card, article
-route, related content, canonical metadata, social image, sitemap, and RSS item. If each surface
-invents its own interpretation, titles drift, draft content leaks, images break, and a schema change
-becomes a repository-wide hunt.
+A blog post shows up in more places than its article page. The same title, date, summary, and image
+feed the index card, related posts, the canonical URL, the social image, the sitemap, and the RSS
+feed. When each of those reads content its own way, titles drift, drafts leak, and one schema change
+means edits all over the repo.
 
-I start with an editorial contract, then build every projection from it. In a Payload-backed
-application, Payload owns structured content and publishing state. Next.js owns routing, rendering,
-metadata, and caching. Post components own reusable presentation without becoming a second source
-of truth.
+The fix is to define the post once and derive the rest from it. In a Payload app, Payload holds the
+content and publishing state, Next.js handles routes, rendering, metadata, and caching, and post
+components only present what they're given. Below are the fields to model, how to query published
+posts, and how to handle previews, feeds, and related articles.
 
 <BlogFigure
   src="/blog/build-payload-blog-frontend/figure-01-editorial-architecture.svg"
@@ -58,8 +58,8 @@ URL is an external contract referenced by feeds, search engines, and other sites
 
 <BlogFigure
   src="/blog/build-payload-blog-frontend/figure-02-post-component-montage.webp"
-  alt="The real blog index route beside the What Is a Payload CMS Block article route, captured from the local production site"
-  caption="The montage shows the same committed editorial library as an image-led index and a full article page; these are actual site surfaces, not a catalog of unshipped post components."
+  alt="The blog index and the article page for What Is a Payload CMS Block?"
+  caption="The index and article use the same fields. Change a title or replace a cover once and both views update."
 />
 
 ## Separate rich content from page blocks
@@ -145,8 +145,8 @@ The sitemap should include every public post URL and publication or modification
 the site's convention. Drafts must not appear. Tests can compare the number and slugs in blog data,
 RSS, and sitemap so one surface does not silently drift.
 
-For this repository's editorial implementation, the [blog index](/blog/hello) and RSS link are
-discoverable from the site and AI text surface while the full documentation corpus remains separate.
+On this site, the [blog index](/blog) links to the [RSS feed](/blog/rss.xml). Each item uses the
+article URL as its GUID and includes the cover as a WebP enclosure.
 
 ## Define related posts without randomness
 
@@ -190,17 +190,45 @@ routes and coverage guards keep a growing presentation surface honest.
 
 ## Start from owned source
 
-The registry's post-component collection is still an explicit, source-owned surface: install only
-items shown as available in the current [catalog](/components), and wire them to your Post contract
-rather than copying fictional commands from an article. For page sections around the blog, you can
-start with a real call to action:
+In an existing [supported project](/docs/installation), install a header and a list of related
+articles from the [catalog](/components).
 
 ```bash
-npx payload-components add call-to-action-centered
+npx payload-components add post-hero
+npx payload-components add related-posts
 ```
 
-Then adapt the installed fields and component to the editorial architecture above. If you contribute
-a post component, ship source, manifest where Payload wiring is required, registry entry, docs,
-preview, and tests together through the [contributing guide](/docs/contributing). A polished card is
-useful; a coherent editorial projection across routes, metadata, feeds, and access is what makes it
-production-ready.
+Both are file-only installs. Your template still owns the Posts query, the access checks and the
+choice of related posts. Here’s a minimal layout for an article whose links your app has already
+selected.
+
+```tsx
+import type { ReactNode } from 'react'
+import { PostHero } from '@/components/PostHero/Component'
+import { RelatedPosts } from '@/components/RelatedPosts/Component'
+
+type ArticleProps = {
+  title: string
+  href: string
+  body: ReactNode
+  related: { title: string; href: string }[]
+}
+
+export function Article({ title, href, body, related }: ArticleProps) {
+  return (
+    <article>
+      <PostHero title={title} />
+      {body}
+      <RelatedPosts currentHref={href} posts={related} />
+    </article>
+  )
+}
+```
+
+[Post Hero](/docs/components/post-hero) supplies the page’s only `h1`.
+[Related Posts](/docs/components/related-posts) filters the current article and duplicate links.
+Pass the same URL format for `currentHref` and every related link.
+
+Test with a list that contains only the current article. The section should disappear, including
+its heading. Then publish a second post and check that the index, article and feed agree. If you
+find an edge case, the [contributing guide](/docs/contributing) explains how to share it.

@@ -1,27 +1,26 @@
 ---
 title: Designing an Idempotent Code Installer
-description: Build install stages that converge across first runs, repeated runs, partial failures, manual edits, and explicit recovery.
+description: How a source installer can be rerun after success or partial failure without duplicating files, imports, block entries, or dependencies.
 author: Ducksss
 date: 2026-07-14
 series: installer-internals
 publicationOrder: 13
 cover:
   src: /blog/idempotent-code-installer/cover.webp
-  alt: Installed-state recorder beside the path from a new or partial installation through retry to a complete, unchanged rerun.
+  alt: Overlapping elliptical paths return to the same orbit around an orange ball.
 tags:
   - Installer internals
   - Idempotency
   - Developer tools
 ---
 
-An idempotent installer makes the same request safe to repeat. For source installation, that means
-more than “the second command exits zero.” Files should not duplicate, imports should not multiply,
-array entries should remain singular, dependencies should stay stable, generators should be safe to
-rerun, and recorded state should converge on one truthful result.
+An install can stop halfway: the network drops, the package manager fails, or a generator throws on
+your config. The obvious next step is to run the command again, and that second run shouldn't add
+the same import twice or register the block again.
 
-This matters most when something fails. Networks, package managers, generators, and consumer code
-can all interrupt an install after partial progress. A retry should use evidence from the repository
-and state record, not ask the user to reconstruct the earlier attempt from memory.
+Idempotent means repeating the command converges on the same result. This post walks through what
+that asks of each install stage, how recorded state is checked against the files on disk, and what
+happens when you've edited those files by hand.
 
 <BlogFigure
   src="/blog/idempotent-code-installer/figure-01-convergence-state.svg"
@@ -169,5 +168,5 @@ npx payload-components doctor
 
 The second add should report the existing installation, and doctor should report a healthy record.
 If a rerun changes a file, capture the before-and-after diff and open an issue against the
-[installation contract](/docs/installation). Repeated real-world installs are the best way to expose
-an assumption that unit fixtures have not yet learned.
+[installation contract](/docs/installation). Real projects turn up assumptions that the test
+fixtures miss.

@@ -7,6 +7,7 @@ import { getTranslations } from 'next-intl/server'
 import { InlineTOC } from 'fumadocs-ui/components/inline-toc'
 import { ArrowLeft } from 'lucide-react'
 
+import { blogImageSrc } from '@/components/blog/blogImageSrc'
 import { RelatedPosts } from '@/components/blog/RelatedPosts'
 import { getMDXComponents } from '@/components/mdx'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -77,6 +78,16 @@ export default async function BlogPost({ params }: BlogPostProps) {
   const publication = getPublication(page.url, locale)
 
   const MDX = page.data.body
+  const publishedIso = new Date(page.data.date).toISOString()
+  const publishedLabel = new Date(page.data.date).toLocaleDateString(
+    localeDetails[locale].htmlLang,
+    {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    },
+  )
+
   const structuredData = graph(
     breadcrumbNode([
       { name: commonT('home'), path: localizeHref('/', locale) },
@@ -99,62 +110,77 @@ export default async function BlogPost({ params }: BlogPostProps) {
     <main
       {...publicationContentAttributes(publication)}
       id="main"
-      className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8 md:py-16"
+      className="mx-auto w-full max-w-6xl px-5 py-6 sm:px-8 md:py-9"
     >
       <JsonLd data={structuredData} />
-      <Link
-        href="/blog"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        {t('back')}
-      </Link>
 
-      <header className="mt-7 max-w-4xl">
-        <span className="inline-flex rounded-full border border-brand/20 bg-brand-50 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-micro text-brand-600">
-          {t(`series.${page.data.series}`)}
-        </span>
-        <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-display text-foreground sm:text-5xl md:text-6xl">
-          {page.data.title}
-        </h1>
-        {page.data.description ? (
-          <p className="mt-3 text-lg text-muted-foreground">{page.data.description}</p>
-        ) : null}
-        <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">{page.data.author}</span>
-          <span aria-hidden="true">·</span>
-          <time dateTime={new Date(page.data.date).toISOString()}>
-            {new Date(page.data.date).toLocaleDateString(localeDetails[locale].htmlLang, {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            })}
-          </time>
-          <span aria-hidden="true">·</span>
-          <span>{page.data.tags.join(' · ')}</span>
-        </div>
-      </header>
+      <div className="mx-auto w-full max-w-[44rem]">
+        <Link
+          href="/blog"
+          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {t('back')}
+        </Link>
 
-      <div className="relative mt-10 aspect-[40/21] overflow-hidden rounded-frame border border-border bg-muted shadow-[var(--shadow-frame)]">
+        <header className="mt-5 sm:mt-6">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+            <span className="font-medium text-brand-600">{t(`series.${page.data.series}`)}</span>
+            <span aria-hidden="true">·</span>
+            <time className="tabular-nums" dateTime={publishedIso}>
+              {publishedLabel}
+            </time>
+          </div>
+
+          <h1 className="mt-3.5 text-balance text-[clamp(2rem,4.4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
+            {page.data.title}
+          </h1>
+
+          {page.data.description ? (
+            <p className="mt-5 text-pretty text-[1.0625rem] leading-[1.6] text-muted-foreground sm:text-[1.2rem]">
+              {page.data.description}
+            </p>
+          ) : null}
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{page.data.author}</span>
+            {page.data.tags.length > 0 ? (
+              <p className="text-[0.8125rem]" aria-label={t('tags')}>
+                {page.data.tags.join(' · ')}
+              </p>
+            ) : null}
+          </div>
+        </header>
+      </div>
+
+      <div className="relative mx-auto mt-7 aspect-[40/21] w-full max-w-4xl overflow-hidden rounded-xl border border-border/80 bg-muted/30 sm:mt-8 sm:rounded-2xl">
         <Image
           alt={page.data.cover.alt}
           className="object-cover"
           data-blog-cover
+          fetchPriority="high"
           fill
-          priority
-          sizes="(min-width: 1024px) 1088px, 100vw"
-          src={page.data.cover.src}
+          preload
+          sizes="(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
+          src={await blogImageSrc(page.data.cover.src)}
         />
       </div>
 
-      <div className="mx-auto mt-10 max-w-3xl">
-        <InlineTOC items={page.data.toc} />
-        <article className="prose mt-8">
+      <div className="mx-auto mt-7 w-full max-w-4xl sm:mt-9">
+        {page.data.toc.length > 0 ? (
+          <InlineTOC
+            className="blog-toc mx-auto mb-10 max-w-[44rem] sm:mb-12"
+            items={page.data.toc}
+          />
+        ) : null}
+        <article className="prose blog-prose">
           <MDX components={getMDXComponents()} />
         </article>
       </div>
 
-      <RelatedPosts page={page} />
+      <div className="mx-auto w-full max-w-5xl">
+        <RelatedPosts page={page} />
+      </div>
     </main>
   )
 }

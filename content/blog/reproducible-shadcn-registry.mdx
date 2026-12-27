@@ -1,27 +1,26 @@
 ---
 title: Building a Reproducible shadcn-Compatible Registry
-description: Make source registry builds deterministic, schema-valid, path-safe, and verifiable from a clean checkout before public distribution.
+description: Make a shadcn-compatible registry build the same items from a clean checkout, with schema, path, and output checks before publishing.
 author: Ducksss
 date: 2026-07-14
 series: open-source
 publicationOrder: 30
 cover:
   src: /blog/reproducible-shadcn-registry/cover.webp
-  alt: Generated registry comparison check shown within the broader checkout, build, validation, and comparison pipeline.
+  alt: A lighthouse casts a beam over the water and a rising moon.
 tags:
   - shadcn
   - Reproducible builds
   - Registry
 ---
 
-A public registry is executable distribution input. People use its JSON to write files and install
-dependencies in their repositories. “It worked on the maintainer's laptop” is not enough. The same
-source and lockfile should produce the same resolved items from a clean checkout, and every item
-should pass schema and path validation before deployment.
+People use a registry's JSON to write files and install dependencies in their own projects, so it
+needs more checking than "it built on my machine".
 
-Payload Components treats `payload-components/registry.json` and component source as canonical.
-`public/r` is generated output. Reproducibility proves those inputs fully describe what the site will
-serve.
+In Payload Components, `payload-components/registry.json` and the component source are the inputs,
+and `public/r` is generated from them. A clean checkout with the same lockfile should produce the
+same items. This post covers the schema, path, and output checks that verify that before anything is
+published.
 
 <BlogFigure
   src="/blog/reproducible-shadcn-registry/figure-01-deterministic-build.svg"
@@ -145,5 +144,5 @@ npx payload-components add hero-basic
 
 Then run the registry checks and inspect the temporary item locally. If its metadata or embedded
 content differs from the canonical inputs, capture tool versions and the smallest differing file and
-open an issue through the [contributing guide](/docs/contributing). Deterministic evidence is exactly
-what lets an open registry fix the real source instead of normalizing away a symptom.
+open an issue through the [contributing guide](/docs/contributing). That's enough to trace the
+difference back to the source and fix it there.

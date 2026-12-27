@@ -1,26 +1,25 @@
 ---
-title: Meet `payload-components doctor`
-description: Diagnose project readiness, healthy installs, missing files, broken fragments, and partial recovery without changing the repository.
+title: Diagnosing a broken install with payload-components doctor
+description: Use payload-components doctor to check project readiness, missing files or wiring, and failed installs without changing the repository.
 author: Ducksss
 date: 2026-07-14
 series: installer-internals
 publicationOrder: 14
 cover:
   src: /blog/payload-components-doctor/cover.webp
-  alt: Payload Components doctor command source beside grouped report labels for project, state, dependencies, files, and Payload fragments.
+  alt: A magnifying glass picks out one marked block in a row.
 tags:
   - Installer internals
   - Diagnostics
   - Payload CMS
 ---
 
-Source installers need a way to answer “what state is this repository in?” without making another
-change. `payload-components doctor` is that read-only path. It checks whether the project looks ready
-for installation, loads recorded component state, compares expectations with the filesystem, and
-prints recovery advice.
+After an interrupted install, or a few weeks of edits, you may not know whether a component is still
+wired correctly. `payload-components doctor` checks without changing anything.
 
-The command does not repair, add, delete, generate, or install packages. That restraint is important.
-Diagnosis should preserve the evidence a developer is trying to understand.
+It looks at whether the project is ready for installs, reads the recorded component state, compares
+that with the files on disk, and prints what to do next. It doesn't repair, delete, generate, or
+install anything, so the evidence you're investigating stays where it is.
 
 <BlogFigure
   src="/blog/payload-components-doctor/figure-01-doctor-report.svg"
@@ -184,5 +183,5 @@ runtime props, access, cache, or presentation rather than recorded installation 
 
 Try doctor on a branch with a known component and read the report critically. If a message tells you
 that something is wrong without telling you what evidence failed or which safe command comes next,
-open an issue through the [contributing path](/docs/contributing). Diagnostics are part of the public
-interface, and clearer language helps every person who encounters the same partial state later.
+open an issue through the [contributing path](/docs/contributing). The next person who hits the same
+partial state will see the clearer message.

@@ -1,27 +1,25 @@
 ---
 title: Open Source Requires Provenance, Not Just a License File
-description: Record upstream authorship, licenses, adaptations, assets, and distribution obligations so reusable source keeps its history.
+description: How to record where adapted components and assets came from, what changed, and which notices need to reach people who install them.
 author: Ducksss
 date: 2026-07-14
 series: open-source
 publicationOrder: 31
 cover:
   src: /blog/open-source-provenance/cover.webp
-  alt: MIT license beside the provenance chain from upstream revision and license through adaptation, notice, and distribution.
+  alt: Four colored rings link together diagonally.
 tags:
   - Open source
   - Provenance
   - Community
 ---
 
-A license answers whether and how source may be used. Provenance answers where the work came from,
-which version was used, what changed, and which notices must travel with the adaptation. A repository
-can contain an MIT file and still lose the history of copied components, icons, illustrations, fonts,
-or snippets.
+An MIT `LICENSE` file says how code may be used. It doesn't say where a particular component, icon,
+or snippet came from, which version was copied, or what was changed afterwards.
 
-For a source registry, that history matters twice. Maintainers need it to honor upstream work and
-review future updates. Consumers receive copied files and need the notices or context required by the
-original license.
+A source registry needs those details. Maintainers use them to credit authors and check upstream
+fixes, and the people installing a component receive a copy that may need to carry the original
+notice. This post covers what to record and where to put it.
 
 <BlogFigure
   src="/blog/open-source-provenance/figure-01-provenance-chain.svg"
@@ -141,7 +139,6 @@ Install a component and inspect every delivered file, including any shared or no
 npx payload-components add hero-basic
 ```
 
-If you find missing or unclear lineage, open a focused issue through the
-[contributing guide](/docs/contributing) with the suspected upstream source and evidence. Correcting
-provenance is substantive maintenance. The permanent record is part of what makes copied source safe
-to share, change, and pass on.
+If you find missing or unclear lineage, open a focused issue through the [contributing
+guide](/docs/contributing) with the suspected upstream source and evidence. Correcting provenance is
+substantive maintenance. A clear record makes copied source easier to share and change safely.

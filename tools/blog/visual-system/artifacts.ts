@@ -412,9 +412,6 @@ const validateEntry = async (
   if (!visualSeries.has(entry.series)) {
     throw new Error(`Visual series "${entry.series}" is invalid.`)
   }
-  if (entry.thesis.trim() === '') {
-    throw new Error('Thesis is empty.')
-  }
   if (entry.prompt.trim() === '') {
     throw new Error('Community invitation is empty.')
   }
