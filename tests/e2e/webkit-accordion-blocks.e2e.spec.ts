@@ -173,19 +173,23 @@ test('always shows one feature, with its own picture', async ({ page }) => {
   await expect.poll(() => openRows(page, 'features')).toEqual(['Feature One'])
 })
 
+// The native toggle event is queued after the open attribute changes.
+// React must miss that event for this to exercise mount-time synchronization.
+const openBeforeHydration = async (page: Page, index: number) => {
+  const row = page.locator('#block-features details').nth(index)
+  await row.evaluate((element, key) => {
+    element.addEventListener('toggle', () => document.body.setAttribute('data-toggled', key), {
+      once: true,
+    })
+  }, String(index))
+  await row.locator('summary').click()
+  await expect(page.locator('body')).toHaveAttribute('data-toggled', String(index))
+}
+
 test('keeps a feature chosen before hydration and synchronizes its picture', async ({ page }) => {
   await mount(page, 'ssr')
   const features = page.locator('#block-features')
-  // The native toggle event is queued after the open attribute changes.
-  // React must miss that event for this to exercise mount-time synchronization.
-  const second = features.locator('details').nth(1)
-  await second.evaluate((row) => {
-    row.addEventListener('toggle', () => document.body.setAttribute('data-toggled', 'true'), {
-      once: true,
-    })
-  })
-  await features.getByText('Feature Two').click()
-  await expect(page.locator('body')).toHaveAttribute('data-toggled', 'true')
+  await openBeforeHydration(page, 1)
   expect(await openRows(page, 'features')).toEqual(['Feature Two'])
   await expect(features.getByAltText('Picture One')).toBeVisible()
 
@@ -211,4 +215,39 @@ test('restores one open feature if the visitor collapsed every row before hydrat
   await page.evaluate(() => document.dispatchEvent(new Event('hydrate')))
   await expect.poll(() => openRows(page, 'features')).toEqual(['Feature One'])
   await expect(features.getByAltText('Picture One')).toBeVisible()
+})
+
+test('keeps one feature open without native grouping, including keyboard navigation', async ({
+  page,
+}) => {
+  await mount(page, 'ssr')
+  const features = page.locator('#block-features')
+  // Older engines ignore the name attribute, so the initially open row can
+  // remain open alongside several rows the visitor expanded before hydration.
+  await features.locator('details').evaluateAll((rows) => {
+    for (const row of rows) row.removeAttribute('name')
+  })
+  await openBeforeHydration(page, 1)
+  await openBeforeHydration(page, 2)
+  expect(await openRows(page, 'features')).toEqual(['Feature One', 'Feature Two', 'Feature Three'])
+
+  await page.evaluate(() => document.dispatchEvent(new Event('hydrate')))
+  const expectFeature = async (name: string) => {
+    await expect(features.getByAltText('Picture ' + name)).toBeVisible()
+    await expect.poll(() => openRows(page, 'features')).toEqual(['Feature ' + name])
+  }
+  await expectFeature('Three')
+  await expect(features.locator('details[name]')).toHaveCount(0)
+
+  const triggers = features.locator('summary')
+  await triggers.nth(1).press('Enter')
+  await expectFeature('Two')
+  await triggers.nth(1).press('Space')
+  await expectFeature('Two')
+  await triggers.nth(0).press('Space')
+  await expectFeature('One')
+  await triggers.nth(0).press('Enter')
+  await expectFeature('One')
+  await triggers.nth(2).click()
+  await expectFeature('Three')
 })

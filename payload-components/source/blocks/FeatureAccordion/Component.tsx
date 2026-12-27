@@ -32,15 +32,18 @@ export const FeatureAccordionBlock: React.FC<Props> = ({
 }) => {
   const accordionName = useId()
   const [selectedIndex, setSelectedIndex] = useState(0)
-  // Native disclosures work before hydration. Adopt the visitor's selection when
-  // React attaches, or restore the first row if they closed every disclosure.
+  // Native disclosures work before hydration. Without name grouping, the
+  // first row can still be open alongside ones the visitor expanded. Keep
+  // the last open row in document order, or the first if all were closed.
   const syncOpenRow = useCallback((group: HTMLDivElement | null) => {
     if (!group) return
 
     const rows = Array.from(group.querySelectorAll<HTMLDetailsElement>(':scope > details'))
-    const openIndex = rows.findIndex((row) => row.open)
-    if (openIndex >= 0) setSelectedIndex(openIndex)
-    else if (rows[0]) rows[0].open = true
+    const openIndex = Math.max(0, rows.map((row) => row.open).lastIndexOf(true))
+    rows.forEach((row, index) => {
+      row.open = index === openIndex
+    })
+    setSelectedIndex(openIndex)
   }, [])
 
   const activeIndex = items && selectedIndex < items.length ? selectedIndex : 0

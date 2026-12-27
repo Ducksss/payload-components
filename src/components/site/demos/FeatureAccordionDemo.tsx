@@ -12,7 +12,7 @@ import {
 import { DemoLink } from './DemoLink'
 
 /* DEMO TWIN of payload-components/source/blocks/FeatureAccordion/Component.tsx
- * (feature-accordion@0.4.1). Class strings are copied verbatim from the
+ * (feature-accordion@0.4.2). Class strings are copied verbatim from the
  * component source, in source order. Deliberate substitutions — nothing else
  * may diverge:
  *   <section className={cn('container', …)}> → <div> root (no landmark)

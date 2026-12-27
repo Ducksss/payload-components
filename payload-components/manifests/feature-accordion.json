@@ -1,8 +1,12 @@
 {
   "$schema": "../schema/poc-manifest.schema.json",
   "name": "feature-accordion",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "changelog": [
+    {
+      "version": "0.4.2",
+      "summary": "Keep a single row open when React starts in browsers that allow several accordion rows to expand together."
+    },
     {
       "version": "0.4.1",
       "summary": "Keep the picture in sync with a row opened before React loads. Restore the first row if every row was closed."

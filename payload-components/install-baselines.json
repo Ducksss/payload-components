@@ -2037,6 +2037,27 @@
         "src/blocks/FeatureAccordion/Component.tsx": {
           "default": "b6e8cf6525f9e511032d4fbae3ae7cdddf5dc233bad0d3d4d4cd064d9436a80e"
         }
+      },
+      "0.4.2": {
+        "src/blocks/shared/featureFields.ts": {
+          "default": "ff4dd2e95bb3b03f61ef08c7d461f23e3d5b0710adfb85e28a3fca9a11392fc6"
+        },
+        "src/blocks/shared/featureIcons.ts": {
+          "default": "ee9005056145fbf7b8adfc6f4a46dd28d8af368613aebf2de8ec947d8ebac809"
+        },
+        "src/blocks/shared/Accordion.tsx": {
+          "default": "c63a86eefe65c1af97493bd675dee755aa2f30f6ed29a20bed74515b93dbd770"
+        },
+        "src/blocks/FeatureAccordion/config.ts": {
+          "default": "95998091efd3661af641f055214ddbe3e8dafa1f392ffef18fa7a8b237d4d73f",
+          "localized": "dcbeb0ed9726ef65a2c02ba2123b63d868c3d2075a8ce3428c41c67b2720f131"
+        },
+        "src/blocks/FeatureAccordion/thumbnail.ts": {
+          "default": "03b948751d318276d38770dfaf127e8b18a4251356fd15d351adc9f7b8039488"
+        },
+        "src/blocks/FeatureAccordion/Component.tsx": {
+          "default": "18b05b5e111046a9d0fac7f17a1a8c4e071453350fe25ce73de3ec8cece6cee8"
+        }
       }
     },
     "feature-bento": {
