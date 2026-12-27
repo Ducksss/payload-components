@@ -55,6 +55,19 @@ pnpm dlx shadcn@latest add @payload-components/hero-basic
   for the full comparison.
 </Callout>
 
+## Using an existing shadcn setup
+
+Keep your project's chosen shadcn library. The registry uses the shared APIs of
+`badge`, `button`, `card`, `input`, and `textarea`. Each block requests only the
+components it uses.
+
+The five expandable FAQ variants and [Feature Accordion](/docs/components/feature-accordion)
+share `src/blocks/shared/Accordion.tsx`. It uses native `<details>` and `<summary>`
+elements so the rows work with Base UI, Radix, and React Aria. Updating one of
+these blocks leaves your existing `src/components/ui/accordion.tsx` in place.
+Check for other imports before removing it yourself. No stored FAQ or feature
+content changes.
+
 ## Installed source and migrations
 
 `payload-components add` does not overwrite installed component source. A published registry

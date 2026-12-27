@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
@@ -7,7 +7,16 @@ import { promisify } from 'node:util'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { loadManifest } from '../../tools/payload-components/manifest'
-import { writeSeedScript, type SeedTarget } from '../../tools/payload-components/seed/seed-script'
+import {
+  writeSeedBatch,
+  writeSeedScript,
+  type SeedTarget,
+} from '../../tools/payload-components/seed/seed-script'
+import {
+  buildTemplateSeedTarget,
+  templateRunnerPath,
+} from '../../tools/payload-components/seed/template-seed'
+import { loadTemplateManifest } from '../../tools/payload-components/templates'
 import type { ComponentManifest } from '../../tools/payload-components/types'
 
 type StubCall = {
@@ -73,8 +82,8 @@ export const getPayload = async ({ config }) => ({
     state.calls.push(clone({ method: 'find', ...options }))
     await save(state)
     const documents = options.collection === 'pages' ? state.pages : state.media
-    const expected = options.where?.slug?.equals ?? options.where?.alt?.equals
-    const field = options.collection === 'pages' ? 'slug' : 'alt'
+    const field = options.collection === 'media' ? 'alt' : options.where.id ? 'id' : 'slug'
+    const expected = options.where[field].equals
     return { docs: documents.filter((document) => document[field] === expected) }
   },
   create: async (options) => {
@@ -84,7 +93,10 @@ export const getPayload = async ({ config }) => ({
     if (options.collection === 'media' && process.env.PAYLOAD_STUB_FAIL_MEDIA_WRITE === '1') {
       throw new Error('injected media write failure')
     }
-    if (options.collection === 'pages' && process.env.PAYLOAD_STUB_FAIL_PAGE_WRITE === '1') {
+    if (options.collection === 'pages' && (
+      process.env.PAYLOAD_STUB_FAIL_PAGE_WRITE === '1' ||
+      options.data.slug === process.env.PAYLOAD_STUB_FAIL_SLUG
+    )) {
       throw new Error('injected page write failure')
     }
     if (options.filePath) await accessFile(options.filePath)
@@ -222,6 +234,25 @@ const createTemplateRuntimeFixture = async ({
     scriptPath,
     target,
   }
+}
+
+const templateRunnerFixture = async (drafts = true) => {
+  const fixture = await createRuntimeFixture({ drafts, manifestName: 'hero-basic' })
+  const template = await loadTemplateManifest('music-artist')
+  const pages = await Promise.all(
+    template.pages.map(async (page) => ({
+      manifests: await Promise.all(page.components.map((name) => loadManifest(name))),
+      target: buildTemplateSeedTarget({
+        configFileRelPath: fixture.target.configFileRelPath,
+        page,
+        template,
+      }),
+    })),
+  )
+  const runner = templateRunnerPath(template.slug)
+  await writeSeedBatch(fixture.fixtureDir, runner, pages)
+
+  return { ...fixture, pages, runner: path.join(fixture.fixtureDir, runner) }
 }
 
 const runScript = (
@@ -614,6 +645,230 @@ describe('generated demo seed runtime', () => {
       'payload-components-demo-demo-template-home',
       'payload-components-demo-demo-template-about',
     ])
+  })
+
+  it('resumes a real template in order, keeps editor changes and repeats blocks with unique IDs', async () => {
+    const fixture = await templateRunnerFixture()
+    tempDirs.push(fixture.fixtureDir)
+    const { pages, runner, statePath } = fixture
+
+    await expect(
+      runScript(runner, statePath, { PAYLOAD_STUB_FAIL_SLUG: pages[1].target.slug }),
+    ).rejects.toMatchObject({ stderr: expect.stringContaining('injected page write failure') })
+
+    const partial = await readState(statePath)
+    expect(partial.pages).toHaveLength(1)
+    const edited = partial.pages[0].layout as StubDocument[]
+    edited[0].title = 'An editor changed this'
+    await writeFile(statePath, JSON.stringify(partial))
+
+    await runScript(runner, statePath)
+    const once = await readState(statePath)
+    expect(once.pages.map((page) => page.slug)).toEqual(pages.map(({ target }) => target.slug))
+    expect(once.pages[0]).toEqual(partial.pages[0])
+
+    for (const [index, page] of once.pages.entries()) {
+      const layout = page.layout as StubDocument[]
+      const expected = pages[index].manifests.map(({ sampleContent }) => sampleContent.blockType)
+      expect(page._status).toBe('draft')
+      expect(layout.map((block) => block.blockType)).toEqual(expected)
+      expect(new Set(layout.map((block) => block.id)).size).toBe(expected.length)
+      const record = await readOwnershipState(
+        path.join(fixture.fixtureDir, pages[index].target.ownershipStateRelPath),
+      )
+      expect(record.pageId).toBe(page.id)
+    }
+    const tour = once.pages[1].layout as StubDocument[]
+    expect(tour.filter((block) => block.blockType === 'contentRows')).toHaveLength(2)
+    await runScript(runner, statePath)
+    const twice = await readState(statePath)
+    expect(twice.pages).toEqual(once.pages)
+    expect(twice.media).toEqual(once.media)
+    expect(twice.calls.slice(once.calls.length).every((call) => call.method === 'find')).toBe(true)
+  }, 30_000)
+
+  it.each(['indexed', 'legacy'])(
+    'resumes after a rename and layout edits with one %s marker, even if the original slug is reused',
+    async (format) => {
+      const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+      tempDirs.push(fixtureDir)
+      await expect(
+        runScript(runner, statePath, { PAYLOAD_STUB_FAIL_SLUG: pages[1].target.slug }),
+      ).rejects.toMatchObject({ stderr: expect.stringContaining('injected page write failure') })
+
+      const partial = await readState(statePath)
+      const home = partial.pages[0]
+      home.title = 'New title'
+      home.slug = 'new-home'
+      const layout = home.layout as StubDocument[]
+      // Only one of the original markers survives. Its block has moved.
+      const survivor = layout.at(-1)!
+      if (format === 'legacy') {
+        const { target, manifests } = pages[0]
+        const record = await readOwnershipState(path.join(fixtureDir, target.ownershipStateRelPath))
+        survivor.id = `${target.marker}:${record.token}:${record.pageOperationToken}:${manifests.at(-1)!.name}`
+      }
+      home.layout = [{ id: 'custom', blockType: 'custom' }, survivor]
+      partial.pages.push({ id: 900, slug: pages[0].target.slug, title: 'Another Page' })
+      await writeFile(statePath, JSON.stringify(partial))
+
+      await runScript(runner, statePath)
+      const result = await readState(statePath)
+      expect(result.pages.slice(0, 2)).toEqual(partial.pages)
+      expect(result.pages.slice(2).map(({ slug }) => slug)).toEqual(
+        pages.slice(1).map(({ target }) => target.slug),
+      )
+      expect(
+        result.calls.slice(partial.calls.length).some(({ method }) => method === 'update'),
+      ).toBe(false)
+    },
+    30_000,
+  )
+
+  it.each([
+    'missing Page',
+    'different ID',
+    'removed markers',
+    'altered marker',
+    'wrong block type',
+    'stale operation',
+  ])(
+    'stops before later drafts when the recorded Page cannot be verified (%s)',
+    async (edit) => {
+      const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+      tempDirs.push(fixtureDir)
+      const { target } = pages[0]
+      await runScript(path.join(fixtureDir, target.scriptRelPath), statePath)
+      const partial = await readState(statePath)
+      const home = partial.pages[0]
+      const block = (home.layout as StubDocument[])[1]
+      home.layout = [block]
+      if (edit === 'missing Page') partial.pages = []
+      if (edit === 'different ID') home.id = 901
+      if (edit === 'removed markers') home.layout = []
+      if (edit === 'altered marker') block.id += ':suffix'
+      if (edit === 'wrong block type') block.blockType = 'other'
+      if (edit === 'stale operation') {
+        const record = await readOwnershipState(path.join(fixtureDir, target.ownershipStateRelPath))
+        block.id = String(block.id).replace(
+          record.pageOperationToken!,
+          '22222222-2222-4222-8222-222222222222',
+        )
+      }
+      await writeFile(statePath, JSON.stringify(partial))
+
+      await expect(runScript(runner, statePath)).rejects.toMatchObject({
+        stderr: expect.stringMatching(
+          /database.*Trash.*only for Pages that were never created.*recover-a-deleted-template-page/,
+        ),
+      })
+      const result = await readState(statePath)
+      expect(result.pages).toEqual(partial.pages)
+      expect(result.media).toEqual(partial.media)
+      expect(result.calls.slice(partial.calls.length).map(({ method }) => method)).toEqual(['find'])
+    },
+    20_000,
+  )
+
+  it('recreates a permanently deleted draft only after its record is archived and scripts regenerated', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    await runScript(runner, statePath)
+    const partial = await readState(statePath)
+    const original = partial.pages.shift()!
+    await writeFile(statePath, JSON.stringify(partial))
+
+    const { target } = pages[0]
+    const homeScript = path.join(fixtureDir, target.scriptRelPath)
+    const homeRecord = path.join(fixtureDir, target.ownershipStateRelPath)
+    const old = await readOwnershipState(homeRecord)
+    const otherRecord = path.join(fixtureDir, pages[1].target.ownershipStateRelPath)
+    const saved = await readOwnershipState(otherRecord)
+    await expect(runScript(homeScript, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('does not match its private ownership record'),
+    })
+    expect((await readState(statePath)).pages).toEqual(partial.pages)
+    expect(await readOwnershipState(homeRecord)).toEqual(old)
+
+    await rename(homeRecord, homeRecord + '.backup')
+    await writeSeedBatch(fixtureDir, path.relative(fixtureDir, runner), pages)
+    const fresh = await readOwnershipState(homeRecord)
+    expect(fresh.pageId).toBeNull()
+    expect(fresh.token).not.toBe(old.token)
+    await runScript(homeScript, statePath)
+    await runScript(runner, statePath)
+
+    const result = await readState(statePath)
+    expect(result.pages).toHaveLength(pages.length)
+    expect(result.pages.slice(0, -1)).toEqual(partial.pages)
+    expect(result.pages.at(-1)?.slug).toBe(original.slug)
+    expect(result.pages.at(-1)?.id).not.toBe(original.id)
+    expect(result.media.slice(0, partial.media.length)).toEqual(partial.media)
+    expect(await readOwnershipState(otherRecord)).toEqual(saved)
+    expect(await readOwnershipState(homeRecord + '.backup')).toEqual(old)
+  }, 30_000)
+
+  it('requires the original first block for a reset or recovery without a recorded ID', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    const { target } = pages[0]
+    const homeScript = path.join(fixtureDir, target.scriptRelPath)
+    await runScript(homeScript, statePath)
+    const partial = await readState(statePath)
+    const home = partial.pages[0]
+    const layout = home.layout as StubDocument[]
+    home.layout = [...layout.slice(1), layout[0]]
+    await writeFile(statePath, JSON.stringify(partial))
+
+    await expect(runScript(homeScript, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('does not match its private ownership record'),
+    })
+    const recordPath = path.join(fixtureDir, target.ownershipStateRelPath)
+    const record = await readOwnershipState(recordPath)
+    await writeFile(recordPath, JSON.stringify({ ...record, pageId: null }))
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('has no matching local ownership record'),
+    })
+    expect((await readOwnershipState(recordPath)).pageId).toBeNull()
+    const result = await readState(statePath)
+    expect(result.pages).toEqual(partial.pages)
+    expect(result.calls.slice(partial.calls.length).map(({ method }) => method)).toEqual([
+      'find',
+      'find',
+    ])
+  }, 20_000)
+
+  it('stops the template runner before writing a same-slug Page or later drafts', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    const state = emptyState()
+    state.pages.push({ id: 90, slug: pages[0].target.slug, title: 'Someone else' })
+    await writeFile(statePath, JSON.stringify(state))
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('Refusing to change'),
+    })
+    const result = await readState(statePath)
+    expect(result.pages).toEqual(state.pages)
+    expect(result.calls.map((call) => call.method)).toEqual(['find'])
+  })
+
+  it('refuses the entire template when Pages drafts are disabled', async () => {
+    const { fixtureDir, runner, statePath } = await templateRunnerFixture(false)
+    tempDirs.push(fixtureDir)
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('requires drafts to be enabled'),
+    })
+    expect(await readState(statePath)).toEqual(emptyState())
+  })
+
+  it('validates the final page record before the first template mutation', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    await rm(path.join(fixtureDir, pages.at(-1)!.target.ownershipStateRelPath))
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('private ownership state'),
+    })
+    expect(await readState(statePath)).toEqual(emptyState())
   })
 
   it('refuses a missing private ownership state before querying or mutating Payload', async () => {

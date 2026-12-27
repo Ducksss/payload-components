@@ -3,6 +3,7 @@ import path from 'node:path'
 
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { hashSource } from '../../tools/payload-components/component-files'
 import { PAGES_LAYOUT_FILE, RENDER_BLOCKS_FILE } from '../../tools/payload-components/constants'
 import { loadManifest } from '../../tools/payload-components/manifest'
 import {
@@ -305,7 +306,7 @@ describe('payload-components add', () => {
     }>(path.join(fixtureDir, 'package.json'))
     expect(fixturePackage.dependencies?.motion).toBe('^12.0.0')
     await expect(
-      readFile(path.join(fixtureDir, 'src', 'components', 'ui', 'accordion.tsx'), 'utf8'),
+      readFile(path.join(fixtureDir, 'src', 'components', 'ui', 'badge.tsx'), 'utf8'),
     ).resolves.toBeTruthy()
     await expect(
       readFile(path.join(fixtureDir, 'src', 'components', 'ui', 'button.tsx'), 'utf8'),
@@ -351,6 +352,50 @@ describe('payload-components add', () => {
     },
     180000,
   )
+
+  it('upgrades an FAQ to native disclosure without touching a consumer accordion', async () => {
+    const { fixtureDir, manifest } = await createInstallFixture('faq-accordion', {
+      preseedSource: true,
+    })
+    tempDirs.push(fixtureDir)
+    await runAddCommand(fixtureDir, manifest.name)
+
+    // Model a tracked install before the shared helper existed. The shadcn
+    // component belongs to the app, which may still use it elsewhere.
+    const helper = 'src/blocks/shared/Accordion.tsx'
+    const block = 'src/blocks/FaqAccordion/Component.tsx'
+    const previous = "export { Accordion as FaqAccordionBlock } from '@/components/ui/accordion'\n"
+    const consumerPath = path.join(fixtureDir, 'src/components/ui/accordion.tsx')
+    const customized = 'export const Accordion = () => <div>Custom disclosure</div>\n'
+    const state = await readInstallState(fixtureDir)
+    const entry = state.components[manifest.name]
+    entry.manifestVersion = '0.3.0'
+    entry.fileHashes[block] = hashSource(previous)
+    delete entry.fileHashes[helper]
+    await rm(path.join(fixtureDir, helper))
+    await writeFile(path.join(fixtureDir, block), previous)
+    await writeFile(consumerPath, customized)
+    await writeFile(path.join(fixtureDir, '.payload-components/state.json'), JSON.stringify(state))
+
+    await runCommand({
+      args: [payloadComponentBin, 'update', manifest.name, '--cwd', fixtureDir],
+      captureOutput: true,
+      command: process.execPath,
+      cwd: repoRoot,
+      timeoutMs: integrationCommandTimeoutMs,
+    })
+
+    expect(await readFile(consumerPath, 'utf8')).toBe(customized)
+    expect(await readFile(path.join(fixtureDir, block), 'utf8')).toContain(
+      '@/blocks/shared/Accordion',
+    )
+    const source = await readFile(path.join(fixtureDir, helper), 'utf8')
+    expect(source).toContain('<details')
+    const updated = (await readInstallState(fixtureDir)).components[manifest.name]
+    expect(updated.manifestVersion).toBe(manifest.version)
+    expect(updated.fileHashes[helper]).toBe(hashSource(source))
+    await expectInstalledComponents(fixtureDir, [manifest])
+  }, 180000)
 
   it('installs multiple components without duplicate registrations', async () => {
     const componentNames = ['hero-basic', 'feature-grid-basic', 'logo-cloud-marquee']

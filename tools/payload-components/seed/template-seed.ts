@@ -1,21 +1,17 @@
 import path from 'node:path'
 
 import { assertSeedableInstall, getPayloadConfigFile } from '../commands/seed'
-import { writeSeedScript, type SeedTarget } from './seed-script'
+import { writeSeedBatch, type SeedTarget } from './seed-script'
 
 import type { ComponentManifest, DetectedProject } from '../types'
 import type { TemplateInstallManifest, TemplateInstallPage } from '../templates'
 
-/* Seeding a template means one draft Page per page of the concept, not one page
- * with every block of every page stacked on it. Each page therefore gets its own
- * generated script, and `writeSeedScript` is reused exactly as it is — the same
- * ownership record, operation-token journalling, and adopt-or-refuse rules that
- * back a single-component seed.
- *
- * The one thing that could not be reused as-is is the ownership key. It used to
- * be derived from the first manifest, and every shipped template starts three to
- * five of its pages with the same block, so those pages would all have claimed
- * the same record. Each page now declares its own identity instead. */
+/* A template shares a single runner, but every page needs its own private
+ * record. Several pages can start with the same block, which is normally the
+ * ownership key for a single-component seed. */
+
+export const templateRunnerPath = (slug: string) =>
+  path.join('payload-components', `seed-template-${slug}.ts`)
 
 export type TemplateSeedPlan = {
   componentNames: string[]
@@ -61,7 +57,7 @@ export const buildTemplateSeedTarget = ({
   }
 }
 
-/* Writes one seed script per template page. Every block of every page runs the
+/* Writes a template runner and one script per page. Every block runs the
  * same install gate a standalone `seed` runs, so a half-installed template fails
  * before anything is written. */
 export const writeTemplateSeedScripts = async ({
@@ -77,15 +73,18 @@ export const writeTemplateSeedScripts = async ({
   const manifests = new Map<string, ComponentManifest>()
 
   for (const componentName of template.components) {
-    manifests.set(
-      componentName,
-      await assertSeedableInstall({ componentName, cwd, project }),
-    )
+    manifests.set(componentName, await assertSeedableInstall({ componentName, cwd, project }))
   }
 
-  const plans: TemplateSeedPlan[] = []
-
-  for (const page of template.pages) {
+  const pageKeys = new Set<string>()
+  const pages = template.pages.map((page) => {
+    const key = templatePageKey(page)
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) || pageKeys.has(key)) {
+      throw new Error(
+        `Template "${template.slug}" has an invalid or duplicate demo page key "${key}".`,
+      )
+    }
+    pageKeys.add(key)
     const target = buildTemplateSeedTarget({ configFileRelPath, page, template })
     const pageManifests = page.components.map((componentName) => {
       const manifest = manifests.get(componentName)
@@ -99,15 +98,15 @@ export const writeTemplateSeedScripts = async ({
       return manifest
     })
 
-    await writeSeedScript(cwd, pageManifests, target)
+    return { manifests: pageManifests, page, target }
+  })
 
-    plans.push({
-      componentNames: page.components,
-      label: page.label,
-      scriptRelPath: target.scriptRelPath,
-      slug: target.slug,
-    })
-  }
+  await writeSeedBatch(cwd, templateRunnerPath(template.slug), pages)
 
-  return plans
+  return pages.map(({ page, target }) => ({
+    componentNames: page.components,
+    label: page.label,
+    scriptRelPath: target.scriptRelPath,
+    slug: target.slug,
+  }))
 }

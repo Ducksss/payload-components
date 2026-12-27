@@ -32,6 +32,33 @@ describe('visual install walkthrough', () => {
     expect(guide).not.toContain('DOCTOR_EXCERPT')
   })
 
+  it('ships a user-controlled walkthrough with a transcript and lightweight poster', async () => {
+    const guide = await readFile(path.join(root, 'content/docs/install-walkthrough.mdx'), 'utf8')
+    const video = guide.match(/<video\b[^>]*>/)?.[0] ?? ''
+    expect(video).toContain('controls')
+    expect(video).toContain('preload="none"')
+    expect(video).not.toMatch(/autoplay/i)
+    expect(guide).toContain('Video transcript and setup')
+    for (const ext of ['mp4', 'jpg']) {
+      const url = '/docs/walkthrough/feature-grid.' + ext
+      expect(video).toContain(url)
+      const file = await readFile(path.join(root, 'public', url))
+      if (ext === 'mp4') {
+        expect(file.subarray(4, 8).toString()).toBe('ftyp')
+        expect(file.indexOf('moov')).toBeGreaterThan(0)
+        expect(file.indexOf('moov')).toBeLessThan(file.indexOf('mdat'))
+        expect(file.byteLength).toBeLessThan(2_000_000)
+      } else {
+        expect(await sharp(file).metadata()).toMatchObject({
+          format: 'jpeg',
+          width: 1600,
+          height: 900,
+        })
+        expect(file.byteLength).toBeLessThan(250_000)
+      }
+    }
+  })
+
   it.each(['catalog', 'docs', 'component'])(
     'ships an optimized, correctly encoded %s screenshot',
     async (name) => {

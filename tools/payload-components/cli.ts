@@ -53,7 +53,7 @@ Commands:
   doctor  Diagnose project readiness and recorded component installs without changing files.
 
 Flags:
-  --demo  After a successful add, write the demo seed script; with add-template, one per template page.
+  --demo  After a successful add, write the demo seed script; with add-template, one runner plus individual page scripts.
   --dry-run  Validate and preview an add, localize, update, or remove without changing files or running commands.
   --recover  Restore an interrupted update backup; preserve subsequent edits first.
   --force  Let localize replace configured locales and wrap edited configs, update overwrite edits, remove delete unverifiable source, or init replace edited managed base files.

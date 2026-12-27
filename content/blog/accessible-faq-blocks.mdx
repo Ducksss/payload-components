@@ -16,7 +16,7 @@ tags:
 
 An FAQ block looks simple because its visual vocabulary is familiar: question, chevron, answer.
 The implementation still has several contracts. Editors need a content model that discourages a
-dumping ground. Readers need real buttons, visible focus, truthful expanded state, and answers that
+dumping ground. Readers need keyboard controls, visible focus, truthful expanded state, and answers that
 remain available without fragile animation.
 
 Accessibility here is not an extra component feature. It is the relationship between the Payload
@@ -29,14 +29,14 @@ together.
 
 <BlogFigure
   src="/blog/accessible-faq-blocks/figure-01-faq-anatomy.svg"
-  alt="An FAQ anatomy diagram showing the local block delegating disclosure to the accordion primitive, an answer panel becoming a region only when useful, and keyboard, expanded-state, and reduced-motion behaviors to verify"
-  caption="The local block delegates interaction to the accordion primitive; verify keyboard, state, and motion behavior in the installed app, and make an answer panel a named region only when useful."
+  alt="An FAQ anatomy diagram showing the local block delegating disclosure to the browser's details element, an answer panel becoming a region only when useful, and keyboard, expanded-state, and reduced-motion behaviors to verify"
+  caption="The local block delegates interaction to the browser's own details element; verify keyboard, state, and motion behavior in the installed app, and make an answer panel a named region only when useful."
 />
 
-The shipped FAQ Accordion block composes the local accordion primitive rather than reimplementing its
-keyboard handling, expanded state, or motion. Those are behaviors to verify in the installed
-application and in the primitive's tests. The block supplies content and styling; an answer panel
-only needs region semantics when that landmark would genuinely help navigation.
+The shipped FAQ Accordion block uses the browser's own `<details>` and `<summary>` elements.
+They handle keyboard input and expanded state across shadcn component libraries. Verify the behavior
+in the installed application. Give an answer panel region semantics only when that landmark would
+help navigation.
 
 ## Begin with questions worth answering
 
@@ -66,13 +66,15 @@ The [component catalog](/components) includes accordion, split, grouped, card, i
 structures. Choose the structure that matches content organization rather than exposing all of them
 through one block.
 
-## Use a button for disclosure
+## Choose a disclosure control
 
-The question control changes UI state, so it is a `<button>`. It is not a link unless activating it
-navigates. Native buttons already participate in tab order and respond to Enter and Space. Rebuilding
-that behavior on a `<div>` adds work and usually misses something.
+For a native disclosure, put the question in `<summary>` and the answer in the rest of
+`<details>`. The browser handles the interaction before JavaScript loads. Rows that share a
+`name` close each other. Give each FAQ block and each group within it a distinct name so opening
+a question in one group leaves the others alone.
 
-Place the button in a heading when each question introduces its answer:
+If you build a custom disclosure, use a `<button>`. Native buttons participate in tab order and
+respond to Enter and Space. Place the button in a heading when each question introduces its answer.
 
 ```tsx
 <h3>
@@ -94,7 +96,8 @@ its default font size.
 
 ## Connect state to the answer
 
-`aria-expanded` belongs on the control and must match visual state. `aria-controls` points to the
+With native disclosures, the browser exposes the `open` state to assistive technology.
+With a custom button, set `aria-expanded` to match visual state. `aria-controls` points to the
 answer panel ID. Stable IDs can come from React `useId` combined with item identity; do not generate
 random values during every render.
 
@@ -176,9 +179,9 @@ architecture boundary.
 A visual baseline can catch a shifted border or spacing regression, but it cannot prove disclosure
 semantics. Add interaction tests that:
 
-1. Tab to each question button.
+1. Tab to each question control.
 2. Toggle with Enter and Space.
-3. Assert `aria-expanded` changes.
+3. Check `open` on native disclosures or `aria-expanded` on custom buttons.
 4. Assert the controlled panel becomes available or hidden.
 5. Verify focus does not enter closed content.
 6. Exercise optional arrow-key behavior if implemented.

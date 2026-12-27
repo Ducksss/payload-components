@@ -12,12 +12,12 @@ import {
 import { DemoLink } from './DemoLink'
 
 /* DEMO TWIN of payload-components/source/blocks/FeatureAccordion/Component.tsx
- * (feature-accordion@0.1.0). Class strings are copied verbatim from the
+ * (feature-accordion@0.4.2). Class strings are copied verbatim from the
  * component source, in source order. Deliberate substitutions — nothing else
  * may diverge:
  *   <section className={cn('container', …)}> → <div> root (no landmark)
  *   <h2>                                     → <div> (the catalog owns its outline)
- *   shadcn Accordion                         → static first-row-open <div>s
+ *   <AccordionItem> and friends (<details>)  → static initial state, with the first row open
  *   CMSLink                                  → <DemoLink> (@/components/Link is consumer-only)
  *   Media upload                             → static dashboard or icon stand-in
  *   FeatureAccordionBlockData                → FeatureAccordionDemoContent
@@ -73,9 +73,7 @@ export function FeatureAccordionDemo({
               <div className="w-full">
                 {items.map((item, index) => (
                   <div key={`${item.title}-${index}`} className="border-border/70 border-b">
-                    <div className="py-4 text-start text-lg tracking-title hover:no-underline">
-                      {item.title}
-                    </div>
+                    <div className="py-4 text-start text-lg tracking-title">{item.title}</div>
                     {index === 0 ? (
                       <div className="pb-4 text-sm leading-7 text-muted-foreground">
                         {item.description}

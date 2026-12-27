@@ -1405,6 +1405,34 @@ test.describe('Light shadcn frontend', () => {
     )
   })
 
+  test('serves walkthrough media without a locale rewrite and exposes the transcript', async ({
+    page,
+    request,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(`${baseURL}/docs/install-walkthrough`)
+    const video = page.locator('video[src="/docs/walkthrough/feature-grid.mp4"]')
+    await expect(video).toBeVisible()
+    await expect(video).toHaveJSProperty('controls', true)
+    await expect(video).toHaveJSProperty('paused', true)
+    await expect(video).toHaveAttribute('poster', '/docs/walkthrough/feature-grid.jpg')
+    const box = await video.boundingBox()
+    expect(box && box.x + box.width).toBeLessThanOrEqual(390)
+    await page.getByText('Video transcript and setup', { exact: true }).click()
+    await expect(page.getByText(/The recording follows a local/)).toBeVisible()
+
+    for (const [file, mime] of [
+      ['walkthrough/feature-grid.mp4', 'video/mp4'],
+      ['walkthrough/feature-grid.jpg', 'image/jpeg'],
+      ['walkthrough/catalog.jpg', 'image/jpeg'],
+      ['admin/feature-grid-picker.png', 'image/png'],
+    ]) {
+      const response = await request.get(`${baseURL}/docs/${file}`)
+      expect(response.status(), file).toBe(200)
+      expect(response.headers()['content-type'], file).toContain(mime)
+    }
+  })
+
   test('turns the first-block workflow into an attributed install entry', async ({
     page,
     context,

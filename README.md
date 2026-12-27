@@ -26,7 +26,9 @@
     &middot;
     <a href="https://github.com/Ducksss/payload-components/issues/new?template=bug_report.yml">Report a bug</a>
     &middot;
-    <a href="https://github.com/Ducksss/payload-components/issues/new?template=feature_request.yml">Request a component</a>
+    <a href="https://github.com/Ducksss/payload-components/issues/new?template=component_proposal.yml">Request a component</a>
+    &middot;
+    <a href="https://github.com/Ducksss/payload-components/issues/new?template=show-and-tell.yml">Share your install</a>
   </p>
   <p>
     <a href="https://www.payload-components.xyz">
@@ -188,6 +190,9 @@ Next.js project:
 npx payload-components add hero-basic
 ```
 
+[Watch the 30-second install][install-walkthrough-url] to see the Git diff,
+Payload editor and finished page for Feature Grid Basic.
+
 Preview the same validation and install plan without changing files, installing
 dependencies, running generation commands, or updating install state:
 
@@ -217,8 +222,7 @@ Collection Query supplies grid, list, and featured Posts layouts with category
 filters and pagination. Contact Form Basic submits to an endpoint you own.
 Post Hero, Author Card, Newsletter Callout, and Related Posts are file-only article
 components: compose them in your post template; their installs do not edit Pages
-or run Payload generators. See the [visual install walkthrough][install-walkthrough-url]
-for catalog discovery, a representative install, the resulting diff, and doctor.
+or run Payload generators.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -284,10 +288,19 @@ npx payload-components templates
 npx payload-components add-template saas-launch
 ```
 
-`add-template` installs and wires the whole block set and prints which blocks
-each page uses. Add `--demo` to also write one seed script per page, each
-creating a draft Page from the blocks that page composes. Seeded content is each
-block's own sample content, not the curated copy shown on the site.
+`add-template` installs each block once and prints the layout of every page.
+To start with editable drafts, add `--demo`. Review the generated script and
+check your development database settings before running the second command.
+
+```sh
+npx payload-components add-template saas-launch --demo
+npx payload run payload-components/seed-template-saas-launch.ts
+```
+
+The script creates five unpublished Pages in layout order, using each block's
+sample content. The preview's copy and theme stay on the site. Rerun the same
+script after an interruption to resume without replacing verified Pages.
+[Read how template demos work](https://www.payload-components.xyz/docs/cli#install-a-template).
 
 ### Localize A Project
 
@@ -592,9 +605,14 @@ Read [ROADMAP.md][roadmap-url] for the current direction, or use
 
 ## Community Examples
 
-Sites and projects built with Payload Components. If you shipped something with
-these blocks, add it here: open a [pull request][pull-requests-url] into `main`
-that appends one row to the table.
+Used a block in a project? [Share your install][community-url] and tell us
+what worked or needed a manual edit. This opens a public GitHub issue. You
+can leave out the site URL and keep client details private.
+
+To suggest a listing, include your public site URL and check the permission
+box in the form. We'll review the link and credit your GitHub handle.
+You can also [open a pull request][pull-requests-url] into `main` with one row.
+Only submit a site you have permission to list.
 
 <!-- COMMUNITY-EXAMPLES:START -->
 
@@ -603,8 +621,7 @@ that appends one row to the table.
 
 <!-- COMMUNITY-EXAMPLES:END -->
 
-Nothing listed yet, so the first row is available. Copy this, fill it in, and add
-it to the end of the table:
+For a pull request, use this row as a starting point.
 
 ```md
 | [example.com](https://example.com) | [@you](https://github.com/you) | agency, marketing | [↗](https://github.com/you/example) |
@@ -686,6 +703,7 @@ information.
 [catalog-url]: https://www.payload-components.xyz/components
 [cli-reference-url]: https://www.payload-components.xyz/docs/cli
 [code-of-conduct-url]: ./CODE_OF_CONDUCT.md
+[community-url]: https://github.com/Ducksss/payload-components/issues/new?template=show-and-tell.yml
 [contributing-url]: ./CONTRIBUTING.md
 [contributors-shield]: https://img.shields.io/github/contributors/Ducksss/payload-components.svg?style=for-the-badge
 [contributors-url]: https://github.com/Ducksss/payload-components/graphs/contributors

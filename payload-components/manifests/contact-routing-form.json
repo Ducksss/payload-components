@@ -1,8 +1,12 @@
 {
   "$schema": "../schema/poc-manifest.schema.json",
   "name": "contact-routing-form",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "changelog": [
+    {
+      "version": "0.4.1",
+      "summary": "Works with every shadcn component library: the submit button is disabled in a way React Aria's version also understands."
+    },
     {
       "version": "0.4.0",
       "summary": "Shows a picture of the block's layout in the admin Blocks Drawer (admin.images.thumbnail). Needs Payload 3.79 or newer."

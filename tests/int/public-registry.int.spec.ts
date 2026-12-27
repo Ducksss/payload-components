@@ -58,14 +58,7 @@ const expectPortableRelativePath = (filePath: string) => {
   expect(filePath).not.toMatch(/(^|\/)\.\.(\/|$)/)
 }
 
-const publicShadcnDependencies = new Set([
-  'accordion',
-  'badge',
-  'button',
-  'card',
-  'input',
-  'textarea',
-])
+const publicShadcnDependencies = new Set(['badge', 'button', 'card', 'input', 'textarea'])
 
 const registryDependenciesFromImports = async (item: RegistryItem) => {
   const dependencies = new Set<string>()
@@ -129,6 +122,48 @@ describe('public shadcn registry publication', () => {
       'cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/check-public-registry.ts',
     )
     expect(packageJson.scripts?.prebuild).toBe('pnpm source:build && pnpm registry:build')
+  })
+
+  /* shadcn ships each component for Radix, Base UI (its default since July 2026)
+   * and React Aria. These five take the same props in all three. Others do not:
+   * the accordion's `type` and `collapsible` exist only in Radix, so six blocks
+   * failed to type-check in new projects. Check a component against all three
+   * before adding it to the set. React Aria's button also has no `disabled`; put
+   * the control in a `<fieldset disabled>` instead. */
+  it('uses only shadcn components and props that work in every shadcn library', async () => {
+    const registry = await readJson<RegistryDefinition>(
+      path.join(repoRoot, 'payload-components', 'registry.json'),
+    )
+    const problems: string[] = []
+
+    for (const item of registry.items) {
+      for (const file of item.files ?? []) {
+        const source = await readFile(path.join(repoRoot, file.path), 'utf8')
+
+        for (const [, component] of source.matchAll(/@\/components\/ui\/([a-z0-9-]+)/g)) {
+          // Some blocks bring their own helper into components/ui; that one is ours.
+          const shipped = item.files?.some(
+            ({ target }) => target === `~/src/components/ui/${component}.tsx`,
+          )
+
+          if (!shipped && !publicShadcnDependencies.has(component)) {
+            problems.push(`${item.name}: ${component} (${file.path})`)
+          }
+        }
+        for (const [use] of source.matchAll(
+          /\basChild\b|<(?:Button|Input|Textarea)\b[^>]*\sdisabled\b|from '(?:@radix-ui|radix-ui|@base-ui)[^']*'/g,
+        )) {
+          problems.push(`${item.name}: ${use} (${file.path})`)
+        }
+      }
+      for (const dependency of item.registryDependencies ?? []) {
+        if (!publicShadcnDependencies.has(dependency)) {
+          problems.push(`${item.name}: registryDependencies ${dependency}`)
+        }
+      }
+    }
+
+    expect(problems).toEqual([])
   })
 
   it('defines directory-ready registry item metadata without embedded file content', async () => {

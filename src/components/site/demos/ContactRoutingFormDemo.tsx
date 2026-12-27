@@ -111,9 +111,11 @@ export function ContactRoutingFormDemo({
                   <div className="h-28 rounded-md border border-input bg-background" />
                 </div>
                 <div className="absolute left-0 top-0 size-px opacity-0" />
-                <span className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground sm:w-fit">
-                  {submitLabel}
-                </span>
+                <div className="contents">
+                  <span className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground sm:w-fit">
+                    {submitLabel}
+                  </span>
+                </div>
               </div>
 
               {!formConfigured ? (

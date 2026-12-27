@@ -326,6 +326,12 @@ describe('fresh Payload smoke component selection', () => {
       '@/components/Link',
       '@/components/Media',
       '@/fields/linkGroup',
+      '@/blocks/shared/Accordion',
+      '@/components/ui/badge',
+      '@/components/ui/button',
+      '@/components/ui/card',
+      '@/components/ui/input',
+      '@/components/ui/textarea',
     ]) {
       expect(combined, `bare smoke must exercise ${primitive}`).toContain(primitive)
     }

@@ -71,7 +71,10 @@ describe('generated template install manifests', () => {
 
       for (const page of manifest.pages) {
         expect(page.components.length).toBeGreaterThan(0)
-        expect(page.components).toEqual([...new Set(page.components)])
+        const recipe = templateShowcases
+          .find(({ slug }) => slug === manifest.slug)!
+          .pages.find(({ path }) => path === page.path)!
+        expect(page.components).toEqual(recipe.sections.map(({ componentSlug }) => componentSlug))
       }
     }
   })

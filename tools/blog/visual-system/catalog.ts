@@ -587,7 +587,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
       kind: 'source',
       label: 'FAQ accordion component',
       path: 'payload-components/source/blocks/FaqAccordion/Component.tsx',
-      anchor: '<Accordion type="single"',
+      anchor: '<AccordionItem',
       take: 10,
     },
     secondary: {

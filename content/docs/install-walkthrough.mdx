@@ -5,7 +5,38 @@ description: Browse the catalog, install two wired Payload blocks, review the re
 icon: ScanEye
 ---
 
-Follow one installation from the public catalog to a reviewable change in your Payload project. The screenshots show the local documentation site. The command verification below uses the supported installer fixture; it does not claim to run a live Payload database or send a form submission.
+Watch **Feature Grid Basic** go from a terminal command to an editable section on a local photography workshop site. The 30-second video is silent.
+
+<video
+  aria-label="Install Feature Grid Basic, inspect its Git diff and edit the resulting Payload page"
+  controls
+  playsInline
+  preload="none"
+  width="1600"
+  height="900"
+  style={{ width: '100%', height: 'auto', borderRadius: '12px' }}
+  poster="/docs/walkthrough/feature-grid.jpg"
+  src="/docs/walkthrough/feature-grid.mp4"
+>
+  [Download the video](/docs/walkthrough/feature-grid.mp4)
+</video>
+
+<details>
+  <summary>Video transcript and setup</summary>
+
+  The recording follows a local Payload 3.84.1 website starter with Next.js 16.2.6,
+  SQLite and Payload Components 3.0.0. The terminal shows excerpts from the install log.
+
+  - **00:03** — Run `npx payload-components add feature-grid-basic` from the project root. The CLI regenerates types and the admin import map.
+  - **00:08** — The Git diff adds `FeatureGridBasic` to the Pages layout and maps `featureGridBasic` to `FeatureGridBasicBlock` in the renderer.
+  - **00:14** — `npx payload-components doctor` confirms one recorded component, its files, dependencies and wiring.
+  - **00:17** — On a Page, choose **Add Layout → Feature → Feature Grid Basic**.
+  - **00:21** — The editor shows the workshop headline and the first item, “Find the light”. We populated the example locally with the Payload API. The install itself creates no content.
+  - **00:25** — The published page shows all three items as cards under “See the city through a new lens.”
+
+</details>
+
+The written guide below adds a second block and shows how to inspect both installs. Its catalog images come from the docs site and its two-block verification uses an installer fixture.
 
 ## 1. Browse the catalog
 

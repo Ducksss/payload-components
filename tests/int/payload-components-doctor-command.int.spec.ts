@@ -386,19 +386,19 @@ describe('payload-components doctor', () => {
     })
     tempDirs.push(fixtureDir)
     await runAddCommand(fixtureDir, manifest.name)
-    await rm(path.join(fixtureDir, 'src', 'components', 'ui', 'accordion.tsx'))
+    await rm(path.join(fixtureDir, 'src', 'components', 'ui', 'badge.tsx'))
 
     const result = await runDoctorCommand(fixtureDir)
 
     expect(result.code).toBe(1)
     expect(result.stdout).toContain(
-      '[error] faq-accordion: missing registry dependencies accordion (src/components/ui/accordion.tsx)',
+      '[error] faq-accordion: missing registry dependencies badge (src/components/ui/badge.tsx)',
     )
     expect(result.stdout).not.toContain('[error] faq-accordion: missing files')
 
     await writeFile(
-      path.join(fixtureDir, 'src', 'components', 'ui', 'accordion.tsx'),
-      'export const Accordion = () => null\n',
+      path.join(fixtureDir, 'src', 'components', 'ui', 'badge.tsx'),
+      'export const Badge = () => null\n',
       'utf8',
     )
     const repairedResult = await runDoctorCommand(fixtureDir)

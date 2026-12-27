@@ -258,6 +258,24 @@ describe('site internationalization', () => {
     expect(isLocaleNeutralPath('/og/blog/example/image.png')).toBe(false)
   })
 
+  it('leaves documentation media public without skipping doc and Markdown routes', () => {
+    for (const url of [
+      '/docs/admin/feature-grid-picker.png',
+      '/docs/walkthrough/catalog.jpg',
+      '/docs/walkthrough/feature-grid.mp4',
+    ]) {
+      expect(isLocaleNeutralPath(url)).toBe(true)
+      expect(localizeHref(url + '?v=1', 'fr')).toBe(url + '?v=1')
+    }
+    for (const url of [
+      '/docs/admin',
+      '/docs/walkthrough/example.md',
+      '/docs/install-walkthrough',
+    ]) {
+      expect(isLocaleNeutralPath(url)).toBe(false)
+    }
+  })
+
   it('keeps published message keys and arguments in parity with English', async () => {
     const catalogs = await Promise.all(
       siteLocales.map(

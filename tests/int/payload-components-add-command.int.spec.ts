@@ -410,8 +410,8 @@ describe('payload-components add command orchestration', () => {
         missingFiles: [],
         missingRegistryDependencies: [
           {
-            name: 'accordion',
-            targetFile: 'src/components/ui/accordion.tsx',
+            name: 'badge',
+            targetFile: 'src/components/ui/badge.tsx',
           },
         ],
       })
@@ -430,7 +430,7 @@ describe('payload-components add command orchestration', () => {
     expect(mocks.buildRegistry).not.toHaveBeenCalled()
     expect(mocks.installRegistryItem).not.toHaveBeenCalled()
     expect(mocks.installRegistryDependencies).toHaveBeenCalledWith({
-      dependencies: ['accordion'],
+      dependencies: ['badge'],
       packageManager: 'pnpm',
       targetDir: '/tmp/fixture',
     })

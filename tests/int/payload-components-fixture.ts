@@ -176,19 +176,6 @@ const copyProjectFixture = async () => {
       'utf8',
     ),
     writeFile(
-      path.join(tempDir, 'src', 'components', 'ui', 'accordion.tsx'),
-      [
-        "import * as React from 'react'",
-        '',
-        'export const Accordion = (props: React.HTMLAttributes<HTMLDivElement>) => <div {...props} />',
-        'export const AccordionContent = (props: React.HTMLAttributes<HTMLDivElement>) => <div {...props} />',
-        'export const AccordionItem = (props: React.HTMLAttributes<HTMLDivElement>) => <div {...props} />',
-        'export const AccordionTrigger = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props} />',
-        '',
-      ].join('\n'),
-      'utf8',
-    ),
-    writeFile(
       path.join(tempDir, 'src', 'components', 'ui', 'badge.tsx'),
       [
         "import * as React from 'react'",

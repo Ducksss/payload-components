@@ -867,9 +867,9 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   {
     path: '/blog/accessible-faq-blocks/figure-01-faq-anatomy.svg',
     kicker: 'ACCESSIBLE DISCLOSURE',
-    title: 'The block delegates disclosure behavior to the accordion primitive',
+    title: 'The block delegates disclosure behavior to the browser',
     description:
-      'FaqAccordionBlock composes the installed accordion primitive; keyboard, expanded state, focus, and panel semantics remain behaviors to verify.',
+      'FaqAccordionBlock is built on the details element; keyboard, expanded state, focus, and panel semantics remain behaviors to verify.',
     evidenceLines: 8,
     rows: [
       [
@@ -880,15 +880,15 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
           kind: 'code',
         },
         {
-          id: 'accordion',
-          title: 'Accordion',
-          body: 'type="single" · collapsible',
+          id: 'group',
+          title: 'Shared row name',
+          body: 'useId() · one row open at a time',
           kind: 'code',
         },
         {
           id: 'item',
           title: 'AccordionItem',
-          body: 'value = item.id ?? item-N',
+          body: '<details name={accordionName}>',
           kind: 'code',
         },
       ],
@@ -896,7 +896,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'trigger',
           title: 'AccordionTrigger',
-          body: 'Question control delegates state + keyboard',
+          body: '<summary> handles state + keyboard',
           kind: 'code',
         },
         {
@@ -915,8 +915,8 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       ],
     ],
     edges: [
-      { from: 'block', to: 'accordion' },
-      { from: 'accordion', to: 'item' },
+      { from: 'block', to: 'group' },
+      { from: 'group', to: 'item' },
       { from: 'item', to: 'trigger' },
       { from: 'item', to: 'panel' },
       { from: 'trigger', to: 'verify' },

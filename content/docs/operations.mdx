@@ -132,6 +132,21 @@ Route real reports into GitHub issues or PRs during a weekly or release-cycle pa
 | "The official website template moved `RenderBlocks.tsx`; can this support that layout?"       | Compatibility request       | Collect Payload and Next.js versions plus the relevant file tree, then add support-matrix coverage only if tests can verify it                             |
 | "I need a pricing table or blog card component for a client site."                            | Component request           | Convert the use case into a small component proposal with target fields, render behavior, manifest needs, and install tests                                |
 | "The docs made me think direct `shadcn add` would wire Payload automatically."                | Docs gap                    | Update [Installation](/docs/installation), [Registry Contract](/docs/registry), or the component page so direct registry installs are described accurately |
-| "I shipped a site with `feature-grid-basic` and can share feedback."                          | Community/show-and-tell     | Ask what worked, what drifted, and whether the user can test installs in a real project                                                                    |
+| "I shipped a site with `feature-grid-basic` and can share feedback."                          | Community/show-and-tell     | Check the listing permission below before adding a community example                                                                                        |
 
 Every routed issue should name one owner path: bug fix, compatibility evaluation, docs fix, component proposal, or community showcase. If the next action is unclear, ask for the smallest missing reproduction detail instead of creating a broad roadmap item.
+
+### Review a community example
+
+1. Read the [project or install report](https://github.com/Ducksss/payload-components/issues/new?template=show-and-tell.yml).
+   Record any reproducible install problem separately. A feedback report, a public repository or a
+   site link alone gives no permission to feature the project.
+2. For a listing, check for the submitter's explicit opt-in or their own listing PR. Verify the
+   public URL works and confirm which block or template they used. If the details are missing,
+   ask in the original thread before listing anything.
+3. Add one row to [Community Examples](https://github.com/Ducksss/payload-components#community-examples)
+   in a README pull request linked to the submission. Credit the approved GitHub handle, describe the
+   blocks used and leave the source column blank with `-` unless the submitter explicitly shared a
+   public repository for listing. Ask separately before using screenshots or quotes.
+4. Reply with the merged link. If the submitter asks for a correction or removal, update the row
+   and confirm in the same thread.

@@ -98,9 +98,12 @@ export const ContactRoutingFormBlock: React.FC<Props> = ({
         tabIndex={-1}
         type="text"
       />
-      <Button className="w-full sm:w-fit" disabled={!formAction} type="submit">
-        {submitLabel || 'Send inquiry'}
-      </Button>
+      {/* Disabled through the fieldset: shadcn's Button has no shared prop for it. */}
+      <fieldset className="contents" disabled={!formAction}>
+        <Button className="w-full sm:w-fit" type="submit">
+          {submitLabel || 'Send inquiry'}
+        </Button>
+      </fieldset>
     </>
   )
 

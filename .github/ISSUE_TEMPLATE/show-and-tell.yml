@@ -1,5 +1,5 @@
-name: Show & tell / Using Payload Components
-description: Share what you built, send feedback from a real install, or offer to help shape the registry.
+name: Share a project or install feedback
+description: Tell us how an install went, suggest a community example, or offer to contribute.
 title: '[community] '
 labels:
   - community
@@ -7,61 +7,49 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for using Payload Components! This is the place to show what you shipped, flag rough edges from a real install, or raise your hand to contribute. Payload Components is MIT and community-first — the catalog grows from real installs and PRs, not a paid roadmap.
+        One block is enough. This issue will be **public**. Leave out private URLs, credentials, customer data and unredacted logs.
+
+        If an install failed, [report a bug](https://github.com/Ducksss/payload-components/issues/new?template=bug_report.yml). For security issues, [report privately](https://github.com/Ducksss/payload-components/security/advisories/new).
 
   - type: dropdown
     id: interest
     attributes:
-      label: What's this about?
+      label: What would you like to share?
       options:
-        - Show & tell — I shipped something with a component
         - Feedback from a real install
-        - I'd like to contribute (a component, docs, or the CLI)
+        - A project built with Payload Components
+        - An offer to contribute
         - Something else
     validations:
       required: true
 
-  - type: dropdown
-    id: role
+  - type: textarea
+    id: story
     attributes:
-      label: How do you use Payload?
-      options:
-        - Agency / studio
-        - Freelancer / consultant
-        - In-house team
-        - Hobby / side project
-        - Educator / content creator
-        - Other
+      label: What did you try and how did it go?
+      description: Name the blocks or template, what worked and any manual edits you needed. You can also describe what you want to contribute.
+      placeholder: I added feature-grid-basic to the website starter. It appeared in the editor, but I had to adjust the spacing to match our theme.
     validations:
       required: true
 
   - type: input
+    id: setup
+    attributes:
+      label: Install command and versions (optional)
+      description: Include the CLI, Payload, Next.js and OS versions if useful. Remove local paths and private registry names.
+      placeholder: npx payload-components add feature-grid-basic, Payload 3.93, Next.js 16, Windows 11
+
+  - type: input
     id: link
     attributes:
-      label: Link (site, repo, or screenshot)
+      label: Public site URL (optional)
+      description: Only share a site you have permission to make public. Feedback is welcome without a link.
       placeholder: https://example.com
 
-  - type: textarea
-    id: story
-    attributes:
-      label: What did you build, or want to build, with Payload Components?
-      description: The blocks, the project, or the install workflow you care about most.
-      placeholder: I used hero-basic and feature-grid-basic on a client marketing site and wired them in one pass...
-    validations:
-      required: true
-
-  - type: textarea
-    id: notes
-    attributes:
-      label: Anything rough, or anything you'd like to help with?
-      description: Install drift, repo-shape constraints, a component you wish existed, or an offer to contribute.
-      placeholder: Starting from the official website template; would love a post-card component and happy to help test installs.
-
   - type: checkboxes
-    id: followup
+    id: showcase
     attributes:
-      label: Contributing
+      label: Community listing (optional)
+      description: Leave this unchecked for feedback only. We review submissions before adding a link. To change or remove a listing, reply here.
       options:
-        - label: I'm happy to share more in a quick async thread.
-        - label: I can test alpha installs in a real project.
-        - label: I'm interested in contributing a component, docs, or CLI fixes.
+        - label: I have permission to list this site and my GitHub handle in the README Community Examples table. Please include them.

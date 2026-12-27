@@ -44,10 +44,13 @@ export const CallToActionSignupBlock: React.FC<Props> = ({
           type="email"
         />
 
-        <Button disabled={!formAction} type="submit">
-          <span className="sr-only sm:not-sr-only">{resolvedSubmitLabel}</span>
-          <SendHorizonal className="size-4 sm:hidden" strokeWidth={2} aria-hidden="true" />
-        </Button>
+        {/* Disabled through the fieldset: shadcn's Button has no shared prop for it. */}
+        <fieldset className="contents" disabled={!formAction}>
+          <Button type="submit">
+            <span className="sr-only sm:not-sr-only">{resolvedSubmitLabel}</span>
+            <SendHorizonal className="size-4 sm:hidden" strokeWidth={2} aria-hidden="true" />
+          </Button>
+        </fieldset>
       </div>
 
       {!formAction ? (
