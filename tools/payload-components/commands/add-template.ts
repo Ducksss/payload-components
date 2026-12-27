@@ -149,7 +149,8 @@ export const addTemplateCommand = async ({
       '',
       'The CLI has not opened your database. The script creates unpublished drafts with',
       'block samples. Edit them in /admin. Reruns skip verified existing Pages.',
-      'Use the separate page scripts only to replace individual drafts with samples.',
+      'Keep at least one original block on each Page so the runner can verify its ID and marker.',
+      'A separate page script creates a missing Page or resets its verified draft to samples.',
     ].join('\n'),
   )
 }

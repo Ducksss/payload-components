@@ -202,9 +202,15 @@ form destinations and uploads before publishing.
 
 **To resume after a failure**, rerun the template runner. It checks every private record in
 `.payload-components/demo-state/` before accessing Payload. It then processes one page at a
-time, leaving verified existing Pages untouched. An ownership conflict stops the run.
-Earlier drafts remain in place. Keep the records and scripts together and run one script
-at a time. See [demo ownership and recovery](/docs/payload-cms-seed).
+time. Once a Page ID is recorded, the runner looks up that exact Page and skips it if
+at least one original block still carries its matching type and private operation marker.
+You can change the title or slug, reorder sections, or remove the first block without
+losing your edits.
+
+If the recorded Page is missing or all its markers are gone, the runner stops. Check the
+database and the draft in `/admin`. To finish without changing that draft, run only the
+individual scripts for Pages you confirmed are missing. Keep the records and scripts
+together and run one script at a time. See [demo ownership and recovery](/docs/payload-cms-seed).
 
 <Callout type="warn">
   Only run a separate page script, such as `seed-template-saas-launch-pricing.ts`, if you

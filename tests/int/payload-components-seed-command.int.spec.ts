@@ -235,9 +235,7 @@ describe('payload-components seed command', () => {
     expect(script).toContain('draft: true')
     expect(script).toContain('const existingPages = await payload.find({')
     expect(script).toContain('const isOwnedDemoPage =')
-    expect(script).toContain(
-      "demoMarkerPrefix + ':' + ownershipToken + ':' + ownershipState.pageOperationToken",
-    )
+    expect(script).toContain("demoMarkerPrefix + ':' + ownershipToken + ':' + pageOperationToken")
     expect(script).toContain('const pageOperationToken = await journalPageOperation()')
     expect(script).toContain('ownershipState.pageId')
     expect(script).toContain('ownershipState.mediaId')

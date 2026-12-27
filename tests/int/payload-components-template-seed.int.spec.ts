@@ -185,6 +185,8 @@ describe('writeTemplateSeedScripts', () => {
     expect(output.match(/payload run/g)).toHaveLength(1)
     expect(output).toContain('5 draft Pages')
     expect(output).toContain('Reruns skip verified existing Pages')
+    expect(output).toContain('Keep at least one original block')
+    expect(output).toContain('resets its verified draft to samples')
     expect(output).not.toContain('Pages to assemble in /admin')
   })
 

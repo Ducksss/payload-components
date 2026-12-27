@@ -185,6 +185,13 @@ The script requires the `pages` collection to have drafts enabled. It checks tha
 
 For a component with required uploads, the script can create one marked placeholder Media record and save its ID immediately. It never deletes Media. Temporary placeholder files live in a unique operating-system directory and are removed after the upload attempt.
 
+The [template runner](/docs/cli#install-a-template) only creates missing Pages. It can
+skip a renamed or rearranged Page when the saved ID matches and at least one original
+block still has its expected type and exact marker, including the private token and
+operation token. If the ID was never saved, recovering an interrupted create still
+requires the original slug, title and first block. Individual page scripts keep those
+stricter checks when resetting a draft.
+
 <Callout type="warn" title="Keep the private demo-state file">
   Deleting or editing `.payload-components/demo-state/hero-basic.json` removes the
   proof the generated script needs to touch existing demo content. The script

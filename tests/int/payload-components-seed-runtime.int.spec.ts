@@ -82,8 +82,8 @@ export const getPayload = async ({ config }) => ({
     state.calls.push(clone({ method: 'find', ...options }))
     await save(state)
     const documents = options.collection === 'pages' ? state.pages : state.media
-    const expected = options.where?.slug?.equals ?? options.where?.alt?.equals
-    const field = options.collection === 'pages' ? 'slug' : 'alt'
+    const field = options.collection === 'media' ? 'alt' : options.where.id ? 'id' : 'slug'
+    const expected = options.where[field].equals
     return { docs: documents.filter((document) => document[field] === expected) }
   },
   create: async (options) => {
@@ -686,6 +686,117 @@ describe('generated demo seed runtime', () => {
     expect(twice.media).toEqual(once.media)
     expect(twice.calls.slice(once.calls.length).every((call) => call.method === 'find')).toBe(true)
   }, 30_000)
+
+  it.each(['indexed', 'legacy'])(
+    'resumes after a rename and layout edits with one %s marker, even if the original slug is reused',
+    async (format) => {
+      const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+      tempDirs.push(fixtureDir)
+      await expect(
+        runScript(runner, statePath, { PAYLOAD_STUB_FAIL_SLUG: pages[1].target.slug }),
+      ).rejects.toMatchObject({ stderr: expect.stringContaining('injected page write failure') })
+
+      const partial = await readState(statePath)
+      const home = partial.pages[0]
+      home.title = 'New title'
+      home.slug = 'new-home'
+      const layout = home.layout as StubDocument[]
+      // Only one of the original markers survives. Its block has moved.
+      const survivor = layout.at(-1)!
+      if (format === 'legacy') {
+        const { target, manifests } = pages[0]
+        const record = await readOwnershipState(path.join(fixtureDir, target.ownershipStateRelPath))
+        survivor.id = `${target.marker}:${record.token}:${record.pageOperationToken}:${manifests.at(-1)!.name}`
+      }
+      home.layout = [{ id: 'custom', blockType: 'custom' }, survivor]
+      partial.pages.push({ id: 900, slug: pages[0].target.slug, title: 'Another Page' })
+      await writeFile(statePath, JSON.stringify(partial))
+
+      await runScript(runner, statePath)
+      const result = await readState(statePath)
+      expect(result.pages.slice(0, 2)).toEqual(partial.pages)
+      expect(result.pages.slice(2).map(({ slug }) => slug)).toEqual(
+        pages.slice(1).map(({ target }) => target.slug),
+      )
+      expect(
+        result.calls.slice(partial.calls.length).some(({ method }) => method === 'update'),
+      ).toBe(false)
+    },
+    30_000,
+  )
+
+  it.each([
+    'missing Page',
+    'different ID',
+    'removed markers',
+    'altered marker',
+    'wrong block type',
+    'stale operation',
+  ])(
+    'stops before later drafts when the recorded Page cannot be verified (%s)',
+    async (edit) => {
+      const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+      tempDirs.push(fixtureDir)
+      const { target } = pages[0]
+      await runScript(path.join(fixtureDir, target.scriptRelPath), statePath)
+      const partial = await readState(statePath)
+      const home = partial.pages[0]
+      const block = (home.layout as StubDocument[])[1]
+      home.layout = [block]
+      if (edit === 'missing Page') partial.pages = []
+      if (edit === 'different ID') home.id = 901
+      if (edit === 'removed markers') home.layout = []
+      if (edit === 'altered marker') block.id += ':suffix'
+      if (edit === 'wrong block type') block.blockType = 'other'
+      if (edit === 'stale operation') {
+        const record = await readOwnershipState(path.join(fixtureDir, target.ownershipStateRelPath))
+        block.id = String(block.id).replace(
+          record.pageOperationToken!,
+          '22222222-2222-4222-8222-222222222222',
+        )
+      }
+      await writeFile(statePath, JSON.stringify(partial))
+
+      await expect(runScript(runner, statePath)).rejects.toMatchObject({
+        stderr: expect.stringContaining('individual scripts only for missing Pages'),
+      })
+      const result = await readState(statePath)
+      expect(result.pages).toEqual(partial.pages)
+      expect(result.media).toEqual(partial.media)
+      expect(result.calls.slice(partial.calls.length).map(({ method }) => method)).toEqual(['find'])
+    },
+    20_000,
+  )
+
+  it('requires the original first block for a reset or recovery without a recorded ID', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    const { target } = pages[0]
+    const homeScript = path.join(fixtureDir, target.scriptRelPath)
+    await runScript(homeScript, statePath)
+    const partial = await readState(statePath)
+    const home = partial.pages[0]
+    const layout = home.layout as StubDocument[]
+    home.layout = [...layout.slice(1), layout[0]]
+    await writeFile(statePath, JSON.stringify(partial))
+
+    await expect(runScript(homeScript, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('does not match its private ownership record'),
+    })
+    const recordPath = path.join(fixtureDir, target.ownershipStateRelPath)
+    const record = await readOwnershipState(recordPath)
+    await writeFile(recordPath, JSON.stringify({ ...record, pageId: null }))
+    await expect(runScript(runner, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('has no matching local ownership record'),
+    })
+    expect((await readOwnershipState(recordPath)).pageId).toBeNull()
+    const result = await readState(statePath)
+    expect(result.pages).toEqual(partial.pages)
+    expect(result.calls.slice(partial.calls.length).map(({ method }) => method)).toEqual([
+      'find',
+      'find',
+    ])
+  }, 20_000)
 
   it('stops the template runner before writing a same-slug Page or later drafts', async () => {
     const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()

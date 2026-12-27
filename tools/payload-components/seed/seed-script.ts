@@ -159,7 +159,7 @@ const seedPageData = ({ manifests, ownershipState, target }: PreparedSeedPage) =
   }
 }
 
-/* Both entry points embed the exact same page data and ownership checks. The
+/* Both entry points share page data and strict checks for adopting a draft. The
  * runner is self-contained, so it cannot accidentally execute an edited sibling
  * script and never needs a shared record or a second Payload process. */
 const renderSeedScript = (pages: PreparedSeedPage[], runner: boolean): string => {
@@ -433,19 +433,6 @@ const assertDemoPageLayout: (value: unknown) => asserts value is DemoPageLayout 
   })
 }
 
-const isOwnedDemoPage = (page: DemoDocument) => {
-  const firstBlock = Array.isArray(page.layout) ? page.layout[0] : undefined
-
-  return (
-    page.slug === demoSlug &&
-    page.title === demoTitle &&
-    isRecord(firstBlock) &&
-    firstBlock.id ===
-      demoMarkerPrefix + ':' + ownershipToken + ':' + ownershipState.pageOperationToken &&
-    firstBlock.blockType === demoBlockType
-  )
-}
-
 const journalPageOperation = async () => {
   if (ownershipState.pageOperationToken !== null) {
     return ownershipState.pageOperationToken
@@ -477,22 +464,74 @@ const journalMediaOperation = async () => {
 }
 
 const pageOperationToken = await journalPageOperation()
+const demoMarker = demoMarkerPrefix + ':' + ownershipToken + ':' + pageOperationToken
+const blockMarkers = rawLayoutBlockNames.map((name, index) =>
+  index === 0 ? demoMarker : demoMarker + ':' + index + ':' + name,
+)
+
+// Recovering an interrupted create and resetting a draft require the original shape.
+const isOwnedDemoPage = (page: DemoDocument) => {
+  const firstBlock = Array.isArray(page.layout) ? page.layout[0] : undefined
+
+  return (
+    page.slug === demoSlug &&
+    page.title === demoTitle &&
+    isRecord(firstBlock) &&
+    firstBlock.id === demoMarker &&
+    firstBlock.blockType === demoBlockType
+  )
+}
+
 const existingPages = await payload.find({
   collection: 'pages',
   depth: 0,
   draft: true,
   overrideAccess: true,
   pagination: false,
-  where: {
-    slug: {
-      equals: demoSlug,
-    },
+  where: ${
+    runner
+      ? `ownershipState.pageId === null
+    ? { slug: { equals: demoSlug } }
+    : { id: { equals: ownershipState.pageId } }`
+      : '{ slug: { equals: demoSlug } }'
   },
 })
 const existingPageDocuments = existingPages.docs as unknown as DemoDocument[]
 let existingPageID = ownershipState.pageId
 
-if (existingPageID === null && existingPageDocuments.length === 1) {
+${
+  runner
+    ? `// Skipping never changes this Page. The recorded ID and one intact generated
+// block prove its identity even after edits to its title, slug or layout.
+if (existingPageID !== null) {
+  const recorded = existingPageDocuments[0]
+  // Before repeated sections were supported, non-leading markers omitted the index.
+  const hasDemoMarker = (block: unknown) =>
+    isRecord(block) && blockMarkers.some((marker, index) =>
+      block.blockType === rawLayoutBlockTypes[index] &&
+      (block.id === marker || (index > 0 && block.id === demoMarker + ':' + rawLayoutBlockNames[index])),
+    )
+
+  if (
+    existingPageDocuments.length !== 1 ||
+    recorded.id !== existingPageID ||
+    !Array.isArray(recorded.layout) ||
+    !recorded.layout.some(hasDemoMarker)
+  ) {
+    throw new Error(
+      'Cannot verify the recorded Page for /' + demoSlug +
+        '. Check the database, Page ID and original block markers. ' +
+        'To finish without changing this Page, run the individual scripts only for missing Pages.',
+    )
+  }
+
+  console.log('Kept existing demo Page ' + existingPageID + ' for /' + demoSlug)
+  continue
+}
+
+`
+    : ''
+}if (existingPageID === null && existingPageDocuments.length === 1) {
   if (!isOwnedDemoPage(existingPageDocuments[0])) {
     throw new Error(
       'Refusing to change /' +
@@ -530,7 +569,7 @@ if (
 
 ${
   runner
-    ? `// Resume without replacing work editors have already done on earlier pages.
+    ? `// A create completed before its Page ID was saved.
 if (existingPageID !== null) {
   console.log('Kept existing demo at /' + demoSlug)
   continue
@@ -623,10 +662,9 @@ if (existingPageID !== null) {
 }
 
 const preparedMedia = needsDemoMedia ? await prepareDemoMedia() : undefined
-const demoMarker = demoMarkerPrefix + ':' + ownershipToken + ':' + pageOperationToken
 const layoutWithMarkers = rawLayout.map((block, index) => ({
   ...block,
-  id: index === 0 ? demoMarker : demoMarker + ':' + index + ':' + rawLayoutBlockNames[index],
+  id: blockMarkers[index],
 }))
 const layoutCandidate: unknown = preparedMedia
   ? layoutWithMarkers.map((block) => addDemoUploadReferences(block, preparedMedia.id))
