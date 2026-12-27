@@ -1,0 +1,68 @@
+---
+title: Code Tabs
+description: Publish the same example in several languages with keyboard-accessible tabs and a copy button.
+icon: CodeXml
+---
+
+<ComponentPreview slug="code-tabs" />
+
+## Installation
+
+<ComponentInstall
+  slug="code-tabs"
+  command="npx payload-components add code-tabs"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/code-tabs.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="code-tabs" />
+
+## Content model
+
+In a post's `content` editor, add **Code Tabs** and put the most useful example first. The
+first tab opens by default. Left and Right switch languages and wrap at the ends; Home and End
+jump to the first and last tabs.
+
+<TypeTable
+  type={{
+    title: {
+      type: 'text',
+      required: true,
+      description: 'Visible title and accessible name of the tab list.',
+    },
+    tabs: {
+      type: 'array',
+      required: true,
+      description: 'Two to twelve examples in display order.',
+    },
+  }}
+/>
+
+Each item in `tabs` has two fields:
+
+<TypeTable
+  type={{
+    language: {
+      type: 'text',
+      required: true,
+      description: 'Distinct tab label, up to 40 characters. Also names the copy action.',
+    },
+    code: {
+      type: 'textarea',
+      required: true,
+      description: 'Plain source without Markdown fences. Indentation and line breaks are preserved.',
+    },
+  }}
+/>
+
+The block displays code as text and never executes it. Copy writes only the active example to
+the clipboard. On a browser that denies clipboard access, the code remains selectable.
+
+## What it installs
+
+<ComponentWiring slug="code-tabs" />
+
+## Requirements
+
+<ComponentRequirements slug="code-tabs" />

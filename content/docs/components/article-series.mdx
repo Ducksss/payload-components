@@ -1,0 +1,62 @@
+---
+title: Article Series
+description: Show a post's place in an ordered series with links to the previous and next installments.
+icon: Library
+---
+
+<ComponentPreview slug="article-series" />
+
+## Installation
+
+<ComponentInstall
+  slug="article-series"
+  command="npx payload-components add article-series"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/article-series.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="article-series" />
+
+## Content model
+
+Save the posts as drafts first so each has an ID. On each post, select the series in reading
+order, **including the current post**, then set its part number. For example, on the second
+post of a trilogy, select all three posts and enter `2`. Check the part number again after
+reordering the relationships.
+
+The current post is marked as the current page, not linked to itself. Only its immediate
+neighbors get Previous and Next labels. Links use the starter's `/posts/<slug>` route and
+need populated post titles and slugs. An unresolved relationship still counts toward the
+total but never generates a link or promotes a later post to the missing slot. If no other
+post can be linked, the block renders nothing.
+
+<TypeTable
+  type={{
+    title: { type: 'text', required: true, description: 'Series title and accessible name of the navigation.' },
+    posts: {
+      type: 'relationship',
+      required: true,
+      description: 'At least two Posts, in the order readers should follow them.',
+    },
+    currentPart: {
+      type: 'number',
+      required: true,
+      description: 'Position of this post in the selected list, starting at 1.',
+    },
+    positionLabel: {
+      type: 'text',
+      description: 'Position template. Defaults to Part {current} of {total}. Keep both placeholders when translating.',
+    },
+    previousLabel: { type: 'text', description: 'Label for the preceding post. Defaults to Previous.' },
+    nextLabel: { type: 'text', description: 'Label for the following post. Defaults to Next.' },
+  }}
+/>
+
+## What it installs
+
+<ComponentWiring slug="article-series" />
+
+## Requirements
+
+<ComponentRequirements slug="article-series" />

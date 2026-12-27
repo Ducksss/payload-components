@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import {
   describeExperimentalSupport,
+  editorPackages,
   formatPairedNext,
   formatPayloadMajor,
   getComponentManifest,
@@ -42,6 +43,8 @@ export async function ComponentRequirements({ slug }: { slug: string }) {
   )
 
   const fileOnly = manifest.payloadFragments.length === 0
+  const editor = manifest.installMode === 'editor-block'
+  const packages = editorPackages(manifest)
 
   const cells: { label: string; value: ReactNode }[] = [
     { label: 'Target', value: manifest.supportedTargets.join(', ') },
@@ -99,6 +102,12 @@ export async function ComponentRequirements({ slug }: { slug: string }) {
         </p>
       ) : null}
 
+      {packages.length ? (
+        <p className={paragraph}>
+          Package dependencies: <code className={code}>{packages.join(', ')}</code>
+        </p>
+      ) : null}
+
       {requiredFiles.length ? (
         <p className={paragraph}>
           Your project must already expose{' '}
@@ -108,7 +117,7 @@ export async function ComponentRequirements({ slug }: { slug: string }) {
               <code className={code}>{file}</code>
             </span>
           ))}
-          , {fileOnly ? 'the host shape checked by' : 'the surfaces patched by'}{' '}
+          , {fileOnly || editor ? 'the host shape checked by' : 'the surfaces patched by'}{' '}
           <code className={code}>payload-components add</code>. The CLI verifies this against the
           support matrix before touching anything.
         </p>

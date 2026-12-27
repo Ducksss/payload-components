@@ -95,8 +95,7 @@ export function ComponentInstall({
   slug: string
 }) {
   const [manager, select] = usePackageManager()
-  /* Post components install as files only: the registry copy is the whole install. */
-  const fileOnly = componentEntries.find((entry) => entry.slug === slug)?.family === 'posts'
+  const mode = componentEntries.find((entry) => entry.slug === slug)?.installMode
 
   const runner = packageManagers.find((entry) => entry.id === manager)?.runner ?? 'npx'
   const cliCommand = withRunner(command, runner)
@@ -167,9 +166,11 @@ export function ComponentInstall({
           />
         </div>
         <p className="text-xs leading-5 text-muted-foreground">
-          {fileOnly
+          {mode === 'file-only'
             ? 'This file-only component needs no Payload wiring: either command copies the same source files.'
-            : 'The registry copy brings the source files only; register the block and map its renderer yourself, or let the CLI command above do both.'}
+            : mode === 'editor-block'
+              ? 'The registry copies files only. Apply the wiring edits under What it installs, then run generate:types and generate:importmap. The CLI handles both steps.'
+              : 'The registry copy brings the source files only; register the block and map its renderer yourself, or let the CLI command above do both.'}
         </p>
       </div>
     </div>

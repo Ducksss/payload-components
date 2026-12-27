@@ -1,0 +1,53 @@
+---
+title: Audio Player
+description: A native audio player for Media uploads or safe audio URLs with an expandable transcript.
+icon: AudioLines
+---
+
+<ComponentPreview slug="audio-player" />
+
+## Installation
+
+<ComponentInstall
+  slug="audio-player"
+  command="npx payload-components add audio-player"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/audio-player.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="audio-player" />
+
+## Content model
+
+Insert **Audio Player** in a post's `content` editor. Choose **Media upload** to select a file
+or **Audio URL** for a direct link to audio the browser can play. A podcast episode page or an
+embed code is not an audio source.
+
+<TypeTable
+  type={{
+    title: { type: 'text', required: true, description: 'Visible title and accessible player label.' },
+    source: { type: 'select', required: true, description: 'Media upload (default) or Audio URL.' },
+    audio: { type: 'upload', description: 'Required for Media upload. Choose an audio file.' },
+    url: { type: 'text', description: 'Required for Audio URL. Use HTTPS or a path such as /audio/interview.mp3.' },
+    transcript: { type: 'textarea', description: 'Optional plain text with speaker names and relevant sounds. Line breaks are preserved.' },
+  }}
+/>
+
+Playback uses the browser's native controls and never starts automatically. Readers can expand
+**Transcript** below the player without playing the recording.
+
+Only the selected source is used. Uploads need a populated Media document with an audio MIME
+type. Both sources accept site paths and HTTPS URLs without credentials. For local development,
+**Media upload** also accepts HTTP from a loopback Payload `serverURL` such as
+`http://localhost:3000`, `http://127.0.0.1:3000` or `http://[::1]:3000`. **Audio URL** never
+accepts HTTP. A missing or unsafe source produces no player. For remote audio, allow the host
+in your site's `media-src` policy.
+
+## What it installs
+
+<ComponentWiring slug="audio-player" />
+
+## Requirements
+
+<ComponentRequirements slug="audio-player" />

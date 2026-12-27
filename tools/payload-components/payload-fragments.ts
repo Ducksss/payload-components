@@ -23,6 +23,8 @@ import {
   maskIgnoredSource,
 } from './source-scanner'
 import { commitFileChanges } from './utils'
+import { editorHosts } from './constants'
+import { planEditorFragment } from './editor-fragments'
 
 const renderBlocksAnchor = 'const blockComponents = {'
 const pagesAnchor = 'export const Pages: CollectionConfig'
@@ -501,8 +503,7 @@ export const applyPayloadFragments = async (
   const sources = new Map<string, string>()
 
   for (const fragment of fragments) {
-    const projectPath =
-      fragment.kind === 'renderBlocks' ? hostFiles.renderBlocks : hostFiles.pagesLayout
+    const projectPath = { ...hostFiles, ...editorHosts }[fragment.kind]
     const filePath = getAbsolutePath(cwd, projectPath)
     const existing =
       sources.get(projectPath) ?? (await readSafeProjectFile({ cwd, filePath }))
@@ -510,7 +511,9 @@ export const applyPayloadFragments = async (
     const updated =
       fragment.kind === 'renderBlocks'
         ? applyRenderBlocksFragment(existing, fragment, hostFiles.renderBlocks)
-        : applyPagesLayoutFragment(existing, fragment, hostFiles.pagesLayout)
+        : fragment.kind === 'pagesLayout'
+          ? applyPagesLayoutFragment(existing, fragment, hostFiles.pagesLayout)
+          : planEditorFragment(existing, fragment).updated
 
     sources.set(projectPath, updated)
     touchedFiles.add(projectPath)
@@ -536,14 +539,14 @@ export const preparePayloadFragmentRemoval = async (
   cwd: string,
   fragments: PayloadFragment[],
   hostFiles: ResolvedHostFiles = CANONICAL_HOST_FILES,
+  force = false,
 ) => {
   const touchedFiles = new Set<string>()
   const originalSources = new Map<string, string>()
   const sources = new Map<string, string>()
 
   for (const fragment of fragments) {
-    const projectPath =
-      fragment.kind === 'renderBlocks' ? hostFiles.renderBlocks : hostFiles.pagesLayout
+    const projectPath = { ...hostFiles, ...editorHosts }[fragment.kind]
     const filePath = getAbsolutePath(cwd, projectPath)
     const existing =
       sources.get(projectPath) ?? (await readSafeProjectFile({ cwd, filePath }))
@@ -551,7 +554,9 @@ export const preparePayloadFragmentRemoval = async (
     const updated =
       fragment.kind === 'renderBlocks'
         ? removeRenderBlocksFragment(existing, fragment)
-        : removePagesLayoutFragment(existing, fragment)
+        : fragment.kind === 'pagesLayout'
+          ? removePagesLayoutFragment(existing, fragment)
+          : planEditorFragment(existing, fragment, true, force).updated
 
     if (updated !== existing) {
       sources.set(projectPath, updated)
@@ -593,6 +598,13 @@ export const verifyInstalledPayloadFragments = async ({
   const missingFragments: string[] = []
 
   for (const fragment of manifest.payloadFragments) {
+    if (fragment.kind !== 'pagesLayout' && fragment.kind !== 'renderBlocks') {
+      const source = await readSafeProjectFile({
+        cwd,
+        filePath: getAbsolutePath(cwd, editorHosts[fragment.kind]),
+      })
+      missingFragments.push(...planEditorFragment(source, fragment).missing)
+    }
     if (fragment.kind === 'renderBlocks') {
       const renderBlocksSource = await readSafeProjectFile({
         cwd,

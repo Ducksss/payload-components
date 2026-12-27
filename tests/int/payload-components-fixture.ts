@@ -324,7 +324,9 @@ export const removeInstalledComponentFromFixture = async ({
       continue
     }
 
-    pagesIndexSource = stripPagesLayoutFragment(pagesIndexSource, fragment)
+    if (fragment.kind === 'pagesLayout') {
+      pagesIndexSource = stripPagesLayoutFragment(pagesIndexSource, fragment)
+    }
   }
 
   await Promise.all([

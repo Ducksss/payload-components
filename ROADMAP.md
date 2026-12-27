@@ -11,7 +11,7 @@ direction, not a commitment. New contributors can start with
 
 ## Current implementation
 
-The registry contains 79 wired Page blocks and four file-only article components.
+The registry contains 79 wired Page blocks, 16 Post editor blocks and four file-only article components.
 Work merged into `main` reaches the published CLI with the next npm release.
 
 - `collection-query` provides grid, list, and featured Posts layouts, category
@@ -22,7 +22,9 @@ Work merged into `main` reaches the published CLI with the next npm release.
 - `post-hero`, `author-card`, `newsletter-callout`, and `related-posts` install as
   files for article-template composition; they do not patch Pages or run Payload
   generators.
-- The catalog separates installable Page blocks and article components.
+- The catalog separates Page layouts, Post editor blocks and article template components.
+- The website starter can install structured blocks between paragraphs in Posts.content:
+  embeds, link cards, media, navigation, technical writing, charts, polls and equations.
 - The visual install walkthrough covers discovery, wrapper installation, the
   resulting diff, doctor, and the limits of direct shadcn delivery.
 - Blog posts and template detail pages expose markdown twins; the component
@@ -67,8 +69,8 @@ file-only acceptance criteria of a ticket that now maps to a wired Page block.
 
 ## Exploring (not committed)
 
-- Lexical inline block installation needs its own verified editor anchor and
-  fixtures; it is separate from both Page blocks and article templates.
+- True inline nodes inside a sentence remain distinct from the block-level
+  Lexical components now available between paragraphs.
 - Comments require collection ownership, moderation, and spam handling. They
   need a separate design rather than a presentational-component ticket.
 - Extend the clean external shadcn delivery check (proven in [#15]) as new

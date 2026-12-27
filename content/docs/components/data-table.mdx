@@ -1,0 +1,77 @@
+---
+title: Data Table
+description: Compare figures in a responsive table with sortable text and numeric columns.
+icon: Table2
+---
+
+<ComponentPreview slug="data-table" />
+
+## Installation
+
+<ComponentInstall
+  slug="data-table"
+  command="npx payload-components add data-table"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/data-table.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="data-table" />
+
+## Content model
+
+Add **Data Table** in a post's `content` editor. Define the columns first, then enter one
+cell for each column in every row. If you reorder the columns, reorder the cells to match.
+
+<TypeTable
+  type={{
+    caption: { type: 'text', required: true, description: 'Visible title that names the table.' },
+    columns: {
+      type: 'array',
+      required: true,
+      description: 'One to twelve column definitions in display order.',
+    },
+    rows: {
+      type: 'array',
+      required: true,
+      description: 'One to 100 rows in the initial reading order.',
+    },
+  }}
+/>
+
+Each item in `columns` sets the heading and how its cells sort:
+
+<TypeTable
+  type={{
+    label: { type: 'text', required: true, description: 'Column heading, including any unit.' },
+    format: {
+      type: 'select',
+      required: true,
+      description: 'Text (default) for natural ordering or Number for signed decimal values.',
+    },
+  }}
+/>
+
+Each item in `rows` stores its own ordered `cells`:
+
+<TypeTable
+  type={{
+    cells: { type: 'array', required: true, description: 'Exactly one cell per column.' },
+    'cells[].value': {
+      type: 'text',
+      required: true,
+      description: 'Plain text. In a numeric column use a value like -2.5, without units or grouping separators.',
+    },
+  }}
+/>
+
+The heading buttons cycle through ascending, descending and original order without changing
+the saved post. Wide tables scroll horizontally inside the article.
+
+## What it installs
+
+<ComponentWiring slug="data-table" />
+
+## Requirements
+
+<ComponentRequirements slug="data-table" />

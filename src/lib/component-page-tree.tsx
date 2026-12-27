@@ -8,6 +8,7 @@ import {
   Columns2,
   Database,
   ContactRound,
+  FilePenLine,
   FileText,
   Images,
   LayoutGrid,
@@ -22,7 +23,7 @@ import {
   Users,
 } from 'lucide-react'
 
-import { componentEntries } from '@/lib/site'
+import { componentEntries, type ComponentEntry } from '@/lib/site'
 
 /**
  * Sidebar grouping for the component docs.
@@ -33,7 +34,8 @@ import { componentEntries } from '@/lib/site'
  *   Page blocks
  *     Hero      → Hero Basic
  *     Feature   → Feature Grid Basic · Split · Bento · Steps
- *   Post components   (only once post components have docs pages)
+ *   Post components
+ *   Post editor blocks → Smart Embed · Link Preview · ...
  *
  * This is a pure page-tree transform applied at render time — it never touches the
  * filesystem, meta.json, URLs, or `componentEntries`, so search/sitemap/structured-data and
@@ -50,12 +52,13 @@ type TreeNode = Root['children'][number]
 type Folder = Extract<TreeNode, { type: 'folder' }>
 type Item = Extract<TreeNode, { type: 'page' }>
 
-type InstallMode = 'pages' | 'posts'
+type InstallMode = ComponentEntry['installMode']
 
-/* Install modes, in display order. `key` matches `componentEntries[].family`. */
+/* The Posts catalog family has two different installation paths. */
 const MODES: { icon: ReactNode; key: InstallMode; label: string }[] = [
-  { icon: <Blocks />, key: 'pages', label: 'Page blocks' },
-  { icon: <FileText />, key: 'posts', label: 'Post components' },
+  { icon: <Blocks />, key: 'page-block', label: 'Page blocks' },
+  { icon: <FileText />, key: 'file-only', label: 'Post components' },
+  { icon: <FilePenLine />, key: 'editor-block', label: 'Post editor blocks' },
 ]
 
 /* Family taxonomy, in display order — ranked "landing-page essentials first" to match the
@@ -89,16 +92,15 @@ const FAMILIES: { icon: ReactNode; key: string; label: string }[] = [
 
 const slugOf = (url: string) => url.split('/').filter(Boolean).pop() ?? ''
 
-const modeOfSlug = (slug: string): InstallMode => {
-  // Widened to string: every current component entry is a page block (so the literal type is
-  // just 'pages'), but this stays correct once post components (family 'posts') ship.
-  const family: string | undefined = componentEntries.find(
-    (component) => component.slug === slug,
-  )?.family
-  return family === 'posts' ? 'posts' : 'pages'
-}
+const modeBySlug = new Map<string, InstallMode>(
+  componentEntries.map(({ slug, installMode }) => [slug, installMode]),
+)
 
 export const familyOfSlug = (slug: string): { icon?: ReactNode; key: string; label: string } => {
+  if (modeBySlug.get(slug) === 'editor-block') {
+    return { icon: <FilePenLine />, key: 'editor', label: 'Post editor' }
+  }
+
   const known = FAMILIES.find((family) => slug === family.key || slug.startsWith(`${family.key}-`))
   if (known) return known
 
@@ -120,8 +122,21 @@ const isComponentsFolder = (node: TreeNode): node is Folder =>
    verbatim (so its already-resolved icon and URL carry over). Empty modes are skipped. */
 const buildComponentGroups = (items: Item[]): Folder[] =>
   MODES.flatMap((mode): Folder[] => {
-    const modeItems = items.filter((item) => modeOfSlug(slugOf(item.url)) === mode.key)
+    const modeItems = items.filter(
+      (item) => (modeBySlug.get(slugOf(item.url)) ?? 'page-block') === mode.key,
+    )
     if (modeItems.length === 0) return []
+
+    const folder: Folder = {
+      children: modeItems,
+      collapsible: true,
+      defaultOpen: true,
+      icon: mode.icon,
+      name: mode.label,
+      type: 'folder',
+    }
+    // The editor blocks share one drawer group, so list them directly in registry order.
+    if (mode.key === 'editor-block') return [folder]
 
     const byFamily = new Map<string, { icon?: ReactNode; items: Item[]; label: string }>()
     for (const item of modeItems) {
@@ -145,16 +160,7 @@ const buildComponentGroups = (items: Item[]): Folder[] =>
         type: 'folder',
       }))
 
-    return [
-      {
-        children: familyFolders,
-        collapsible: true,
-        defaultOpen: true,
-        icon: mode.icon,
-        name: mode.label,
-        type: 'folder',
-      },
-    ]
+    return [{ ...folder, children: familyFolders }]
   })
 
 /* The `root` page-tree transformer hook, kept as a plain Root → Root function so it stays

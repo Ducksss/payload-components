@@ -993,11 +993,11 @@ describe('Fumadocs site shell', () => {
     expect(sources[0]?.code).toContain("slug: 'heroBasic'")
   })
 
-  it('preserves actionable Collection Query prerequisites in machine-readable docs', async () => {
+  it('preserves wiring, prerequisites and usage for each install mode in machine-readable docs', async () => {
     vi.doMock('collections/server', () => ({
       docs: {
         toFumadocsSource: () => ({
-          files: ['collection-query', 'hero-basic'].map((slug) => ({
+          files: ['collection-query', 'hero-basic', 'author-card', 'poll', 'math'].map((slug) => ({
             type: 'page',
             path: `components/${slug}.mdx`,
             data: {
@@ -1041,6 +1041,30 @@ describe('Fumadocs site shell', () => {
     expect(heroMarkdown).toContain(
       'Payload v3 (3.79 or newer) with Next.js 15 / 16; Payload v4 (experimental) with Next.js 16 (16.4.5 or newer) and Node.js 24.22.3 or newer;',
     )
+
+    const article = await getLLMText(source.getPage(['components', 'author-card'])!)
+    expect(article).toContain('File-only installation')
+    expect(article).toContain('Template usage:')
+    expect(article).not.toContain('Posts.content')
+
+    const poll = await getLLMText(source.getPage(['components', 'poll'])!)
+    const math = await getLLMText(source.getPage(['components', 'math'])!)
+    for (const text of [poll, math]) {
+      expect(text).toContain('Posts.content via BlocksFeature')
+      expect(text).toContain('`src/collections/Posts/index.ts`')
+      expect(text).toContain('RichText JSX converter')
+      expect(text).toContain('`src/components/RichText/index.tsx`')
+      expect(text).toContain('Regenerates types')
+      expect(text).toContain('Regenerates the admin import map')
+      expect(text).toContain('Requirements: target payload-website-starter;')
+      expect(text).toContain('in the Lexical editor for `Posts.content`')
+      expect(text).not.toMatch(
+        /RenderBlocks|Page's layout|File-only installation|payload-blocks-app/,
+      )
+    }
+    expect(poll).toContain('Registers the PollVotes collection in `src/payload.config.ts`')
+    expect(math).toContain('Package dependencies: `katex@')
+    expect(math).not.toContain('PollVotes')
   })
 
   it('pairs Next.js majors with each Payload major on component pages', async () => {
@@ -1487,15 +1511,18 @@ describe('Fumadocs site shell', () => {
     expect(catalog).toContain('window.history.replaceState')
     expect(catalog).toContain("window.addEventListener('popstate'")
     expect(registry).not.toContain('sample content for docs and testing')
-    expect(catalogTitle).toBe('83 Payload CMS components and typed blocks')
+    expect(catalogTitle).toBe('99 Payload CMS components and typed blocks')
     expect(catalogDescription).toMatch(
       /heroes.*features.*pricing.*integrations.*stats.*FAQs.*content.*teams.*embeds.*footers/,
     )
-    expect(catalogDescription).toContain('Browse all 83')
+    expect(catalogDescription).toContain('Browse all 99')
+    expect(catalogDescription).toContain('Lexical post editor')
+    expect(catalogDescription).toContain('file-only components')
     expect(catalogDescription).toContain('installable Payload CMS components')
     expect(catalogDescription).toContain('One CLI command')
     expect(catalogMetadataTitle).toContain('Payload CMS Components')
-    expect(catalogMetadataTitle).toContain('83')
+    expect(catalogMetadataTitle).toContain('99')
+    expect(catalogMetadataDescription).toContain('Lexical editor blocks')
     expect(catalogMetadataDescription).toContain('npx payload-components add <component>')
     expect(catalogMetadataDescription).toContain('collection')
     expect(catalogMetadataDescription).toContain('renderer')
@@ -1522,7 +1549,7 @@ describe('Fumadocs site shell', () => {
 
     expect(homeMetadataTitle).toBe('Payload Components: Wired Payload CMS Blocks in One Command')
     expect(blogTitle).toBe('Payload CMS block and installer guides')
-    expect(catalogMetadataTitle).toBe('83 Payload CMS Components & Blocks | Catalog')
+    expect(catalogMetadataTitle).toBe('99 Payload CMS Components & Blocks | Catalog')
     expect(docsIndex).toContain('seoTitle: CLI setup and architecture')
     expect(docsIndex).toContain('title="Build and wire a block" href="/docs/payload-blocks"')
 

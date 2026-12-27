@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "table-of-contents",
+  "version": "0.1.2",
+  "changelog": [
+    {
+      "version": "0.1.2",
+      "summary": "Respect restored scroll positions and readers who scroll before delayed headings load."
+    },
+    {
+      "version": "0.1.1",
+      "summary": "Follow shared links to generated heading IDs on initial load."
+    },
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Table of Contents",
+  "description": "Link to the headings in a post with a table of contents that follows the article outline.",
+  "registryItemName": "table-of-contents",
+  "dependencies": {},
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/TableOfContents/config.ts",
+    "src/blocks/TableOfContents/thumbnail.ts",
+    "src/blocks/TableOfContents/Component.tsx"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "TableOfContents",
+      "importPath": "@/blocks/TableOfContents/config",
+      "blockName": "TableOfContents"
+    },
+    {
+      "kind": "richText",
+      "importName": "TableOfContentsBlock",
+      "importPath": "@/blocks/TableOfContents/Component",
+      "blockSlug": "tableOfContents"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Link to the headings in a post with a table of contents that follows the article outline."
+  },
+  "sampleContent": {
+    "blockType": "tableOfContents",
+    "title": "In this article",
+    "includeSubheadings": true
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

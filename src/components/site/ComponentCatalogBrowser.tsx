@@ -231,6 +231,16 @@ export function ComponentCatalogBrowser({
   const articleCards = queriedArticles.filter(
     (component) => !category || component.category === category,
   )
+  const articleGroups = [
+    {
+      name: families.posts.name,
+      cards: articleCards.filter(({ installMode }) => installMode === 'file-only'),
+    },
+    {
+      name: t('editorBlocks'),
+      cards: articleCards.filter(({ installMode }) => installMode === 'editor-block'),
+    },
+  ]
   const visibleCount =
     (showPages ? pagesCards.length : 0) + (showPosts ? postsCards.length + articleCards.length : 0)
 
@@ -421,24 +431,25 @@ export function ComponentCatalogBrowser({
                 </div>
               ) : null}
 
-              {showPosts && articleCards.length > 0 ? (
-                <div>
-                  {!category ? (
-                    <SectionDivider count={articleCards.length} name={families.posts.name} />
-                  ) : null}
-                  <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">
-                    {articleCards.map((component) => (
-                      <ComponentCard
-                        key={component.slug}
-                        component={component}
-                        preview={previews[component.slug]}
-                        onToggleSelect={toggleSelected}
-                        selected={selected.includes(component.slug)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+              {showPosts &&
+                articleGroups.map(({ name, cards }) =>
+                  cards.length ? (
+                    <div key={name}>
+                      {!category ? <SectionDivider count={cards.length} name={name} /> : null}
+                      <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">
+                        {cards.map((component) => (
+                          <ComponentCard
+                            key={component.slug}
+                            component={component}
+                            preview={previews[component.slug]}
+                            onToggleSelect={toggleSelected}
+                            selected={selected.includes(component.slug)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ) : null,
+                )}
 
               {showPosts && postsCards.length > 0 ? (
                 <div>

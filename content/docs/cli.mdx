@@ -142,6 +142,42 @@ you to `update`, which reviews local edits and breaking changes before it rewrit
 | `--demo`      | After a successful install, write the reviewable demo seed script                        |
 | `--localized` | Apply the block's explicit semantic localization policies                              |
 
+### Install Post editor blocks
+
+These blocks go **between paragraphs in a Post**, not in a Page layout or a React
+template. Start in the official website starter. Preview the edits first:
+
+```bash
+npx payload-components add smart-embed link-preview image-gallery table-of-contents file-download --dry-run
+```
+
+Remove `--dry-run` to install. Choose just the blocks you need, or add the complete set:
+
+```bash
+npx payload-components add smart-embed link-preview image-gallery table-of-contents file-download before-after code-tabs steps toggle audio-player footnotes article-series data-table charts poll math
+```
+
+In **Posts → Content**, insert a block from the editor and fill in its fields. Save a
+draft and check the article preview. A table of contents needs at least one section
+heading; [Footnotes](/docs/components/footnotes) uses fragment links to pair citations
+with their references. Media and series links need populated relationships.
+
+- [Link Preview](/docs/components/link-preview) works without contacting another service.
+  Enable automatic lookups only when sharing public destinations with the provider is appropriate.
+- [Poll](/docs/components/poll) also registers a private votes collection and an endpoint.
+  Review your database migration before deploying. The CLI never applies it.
+- `--demo` and `seed` create Pages, so they refuse editor blocks. The bare Pages
+  scaffold alone does not provide the required Posts, Media and RichText files.
+
+If the CLI cannot identify the starter's editor or converter map, it stops before
+copying that component. Review the named files and restore literal block arrays and
+a typed converter map, or use the [manual wiring instructions](/docs/registry#post-editor-blocks).
+
+Formatting the generated JSX or adding props such as `className` is fine. Keep
+the direct arrow function, the original component and `{...node.fields}` spread.
+Reinstalling and updating preserve those props. A converter for a different
+component or one that no longer forwards the fields is a conflict.
+
 ### Install from another registry
 
 `add` also takes shadcn's namespaced form, so a block from someone else's registry installs
@@ -438,6 +474,12 @@ legacy baseline, or a retained orphan whose shared-file ownership cannot be reso
 and copy out anything you need first; `--force` is the explicit instruction to accept that
 destructive uncertainty.
 
+For Post editor blocks, the CLI checks the managed hosts before deletion, including
+on a dry run. Remove any additional uses of the block, renderer or votes collection
+in those files first. Even `--force` won't leave another editor field with a missing
+import. A converter with custom props requires `--force` to discard those edits.
+Check your own imports in other files separately.
+
 Three things it deliberately does not do:
 
 - **Shared family files survive.** A file another recorded component also ships is kept and
@@ -445,7 +487,7 @@ Three things it deliberately does not do:
   `hero-basic` while `hero-video` is installed leaves the shared hero field base in place even
   if a retained component's current manifest moved or disappeared.
 - **Package dependencies stay.** The CLI cannot know whether your own code adopted them.
-- **Stored content is untouched.** Existing Page documents keep their block data. A real
+- **Stored content is untouched.** Existing Page and Post documents keep their block data. A real
   removal therefore stops until you pass `--accept-stored-content`, confirming that you
   migrated or deleted those blocks in the admin. This consent is independent from `--force`,
   which only accepts source-ownership risk.

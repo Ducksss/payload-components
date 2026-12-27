@@ -1,0 +1,102 @@
+---
+title: Poll
+description: A single-choice reader poll in Posts content with anonymous votes and a tally stored in Payload.
+icon: ChartNoAxesColumn
+---
+
+<ComponentPreview slug="poll" />
+
+## Installation
+
+<ComponentInstall
+  slug="poll"
+  command="npx payload-components add poll"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/poll.json"
+/>
+
+Before accepting votes, apply your project's database migrations for the new collection.
+For SQL projects, generate and review a migration with `pnpm payload migrate:create` and
+apply it with `pnpm payload migrate` in your deployment workflow. Verify the unique index
+on `ballotKey`: it prevents simultaneous requests from recording two votes.
+
+## Usage
+
+<ComponentUsage slug="poll" />
+
+In a post's content editor, insert **Poll**, enter a question and two to six distinct answers,
+then publish the post. The preview above shows an example result, not a live vote.
+On the published post, readers select one answer and press **Vote**. A return visit in
+the same browser shows their original choice. **Refresh results** updates the tally.
+If a request fails, **Retry** checks for an existing vote before recording one.
+The button keeps keyboard focus while the request runs. A live status announces the
+total, each answer's count and percentage, and the reader's choice.
+
+## Content model
+
+<TypeTable
+  type={{
+    question: {
+      type: 'text',
+      required: true,
+      description: 'The question shown above the ballot, up to 240 characters.',
+    },
+    options: {
+      type: 'array',
+      required: true,
+      description: 'Two to six choices. Each saved row has a stable Payload ID.',
+    },
+  }}
+/>
+
+Each item in `options` carries:
+
+<TypeTable
+  type={{
+    label: {
+      type: 'text',
+      required: true,
+      description: 'A distinct, nonblank answer, up to 120 characters.',
+    },
+  }}
+/>
+
+Votes belong to a post ID, block ID and option row ID. Reordering rows or correcting a
+typo preserves votes. Removing a row excludes its votes from the displayed total without
+deleting the records or letting those readers vote again. Insert a **new block** for a new
+question or substantially different answers. When importing posts, preserve the block and
+row IDs; incomplete previews cannot accept votes.
+
+For localized posts, translate the question and answer labels in place. Keep the same
+block and row IDs across languages so readers share one tally and cannot vote again
+by switching languages. Results follow the order of the answers on the current post.
+
+## What it installs
+
+<ComponentWiring slug="poll" />
+
+The hidden `PollVotes` collection denies direct CRUD access. Its same-origin endpoint,
+`POST /api/poll-votes/ballot`, checks the anonymously readable, published post and its
+current options on every request. A stale ballot must reload before voting. The response
+contains aggregate counts and only the requesting browser's choice. The endpoint runs
+in your Payload app, with no third-party polling service.
+
+The endpoint checks the locales configured in Payload, including their field fallback
+settings. It ignores client-supplied locale overrides. The published slug, block ID,
+question and ordered answer IDs and labels must all match in one locale. If no published
+version matches the displayed ballot, reload the post before voting.
+
+## Requirements
+
+<ComponentRequirements slug="poll" />
+
+The defaults assume a route ending in `/posts/[slug]` and same-origin `/api`.
+Locale prefixes and translated slugs work without changes, for example
+`/fr/posts/actualites`. If you translate the `posts` path segment or use a different
+route shape, adapt the pathname lookup in `Component.tsx`. Behind a proxy, ensure
+Payload sees the public origin or configure `serverURL` accordingly.
+
+The first load sets a signed, first-party, HTTP-only cookie for one year. The collection
+stores a poll-specific key, not the cookie, an IP address or an account ID. Disclose
+the cookie and set a retention policy for vote records. Clearing cookies, using another
+browser or rotating the Payload secret resets browser recognition. This is a reader poll,
+not verified identity: rate-limit the endpoint at your proxy for public traffic.

@@ -5,6 +5,15 @@ import generatedCatalog from '@/generated/component-catalog.json' with { type: '
 /* Editorial catalog context stays hand-curated here. Install-contract order and
  * versions are generated from manifests; commands, routes, and family are
  * deterministic projections. */
+
+/* Keep wired editor blocks separate from the literal Posts categories that
+ * the contributor scaffold offers to new file-only components. */
+const editorCategory = {
+  family: 'posts',
+  installMode: 'editor-block',
+  label: englishMessages.CatalogBrowser.categories.editor,
+} as const
+
 export const componentCategories = {
   hero: {
     family: 'pages',
@@ -98,9 +107,22 @@ export const componentCategories = {
     family: 'posts',
     label: 'Related',
   },
+  editor: editorCategory,
 } as const
 
 export type ComponentCategory = keyof typeof componentCategories
+
+function editorBlock<Slug extends keyof typeof englishMessages.Components>(
+  slug: Slug,
+  fields: readonly string[],
+) {
+  return {
+    ...englishMessages.Components[slug],
+    category: 'editor',
+    fields,
+    slug,
+  } as const
+}
 
 const componentEditorialEntries = [
   {
@@ -824,6 +846,29 @@ const componentEditorialEntries = [
     target: englishMessages.Components['related-posts'].target,
     title: englishMessages.Components['related-posts'].title,
   },
+  editorBlock('smart-embed', ['url', 'title', 'caption']),
+  editorBlock('link-preview', ['url', 'manualOnly', 'title', 'description', 'publisher', 'cover']),
+  editorBlock('image-gallery', ['title', 'images']),
+  editorBlock('table-of-contents', ['title', 'includeSubheadings']),
+  editorBlock('file-download', ['file', 'title']),
+  editorBlock('before-after', ['before', 'beforeLabel', 'after', 'afterLabel', 'caption']),
+  editorBlock('code-tabs', ['title', 'tabs']),
+  editorBlock('steps', ['steps']),
+  editorBlock('toggle', ['summary', 'body', 'initiallyOpen']),
+  editorBlock('audio-player', ['title', 'source', 'audio', 'url', 'transcript']),
+  editorBlock('footnotes', ['title', 'notes']),
+  editorBlock('article-series', [
+    'title',
+    'posts',
+    'currentPart',
+    'positionLabel',
+    'previousLabel',
+    'nextLabel',
+  ]),
+  editorBlock('data-table', ['caption', 'columns', 'rows']),
+  editorBlock('charts', ['title', 'chartType', 'unit', 'points']),
+  editorBlock('poll', ['question', 'options']),
+  editorBlock('math', ['latex', 'caption']),
 ] as const
 
 const editorialBySlug = new Map<string, (typeof componentEditorialEntries)[number]>(
@@ -837,11 +882,19 @@ export const componentEntries = generatedCatalog.components.map((generated) => {
     throw new Error(`Generated component "${generated.slug}" has no editorial catalog entry.`)
   }
 
+  const category = componentCategories[entry.category]
+  const installMode: keyof typeof componentLabels =
+    'installMode' in category
+      ? category.installMode
+      : category.family === 'pages'
+        ? 'page-block'
+        : 'file-only'
   return {
     ...entry,
     command: `npx payload-components add ${entry.slug}`,
-    family: componentCategories[entry.category].family,
+    family: category.family,
     href: `/docs/components/${entry.slug}`,
+    installMode,
     version: generated.version,
   }
 })
@@ -851,6 +904,12 @@ if (componentEntries.length !== componentEditorialEntries.length) {
 }
 
 export type ComponentEntry = (typeof componentEntries)[number]
+
+export const componentLabels = {
+  'page-block': { kind: 'Page block', noun: 'block' },
+  'file-only': { kind: 'Post component', noun: 'component' },
+  'editor-block': { kind: 'Post editor block', noun: 'Lexical editor block' },
+} as const
 
 export type UpcomingComponent = {
   category: ComponentCategory
@@ -879,7 +938,7 @@ export const componentFamilies = {
   posts: {
     countLabel: 'Installable',
     description:
-      'File-only article surfaces composed in your post template. Post Hero, Author Card, Newsletter Callout, and Related Posts accept public content as props; Collection Query handles Pages-based article listings.',
+      'Insert editor blocks in Posts.content with Lexical, or compose file-only article components in your post template with public content as props.',
     name: 'Post components',
   },
 } as const

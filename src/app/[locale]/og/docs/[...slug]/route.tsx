@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { normalizeSiteLocale } from '@/i18n/config'
+import { componentLabels } from '@/lib/component-catalog'
 import { BlockShareCard, shareCardResponse, TextShareCard } from '@/lib/share-card'
 import { componentEntries } from '@/lib/site'
 import { getPageImage, source } from '@/lib/source'
@@ -28,15 +29,22 @@ export async function GET(_request: Request, { params }: DocsImageRouteProps) {
       ? componentEntries.find((entry) => entry.slug === page.slugs[1])
       : undefined
 
-  /* A page block is its picture. Post components have none, because Payload's
-     Blocks Drawer never lists them. */
+  /* Both Pages and Post editor blocks ship a drawer picture. */
   return shareCardResponse(
-    component?.family === 'pages' ? (
-      <BlockShareCard slug={component.slug} title={title} />
+    component && component.installMode !== 'file-only' ? (
+      <BlockShareCard
+        label={
+          component.installMode === 'editor-block'
+            ? componentLabels[component.installMode].kind
+            : undefined
+        }
+        slug={component.slug}
+        title={title}
+      />
     ) : (
       <TextShareCard
         description={description}
-        label={component ? 'Post component' : 'Docs'}
+        label={component ? componentLabels[component.installMode].kind : 'Docs'}
         title={title}
       />
     ),

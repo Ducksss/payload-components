@@ -8,10 +8,16 @@ import { getComponentManifest } from '@/lib/component-manifest'
  * manifest title mirrors the block config's labels.singular). File-only
  * components show the same mock as the props their template passes. */
 
-const steps = [
+const pageSteps = [
   'Add the block to a Page from the layout block picker.',
   'Fill the fields as above.',
   'Publish. RenderBlocks renders the block, fully typed.',
+]
+
+const editorSteps = [
+  'Open a post and place the cursor in its content.',
+  'Insert the block in Lexical and fill in its fields.',
+  'Publish the post. RichText renders the block through its JSX converter.',
 ]
 
 export async function ComponentUsage({ slug }: { slug: string }) {
@@ -38,11 +44,16 @@ export async function ComponentUsage({ slug }: { slug: string }) {
     )
   }
 
+  const editor = manifest.installMode === 'editor-block'
+  const steps = editor ? editorSteps : pageSteps
+
   return (
     <div className="not-prose flex flex-col gap-5">
       <p className="max-w-prose text-sm leading-6 text-muted-foreground">
-        Editors add <strong className="font-medium text-foreground">{manifest.title}</strong> from a
-        Page layout&apos;s block picker. This is the form they fill.
+        Editors add <strong className="font-medium text-foreground">{manifest.title}</strong>{' '}
+        {editor
+          ? 'in the Lexical editor for Posts.content. These are example field values.'
+          : "from a Page layout's block picker. This is the form they fill."}
       </p>
       <AdminFormMock eyebrow="Block" fields={fields} title={manifest.title} />
       <ol className="flex flex-col gap-2 text-sm leading-6 text-foreground sm:flex-row sm:gap-5">

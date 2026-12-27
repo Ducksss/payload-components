@@ -183,10 +183,10 @@
   },
   "Catalog": {
     "metadataTitle": "{count} Payload CMS Components & Blocks | Catalog",
-    "metadataDescription": "Browse typed Payload CMS blocks. Run npx payload-components add '<component>' to wire one into your collection, renderer, generated types, and admin import map.",
+    "metadataDescription": "Payload CMS page and Lexical editor blocks. Run npx payload-components add '<component>' to wire the collection, renderer, generated types, and admin import map.",
     "eyebrow": "Registry",
     "title": "{count} Payload CMS components and typed blocks",
-    "description": "Browse all {count} installable Payload CMS components across heroes, features, pricing, calls to action, integrations, testimonials, stats, FAQs, content, teams, embeds, and footers. One CLI command copies a block and wires its collection registration, renderer mapping, generated types, and admin import map.",
+    "description": "Browse all {count} installable Payload CMS components. One CLI command wires blocks into page layouts or the Lexical post editor. Choose from heroes, features, pricing, integrations, stats, FAQs, content, teams, embeds, and footers, or compose file-only components in your article template.",
     "installation": "See how one-command installation works",
     "blocksGuide": "Follow a block from config to live page",
     "templates": "Explore Payload CMS template concepts",
@@ -215,6 +215,7 @@
       "pages": "Page blocks",
       "posts": "Post components"
     },
+    "editorBlocks": "Post editor blocks",
     "categories": {
       "hero": "Hero",
       "features": "Features",
@@ -238,7 +239,8 @@
       "index": "Index",
       "author": "Author",
       "newsletter": "Newsletter",
-      "related": "Related"
+      "related": "Related",
+      "editor": "Editor blocks"
     },
     "composerAdd": "Add {slug} to the install command",
     "composerRemove": "Remove {slug} from the install command",
@@ -918,6 +920,86 @@
       "title": "Collection Query",
       "description": "A server-rendered Pages block that queries starter Posts by category or manual selection and shares one post-card renderer across three layouts.",
       "target": "Post query"
+    },
+    "smart-embed": {
+      "title": "Smart Embed",
+      "description": "Embed a YouTube, Spotify, Figma or Loom link with a title and caption.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "link-preview": {
+      "title": "Link Preview",
+      "description": "Show a link as a preview card in the body of a post.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "image-gallery": {
+      "title": "Image Gallery",
+      "description": "Group images from Media into a gallery with individual captions.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "table-of-contents": {
+      "title": "Table of Contents",
+      "description": "Link to the headings in a post, with optional links to subheadings.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "file-download": {
+      "title": "File Download",
+      "description": "Offer a Media file for download with its name and size.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "before-after": {
+      "title": "Before After",
+      "description": "Compare two images with labels and a shared caption.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "code-tabs": {
+      "title": "Code Tabs",
+      "description": "Group code examples by language in a set of tabs.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "steps": {
+      "title": "Steps",
+      "description": "Walk readers through a sequence of numbered instructions.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "toggle": {
+      "title": "Toggle",
+      "description": "Let readers expand a summary to reveal more detail.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "audio-player": {
+      "title": "Audio Player",
+      "description": "Play an audio upload or URL alongside a transcript.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "footnotes": {
+      "title": "Footnotes",
+      "description": "Give numbered notes stable link targets for references in a post.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "article-series": {
+      "title": "Article Series",
+      "description": "Connect posts in reading order with previous and next links.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "data-table": {
+      "title": "Data Table",
+      "description": "Present rows of text and numbers under labeled columns.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "charts": {
+      "title": "Charts",
+      "description": "Plot a series of labeled values as a bar or line chart.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "poll": {
+      "title": "Poll",
+      "description": "Ask readers a question and record their votes in the PollVotes collection.",
+      "target": "Post editor block · Lexical · Posts.content"
+    },
+    "math": {
+      "title": "Math",
+      "description": "Render a LaTeX equation with KaTeX and an optional caption.",
+      "target": "Post editor block · Lexical · Posts.content"
     }
   }
 }

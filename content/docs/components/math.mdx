@@ -1,0 +1,59 @@
+---
+title: Math
+description: Typeset a LaTeX equation with local KaTeX fonts, accessible MathML and an optional caption.
+icon: Sigma
+---
+
+<ComponentPreview slug="math" />
+
+## Installation
+
+<ComponentInstall
+  slug="math"
+  command="npx payload-components add math"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/math.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="math" />
+
+## Content model
+
+Add **Math** in a post's `content` editor for a standalone equation. Enter the expression
+itself, such as `E = mc^2` or `\frac{a}{b}`, without surrounding dollar signs.
+
+<TypeTable
+  type={{
+    latex: {
+      type: 'textarea',
+      required: true,
+      description: 'One display equation in KaTeX notation, up to 4096 characters.',
+    },
+    caption: {
+      type: 'text',
+      description: 'Optional explanation beneath the equation, useful for defining symbols.',
+    },
+  }}
+/>
+
+The renderer imports the KaTeX stylesheet and fonts locally. It produces HTML and MathML
+without calling an equation service. Wide equations scroll inside the block.
+
+[KaTeX options](https://katex.org/docs/options) disable trusted commands, cap macro expansion at
+500 and limit user-specified sizes to 10 em. If parsing fails, the block shows the original
+expression as plain text.
+
+## What it installs
+
+The Posts config imports `MathEquation`, leaving JavaScript's built-in `Math`
+available for hooks such as reading-time calculations. The stored block slug is
+still `math`. Updating the original editor install replaces its `Math` registration
+without changing saved equations. If you reused the old block in another editor
+field, remove that extra reference first and restore it as `MathEquation` afterward.
+
+<ComponentWiring slug="math" />
+
+## Requirements
+
+<ComponentRequirements slug="math" />

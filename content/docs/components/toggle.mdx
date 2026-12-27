@@ -1,0 +1,48 @@
+---
+title: Toggle
+description: Tuck optional detail under a summary that readers can expand without JavaScript.
+icon: ChevronsUpDown
+---
+
+<ComponentPreview slug="toggle" />
+
+## Installation
+
+<ComponentInstall
+  slug="toggle"
+  command="npx payload-components add toggle"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/toggle.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="toggle" />
+
+## Content model
+
+Insert a Toggle in the post's **Content** field for an optional explanation or a longer
+answer. The summary stays visible. The body is included in the server-rendered HTML, so
+a closed toggle does not hide confidential information.
+
+Each block is an independent native `details` element. Readers can open and close it with
+a pointer or keyboard even when JavaScript is disabled.
+
+<TypeTable
+  type={{
+    summary: { type: 'text', required: true, description: 'The visible label for the disclosure.' },
+    body: {
+      type: 'textarea',
+      required: true,
+      description: 'Plain-text detail revealed when open. Line breaks are preserved.',
+    },
+    initiallyOpen: { type: 'checkbox', description: 'Show the detail on first render. Off by default.' },
+  }}
+/>
+
+## What it installs
+
+<ComponentWiring slug="toggle" />
+
+## Requirements
+
+<ComponentRequirements slug="toggle" />

@@ -126,8 +126,13 @@ describe('payload-components manifests', () => {
       manifestNames(),
     ])
     const registryByName = new Map(registry.items.map((item) => [item.name, item]))
-    const expectedPatchFor = (kind: string) =>
-      kind === 'renderBlocks' ? RENDER_BLOCKS_FILE : PAGES_LAYOUT_FILE
+    const expectedPatches = {
+      renderBlocks: RENDER_BLOCKS_FILE,
+      pagesLayout: PAGES_LAYOUT_FILE,
+      postsContent: 'src/collections/Posts/index.ts',
+      richText: 'src/components/RichText/index.tsx',
+      collections: 'src/payload.config.ts',
+    }
 
     expect(names.length).toBeGreaterThan(0)
 
@@ -153,7 +158,7 @@ describe('payload-components manifests', () => {
       ).resolves.toContain(`npx payload-components add ${name}`)
 
       for (const fragment of manifest.payloadFragments) {
-        expect(manifest.recovery.patchedFiles).toContain(expectedPatchFor(fragment.kind))
+        expect(manifest.recovery.patchedFiles).toContain(expectedPatches[fragment.kind])
       }
     }
   })

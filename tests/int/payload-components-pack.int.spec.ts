@@ -6,6 +6,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 
 import { expectInstalledComponents } from './payload-components-assertions'
 import { createInstallFixture } from './payload-components-fixture'
+import { createEditorFixture } from './editor-fixture'
 import { runCommand } from '../../tools/payload-components/utils'
 
 const repoRoot = process.cwd()
@@ -188,9 +189,14 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
       'author-card',
       'newsletter-callout',
       'related-posts',
+      'poll',
     ]) {
       const { fixtureDir: targetDir, manifest: component } = await createInstallFixture(slug)
       tempDirs.push(targetDir)
+      const editor =
+        component.installMode === 'editor-block'
+          ? await createEditorFixture(undefined, targetDir)
+          : null
       const hosts = ['src/blocks/RenderBlocks.tsx', 'src/collections/Pages/index.ts']
       const hostsBefore = await Promise.all(
         hosts.map((file) => readFile(path.join(targetDir, file), 'utf8')),
@@ -218,7 +224,16 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
         })
       }
 
-      if (component.installMode === 'file-only') {
+      if (editor) {
+        expect(await editor.read('postsContent')).toContain(
+          'blocks: [Poll, Banner, Code, MediaBlock]',
+        )
+        expect(await editor.read('richText')).toContain('poll: ({ node }) => <PollBlock')
+        expect(await editor.read('collections')).toContain('[PollVotes, Pages, Posts, Media]')
+        expect(
+          await Promise.all(hosts.map((file) => readFile(path.join(targetDir, file), 'utf8'))),
+        ).toEqual(hostsBefore)
+      } else if (component.installMode === 'file-only') {
         expect(
           await Promise.all(hosts.map((file) => readFile(path.join(targetDir, file), 'utf8'))),
         ).toEqual(hostsBefore)

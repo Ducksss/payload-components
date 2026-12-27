@@ -11,3 +11,9 @@ export const INSTALL_STAGES = [
   'fragment-apply',
   'post-install',
 ] as const
+
+export const editorHosts = {
+  postsContent: 'src/collections/Posts/index.ts',
+  richText: 'src/components/RichText/index.tsx',
+  collections: 'src/payload.config.ts',
+} as const

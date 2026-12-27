@@ -166,9 +166,17 @@ export function TextShareCard({
   )
 }
 
-/** A page block: its name beside its picture, which runs off the right edge by
+/** A block: its name beside its picture, which runs off the right edge by
  * no more than its own empty margin. */
-export function BlockShareCard({ slug, title }: { slug: string; title: string }) {
+export function BlockShareCard({
+  label = 'Payload CMS block',
+  slug,
+  title,
+}: {
+  label?: string
+  slug: string
+  title: string
+}) {
   return (
     <ShareCard>
       <ShareBrand />
@@ -191,7 +199,7 @@ export function BlockShareCard({ slug, title }: { slug: string; title: string })
       >
         <div style={titleStyle(84)}>{title}</div>
         <div style={{ color: PALE, display: 'flex', fontSize: 30, fontWeight: 500, marginTop: 22 }}>
-          Payload CMS block
+          {label}
         </div>
       </div>
     </ShareCard>

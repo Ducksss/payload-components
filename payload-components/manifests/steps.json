@@ -1,0 +1,121 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "steps",
+  "version": "0.1.0",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Steps",
+  "description": "Walk readers through a task with numbered instructions in the order you set in the editor.",
+  "registryItemName": "steps",
+  "dependencies": {},
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/Steps/config.ts",
+    "src/blocks/Steps/thumbnail.ts",
+    "src/blocks/Steps/Component.tsx"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "Steps",
+      "importPath": "@/blocks/Steps/config",
+      "blockName": "Steps"
+    },
+    {
+      "kind": "richText",
+      "importName": "StepsBlock",
+      "importPath": "@/blocks/Steps/Component",
+      "blockSlug": "steps"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Walk readers through a task with numbered instructions in the order you set in the editor."
+  },
+  "sampleContent": {
+    "blockType": "steps",
+    "steps": [
+      {
+        "title": "Save a draft",
+        "body": "Give the post a working title and save the first draft without changing the live page."
+      },
+      {
+        "title": "Check the preview",
+        "body": "Read the post at phone width. Check the line breaks in the title and the crop of the cover image."
+      },
+      {
+        "title": "Schedule publication",
+        "body": "Choose a date and time, then confirm the time zone with your editor."
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

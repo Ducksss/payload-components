@@ -1,0 +1,52 @@
+---
+title: Steps
+description: Walk readers through a task with numbered instructions in the order you set in the editor.
+icon: ListOrdered
+---
+
+<ComponentPreview slug="steps" />
+
+## Installation
+
+<ComponentInstall
+  slug="steps"
+  command="npx payload-components add steps"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/steps.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="steps" />
+
+## Content model
+
+Use Steps inside a post's **Content** field for a sequence readers should follow in order.
+Add one row per action. The ordered list numbers the rows automatically, so moving a step
+does not require editing its title.
+
+<TypeTable
+  type={{
+    steps: { type: 'array', required: true, description: 'One or more instructions in reading order.' },
+  }}
+/>
+
+Each row in `steps` carries:
+
+<TypeTable
+  type={{
+    title: { type: 'text', required: true, description: 'Short action, without a step number.' },
+    body: {
+      type: 'textarea',
+      required: true,
+      description: 'Plain-text instructions for this action. Line breaks are preserved.',
+    },
+  }}
+/>
+
+## What it installs
+
+<ComponentWiring slug="steps" />
+
+## Requirements
+
+<ComponentRequirements slug="steps" />

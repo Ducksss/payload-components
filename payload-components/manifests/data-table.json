@@ -1,0 +1,194 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "data-table",
+  "version": "0.1.0",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Data Table",
+  "description": "Compare figures in a responsive table with sortable text and numeric columns.",
+  "registryItemName": "data-table",
+  "dependencies": {
+    "lucide-react": ">=0.378.0 <2.0.0"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/DataTable/config.ts",
+    "src/blocks/DataTable/thumbnail.ts",
+    "src/blocks/DataTable/Component.tsx"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "DataTable",
+      "importPath": "@/blocks/DataTable/config",
+      "blockName": "DataTable"
+    },
+    {
+      "kind": "richText",
+      "importName": "DataTableBlock",
+      "importPath": "@/blocks/DataTable/Component",
+      "blockSlug": "dataTable"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Compare figures in a responsive table with sortable text and numeric columns."
+  },
+  "sampleContent": {
+    "blockType": "dataTable",
+    "caption": "Image formats at 1600 px",
+    "columns": [
+      {
+        "label": "Format",
+        "format": "text"
+      },
+      {
+        "label": "Size (KB)",
+        "format": "number"
+      },
+      {
+        "label": "Encode (ms)",
+        "format": "number"
+      },
+      {
+        "label": "Quality",
+        "format": "text"
+      }
+    ],
+    "rows": [
+      {
+        "cells": [
+          {
+            "value": "AVIF"
+          },
+          {
+            "value": "86"
+          },
+          {
+            "value": "420"
+          },
+          {
+            "value": "Lossy"
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "value": "WebP"
+          },
+          {
+            "value": "124"
+          },
+          {
+            "value": "96"
+          },
+          {
+            "value": "Lossy"
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "value": "JPEG"
+          },
+          {
+            "value": "218"
+          },
+          {
+            "value": "32"
+          },
+          {
+            "value": "Lossy"
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "value": "PNG"
+          },
+          {
+            "value": "914"
+          },
+          {
+            "value": "158"
+          },
+          {
+            "value": "Lossless"
+          }
+        ]
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

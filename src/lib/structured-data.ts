@@ -1,4 +1,5 @@
 import { defaultSiteLocale, localeDetails, localizeHref, type SiteLocale } from '@/i18n/config'
+import { componentLabels } from '@/lib/component-catalog'
 import {
   blogDescription,
   blogRoute,
@@ -237,7 +238,7 @@ export function catalogCollectionPageNode(): Node {
 export function componentSoftwareApplicationNode(
   component: (typeof componentEntries)[number],
 ): Node {
-  const noun = component.family === 'pages' ? 'block' : 'component'
+  const { noun } = componentLabels[component.installMode]
 
   return {
     '@type': 'SoftwareApplication',
@@ -254,7 +255,10 @@ export function componentSoftwareApplicationNode(
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     operatingSystem: 'Node.js (macOS, Linux, Windows)',
     publisher: { '@id': organizationId },
-    softwareRequirements,
+    softwareRequirements:
+      component.installMode === 'editor-block'
+        ? `${softwareRequirements}; payload-website-starter with Lexical Posts.content and RichText JSX converters`
+        : softwareRequirements,
     softwareVersion: component.version,
     url: `${siteUrl}${component.href}`,
   }

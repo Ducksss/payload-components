@@ -1,0 +1,126 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "article-series",
+  "version": "0.1.0",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Article Series",
+  "description": "Show a post's place in an ordered series with links to the previous and next installments.",
+  "registryItemName": "article-series",
+  "dependencies": {},
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/ArticleSeries/config.ts",
+    "src/blocks/ArticleSeries/thumbnail.ts",
+    "src/blocks/ArticleSeries/Component.tsx"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "ArticleSeries",
+      "importPath": "@/blocks/ArticleSeries/config",
+      "blockName": "ArticleSeries"
+    },
+    {
+      "kind": "richText",
+      "importName": "ArticleSeriesBlock",
+      "importPath": "@/blocks/ArticleSeries/Component",
+      "blockSlug": "articleSeries"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Show a post's place in an ordered series with links to the previous and next installments."
+  },
+  "sampleContent": {
+    "blockType": "articleSeries",
+    "title": "Building an editorial workflow",
+    "currentPart": 2,
+    "posts": [
+      {
+        "id": 11,
+        "slug": "model-the-story",
+        "title": "Model the story"
+      },
+      {
+        "id": 14,
+        "slug": "preview-a-draft",
+        "title": "Preview a draft"
+      },
+      {
+        "id": 19,
+        "slug": "publish-on-a-schedule",
+        "title": "Publish on a schedule"
+      }
+    ]
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}

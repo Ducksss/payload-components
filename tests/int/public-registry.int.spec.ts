@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { readdir, readFile, rm } from 'node:fs/promises'
+import { isBuiltin } from 'node:module'
 import path from 'node:path'
 
 import semver from 'semver'
@@ -89,7 +90,7 @@ const npmDependenciesFromImports = async (item: RegistryItem) => {
     const source = await readFile(path.join(repoRoot, file.path), 'utf8')
 
     for (const match of source.matchAll(/\bfrom\s+'([^'.][^']*)'/g)) {
-      if (match[1].startsWith('@/')) continue
+      if (match[1].startsWith('@/') || isBuiltin(match[1])) continue
       const segments = match[1].split('/')
       const packageName = match[1].startsWith('@') ? segments.slice(0, 2).join('/') : segments[0]
       if (!hostProvidedPackages.has(packageName)) dependencies.add(packageName)

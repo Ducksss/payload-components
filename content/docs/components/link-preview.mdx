@@ -1,0 +1,82 @@
+---
+title: Link Preview
+description: Preview a public link in an article with a title, summary, optional cover and automatic metadata on save when enabled.
+icon: Link2
+---
+
+<ComponentPreview slug="link-preview" />
+
+## Installation
+
+<ComponentInstall
+  slug="link-preview"
+  command="npx payload-components add link-preview"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/link-preview.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="link-preview" />
+
+In a post's **Content** editor, add **Link Preview** and paste a public HTTPS link.
+The card works without a key or a network lookup. It shows the destination domain,
+and you can supply a title, summary, publisher and cover.
+
+For automatic metadata, set `PAYLOAD_LINK_PREVIEW_PROVIDER=microlink` in the **server**
+environment and restart the app. On a signed-in create or update, including a manual
+draft save, the block sends the destination to the
+[Microlink metadata API](https://microlink.io/docs/api/getting-started/overview).
+The URL includes the path and query string, but not the fragment. Microlink can fetch
+and cache that URL. Never paste signed, private or token-bearing links. Check **Manual only**
+before saving to keep a link out of lookups and remove its cached metadata.
+
+## Content model
+
+<TypeTable
+  type={{
+    url: {
+      type: 'text',
+      required: true,
+      description: 'Public HTTPS domain, without credentials, an IP address or a custom port. Shared across locales.',
+    },
+    manualOnly: {
+      type: 'checkbox',
+      description: 'Skip provider requests and clear saved metadata for this card. Off by default.',
+    },
+    title: { type: 'text', description: 'Override the page title, up to 180 characters.' },
+    description: { type: 'textarea', description: 'Override the summary, up to 360 characters.' },
+    publisher: { type: 'text', description: 'Override the publisher name, up to 80 characters.' },
+    cover: { type: 'upload', description: 'Optional decorative image from Media. A missing image or an unpopulated ID shows a monogram.' },
+    metadata: { type: 'json', description: 'Hidden cache of plain text, source URL and last lookup time. Managed on save.' },
+  }}
+/>
+
+Each nonblank override takes precedence independently. Changing the destination discards
+old metadata, not your overrides. The destination domain stays visible even with a custom
+publisher. Remote page images, HTML and redirects never replace the card's cover or link.
+
+The Media cover can use a site path or an HTTPS URL without credentials. In local development,
+it can also come from a loopback HTTP `serverURL` such as `http://localhost:3000`. This exception
+applies only to the uploaded cover. The destination still requires a public HTTPS domain.
+
+## What it installs
+
+<ComponentWiring slug="link-preview" />
+
+A field hook handles lookups. It exposes no endpoint, never resolves or fetches the pasted
+host from your application, and refuses redirects from the fixed API origin. Reads and
+renders do not call the provider. Only a cover you select from Media loads in the reader's browser.
+
+## Requirements
+
+<ComponentRequirements slug="link-preview" />
+
+Automatic lookup needs outbound HTTPS access to `api.microlink.io` and a signed-in
+Payload user. Requests marked `autosave=true` skip lookups. Up to four distinct lookups
+share a 2.5-second deadline per request, with a 64 KiB decoded limit per response.
+Additional links can resolve on a later save.
+
+Metadata refreshes on the first eligible save after 24 hours. On failure, the card keeps
+previous text for the same URL or falls back to your overrides and the domain. Empty
+results can retry after 15 minutes. Removing the server setting stops future lookups;
+check **Manual only** and save to clear previously stored text.

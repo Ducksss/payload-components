@@ -1,0 +1,64 @@
+---
+title: Footnotes
+description: Pair numbered citations with inline references and a return link to each mention in the post.
+icon: BookOpen
+---
+
+<ComponentPreview slug="footnotes" />
+
+## Installation
+
+<ComponentInstall
+  slug="footnotes"
+  command="npx payload-components add footnotes"
+  manual="pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/footnotes.json"
+/>
+
+## Usage
+
+<ComponentUsage slug="footnotes" />
+
+## Content model
+
+Add a Footnotes block at the end of the post. Give the first note a key, for example
+`headings`. In the article text, select the reference label `[1]` and use the editor's link
+tool to set its **custom URL** to `#fn-headings`. Use the same link again to cite that note
+twice. A plain number without a link is just text.
+
+Notes are numbered in row order. If you move a row, update its visible reference numbers;
+its key and links can stay the same. Each citation is a server-rendered fragment target.
+After hydration, the block adds one return link per matching reference in the same rich-text
+body, without replacing the surrounding text. Unreferenced notes have no return link.
+
+<TypeTable
+  type={{
+    title: { type: 'text', required: true, description: 'List title. Defaults to Footnotes.' },
+    notes: { type: 'array', required: true, description: 'One or more citations in reading order.' },
+  }}
+/>
+
+Each row in `notes` carries:
+
+<TypeTable
+  type={{
+    key: {
+      type: 'text',
+      required: true,
+      description: 'Page-unique, case-sensitive key without the #fn- prefix. Use ASCII letters, digits, hyphens or underscores. Shared across locales.',
+    },
+    citation: {
+      type: 'textarea',
+      required: true,
+      description: 'Source attribution or explanatory note. This text becomes the link label when a source URL is present.',
+    },
+    url: { type: 'text', description: 'Optional absolute HTTPS source URL, shared across locales.' },
+  }}
+/>
+
+## What it installs
+
+<ComponentWiring slug="footnotes" />
+
+## Requirements
+
+<ComponentRequirements slug="footnotes" />

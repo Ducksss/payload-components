@@ -33,6 +33,67 @@ export function getComponentManifest(slug: string): Promise<ComponentManifest | 
   return readJson<ComponentManifest>('manifests', `${slug}.json`)
 }
 
+type InstallEdit = { action: string; file: string; generated?: boolean }
+
+/* The on-page ledger and the markdown twin describe the same host edits.
+ * Recovery paths name the starter files; fragments identify what changes there. */
+export function componentEdits(manifest: ComponentManifest): InstallEdit[] {
+  const edits: InstallEdit[] = []
+  const { payloadFragments, postInstall, recovery } = manifest
+  const host = (part: string) => recovery.patchedFiles.find((file) => file.includes(part))
+
+  if (payloadFragments.some(({ kind }) => kind === 'pagesLayout')) {
+    edits.push({
+      action: 'Registers the block',
+      file: host('collections/Pages') ?? 'src/collections/Pages/index.ts',
+    })
+  }
+  if (payloadFragments.some(({ kind }) => kind === 'renderBlocks')) {
+    edits.push({
+      action: 'Maps the renderer',
+      file: host('RenderBlocks') ?? 'src/blocks/RenderBlocks.tsx',
+    })
+  }
+  for (const fragment of payloadFragments) {
+    switch (fragment.kind) {
+      case 'postsContent':
+        edits.push({
+          action: `Registers ${fragment.blockName} in Posts.content via BlocksFeature`,
+          file: host('collections/Posts') ?? 'src/collections/Posts/index.ts',
+        })
+        break
+      case 'richText':
+        edits.push({
+          action: `Extends NodeTypes and maps the RichText JSX converter for ${fragment.blockSlug}`,
+          file: host('RichText') ?? 'src/components/RichText/index.tsx',
+        })
+        break
+      case 'collections':
+        edits.push({
+          action: `Registers the ${fragment.blockName} collection`,
+          file: host('payload.config') ?? 'src/payload.config.ts',
+        })
+        break
+    }
+  }
+  if (postInstall.includes('generate:types')) {
+    edits.push({ action: 'Regenerates types', file: 'src/payload-types.ts', generated: true })
+  }
+  if (postInstall.includes('generate:importmap')) {
+    edits.push({
+      action: 'Regenerates the admin import map',
+      file: 'src/app/(payload)/admin/importMap.js',
+      generated: true,
+    })
+  }
+  return edits
+}
+
+export const editorPackages = (manifest: ComponentManifest) =>
+  manifest.installMode === 'editor-block'
+    ? Object.entries(manifest.dependencies).map(([name, range]) => `${name}@${range}`)
+    : []
+
 export async function getAllComponentManifests(): Promise<ComponentManifest[]> {
   const manifestDirectory = path.join(process.cwd(), registryRoot, 'manifests')
   const files = (await readdir(manifestDirectory)).filter((file) => file.endsWith('.json')).sort()

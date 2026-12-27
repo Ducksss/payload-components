@@ -1171,6 +1171,18 @@ test.describe('Light shadcn frontend', () => {
     await expect(page.getByText('Post component', { exact: true })).toBeVisible()
   })
 
+  test('selects editor blocks separately from article templates', async ({ page }) => {
+    await page.goto(`${baseURL}/components?type=posts&category=editor`)
+    await expect(page.getByRole('button', { name: composerAddLabel('post-hero') })).toHaveCount(0)
+    await page.getByRole('button', { name: composerAddLabel('smart-embed') }).click()
+    await page.getByRole('button', { name: composerAddLabel('poll') }).click()
+    await expect(page.getByRole('region', { name: composerTrayLabel })).toContainText(
+      'npx payload-components add smart-embed poll',
+    )
+    await page.goto(`${baseURL}/docs/components/poll`)
+    await expect(page.getByText('Post editor block', { exact: true })).toBeVisible()
+  })
+
   test('exposes every landing section and the footer', async ({ page }) => {
     await page.goto(baseURL)
 

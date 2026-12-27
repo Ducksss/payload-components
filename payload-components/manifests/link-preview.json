@@ -1,0 +1,119 @@
+{
+  "$schema": "../schema/poc-manifest.schema.json",
+  "name": "link-preview",
+  "version": "0.1.1",
+  "changelog": [
+    {
+      "version": "0.1.1",
+      "summary": "Render uploaded media served over HTTP from a loopback development server."
+    },
+    {
+      "version": "0.1.0",
+      "summary": "Initial release for the Post editor."
+    }
+  ],
+  "title": "Link Preview",
+  "description": "Preview a public link in an article with a title, summary, optional cover and automatic metadata on save when enabled.",
+  "registryItemName": "link-preview",
+  "dependencies": {},
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.79.0 || ^4.0.0-0"
+  },
+  "supportedTargets": [
+    "payload-website-starter"
+  ],
+  "supports": {
+    "payloadMajors": [
+      3,
+      4
+    ],
+    "nextMajors": [
+      15,
+      16
+    ]
+  },
+  "files": [
+    "src/blocks/LinkPreview/config.ts",
+    "src/blocks/LinkPreview/thumbnail.ts",
+    "src/blocks/LinkPreview/Component.tsx",
+    "src/blocks/LinkPreview/preview.ts",
+    "src/blocks/LinkPreview/resolveMetadata.ts",
+    "src/blocks/shared/articleMedia.ts"
+  ],
+  "payloadFragments": [
+    {
+      "kind": "postsContent",
+      "importName": "LinkPreview",
+      "importPath": "@/blocks/LinkPreview/config",
+      "blockName": "LinkPreview"
+    },
+    {
+      "kind": "richText",
+      "importName": "LinkPreviewBlock",
+      "importPath": "@/blocks/LinkPreview/Component",
+      "blockSlug": "linkPreview"
+    }
+  ],
+  "recovery": {
+    "patchedFiles": [
+      "src/collections/Posts/index.ts",
+      "src/components/RichText/index.tsx"
+    ]
+  },
+  "postInstall": [
+    "generate:types",
+    "generate:importmap"
+  ],
+  "preview": {
+    "summary": "Preview a public link in an article with a title, summary, optional cover and automatic metadata on save when enabled."
+  },
+  "sampleContent": {
+    "blockType": "linkPreview",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+    "title": "CSS grid layout",
+    "description": "A guide to two-dimensional layouts, from defining tracks to placing items across rows and columns.",
+    "publisher": "MDN Web Docs"
+  },
+  "installMode": "editor-block",
+  "requires": {
+    "projectFiles": [
+      {
+        "label": "Post editor",
+        "paths": [
+          "src/collections/Posts/index.ts"
+        ],
+        "anchors": [
+          "BlocksFeature",
+          "lexicalEditor"
+        ],
+        "help": "Use the website starter Posts.content rich text field with BlocksFeature({ blocks: [...] })."
+      },
+      {
+        "label": "Rich text renderer",
+        "paths": [
+          "src/components/RichText/index.tsx"
+        ],
+        "anchors": [
+          "jsxConverters",
+          "SerializedBlockNode"
+        ],
+        "help": "Use the website starter NodeTypes union and jsxConverters blocks map."
+      },
+      {
+        "label": "Registered collections",
+        "paths": [
+          "src/payload.config.ts"
+        ],
+        "anchors": [
+          "buildConfig"
+        ],
+        "collectionIdentifiers": [
+          "Posts",
+          "Media"
+        ],
+        "help": "Register the website starter collections directly in buildConfig.collections."
+      }
+    ]
+  }
+}
