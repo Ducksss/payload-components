@@ -4,6 +4,9 @@ description: Both install registry items; they differ in where they stop. shadcn
 icon: GitCompare
 ---
 
+import { asMarkdown } from 'fumadocs-core/server'
+import { CommandCopyButton } from '@/components/site/CommandCopyButton'
+
 `payload-components` is built on the shadcn registry. The two commands are not rivals. `payload-components add` wraps the same registry delivery, then performs the Payload wiring `shadcn add` leaves to you.
 
 The difference is where each one stops.
@@ -82,11 +85,13 @@ Use the wrapper command when you want the `hero-basic` source plus all four Payl
 npx payload-components add hero-basic
 ```
 
-<CommandCopyButton
-  command="npx payload-components add hero-basic"
-  emphasis="primary"
-  label="Copy install command"
-/>
+{!asMarkdown() && (
+  <CommandCopyButton
+    command="npx payload-components add hero-basic"
+    emphasis="primary"
+    label="Copy install command"
+  />
+)}
 
 ## Next
 

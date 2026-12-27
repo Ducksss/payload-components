@@ -153,20 +153,17 @@ test.describe('AI-readable documentation surfaces', () => {
     expect(body).toContain('The itch that started this')
     expect(body).toContain('This site is intentionally not a Payload CMS site.')
     expect(body).toContain('npx payload-components add feature-grid-basic')
-  })
 
-  test('exports the comparison command once without rendering its localized copy button', async ({
-    request,
-  }) => {
-    const response = await request.get(`${baseURL}/docs/shadcn-vs-payload-components.md`)
-    expect(response.status()).toBe(200)
-    const markdown = await response.text()
-    const command = 'npx payload-components add hero-basic'
-    expect(markdown).toContain('```bash\n' + command + '\n```')
-    expect(markdown.match(/npx payload-components add hero-basic/g)).toHaveLength(1)
-
-    const full = await request.get(`${baseURL}/llms-full.txt`)
-    expect(await full.text()).toContain(markdown)
+    // The comparison guide's copy button needs a page locale. Markdown should
+    // contain the command itself without invoking or serializing that control.
+    const comparison = await request.get(`${baseURL}/docs/shadcn-vs-payload-components.md`)
+    expect(comparison.status()).toBe(200)
+    expect(comparison.headers()['content-type']).toContain('text/markdown')
+    const guide = await comparison.text()
+    expect(guide).toContain('```bash\nnpx payload-components add hero-basic\n```')
+    expect(guide).not.toContain('Copy install command')
+    expect(guide.match(/npx payload-components add hero-basic/g)).toHaveLength(1)
+    expect(body).toContain(guide)
   })
 
   test('/api/search returns docs results', async ({ request }) => {

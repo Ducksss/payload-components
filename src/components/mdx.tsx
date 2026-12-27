@@ -26,7 +26,6 @@ import type { MDXComponents } from 'mdx/types'
 import { useLocale } from 'next-intl'
 
 import { BlogFigure } from '@/components/blog/BlogFigure'
-import { CommandCopyButton } from '@/components/site/CommandCopyButton'
 import { ComponentDocPreview } from '@/components/site/ComponentDocPreview'
 import { ComponentExample } from '@/components/site/ComponentExample'
 import { ComponentFamily } from '@/components/site/ComponentFamily'
@@ -100,7 +99,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     // Kit doc-page sections (data-driven from the manifest/registry) — see the
     // "Component doc page format" in AGENTS.md. <ComponentPreview>/<ComponentWiring>/<ComponentUsage>/
     // <ComponentRequirements>/<ComponentFamily slug="…" />.
-    CommandCopyButton,
     ComponentExample,
     ComponentFamily,
     ComponentInstall,

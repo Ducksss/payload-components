@@ -78,7 +78,7 @@ The **landing** has its own look (`src/components/site/landing/landing.css`, sco
 - No eyebrows, icon sets, glow, dot grids, gradients or glass. No invented logos, quotes or numbers.
 - Copy is plain and short, for editors and developers alike. Sell blocks; full-site templates stay off the page.
 - One picked block runs through the whole page. A new panel about installing or editing should follow it too.
-- Motion is one pass through the three steps, which stops for good on the first click or key press. Reduced motion skips it.
+- Motion is one pass through the three steps. It stops for good when focus enters the stage or a visitor clicks, presses a key or touches the stage. Reduced motion skips it.
 
 ## Colors
 

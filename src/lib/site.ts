@@ -164,7 +164,7 @@ export const landingSections = {
   start: {
     heading: 'Start with one block',
     id: 'start',
-    text: 'Try it on a branch. If you don’t like it, throw the branch away.',
+    text: 'Try it in a separate Git worktree to keep your checkout clean.',
   },
 } as const
 
@@ -198,7 +198,7 @@ export const landingCards = {
     heading: 'It looks like your site',
   },
   diff: {
-    body: 'Your files, in your repository, in one git diff. Add `--dry-run` to see it before anything is written.',
+    body: 'Add `--dry-run` to preview the install plan. After you install, review the changes in Git.',
     heading: 'You can read every change',
   },
   update: {
