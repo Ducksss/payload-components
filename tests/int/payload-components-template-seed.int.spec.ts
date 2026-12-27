@@ -186,7 +186,9 @@ describe('writeTemplateSeedScripts', () => {
     expect(output).toContain('5 draft Pages')
     expect(output).toContain('Reruns skip verified existing Pages')
     expect(output).toContain('Keep at least one original block')
+    expect(output).toContain('only for Pages that were never created')
     expect(output).toContain('resets its verified draft to samples')
+    expect(output).toContain('recover-a-deleted-template-page')
     expect(output).not.toContain('Pages to assemble in /admin')
   })
 

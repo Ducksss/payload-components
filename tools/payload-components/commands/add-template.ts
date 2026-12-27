@@ -3,6 +3,7 @@ import { checkDependencyRequirements } from '../dependencies'
 import { resolveInstallPlan } from '../install-plan'
 import { loadManifest } from '../manifest'
 import { assertManifestSupport, detectProject } from '../project'
+import { TEMPLATE_DEMO_RECOVERY_URL } from '../seed/seed-script'
 import { templateRunnerPath, writeTemplateSeedScripts } from '../seed/template-seed'
 import { loadTemplateManifest, type TemplateInstallManifest } from '../templates'
 import { printHeader } from '../utils'
@@ -150,7 +151,9 @@ export const addTemplateCommand = async ({
       'The CLI has not opened your database. The script creates unpublished drafts with',
       'block samples. Edit them in /admin. Reruns skip verified existing Pages.',
       'Keep at least one original block on each Page so the runner can verify its ID and marker.',
-      'A separate page script creates a missing Page or resets its verified draft to samples.',
+      'To finish after a conflict, run individual scripts only for Pages that were never created.',
+      'Running a page script again resets its verified draft to samples.',
+      `For a deleted Page, check the database and Trash first. See ${TEMPLATE_DEMO_RECOVERY_URL}`,
     ].join('\n'),
   )
 }

@@ -207,10 +207,11 @@ at least one original block still carries its matching type and private operatio
 You can change the title or slug, reorder sections, or remove the first block without
 losing your edits.
 
-If the recorded Page is missing or all its markers are gone, the runner stops. Check the
-database and the draft in `/admin`. To finish without changing that draft, run only the
-individual scripts for Pages you confirmed are missing. Keep the records and scripts
-together and run one script at a time. See [demo ownership and recovery](/docs/payload-cms-seed).
+If a recorded Page is missing or all its markers are gone, the runner stops. Check the
+database, the recorded ID and Trash if enabled. To finish the other drafts, run individual
+scripts only for **Pages that were never created**. A saved ID prevents both scripts
+from recreating a deleted Page. [Restore it or back up before regenerating](/docs/payload-cms-seed#recover-a-deleted-template-page).
+Keep the records and scripts together and run one script at a time.
 
 <Callout type="warn">
   Only run a separate page script, such as `seed-template-saas-launch-pricing.ts`, if you

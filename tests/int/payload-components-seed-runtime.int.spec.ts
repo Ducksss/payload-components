@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
@@ -758,7 +758,9 @@ describe('generated demo seed runtime', () => {
       await writeFile(statePath, JSON.stringify(partial))
 
       await expect(runScript(runner, statePath)).rejects.toMatchObject({
-        stderr: expect.stringContaining('individual scripts only for missing Pages'),
+        stderr: expect.stringMatching(
+          /database.*Trash.*only for Pages that were never created.*recover-a-deleted-template-page/,
+        ),
       })
       const result = await readState(statePath)
       expect(result.pages).toEqual(partial.pages)
@@ -767,6 +769,44 @@ describe('generated demo seed runtime', () => {
     },
     20_000,
   )
+
+  it('recreates a permanently deleted draft only after its record is archived and scripts regenerated', async () => {
+    const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()
+    tempDirs.push(fixtureDir)
+    await runScript(runner, statePath)
+    const partial = await readState(statePath)
+    const original = partial.pages.shift()!
+    await writeFile(statePath, JSON.stringify(partial))
+
+    const { target } = pages[0]
+    const homeScript = path.join(fixtureDir, target.scriptRelPath)
+    const homeRecord = path.join(fixtureDir, target.ownershipStateRelPath)
+    const old = await readOwnershipState(homeRecord)
+    const otherRecord = path.join(fixtureDir, pages[1].target.ownershipStateRelPath)
+    const saved = await readOwnershipState(otherRecord)
+    await expect(runScript(homeScript, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('does not match its private ownership record'),
+    })
+    expect((await readState(statePath)).pages).toEqual(partial.pages)
+    expect(await readOwnershipState(homeRecord)).toEqual(old)
+
+    await rename(homeRecord, homeRecord + '.backup')
+    await writeSeedBatch(fixtureDir, path.relative(fixtureDir, runner), pages)
+    const fresh = await readOwnershipState(homeRecord)
+    expect(fresh.pageId).toBeNull()
+    expect(fresh.token).not.toBe(old.token)
+    await runScript(homeScript, statePath)
+    await runScript(runner, statePath)
+
+    const result = await readState(statePath)
+    expect(result.pages).toHaveLength(pages.length)
+    expect(result.pages.slice(0, -1)).toEqual(partial.pages)
+    expect(result.pages.at(-1)?.slug).toBe(original.slug)
+    expect(result.pages.at(-1)?.id).not.toBe(original.id)
+    expect(result.media.slice(0, partial.media.length)).toEqual(partial.media)
+    expect(await readOwnershipState(otherRecord)).toEqual(saved)
+    expect(await readOwnershipState(homeRecord + '.backup')).toEqual(old)
+  }, 30_000)
 
   it('requires the original first block for a reset or recovery without a recorded ID', async () => {
     const { fixtureDir, pages, runner, statePath } = await templateRunnerFixture()

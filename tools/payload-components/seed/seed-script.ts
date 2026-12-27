@@ -10,6 +10,8 @@ import { commitFileChanges, isPathInside } from '../utils'
 type SampleValue = Record<string, unknown>
 
 export const SEED_SCRIPT_OWNERSHIP_HEADER = '// payload-components:generated-seed:v1'
+export const TEMPLATE_DEMO_RECOVERY_URL =
+  'https://www.payload-components.xyz/docs/payload-cms-seed#recover-a-deleted-template-page'
 
 export type SeedOwnershipIdentity = {
   /* What the private ownership record is keyed to. Defaults to the first
@@ -520,8 +522,9 @@ if (existingPageID !== null) {
   ) {
     throw new Error(
       'Cannot verify the recorded Page for /' + demoSlug +
-        '. Check the database, Page ID and original block markers. ' +
-        'To finish without changing this Page, run the individual scripts only for missing Pages.',
+        '. Check the database, Page ID, original block markers and Trash if enabled. ' +
+        'To finish the other drafts, run individual scripts only for Pages that were never created. ' +
+        'For a deleted Page, restore it or back up before regenerating. See ${TEMPLATE_DEMO_RECOVERY_URL}',
     )
   }
 
