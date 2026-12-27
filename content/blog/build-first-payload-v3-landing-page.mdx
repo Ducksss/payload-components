@@ -1,33 +1,33 @@
 ---
 title: Build Your First Payload v3 Landing Page with Next.js
-description: Compose a real landing page from typed Payload blocks, wire the renderer, and verify the editor-to-frontend loop.
+description: Build a Payload v3 and Next.js landing page with hero, feature, proof, FAQ, and call-to-action blocks that editors can reorder.
 author: Ducksss
 date: 2026-07-14
 series: foundations
 publicationOrder: 4
 cover:
   src: /blog/build-first-payload-v3-landing-page/cover.webp
-  alt: Hero Basic registry files beside a fail-fast shell loop that installs the hero, logo cloud, feature, FAQ, and call-to-action blocks.
+  alt: Four stepped rows of blocks form a terrace.
 tags:
   - Payload CMS
   - Next.js
   - Tutorial
 ---
 
-The first landing page I build in a new Payload project is intentionally ordinary. It has a hero,
-a feature section, a piece of social proof, an FAQ, and a final call to action. That sequence is
-enough to expose every important connection between Payload and Next.js without burying the lesson
-under a complicated design system.
+This walkthrough builds a plain landing page in a Payload v3 and Next.js project: a hero, a feature
+section, some social proof, an FAQ, and a closing call to action. Five sections are enough to touch
+every connection between the admin and the frontend without needing a complicated design system.
 
-The goal of this guide is not to reproduce one screenshot. It is to leave you with a page model an
-editor can rearrange, a renderer TypeScript can check, and source code your team owns. We will use
-the same boundary described in [What Is a Payload CMS Block?](/blog/what-is-a-payload-cms-block):
-Payload stores ordered content, while React decides how that content looks.
+You'll install the blocks, check the edits to your Pages collection and renderer, regenerate the
+Payload types and import map, and compose the page in the admin. At the end, an editor can reorder
+the sections and the source is in your repo. If blocks are new to you, [What Is a Payload CMS
+Block?](/blog/what-is-a-payload-cms-block) explains the split this guide relies on: Payload stores
+ordered content, and React decides how it looks.
 
 <BlogFigure
   src="/blog/build-first-payload-v3-landing-page/figure-01-page-composition.webp"
-  alt="A Field Journal montage of three repository demo fixtures—Hero Basic, Feature Bento, and Call To Action Centered—beside the real Testimonials Grid config shown in component documentation"
-  caption="The three previews are labeled structure-only fixtures, not one live page or product claim; the documentation panel shows the source-backed testimonial contract used in a real composition."
+  alt="Hero Basic, Feature Bento and Call To Action Centered previews alongside the Testimonials Grid field configuration"
+  caption="Use the previews to plan the order of the page. The testimonials field shows what you’ll need to collect for each quote."
 />
 
 ## Start with the page's editorial jobs
@@ -192,5 +192,5 @@ npx payload-components add hero-basic
 
 If this sequence works in your starter, share the resulting composition or contribute a test case.
 If it does not, run `npx payload-components doctor`, keep the report free of secrets, and open a
-reproducible issue. The project becomes more useful when real landing pages pressure-test the clean
-examples in the [component documentation](/docs/components/hero-basic).
+reproducible issue. A real page often turns up cases the examples in the [component
+documentation](/docs/components/hero-basic) don't cover.

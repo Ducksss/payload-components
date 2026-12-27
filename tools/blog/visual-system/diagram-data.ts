@@ -23,7 +23,6 @@ export type DiagramDefinition = {
   edges?: readonly DiagramEdge[]
   evidenceLines?: number
   evidenceRole?: 'primary' | 'secondary'
-  kicker: string
   path: string
   rows: readonly (readonly DiagramNode[])[]
   title: string
@@ -42,8 +41,7 @@ export type HydratedDiagram = DiagramDefinition & {
 export const diagramDefinitions: readonly DiagramDefinition[] = [
   {
     path: '/blog/hello/figure-01-origin-story.svg',
-    kicker: 'WHY THE PROJECT STARTED',
-    title: 'Useful source includes the field model and the wiring around it',
+    title: 'What gets installed with Hero Basic',
     description:
       'The Hero Basic shared fields, block source, host wiring, and generated application contracts join as one install.',
     evidenceLines: 8,
@@ -57,21 +55,21 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         },
         {
           id: 'block-source',
-          title: 'Owned block source',
-          body: 'config.ts + Component.tsx\ncontent contract + rendered section',
+          title: 'Block source',
+          body: 'config.ts defines the fields. Component.tsx renders the section.',
           kind: 'code',
         },
       ],
       [
         {
           id: 'host-wiring',
-          title: 'Payload host wiring',
-          body: 'Pages layout + RenderBlocks\nregister + map',
+          title: 'Payload wiring',
+          body: 'Register Hero Basic on Pages and map it in RenderBlocks.',
         },
         {
           id: 'generated-contracts',
-          title: 'Application contracts',
-          body: 'generate:types + generate:importmap\nrefresh after wiring',
+          title: 'Generated files',
+          body: 'Run generate:types and generate:importmap after wiring.',
           kind: 'code',
         },
       ],
@@ -84,8 +82,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/anatomy-of-an-install/figure-01-five-stage-pipeline.svg',
-    kicker: 'PAYLOAD-COMPONENTS ADD',
-    title: 'Five conditional stage boundaries make failures reviewable',
+    title: 'The five stages of a block install',
     description:
       'Planning and preflight happen before the five named installer stages; installed state is written only after every required stage succeeds.',
     evidenceLines: 7,
@@ -100,32 +97,32 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       [
         {
           id: 'registry-build',
-          title: '1 · registry-build',
+          title: 'registry-build',
           body: 'Build temporary\nregistry output',
           kind: 'code',
         },
         {
           id: 'registry-add',
-          title: '2 · registry-add',
-          body: 'Install missing source\n+ registry deps',
+          title: 'registry-add',
+          body: 'Install source and registry deps',
           kind: 'code',
         },
         {
           id: 'dependency-install',
-          title: '3 · dependency-install',
-          body: 'Install missing\nmanifest packages',
+          title: 'dependency-install',
+          body: 'Add missing packages',
           kind: 'code',
         },
         {
           id: 'fragment-apply',
-          title: '4 · fragment-apply',
-          body: 'Patch Pages\n+ RenderBlocks',
+          title: 'fragment-apply',
+          body: 'Wire Pages and RenderBlocks',
           kind: 'code',
         },
         {
           id: 'post-install',
-          title: '5 · post-install',
-          body: 'Run types\n+ import map',
+          title: 'post-install',
+          body: 'Generate types and import map',
           kind: 'code',
         },
       ],
@@ -149,8 +146,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/what-is-a-payload-cms-block/figure-01-block-lifecycle.svg',
-    kicker: 'BLOCK LIFECYCLE',
-    title: 'Runtime data and compile-time types meet at RenderBlocks',
+    title: 'How a block reaches the page',
     description:
       'Payload config drives the editor and generated types, while stored layout data moves at runtime through RenderBlocks into React.',
     evidenceLines: 8,
@@ -172,7 +168,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'types',
           title: 'Compile-time guard',
-          body: "Page['layout'] union\nchecks source; no runtime transform",
+          body: "TypeScript checks Page['layout'] against the renderer.",
           kind: 'code',
         },
       ],
@@ -192,13 +188,13 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'component',
           title: 'HeroBasicBlock',
-          body: 'Generated fields + wrapper props',
+          body: 'Pass fields and wrapper props.',
           kind: 'code',
         },
         {
           id: 'react',
           title: 'React output',
-          body: 'The section joins the page order',
+          body: 'The section appears on the page.',
         },
       ],
     ],
@@ -214,8 +210,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/production-ready-payload-block-config/figure-01-config-anatomy.svg',
-    kicker: 'CONFIG ANATOMY',
-    title: 'Four explicit properties create a reviewable block contract',
+    title: 'Four fields to check in a block config',
     description:
       'Slug, interface name, labels, and fields serve different consumers without claiming to prove production readiness on their own.',
     evidenceLines: 9,
@@ -231,13 +226,13 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'labels',
           title: 'labels',
-          body: 'Editor-facing singular + plural',
+          body: 'Singular and plural editor labels',
           kind: 'code',
         },
         {
           id: 'fields',
           title: 'fields',
-          body: 'Content shape + validation',
+          body: 'Field types and validation',
           kind: 'code',
         },
       ],
@@ -258,8 +253,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/how-renderblocks-works/figure-01-renderer-dispatch.svg',
-    kicker: 'RENDERER DISPATCH',
-    title: 'Each stored blockType selects one real exported component',
+    title: 'How RenderBlocks selects a component',
     description:
       'Ordered Page layout data dispatches through explicit renderer keys to the repository’s actual named block exports.',
     evidenceLines: 8,
@@ -311,8 +305,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/payload-types-and-import-map/figure-01-generation-pipelines.svg',
-    kicker: 'TWO GENERATED BOUNDARIES',
-    title: 'Types guard source at compile time; the import map resolves admin modules',
+    title: 'When to rebuild types and the import map',
     description:
       'The two generators derive different artifacts from Payload config and protect different consumers.',
     evidenceLines: 4,
@@ -367,8 +360,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/payload-block-not-rendering/figure-01-debug-tree.svg',
-    kicker: 'EVIDENCE-FIRST DEBUGGING',
-    title: 'Walk from route identity to rendered output; clear caches last',
+    title: 'How to trace a missing block',
     description:
       'The checklist follows the article’s actual diagnostic order instead of grouping unrelated failures into one browser symptom.',
     evidenceLines: 7,
@@ -376,47 +368,47 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       [
         {
           id: 'document',
-          title: '1 · Route + document',
-          body: 'Confirm slug · locale · draft · access\ninspect saved layout[]',
+          title: '1 · Route and document',
+          body: 'Confirm the slug, locale, draft and access. Inspect the saved layout[].',
         },
       ],
       [
         {
           id: 'registration',
           title: '2 · Registration',
-          body: 'If data is absent, inspect\nPages layout blocks',
+          body: 'Check the blocks allowed in Pages layout.',
         },
         {
           id: 'dispatch',
           title: '3–4 · Dispatch',
-          body: 'Match blockType exactly\ncheck import + named export',
+          body: 'Check blockType, import and named export.',
         },
         {
           id: 'generated',
           title: '5–6 · Generated files',
-          body: 'types first\nimport map when paths changed',
+          body: 'Regenerate types and the admin import map.',
         },
       ],
       [
         {
           id: 'props',
           title: '7 · Real props',
-          body: 'Narrow relationships + optional data',
+          body: 'Check relationship values and optional fields.',
         },
         {
           id: 'dom',
           title: '8 · DOM + CSS',
-          body: 'Prove the section is present and visible',
+          body: 'Is the section present and visible?',
         },
         {
           id: 'runtime',
           title: '9 · Runtime boundary',
-          body: 'Separate server error from hydration',
+          body: 'Check server errors and hydration.',
         },
         {
           id: 'cache',
           title: '10 · Caches last',
-          body: 'Clear only with stale-output evidence',
+          body: 'Clear caches if the output is stale.',
         },
       ],
     ],
@@ -433,8 +425,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/copying-is-not-installing/figure-01-copy-vs-install.svg',
-    kicker: 'FILES ARE THE START',
-    title: 'Direct registry delivery and a wired install stop at different boundaries',
+    title: 'Who wires the block into Payload?',
     description:
       'Both paths deliver reviewable source, while the companion installer also handles Payload integration and recorded recovery state.',
     rows: [
@@ -442,25 +433,25 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'direct',
           title: 'Direct shadcn delivery',
-          body: 'shared fields · config · component\npublic registry dependencies',
+          body: 'Shared fields, config, component and public registry dependencies',
         },
         {
           id: 'wrapper',
           title: 'payload-components add',
-          body: 'the same owned source\n+ manifest-backed install plan',
+          body: 'The same files and a manifest with project-specific instructions',
           kind: 'code',
         },
       ],
       [
         {
           id: 'manual',
-          title: 'Application completes',
-          body: 'register · map · run generators · verify',
+          title: 'You wire the block',
+          body: 'Register it on Pages, map the renderer and run the generators.',
         },
         {
           id: 'wired',
-          title: 'Installer-owned integration',
-          body: 'manifest deps · fragments · generators · state',
+          title: 'The CLI wires the block',
+          body: 'It installs dependencies, edits the host files, runs generators and records state.',
         },
       ],
     ],
@@ -471,8 +462,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/shadcn-registry-for-payload-cms/figure-01-registry-delivery.svg',
-    kicker: 'REGISTRY DELIVERY',
-    title: 'Source paths become portable JSON, then consumer-owned files',
+    title: 'How shadcn delivers a block',
     description:
       'The shadcn build resolves source content into public registry artifacts for direct file delivery.',
     rows: [
@@ -489,6 +479,8 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
           body: 'Resolve + embed source content',
           kind: 'code',
         },
+      ],
+      [
         {
           id: 'public',
           title: 'Public artifacts',
@@ -505,8 +497,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/manifest-wiring-contract/figure-01-manifest-layers.svg',
-    kicker: 'EXECUTABLE WIRING CONTRACT',
-    title: 'Manifest declarations drive the plan; state records the outcome',
+    title: 'From manifest to install state',
     description:
       'Files, dependencies, fragments, and post-install scripts feed CLI execution rather than being copied verbatim into install state.',
     evidenceLines: 10,
@@ -563,8 +554,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/text-anchors-vs-ast/figure-01-scoped-diff.svg',
-    kicker: 'TESTED SCOPED PATCH',
-    title: 'Locate the supported object, deduplicate, then insert one exact mapping',
+    title: 'Adding a renderer to the block map',
     description:
       'The renderer patch masks comments and strings, checks the named import and direct map entry, and preserves surrounding source.',
     evidenceRole: 'secondary',
@@ -602,8 +592,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/idempotent-code-installer/figure-01-convergence-state.svg',
-    kicker: 'CONVERGENCE BY RECHECKING',
-    title: 'Retries re-observe the repository instead of resuming a stored cursor',
+    title: 'What happens when you run add again?',
     description:
       'Every staged attempt begins partial, failures record the last failed stage, and valid installed work returns before mutation.',
     evidenceLines: 9,
@@ -618,7 +607,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       [
         {
           id: 'attempt',
-          title: 'partial attempt',
+          title: 'Partial attempt',
           body: 'recorded before staged mutation',
           kind: 'code',
         },
@@ -626,19 +615,19 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       [
         {
           id: 'failure',
-          title: 'partial failure',
+          title: 'Partial failure',
           body: 'lastError: { stage, message }\nnext add rechecks preflight',
           kind: 'code',
         },
         {
           id: 'installed',
-          title: 'installed',
-          body: 'all missing work + post-install passed',
+          title: 'Installed',
+          body: 'All required stages succeeded.',
           kind: 'code',
         },
         {
           id: 'unchanged',
-          title: 'Unchanged early return',
+          title: 'No changes',
           body: 'matching state + valid disk → no stages replayed',
           kind: 'code',
         },
@@ -653,8 +642,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/payload-components-doctor/figure-01-doctor-report.svg',
-    kicker: 'HEALTHY FIXTURE EXCERPT',
-    title: 'doctor prints concrete checks, not an invented health summary',
+    title: 'A healthy project with Hero Basic installed',
     description:
       'A representative healthy fixture report uses the exact strings emitted by the read-only doctor command.',
     evidenceLines: 8,
@@ -681,8 +669,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/component-variants-without-prop-explosion/figure-01-family-vs-matrix.svg',
-    kicker: 'STRUCTURE OVER SWITCHES',
-    title: 'Four shipped Feature variants replace one hidden prop matrix',
+    title: 'Four layouts, one set of shared fields',
     description:
       'The real Feature family keeps structural choices in separate registry items while sharing editorial vocabulary.',
     rows: [
@@ -703,7 +690,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'matrix',
           title: 'Prop matrix',
-          body: 'Implicit combinations multiply',
+          body: 'Each flag adds cases to test',
         },
         {
           id: 'grid',
@@ -741,8 +728,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/shared-fields-across-component-families/figure-01-shared-fields.svg',
-    kicker: 'SHARED FEATURE CONTENT',
-    title: 'One shipped featureFields module feeds four structural variants',
+    title: 'How Feature blocks share fields',
     description:
       'Each Feature config spreads the shared eyebrow, title, and description fields before adding its own item and CTA constraints.',
     evidenceLines: 12,
@@ -759,25 +745,25 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'grid',
           title: 'feature-grid-basic',
-          body: 'items 3–6 · links max 1',
+          body: '3–6 items\nUp to one link',
           kind: 'code',
         },
         {
           id: 'split',
           title: 'feature-split',
-          body: 'items 2–6 · links max 2',
+          body: '2–6 items\nUp to two links',
           kind: 'code',
         },
         {
           id: 'bento',
           title: 'feature-bento',
-          body: 'items 3–6 · first item leads',
+          body: '3–6 items\nFirst item leads',
           kind: 'code',
         },
         {
           id: 'steps',
           title: 'feature-steps',
-          body: 'items 2–6 · array order numbers',
+          body: '2–6 items\nNumbered in order',
           kind: 'code',
         },
       ],
@@ -791,38 +777,38 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/build-saas-homepage/figure-01-page-blueprint.svg',
-    kicker: 'PAGE BLUEPRINT',
-    title: 'A complete homepage is a sequence of editorial jobs',
+    title: 'Five jobs for a SaaS homepage',
     description:
       'Promise, proof, explanation, trust, and action give each installed block one clear role.',
     rows: [
       [
-        { id: 'promise', title: '1 · Promise', body: 'Hero names the useful change' },
-        { id: 'proof', title: '2 · Proof', body: 'Logos + evidence reduce doubt' },
-        { id: 'explain', title: '3 · Explain', body: 'Features show how it works' },
-        { id: 'trust', title: '4 · Trust', body: 'FAQ addresses remaining risk' },
-        { id: 'action', title: '5 · Action', body: 'One focused next step' },
+        { id: 'promise', title: '1. Promise', body: 'Describe the result in the hero.' },
+        { id: 'proof', title: '2. Proof', body: 'Show a real customer or example.' },
+        { id: 'explain', title: '3. Explain', body: 'Show how the features work.' },
+      ],
+      [
+        { id: 'trust', title: '4. Trust', body: 'Use the FAQ to answer objections.' },
+        { id: 'action', title: '5. Action', body: 'Offer one clear next step.' },
       ],
     ],
   },
   {
     path: '/blog/build-payload-blog-frontend/figure-01-editorial-architecture.svg',
-    kicker: 'EDITORIAL ARCHITECTURE',
-    title: 'One validated MDX entry feeds every shipped blog surface',
+    title: 'Where one MDX post appears',
     description:
       'The repository blog is MDX-backed; consumers can substitute a selected Payload Post without changing the projection boundaries.',
     rows: [
       [
         {
           id: 'mdx',
-          title: 'content/blog/<slug>.mdx',
-          body: 'Frontmatter + MDX body',
+          title: 'MDX post',
+          body: 'content/blog/<slug>.mdx',
           kind: 'code',
         },
         {
           id: 'schema',
           title: 'source.config',
-          body: 'Validates cover · date · order · series · tags',
+          body: 'Checks the cover, date, order, series and tags',
           kind: 'code',
         },
         {
@@ -836,22 +822,22 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'index',
           title: 'Blog index',
-          body: 'Image-led cards + ordered archive',
+          body: 'Posts in publication order',
         },
         {
           id: 'article',
           title: 'Article route',
-          body: 'Body + table of contents + related posts',
+          body: 'Article, contents and related posts',
         },
         {
           id: 'discovery',
-          title: 'Article discovery',
-          body: 'Tags + related posts + internal links',
+          title: 'Discovery',
+          body: 'Tags, related posts and internal links',
         },
         {
           id: 'feed',
           title: 'RSS + OG + sitemap',
-          body: 'Canonical URLs · dates · cover metadata',
+          body: 'Canonical URLs, dates and covers',
         },
       ],
     ],
@@ -866,8 +852,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/accessible-faq-blocks/figure-01-faq-anatomy.svg',
-    kicker: 'ACCESSIBLE DISCLOSURE',
-    title: 'The block delegates disclosure behavior to the browser',
+    title: 'How the FAQ accordion works',
     description:
       'FaqAccordionBlock is built on the details element; keyboard, expanded state, focus, and panel semantics remain behaviors to verify.',
     evidenceLines: 8,
@@ -925,10 +910,9 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/safe-links-forms-embeds/figure-01-trust-boundary.svg',
-    kicker: 'SHIPPED GUARDS / APPLICATION POLICY',
-    title: 'The registry narrows URLs; the application owns consequential policy',
+    title: 'Which URL checks belong in your app?',
     description:
-      'Shipped embed and form-action guards are separated from application-owned link, submission, CSP, privacy, and access decisions.',
+      'Shipped guards check form paths and embed hosts. Application policy controls link destinations, submissions, CSP, privacy and access.',
     evidenceLines: 10,
     rows: [
       [
@@ -941,37 +925,37 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       [
         {
           id: 'embed',
-          title: 'Shipped guard · embed',
+          title: 'Shipped guard\nEmbeds',
           body: 'HTTPS + approved host\nsafeUrls.ts',
           kind: 'code',
         },
         {
           id: 'form-action',
-          title: 'Shipped guard · action',
+          title: 'Shipped guard\nForm actions',
           body: 'Same-origin relative path\nsafeUrls.ts',
           kind: 'code',
         },
         {
           id: 'link-policy',
-          title: 'Application policy · links',
-          body: 'Allowed protocols + destinations',
+          title: 'App policy\nLinks',
+          body: 'Allowed protocols and destinations',
         },
         {
           id: 'handler',
-          title: 'Application policy · forms',
-          body: 'Schema · access · CSRF · rate limit',
+          title: 'App policy\nForms',
+          body: 'Schema, access, CSRF and rate limits',
         },
         {
           id: 'browser-policy',
-          title: 'Application policy · embeds',
-          body: 'CSP · privacy · consent · providers',
+          title: 'App policy\nEmbeds',
+          body: 'CSP, consent, privacy and providers',
         },
       ],
       [
         {
           id: 'output',
-          title: 'Explicit capabilities',
-          body: 'navigation · submission · third-party media',
+          title: 'Allowed actions',
+          body: 'Navigate, submit a form or load third-party media.',
         },
       ],
     ],
@@ -990,8 +974,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/motion-without-performance-cost/figure-01-motion-timeline.svg',
-    kicker: 'REAL REDUCED-MOTION BRANCH',
-    title: 'The same duplicated row either translates on x or stays static',
+    title: 'How the logo slider handles reduced motion',
     description:
       'InfiniteSlider renders the content first, then branches between an x-axis loop and an early reduced-motion return.',
     evidenceLines: 12,
@@ -1035,8 +1018,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/type-safe-block-rendering/figure-01-type-safe-rendering.svg',
-    kicker: 'TYPE-SAFE RENDERING',
-    title: 'Generated data narrows before application wrapper props are added',
+    title: 'From a layout union to typed props',
     description:
       'The actual Hero Basic component intersects its generated block data with id, className, and container-control wrapper props.',
     evidenceLines: 10,
@@ -1060,10 +1042,12 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
           body: 'heroBasic → HeroBasicBlock',
           kind: 'code',
         },
+      ],
+      [
         {
           id: 'props',
-          title: 'Props intersection',
-          body: 'HeroBasicBlockData\n+ id · className · disableInnerContainer',
+          title: 'Wrapper props',
+          body: 'Add id, className and disableInnerContainer to HeroBasicBlockData.',
           kind: 'code',
         },
         {
@@ -1077,10 +1061,9 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/demo-twins/figure-01-architecture-mirror.svg',
-    kicker: 'SOURCE / PREVIEW MIRROR',
-    title: 'Separate runtimes share a one-way visual class guard',
+    title: 'What the demo twin shares with the block',
     description:
-      'Installable target code and site demo twins stay separate while the test keeps each source class group attached to one preview element.',
+      'The test checks one-way class containment. Each source class group must stay on one preview element. The preview never runs the installed component.',
     evidenceLines: 8,
     rows: [
       [
@@ -1088,6 +1071,12 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
           id: 'source',
           title: 'Installable source',
           body: 'payload-components/source',
+          kind: 'code',
+        },
+        {
+          id: 'test',
+          title: 'Class check',
+          body: 'One twin element must keep each source class group.',
           kind: 'code',
         },
         {
@@ -1106,15 +1095,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'preview',
           title: 'Preview route',
-          body: 'static fixtures · aria-hidden\nno a · button · h1–h6',
-        },
-      ],
-      [
-        {
-          id: 'test',
-          title: 'Per-element class guard',
-          body: 'Each source class group stays on one twin element\none-way class containment, not runtime reuse',
-          kind: 'code',
+          body: 'Static, aria-hidden examples without interactive controls or headings',
         },
       ],
     ],
@@ -1127,10 +1108,9 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/visual-regression-component-registry/figure-01-regression-pipeline.svg',
-    kicker: 'PER-PLATFORM VISUAL GATE',
-    title: 'Baseline coverage becomes strict after a platform is minted',
+    title: 'How to review a visual change',
     description:
-      'Preview capture and pixel comparison include an explicit bootstrap exception for platforms with zero committed baselines.',
+      'A new local platform can skip comparisons until its first baseline. Linux CI requires baselines for every demo.',
     evidenceLines: 12,
     rows: [
       [
@@ -1149,26 +1129,26 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
       [
         {
           id: 'bootstrap',
-          title: 'Zero baselines: bootstrap skip',
-          body: 'Mint in the platform renderer\nthrough visual-baselines workflow',
+          title: 'No baselines yet',
+          body: 'Run the visual-baselines workflow on Linux.',
         },
         {
           id: 'coverage',
-          title: 'Minted-platform coverage',
-          body: 'Once any baseline exists,\nevery demo slug needs one',
+          title: 'Check coverage',
+          body: 'Every demo needs a baseline for this platform.',
         },
         {
           id: 'compare',
-          title: 'Pixel comparison',
-          body: 'animations disabled\nmaxDiffPixelRatio 0.01',
+          title: 'Compare pixels',
+          body: 'Disable animations.\nAllow a 1% difference.',
           kind: 'code',
         },
       ],
       [
         {
           id: 'decision',
-          title: 'Review decision',
-          body: 'Fix drift or intentionally update this platform',
+          title: 'Review the diff',
+          body: 'Fix the regression or approve the new baseline.',
         },
       ],
     ],
@@ -1183,8 +1163,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/contribute-payload-component/figure-01-contribution-workflow.svg',
-    kicker: 'SEVEN CONTRIBUTION SURFACES',
-    title: 'A complete component contribution keeps seven surfaces in agreement',
+    title: 'Seven parts of a component contribution',
     description:
       'The canonical template workflow joins source, manifest, registry, demo twin, catalog and ledgers, docs, and tests.',
     evidenceLines: 5,
@@ -1193,39 +1172,39 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'source',
           title: '1 · Source',
-          body: 'shared fields · config · component',
+          body: 'Write the fields, config and renderer.',
         },
         {
           id: 'manifest',
           title: '2 · Manifest',
-          body: 'files · fragments · deps · recovery',
+          body: 'Declare files, patches and dependencies.',
         },
         {
           id: 'registry',
           title: '3 · Registry',
-          body: 'source paths · targets · public deps',
+          body: 'Set paths, targets and public dependencies.',
         },
         {
           id: 'demo',
           title: '4 · Demo twin',
-          body: 'fixtures · inert preview · registry entry',
+          body: 'Build a static preview with sample content.',
         },
       ],
       [
         {
           id: 'catalog',
           title: '5 · Catalog + ledgers',
-          body: 'componentEntries · counts · component lists',
+          body: 'Update the component lists and counts.',
         },
         {
           id: 'docs',
           title: '6 · Docs',
-          body: 'fixed page shape + meta order',
+          body: 'Add the page and list it in the sidebar.',
         },
         {
           id: 'tests',
           title: '7 · Tests',
-          body: 'mirror · registry · install/state',
+          body: 'Test the demo, registry and install state.',
         },
       ],
     ],
@@ -1240,8 +1219,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/reproducible-shadcn-registry/figure-01-deterministic-build.svg',
-    kicker: 'ACTUAL REGISTRY:CHECK',
-    title: 'One temporary build is compared with canonical source in three ways',
+    title: 'What registry:check compares',
     description:
       'The reproducibility helper creates one fresh shadcn build, then checks index JSON, item metadata, and exact embedded file content.',
     evidenceLines: 3,
@@ -1274,7 +1252,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'content',
           title: 'Content agreement',
-          body: 'Exact embedded content equals source text',
+          body: 'Exact embedded content matches source text',
         },
       ],
       [
@@ -1304,8 +1282,7 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/open-source-provenance/figure-01-provenance-chain.svg',
-    kicker: 'PROVENANCE CHAIN',
-    title: 'Permission and lineage travel through different records',
+    title: 'How a component keeps its attribution',
     description:
       'Pinned upstream source, license review, adaptation notes, attribution surfaces, and shipped source comments preserve context.',
     evidenceLines: 10,
@@ -1314,35 +1291,36 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'upstream',
           title: 'Upstream source',
-          body: 'repository · item · pinned commit',
+          body: 'Record the repository, item and commit.',
         },
         {
           id: 'license',
           title: 'License review',
-          body: 'MIT · permission + notice duties',
+          body: 'Check the license and required notices.',
         },
         {
           id: 'adaptation',
           title: 'Adaptation',
-          body: 'retokenization · Payload fields · divergence',
+          body: 'Note changes to tokens, fields and layout.',
         },
+      ],
+      [
         {
           id: 'attribution',
           title: 'Attribution',
-          body: 'source comment · docs footer · provenance ledger',
+          body: 'Credit the source in code, docs and the ledger.',
         },
         {
           id: 'distribution',
           title: 'Distribution',
-          body: 'Source comment ships in registry file content',
+          body: 'Keep the notice in the files you ship.',
         },
       ],
     ],
   },
   {
     path: '/blog/community-driven-roadmap/figure-01-feedback-loop.svg',
-    kicker: 'EVIDENCE-DRIVEN ROADMAP',
-    title: 'Real installs become routed evidence, reviewed work, and future releases',
+    title: 'From an install report to a release',
     description:
       'The loop preserves a private route for security reports and describes releases as available to install rather than automatically adopted.',
     evidenceLines: 1,
@@ -1351,24 +1329,24 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
         {
           id: 'install',
           title: 'Real install',
-          body: 'Source meets a supported project',
+          body: 'Try the block in a project',
         },
         {
           id: 'evidence',
           title: 'Evidence',
-          body: 'exact command · versions · sanitized context',
+          body: 'Command, versions and redacted output',
         },
         {
           id: 'route',
-          title: 'Routed work',
-          body: 'Public issue or private advisory\nscoped proposal when appropriate',
+          title: 'Report',
+          body: 'Public issue or private advisory',
         },
       ],
       [
         {
           id: 'release',
           title: 'Release',
-          body: 'Reviewed change is\nAvailable to future installs',
+          body: 'Available to future installs',
         },
         {
           id: 'contribution',
@@ -1387,52 +1365,50 @@ export const diagramDefinitions: readonly DiagramDefinition[] = [
   },
   {
     path: '/blog/upgrade-payload-3-to-4/figure-01-upgrade-path.svg',
-    kicker: 'PAYLOAD 3 → 4 UPGRADE',
-    title: 'Raise the floors, run the codemod, then make the calls it leaves to you',
+    title: 'Upgrading a website to Payload 4 beta.13',
     description:
-      'The order follows what the official website template changed between 3.95.0 and 4.0.0-beta.13: runtime floors first, mechanical rewrites next, then access, depth, media and migrations.',
-    evidenceLines: 8,
+      'The website template upgrade from Payload 3.95.0 to 4.0.0-beta.13 starts with a database backup. After the codemod, check access, depth and versions. Migrate existing media before the first build, then test public pages and drafts.',
+    evidenceLines: 14,
     rows: [
       [
         {
           id: 'floors',
-          title: 'Floors + backup',
-          body: 'Node 24.22.3 · Next 16.4.5\nTypeScript 6.0.3 · copy the DB',
+          title: '1. Prepare a test copy',
+          body: 'Back up the database and check Node.js, Next.js, React and TypeScript versions.',
         },
         {
           id: 'codemod',
-          title: 'Codemod',
-          body: 'npx @payloadcms/codemod upgrade\nmechanical rewrites',
-          kind: 'terminal',
+          title: '2. Preview the codemod',
+          body: 'Review the --dry output, apply the changes and upgrade Next.js separately.',
         },
       ],
       [
         {
           id: 'access',
-          title: 'Access + depth',
-          body: 'overrideAccess only on trusted reads\ndepth: 2 where blocks need it',
+          title: '3. Review queries',
+          body: 'Check overrideAccess and depth on Local API reads.',
         },
         {
           id: 'defaults',
-          title: 'New defaults',
-          body: 'versions + authorship\nopt out or migrate',
+          title: '4. Protect history',
+          body: 'Restrict readVersions.\nReview authorship.',
         },
         {
           id: 'media',
-          title: 'Media',
-          body: 'sharpTransformer · variants\npredefined sizes-to-variants',
+          title: '5. Migrate media',
+          body: 'Run the adapter’s\nsizes-to-variants\nmigration first.',
         },
       ],
       [
         {
           id: 'migrate',
-          title: 'Migrate + build',
-          body: 'migrate:create → migrate\npayload build',
+          title: '6. Apply schema changes',
+          body: 'Review and run any remaining SQL migrations. Build against the test copy.',
         },
         {
           id: 'verify',
-          title: 'Verify',
-          body: 'anonymous + draft reads\nimages · doctor',
+          title: '7. Test the site',
+          body: 'Compare signed-out and editor access. Check old uploads and new variants.',
         },
       ],
     ],

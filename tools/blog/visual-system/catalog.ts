@@ -5,7 +5,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'hello',
     order: 1,
     series: 'project-notes',
-    thesis: 'Source becomes useful when the wiring lands.',
+    cover: { palette: 'jade', motif: 'horizon' },
     prompt: 'Leave a clearer map for the next builder.',
     primary: {
       kind: 'source',
@@ -25,7 +25,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'anatomy-of-an-install',
     order: 2,
     series: 'project-notes',
-    thesis: 'Five stages make one reviewable install.',
+    cover: { palette: 'cobalt', motif: 'stages' },
     prompt: 'Show the failed stage when you report an install.',
     primary: {
       kind: 'source',
@@ -51,7 +51,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'what-is-a-payload-cms-block',
     order: 3,
     series: 'foundations',
-    thesis: 'Editor choices become typed React output.',
+    cover: { palette: 'ember', motif: 'block' },
     prompt: 'Start with one block and trace it end to end.',
     primary: {
       kind: 'source',
@@ -80,7 +80,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'build-first-payload-v3-landing-page',
     order: 4,
     series: 'foundations',
-    thesis: 'Compose the argument before decorating the page.',
+    cover: { palette: 'ember', motif: 'terraces' },
     prompt: 'Build the smallest useful page, then share the diff.',
     primary: {
       kind: 'registry-item',
@@ -111,7 +111,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'production-ready-payload-block-config',
     order: 5,
     series: 'foundations',
-    thesis: 'Explicit contracts survive handoffs.',
+    cover: { palette: 'iris', motif: 'section' },
     prompt: "Make the next maintainer's assumptions visible.",
     primary: {
       kind: 'source',
@@ -136,7 +136,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'how-renderblocks-works',
     order: 6,
     series: 'foundations',
-    thesis: 'One discriminator chooses one component.',
+    cover: { palette: 'cobalt', motif: 'prism' },
     prompt: 'Keep the map boring enough to review.',
     primary: {
       kind: 'source',
@@ -161,7 +161,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'payload-types-and-import-map',
     order: 7,
     series: 'foundations',
-    thesis: 'Two generators protect two different consumers.',
+    cover: { palette: 'marine', motif: 'pairs' },
     prompt: 'Regenerate both, then report which boundary failed.',
     primary: {
       kind: 'source',
@@ -186,7 +186,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'payload-block-not-rendering',
     order: 8,
     series: 'foundations',
-    thesis: 'Inspect the first broken contract.',
+    cover: { palette: 'ember', motif: 'gap' },
     prompt: 'Bring evidence, not guesses, to the issue.',
     primary: {
       kind: 'source',
@@ -211,7 +211,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'copying-is-not-installing',
     order: 9,
     series: 'installer-internals',
-    thesis: 'Files are the start; wiring completes the install.',
+    cover: { palette: 'ochre', motif: 'copies' },
     prompt: 'Inspect the diff before you call it installed.',
     primary: {
       kind: 'registry-item',
@@ -234,7 +234,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'shadcn-registry-for-payload-cms',
     order: 10,
     series: 'installer-internals',
-    thesis: 'Portable JSON delivers reviewable source.',
+    cover: { palette: 'jade', motif: 'fleet' },
     prompt: 'Verify the public item from a clean checkout.',
     primary: {
       kind: 'registry-item',
@@ -257,7 +257,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'manifest-wiring-contract',
     order: 11,
     series: 'installer-internals',
-    thesis: 'The manifest makes installation promises executable.',
+    cover: { palette: 'iris', motif: 'bundle' },
     prompt: 'If a promise is missing, improve the manifest.',
     primary: {
       kind: 'source',
@@ -282,7 +282,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'text-anchors-vs-ast',
     order: 12,
     series: 'installer-internals',
-    thesis: 'A smaller patch is easier to trust.',
+    cover: { palette: 'cobalt', motif: 'patch' },
     prompt: 'Share the host shape that broke the anchor.',
     primary: {
       kind: 'source',
@@ -310,7 +310,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'idempotent-code-installer',
     order: 13,
     series: 'installer-internals',
-    thesis: 'Every retry should converge.',
+    cover: { palette: 'marine', motif: 'loop' },
     prompt: 'Turn the failure into a fixture.',
     primary: {
       kind: 'source',
@@ -335,7 +335,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'payload-components-doctor',
     order: 14,
     series: 'installer-internals',
-    thesis: 'Diagnosis should preserve the evidence.',
+    cover: { palette: 'jade', motif: 'lens' },
     prompt: 'Paste the smallest sanitized report that reproduces the drift.',
     primary: {
       kind: 'source',
@@ -365,17 +365,12 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'component-variants-without-prop-explosion',
     order: 15,
     series: 'component-design',
-    thesis: 'Name structures instead of multiplying props.',
+    cover: { palette: 'ember', motif: 'fan' },
     prompt: 'Request the structure your editors actually need.',
     primary: {
       kind: 'route',
       label: 'Feature family catalog results',
       route: '/components?category=features',
-      capture: {
-        columns: 2,
-        position: 'bottom',
-        selectors: ['#feature-bento', '#feature-split', '#feature-steps', '#feature-grid-basic'],
-      },
     },
     secondary: {
       kind: 'sequence',
@@ -399,7 +394,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'shared-fields-across-component-families',
     order: 16,
     series: 'component-design',
-    thesis: 'Share the vocabulary; keep structures explicit.',
+    cover: { palette: 'iris', motif: 'orbitals' },
     prompt: 'Change the shared rule once and test every consumer.',
     primary: {
       kind: 'source',
@@ -426,7 +421,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'choosing-payload-hero',
     order: 17,
     series: 'component-design',
-    thesis: 'Choose the smallest hero that carries the decision.',
+    cover: { palette: 'cobalt', motif: 'peak' },
     prompt: 'What proof did your page truly need?',
     primary: {
       kind: 'source',
@@ -451,7 +446,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'editor-friendly-feature-sections',
     order: 18,
     series: 'component-design',
-    thesis: 'Model the reading rhythm, not the mockup.',
+    cover: { palette: 'jade', motif: 'grid' },
     prompt: 'Pressure-test the model with uneven real content.',
     primary: {
       kind: 'route',
@@ -474,7 +469,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'modeling-pricing-pages',
     order: 19,
     series: 'component-design',
-    thesis: 'Pricing content is a product model.',
+    cover: { palette: 'ochre', motif: 'strata' },
     prompt: 'Make the comparison honest before making it polished.',
     primary: {
       kind: 'route',
@@ -497,7 +492,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'social-proof-sections',
     order: 20,
     series: 'component-design',
-    thesis: 'Credibility needs context, not decoration.',
+    cover: { palette: 'marine', motif: 'focus' },
     prompt: 'Name the claim each proof element supports.',
     primary: {
       kind: 'source',
@@ -522,17 +517,12 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'build-saas-homepage',
     order: 21,
     series: 'production-guides',
-    thesis: 'A homepage is an argument.',
+    cover: { palette: 'iris', motif: 'campus' },
     prompt: "Map the smallest sequence that makes the page's argument clear.",
     primary: {
       kind: 'route',
       label: 'Homepage component inventory',
       route: '/components',
-      capture: {
-        columns: 2,
-        position: 'bottom',
-        selectors: ['#hero-basic', '#logo-cloud-grid', '#feature-bento', '#pricing-cards'],
-      },
     },
     secondary: {
       kind: 'sequence',
@@ -554,7 +544,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'build-payload-blog-frontend',
     order: 22,
     series: 'production-guides',
-    thesis: 'One post contract feeds every surface.',
+    cover: { palette: 'ember', motif: 'book' },
     prompt: 'Fix drift at the source, then contribute the guardrail.',
     primary: {
       kind: 'route',
@@ -581,7 +571,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'accessible-faq-blocks',
     order: 23,
     series: 'production-guides',
-    thesis: 'Disclosure state must tell one truth.',
+    cover: { palette: 'cobalt', motif: 'fold' },
     prompt: 'Test it with a keyboard before you call it accessible.',
     primary: {
       kind: 'source',
@@ -606,7 +596,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'safe-links-forms-embeds',
     order: 24,
     series: 'production-guides',
-    thesis: 'Editable does not mean executable.',
+    cover: { palette: 'jade', motif: 'gateway' },
     prompt: 'Contribute the narrowest safe policy you can explain.',
     primary: {
       kind: 'source',
@@ -631,7 +621,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'motion-without-performance-cost',
     order: 25,
     series: 'production-guides',
-    thesis: 'Motion changes the journey, not the destination.',
+    cover: { palette: 'iris', motif: 'motion' },
     prompt: 'Verify the same content survives reduced motion.',
     primary: {
       kind: 'source',
@@ -656,7 +646,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'type-safe-block-rendering',
     order: 26,
     series: 'production-guides',
-    thesis: 'Narrow content before adding wrappers.',
+    cover: { palette: 'marine', motif: 'split' },
     prompt: 'Make impossible render states fail at typecheck.',
     primary: {
       kind: 'source',
@@ -681,7 +671,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'demo-twins',
     order: 27,
     series: 'open-source',
-    thesis: 'Two runtimes share one visual contract.',
+    cover: { palette: 'ochre', motif: 'twins' },
     prompt: 'When source changes, update the twin in the same contribution.',
     primary: {
       kind: 'source',
@@ -710,7 +700,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'visual-regression-component-registry',
     order: 28,
     series: 'open-source',
-    thesis: 'A screenshot becomes a contract through review.',
+    cover: { palette: 'cobalt', motif: 'steps' },
     prompt: 'Mint the baseline where CI renders it.',
     primary: {
       kind: 'source',
@@ -735,7 +725,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'contribute-payload-component',
     order: 29,
     series: 'open-source',
-    thesis: 'A component ships as one connected bundle.',
+    cover: { palette: 'jade', motif: 'kit' },
     prompt: 'Leave the contribution easier than you found it.',
     primary: {
       kind: 'source',
@@ -760,7 +750,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'reproducible-shadcn-registry',
     order: 30,
     series: 'open-source',
-    thesis: 'Clean checkouts should produce identical registry JSON.',
+    cover: { palette: 'ember', motif: 'lighthouse' },
     prompt: 'Turn nondeterminism into a failing check.',
     primary: {
       kind: 'source',
@@ -785,7 +775,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'open-source-provenance',
     order: 31,
     series: 'open-source',
-    thesis: 'Permission is one link in the chain.',
+    cover: { palette: 'iris', motif: 'chain' },
     prompt: 'Record enough lineage for the next maintainer.',
     primary: {
       kind: 'source',
@@ -810,7 +800,7 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'community-driven-roadmap',
     order: 32,
     series: 'open-source',
-    thesis: 'Real installs are the roadmap signal.',
+    cover: { palette: 'ochre', motif: 'road' },
     prompt: 'Bring a reproducible need, not a screenshot wishlist.',
     primary: {
       kind: 'source',
@@ -835,17 +825,12 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'templates-are-here',
     order: 33,
     series: 'project-notes',
-    thesis: 'Complete concepts turn isolated blocks into inspectable site systems.',
+    cover: { palette: 'cobalt', motif: 'windows' },
     prompt: 'Explore one concept, install one block, and share what a real project still needs.',
     primary: {
       kind: 'route',
-      label: 'Six-concept Templates gallery',
+      label: 'Templates gallery',
       route: '/templates',
-      capture: {
-        columns: 3,
-        position: 'top',
-        selectors: ['main'],
-      },
     },
     secondary: {
       kind: 'sequence',
@@ -863,19 +848,19 @@ const catalogEntries: readonly BlogVisualEntry[] = [
     slug: 'upgrade-payload-3-to-4',
     order: 34,
     series: 'production-guides',
-    thesis: 'Floors first, codemod next, then the calls it leaves to you.',
+    cover: { palette: 'jade', motif: 'crossing' },
     prompt: 'Try it on a branch, then report what the codemod missed.',
     primary: {
       kind: 'source',
       label: 'Explicit depth and access',
       path: 'payload-components/source/blocks/CollectionQuery/query.ts',
       anchor: '    payload.find({',
-      take: 8,
+      take: 14,
     },
     secondary: {
       kind: 'command',
       label: 'Payload upgrade codemod',
-      command: 'npx @payloadcms/codemod upgrade',
+      command: 'npx @payloadcms/codemod@4.0.0-beta.13 upgrade run --tag 4.0.0-beta.13 --dry',
     },
     figures: [
       {

@@ -351,8 +351,11 @@ describe('Fumadocs site shell', () => {
     expect(essay).toContain('author: Ducksss')
     expect(essay).toContain('series: foundations')
     expect(essay).toContain('publicationOrder: 7')
-    expect(essay).toContain(
-      'Payload has two generated artifacts that are easy to mention in the same breath and easy to confuse:',
+    expect(collapse(essay)).toContain(
+      'TypeScript types tell your application code what a document looks like',
+    )
+    expect(collapse(essay)).toContain(
+      'The admin import map tells the admin bundle which module sits behind each configured component path',
     )
   })
 

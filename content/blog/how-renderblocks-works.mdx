@@ -1,27 +1,26 @@
 ---
 title: How RenderBlocks Turns Payload Data into a Next.js Page
-description: Follow a Payload layout through discriminated-union narrowing, renderer-map dispatch, wrappers, fallbacks, and React output.
+description: Trace a Payload layout through blockType narrowing and a renderer map to the React components on a Next.js page.
 author: Ducksss
 date: 2026-07-14
 series: foundations
 publicationOrder: 6
 cover:
   src: /blog/how-renderblocks-works/cover.webp
-  alt: RenderBlocks map-insertion code beside the dispatch path from layout data through the renderer map and component to the page.
+  alt: A prism splits a beam of white light into five colors.
 tags:
   - Payload CMS
   - Next.js
   - TypeScript
 ---
 
-`RenderBlocks` is the small function at the center of a block-based frontend. Payload has already
-validated and stored the content. React components already know how to draw individual sections.
-The renderer joins those systems by translating each saved `blockType` into the corresponding
-component without losing order or type information.
+A Payload page stores its layout as an ordered array of blocks, each with a `blockType`.
+`RenderBlocks` is the function that walks that array and hands each item to the matching React
+component.
 
-Because the function is short, teams sometimes treat it as incidental plumbing. I treat it as an
-architectural boundary. A clear renderer makes missing registration obvious, keeps wrapper behavior
-consistent, and gives TypeScript one place to prove that stored data and component props agree.
+It's short, and it's also where many block bugs show up: a missing map entry, props that no longer
+match the generated type, or a wrapper that differs between sections. This post follows a saved
+layout through type narrowing, map lookup, wrappers, and fallbacks, then shows how to test it.
 
 <BlogFigure
   src="/blog/how-renderblocks-works/figure-01-renderer-dispatch.svg"
@@ -189,5 +188,5 @@ npx payload-components add hero-basic
 ```
 
 Read the map entry and its import as one unit. If your application uses a different renderer shape,
-share a minimal fixture or propose a documented adapter. Supporting real, legible patterns is more
-useful to the community than making the installer guess across arbitrary source code.
+share a minimal fixture or propose a documented adapter. I'd rather support a few documented
+renderer shapes well than have the installer guess at arbitrary code.

@@ -1,28 +1,27 @@
 ---
 title: Why Every Live Preview Has a Demo Twin
-description: Preserve the site/runtime boundary with static preview twins, class-mirror tests, accessibility isolation, and component-level visual baselines.
+description: How the docs site previews Payload blocks without running Payload, and how tests keep each static demo aligned with the installable source.
 author: Ducksss
 date: 2026-07-14
 series: open-source
 publicationOrder: 27
 cover:
   src: /blog/demo-twins/cover.webp
-  alt: Class-name fidelity assertion beside the aria-hidden, no-links, no-buttons, and no-headings guard for presentational demo twins.
+  alt: Two equal arches frame opposite sides of the same landscape.
 tags:
   - Architecture
   - Component previews
   - Testing
 ---
 
-Payload Components is two systems in one repository. The public site is a Fumadocs-powered Next.js
-application with no Payload database. The installable component source targets somebody else's
-Payload v3 application. Importing target code into the site would collapse that boundary and make a
-documentation deploy depend on a CMS runtime it does not own.
+The Payload Components site has no Payload database. The block source it distributes is written for
+your Payload v3 app, with generated types and project aliases the docs site doesn't have. So the
+catalog can't just import and render it.
 
-Demo twins let the catalog show the installable component's design without crossing that line. A
-twin is a static, site-only specimen that preserves the source component's visual class groups
-while using fixture content and no Payload imports. It is explicitly a mirror, not the consumer
-component running inside the docs site.
+Each block therefore has a demo twin: a static, site-only copy that uses the same visual class
+groups with fixture content and no Payload imports. That means two files that can drift apart. This
+post explains how class-mirror tests, preview routes, accessibility isolation, and screenshot
+baselines catch that.
 
 <BlogFigure
   src="/blog/demo-twins/figure-01-architecture-mirror.svg"
@@ -68,8 +67,8 @@ component and install another.
 
 <BlogFigure
   src="/blog/demo-twins/figure-02-source-preview.webp"
-  alt="A structure-only Hero Basic demo fixture beside the Hero Basic documentation Code tab and the per-element class-group mirror assertion from the demo-twin integration test"
-  caption="The preview is explicitly labeled as fixture content; the source and test panels show how the docs site mirrors every shipped per-element class group without importing the Payload runtime."
+  alt="The Hero Basic preview, its React component and the integration test that compares their CSS classes"
+  caption="Follow one element from the component to the preview. The test checks that its classes appear together on a single element."
 />
 
 ## Keep the twin out of the accessibility tree
@@ -132,7 +131,7 @@ Install a real component and compare its source with the catalog specimen:
 npx payload-components add hero-basic
 ```
 
-Open the [Hero Basic docs](/docs/components/hero-basic) and the [component catalog](/components), then
-inspect `payload-components/source` beside the demo. If you find a visual mismatch, contribute the
-source/twin correction and the focused test result through the [contributing guide](/docs/contributing).
-The twin architecture works only when the community treats fidelity as one shared change.
+Open the [Hero Basic docs](/docs/components/hero-basic) and the [component catalog](/components),
+then inspect `payload-components/source` beside the demo. If you find a visual mismatch, contribute
+the source/twin correction and the focused test result through the [contributing
+guide](/docs/contributing). Changing both in the same pull request keeps the preview honest.

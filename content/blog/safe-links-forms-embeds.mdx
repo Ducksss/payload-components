@@ -1,26 +1,28 @@
 ---
 title: Safe Links, Forms, and Embeds in CMS-Managed Components
-description: Define trust boundaries for editor-controlled destinations, server submissions, and third-party media without accepting arbitrary executable input.
+description: Restrict what editors can put in links, form actions, and embeds, and see which security controls your application still has to provide.
 author: Ducksss
 date: 2026-07-14
 series: production-guides
 publicationOrder: 24
 cover:
   src: /blog/safe-links-forms-embeds/cover.webp
-  alt: getSafeEmbedUrl policy source beside the link, form-action, and embed trust boundaries for editor-managed content.
+  alt: A single arch opens onto a sunlit valley.
 tags:
   - Security
   - Payload CMS
   - Content modeling
 ---
 
-A CMS makes content editable; it does not make every stored value safe to execute. URLs can contain
-dangerous protocols. Forms cross from untrusted browser input into server effects. Embed HTML can run
-third-party scripts in the site's origin. The component boundary needs a clear policy for each.
+An editor can paste a `javascript:` URL into a link field, or a third-party snippet into an embed
+field, without knowing what it does. If the component renders whatever is stored, that content runs
+on your site.
 
-I prefer constrained fields over executable markup. An editor chooses an internal page or an allowed
-external URL for a link. The CTA stores a constrained same-origin action path. EmbedBasic stores an
-approved HTTPS URL with its title and presentation fields; neither accepts pasted HTML.
+The approach here is to store constrained values, not executable markup. An editor chooses an
+internal page or an allowed external URL for a link. The CTA stores a constrained same-origin action
+path. EmbedBasic stores an approved HTTPS URL with its title and presentation fields; neither accepts
+pasted HTML. This post also shows what the shipped helpers check and what they leave to your
+application, including form handling, CSRF protection, and CSP.
 
 <BlogFigure
   src="/blog/safe-links-forms-embeds/figure-01-trust-boundary.svg"
@@ -208,7 +210,7 @@ npx payload-components add embed-basic
 ```
 
 Inspect the [architecture boundary](/docs/architecture), replace fixture providers with your
-allowlist, and add tests for your threat model. If a shared component accepts a value it cannot render
-safely, bring the failing case and a constrained field proposal through the
-[contributing guide](/docs/contributing). The permanent fix is a narrower capability, not a warning
-asking editors to paste carefully.
+allowlist, and add tests for your threat model. If a shared component accepts a value it cannot
+render safely, bring the failing case and a constrained field proposal through the [contributing
+guide](/docs/contributing). A field that only accepts safe values is more dependable than asking
+editors to paste carefully.

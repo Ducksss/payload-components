@@ -1,876 +1,568 @@
-import { journalThemeCss } from './theme'
-import type { BlogVisualEntry, ResolvedArtifact } from './types'
-
-export const coverFontPaths = {
-  geistBold: 'src/app/_fonts/Geist-Bold.ttf',
-  geistMono: 'src/app/_fonts/GeistMono-Regular.ttf',
-  geistRegular: 'src/app/_fonts/Geist-Regular.ttf',
-  instrumentSerif: 'src/app/_fonts/InstrumentSerif-Italic.ttf',
+// The illustrations are drawn in the 1200 × 630 cover coordinate system. No browser,
+// fonts or live UI captures are needed to reproduce a cover.
+const palettes = {
+  jade: ['#062b32', '#08625e', '#0d9484', '#65ceb0', '#fceeb4', '#ff702c'],
+  cobalt: ['#101d4c', '#193ba3', '#2967df', '#80b9fe', '#ffeabe', '#ff6336'],
+  ember: ['#39162a', '#94202a', '#e54327', '#ff9562', '#ffe2a5', '#ffbf37'],
+  iris: ['#221840', '#4d3193', '#8764df', '#bfa7f6', '#ffe5cb', '#ff663d'],
+  marine: ['#062436', '#07547d', '#098fb3', '#6fd7e3', '#faffd2', '#ff5936'],
+  ochre: ['#361d2a', '#87342d', '#d66329', '#ffb733', '#fff2ba', '#ff4824'],
 } as const
 
-type CoverFontPath = (typeof coverFontPaths)[keyof typeof coverFontPaths]
+type Palette = (typeof palettes)[keyof typeof palettes]
+const paper = '#fff8df'
+const path = (fill: string, d: string) => `<path fill="${fill}" fill-rule="evenodd" d="${d}"/>`
+const disc = (fill: string, x: number, y: number, r: number) =>
+  `<circle fill="${fill}" cx="${x}" cy="${y}" r="${r}"/>`
+const group = (transform: string, drawing: string) => `<g transform="${transform}">${drawing}</g>`
+const repeat = (count: number, draw: (i: number) => string) =>
+  Array.from({ length: count }, (_, i) => draw(i)).join('')
+const gradient = (id: string, ...colors: string[]) =>
+  `<linearGradient id="${id}" x2="0" y2="100%">${colors.map((color, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${color}"/>`).join('')}</linearGradient>`
 
-export type CoverFontData = Readonly<Record<CoverFontPath, string>>
-
-export type CoverArtifact = ResolvedArtifact & {
-  previewDataUrl?: string
-}
-
-export type CoverArtifacts = {
-  primary: CoverArtifact
-  secondary: CoverArtifact
-}
-
-export const escapeHtml = (value: string) =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-
-export const seriesLabel = (series: BlogVisualEntry['series']) =>
-  series.replaceAll('-', ' ').toUpperCase()
-
-/* Roomy type fits five full-width lines in the smallest primary card; a sixth
-   (hero-basic's registry item since it ships thumbnail.ts) overflows it. */
-const evidenceDensity = (lineCount: number) => {
-  if (lineCount <= 5) return 'code-sheet--roomy'
-  if (lineCount <= 14) return 'code-sheet--regular'
-  if (lineCount <= 20) return 'code-sheet--compact'
-  return 'code-sheet--dense'
-}
-
-const codeEvidence = (evidence: string) => {
-  const lines = evidence.split(/\r?\n/)
-  const renderedLines = lines
-    .map(
-      (line, index) => `<span class="code-line${index === 0 ? ' code-line--anchor' : ''}">
-        <span class="line-number">${String(index + 1).padStart(2, '0')}</span>
-        <code>${escapeHtml(line || ' ')}</code>
-      </span>`,
-    )
-    .join('')
-
-  return `<div class="code-sheet ${evidenceDensity(lines.length)}">${renderedLines}</div>`
-}
-
-const diffLines = (
-  lines: readonly string[],
-  side: 'after' | 'before',
-  counterpart: readonly string[],
-) =>
-  lines
-    .map((line) => {
-      const changed = !counterpart.includes(line)
-      const marker = changed ? (side === 'before' ? '−' : '+') : '·'
-
-      return `<span class="diff-line${changed ? ` diff-line--${side}` : ''}">
-        <i aria-hidden="true">${marker}</i>
-        <code>${escapeHtml(line || ' ')}</code>
-      </span>`
-    })
-    .join('')
-
-const diffEvidence = (artifact: Extract<CoverArtifact, { kind: 'diff' }>) =>
-  `<div class="diff-sheet">
-    <section class="diff-panel diff-panel--before">
-      <header><strong>Before</strong><span>${artifact.before.length} lines</span></header>
-      <div class="diff-lines">${diffLines(artifact.before, 'before', artifact.after)}</div>
-    </section>
-    <section class="diff-panel diff-panel--after">
-      <header><strong>After</strong><span>${artifact.after.length} lines</span></header>
-      <div class="diff-lines">${diffLines(artifact.after, 'after', artifact.before)}</div>
-    </section>
-  </div>`
-
-const sequenceEvidence = (artifact: Extract<CoverArtifact, { kind: 'sequence' }>) =>
-  `<div class="sequence-flow">
-    ${artifact.items
-      .map(
-        (item, index) => `<div class="sequence-item">
-          <span>${String(index + 1).padStart(2, '0')}</span>
-          <strong>${escapeHtml(item)}</strong>
-        </div>${index < artifact.items.length - 1 ? '<i aria-hidden="true">→</i>' : ''}`,
+const birds = (x: number, y: number, scale = 1) =>
+  group(
+    `translate(${x} ${y}) scale(${scale})`,
+    [
+      [0, 0, 1],
+      [62, -28, 0.7],
+      [110, -14, 0.45],
+      [-42, 35, 0.48],
+      [52, 32, 0.32],
+    ]
+      .map(([dx, dy, s]) =>
+        group(
+          `translate(${dx} ${dy}) scale(${s})`,
+          path(paper, 'M-27 -10 Q-7 -9 0 0 Q7 -16 29 -18 Q8 -11 1 8 Q-6 -4 -27 -10'),
+        ),
       )
-      .join('')}
-  </div>`
+      .join(''),
+  )
 
-const commandEvidence = (artifact: Extract<CoverArtifact, { kind: 'command' }>) => {
-  const registryItems = artifact.registryItems ?? []
-  const registryLabel = registryItems.length
-    ? `<div class="registry-reference">${
-        registryItems.length === 1
-          ? `REGISTRY ITEM / ${escapeHtml(registryItems[0])}`
-          : `REGISTRY ITEMS / ${registryItems.length} FROM registry.json`
-      }</div>`
-    : ''
-
-  return `<div class="command-sheet">
-    <div class="command-line"><span aria-hidden="true">$</span><code>${escapeHtml(artifact.command)}</code></div>
-    ${registryLabel}
-  </div>`
+// Overlapping ridges leave the horizon lighter than the silhouettes in front.
+function valley([, shadow, mid, light]: Palette) {
+  return `<g opacity=".46">${path(light, 'M0 196 224 294 335 271 403 308 449 290 591 353 782 238 864 271 997 154 1040 196 1200 111V660H0Z')}</g>
+  <g opacity=".55">${path(mid, 'M0 270 98 213 267 322 325 311 532 396 756 355 969 241 1049 274 1200 158V660H0Z')}</g>
+  ${path('url(#haze)', 'M0 206 264 364 367 353 650 455 940 345 1200 293V660H0Z')}
+  ${path(mid, 'M0 306 203 383 460 440 621 507 829 396 1035 361 1200 277V660H0Z')}
+  ${path(shadow, 'M0 332 223 434 508 516 738 630H0ZM1200 340 911 437 663 540 562 630H1200Z')}`
 }
 
-const routeEvidence = (artifact: Extract<CoverArtifact, { kind: 'route' }>) => {
-  if (!artifact.previewDataUrl) return codeEvidence(artifact.evidence)
-
-  if (!/^data:image\/(?:png|webp);base64,[A-Za-z0-9+/]+=*$/.test(artifact.previewDataUrl)) {
-    throw new Error(`Route preview for ${artifact.route} must be an inline PNG or WebP data URL.`)
-  }
-
-  return `<figure class="route-preview">
-    <img alt="${escapeHtml(`${artifact.label}: local route ${artifact.route}`)}" src="${artifact.previewDataUrl}" />
-    <figcaption>${escapeHtml(artifact.route)}</figcaption>
-  </figure>`
+function cypress(x: number, y: number, h: number, ink: string) {
+  return group(
+    `translate(${x} ${y}) scale(${h / 100})`,
+    path(ink, 'M-2 0V-13Q-16 -17 0 -100Q16 -17 2 -13V0Z'),
+  )
 }
 
-const artifactEvidence = (artifact: CoverArtifact) => {
-  switch (artifact.kind) {
-    case 'sequence':
-      return sequenceEvidence(artifact)
-    case 'command':
-      return commandEvidence(artifact)
-    case 'route':
-      return routeEvidence(artifact)
-    case 'diff':
-      return diffEvidence(artifact)
-    case 'source':
-    case 'registry-item':
-      return codeEvidence(artifact.evidence)
-  }
+// Extrude the two numerals using their own contours so there is no dependency
+// on the fonts installed on the build machine.
+function numeral(d: string, x: number, y: number, side: string, face: string) {
+  return group(
+    `translate(${x} ${y})`,
+    repeat(42, (i) => group(`translate(${i - 42} ${(42 - i) * 0.43})`, path(side, d))) +
+      path(face, d),
+  )
 }
 
-const artifactRegion = (role: 'primary' | 'secondary', artifact: CoverArtifact) => `<section
-    class="artifact artifact--${role}${role === 'primary' ? ' paper-edge' : ''}"
-    data-cover-part="${role}"
-    data-artifact-kind="${artifact.kind}"
-    ${role === 'secondary' ? 'data-overlap-percent="0"' : ''}
-  >
-    <header class="artifact-header">
-      <span>${role === 'primary' ? '01 / PRIMARY EVIDENCE' : '02 / CORROBORATING LAYER'}</span>
-      <h2>${escapeHtml(artifact.label)}</h2>
-      <b>${escapeHtml(artifact.kind)}</b>
-    </header>
-    <div class="artifact-body">${artifactEvidence(artifact)}</div>
-  </section>`
-
-const fontFace = ({
-  data,
-  family,
-  path,
-  style = 'normal',
-  weight,
-}: {
-  data: string
-  family: string
-  path: CoverFontPath
-  style?: 'italic' | 'normal'
-  weight: number
-}) => {
-  if (!data || !/^[A-Za-z0-9+/]+=*$/.test(data)) {
-    throw new Error(`Font data for ${path} is not valid base64.`)
-  }
-
-  return `
-    /* ${path} */
-    @font-face {
-      font-display: block;
-      font-family: '${family}';
-      font-style: ${style};
-      font-weight: ${weight};
-      src: url("data:font/ttf;base64,${data}") format('truetype');
-    }
-  `
+function crossing(p: Palette) {
+  const [ink, shadow, mid] = p
+  const three =
+    'M8 0H201V49L143 106C191 111 218 137 218 178C218 231 176 265 109 265C42 265 2 233 0 178H67Q70 208 110 208C136 208 149 196 149 176Q149 144 104 144H69V103L118 55H8Z'
+  const four = 'M120 0H210V157H244V212H210V268H144V212H0V160ZM144 61 73 157H144Z'
+  return (
+    drawSky(612, 236, 145) +
+    valley(p) +
+    birds(430, 116, 0.74) +
+    birds(1052, 72, 0.41) +
+    path(ink, 'M0 435H441V640H0ZM730 320H1200V640H730Z') +
+    path(shadow, 'M441 435L482 456V640H441ZM730 320L776 341V640H730Z') +
+    path(mid, 'M0 435L56 409H384L441 435ZM730 320L788 294H1200V320Z') +
+    path(shadow, 'M25 435L196 409H370L317 435ZM735 320L796 294H960L896 320Z') +
+    numeral(three, 179, 160, shadow, 'url(#mint)') +
+    numeral(four, 815, 43, ink, 'url(#ivory)') +
+    // Rise one storey in fifteen treads.
+    path(ink, 'M416 435H435L735 320H797V351H742L473 466H416Z') +
+    repeat(15, (i) =>
+      group(`translate(${435 + i * 20} ${435 - i * 7.67})`, path(paper, 'M0 0v-8h21v9z')),
+    ) +
+    path(paper, 'M735 312H808V320H735Z') +
+    path(ink, 'M574 382l2 -20h9l2 12 5 3 -6 2 -5 -9 -3 12Z') +
+    path('#f44a1b', 'M573 364L577 346Q581 341 586 346L589 364Z') +
+    disc(ink, 582, 341, 4) +
+    path('#f44a1b', 'M583 349L553 342L528 349L551 346L580 354Z') +
+    cypress(55, 426, 174, ink) +
+    cypress(95, 430, 98, ink) +
+    cypress(1093, 311, 117, ink) +
+    cypress(1127, 315, 159, ink) +
+    path(shadow, 'M0 490L191 572H273V640H0ZM1200 419L995 519H901V640H1200Z') +
+    path(ink, 'M0 523L235 631H0ZM1200 460L883 630H1200Z')
+  )
 }
 
-const renderFontFaces = (fontData: CoverFontData) =>
-  [
-    fontFace({
-      data: fontData[coverFontPaths.geistRegular],
-      family: 'Journal Sans',
-      path: coverFontPaths.geistRegular,
-      weight: 400,
-    }),
-    fontFace({
-      data: fontData[coverFontPaths.geistBold],
-      family: 'Journal Sans',
-      path: coverFontPaths.geistBold,
-      weight: 700,
-    }),
-    fontFace({
-      data: fontData[coverFontPaths.geistMono],
-      family: 'Journal Mono',
-      path: coverFontPaths.geistMono,
-      weight: 400,
-    }),
-    fontFace({
-      data: fontData[coverFontPaths.instrumentSerif],
-      family: 'Journal Serif',
-      path: coverFontPaths.instrumentSerif,
-      style: 'italic',
-      weight: 400,
-    }),
-  ].join('\n')
-
-const coverCss = `
-  html,
-  body {
-    height: 630px;
-    margin: 0;
-    overflow: hidden;
-    width: 1200px;
-  }
-
-  body {
-    background: var(--journal-paper);
-    color: var(--journal-graphite);
-    font-family: 'Journal Sans', sans-serif;
-  }
-
-  .cover {
-    background: var(--journal-paper);
-    height: 630px;
-    overflow: hidden;
-    position: relative;
-    width: 1200px;
-  }
-
-  .cover::before {
-    border: 1px solid var(--journal-zinc);
-    content: '';
-    inset: 34px;
-    pointer-events: none;
-    position: absolute;
-  }
-
-  .canvas {
-    display: grid;
-    gap: 12px;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 48px 92px 94px 94px 88px 58px;
-    inset: 48px;
-    position: absolute;
-    z-index: 2;
-  }
-
-  .masthead {
-    align-items: center;
-    border-bottom: 1px solid var(--journal-graphite);
-    display: flex;
-    gap: 22px;
-    grid-column: 1 / 13;
-    grid-row: 1;
-    min-width: 0;
-  }
-
-  .masthead-brand {
-    align-items: center;
-    display: flex;
-    gap: 10px;
-    white-space: nowrap;
-  }
-
-  .masthead-brand::before {
-    background: var(--journal-emerald);
-    content: '';
-    height: 22px;
-    width: 5px;
-  }
-
-  .masthead-brand strong {
-    font-size: 14px;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
-
-  .masthead-series {
-    color: var(--journal-ink-muted);
-    font-family: 'Journal Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    margin-left: auto;
-    text-transform: uppercase;
-  }
-
-  .issue {
-    align-items: center;
-    align-self: stretch;
-    border-left: 1px solid var(--journal-zinc);
-    display: flex;
-    font-family: 'Journal Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    justify-content: flex-end;
-    letter-spacing: 0.08em;
-    min-width: 80px;
-  }
-
-  .thesis {
-    align-self: stretch;
-    min-width: 0;
-    padding: 7px 18px 0 0;
-    position: relative;
-    z-index: 2;
-  }
-
-  .thesis-label {
-    color: var(--journal-emerald-dark);
-    font-family: 'Journal Mono', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-  }
-
-  .thesis h1 {
-    font-family: 'Journal Serif', serif;
-    font-size: 44px;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 0.97;
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  .thesis-rule {
-    align-items: center;
-    bottom: 3px;
-    color: var(--journal-ink-muted);
-    display: flex;
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    gap: 8px;
-    letter-spacing: 0.1em;
-    position: absolute;
-    text-transform: uppercase;
-  }
-
-  .thesis-rule::before {
-    background: var(--journal-emerald);
-    content: '';
-    height: 2px;
-    width: 32px;
-  }
-
-  .artifact {
-    background: var(--journal-white);
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    min-width: 0;
-    position: relative;
-  }
-
-  .artifact--primary {
-    z-index: 3;
-  }
-
-  .artifact--secondary {
-    border: 2px solid var(--journal-emerald-dark);
-    box-shadow: 4px 4px 0 var(--journal-zinc);
-    z-index: 2;
-  }
-
-  .artifact-header {
-    align-items: center;
-    border-bottom: 1px solid var(--journal-zinc-soft);
-    display: grid;
-    flex: 0 0 auto;
-    gap: 3px 12px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    min-height: 58px;
-    padding: 10px 13px 9px;
-  }
-
-  .artifact-header > span {
-    color: var(--journal-emerald-dark);
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    font-weight: 700;
-    grid-column: 1;
-    letter-spacing: 0.11em;
-  }
-
-  .artifact-header h2 {
-    font-size: 16px;
-    grid-column: 1;
-    letter-spacing: -0.015em;
-    line-height: 1;
-    margin: 0;
-  }
-
-  .artifact-header b {
-    align-self: center;
-    border: 1px solid var(--journal-zinc);
-    color: var(--journal-ink-muted);
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    font-weight: 400;
-    grid-column: 2;
-    grid-row: 1 / 3;
-    letter-spacing: 0.08em;
-    padding: 5px 7px;
-    text-transform: uppercase;
-  }
-
-  .artifact--secondary .artifact-header {
-    min-height: 52px;
-    padding-bottom: 7px;
-    padding-top: 8px;
-  }
-
-  .artifact--secondary .artifact-header h2 {
-    font-size: 14px;
-  }
-
-  .artifact-body {
-    background: var(--journal-paper);
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
-    padding: 10px;
-  }
-
-  .code-sheet {
-    background: var(--journal-white);
-    border-left: 3px solid var(--journal-emerald);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    justify-content: center;
-    min-height: 0;
-    padding: 7px 9px 7px 0;
-  }
-
-  .code-line {
-    align-items: baseline;
-    display: grid;
-    flex: 0 0 auto;
-    grid-template-columns: 30px minmax(0, 1fr);
-    min-width: 0;
-  }
-
-  .code-line--anchor {
-    background: var(--journal-zinc-soft);
-  }
-
-  .code-line code {
-    color: var(--journal-graphite);
-    font-family: 'Journal Mono', monospace;
-    font-size: inherit;
-    line-height: inherit;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-  }
-
-  .line-number {
-    color: var(--journal-emerald-dark);
-    font-family: 'Journal Mono', monospace;
-    font-size: 0.78em;
-    padding-left: 7px;
-    user-select: none;
-  }
-
-  .code-sheet--roomy .code-line { font-size: 16px; line-height: 1.36; min-height: 25px; }
-  .code-sheet--regular .code-line { font-size: 12px; line-height: 1.32; min-height: 18px; }
-  .code-sheet--compact .code-line { font-size: 10.5px; line-height: 1.23; min-height: 14px; }
-  .code-sheet--dense .code-line { font-size: 8.5px; line-height: 1.12; min-height: 10px; }
-
-  .artifact[data-artifact-kind='diff'] .artifact-body {
-    padding: 7px;
-  }
-
-  .diff-sheet {
-    display: grid;
-    gap: 4px;
-    grid-template-rows: auto auto;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .diff-panel {
-    background: var(--journal-white);
-    border-left: 3px solid var(--journal-zinc);
-    min-height: 0;
-    padding: 3px 7px 4px 0;
-  }
-
-  .diff-panel--after {
-    border-left-color: var(--journal-emerald);
-  }
-
-  .diff-panel > header {
-    align-items: center;
-    display: flex;
-    justify-content: space-between;
-    min-height: 14px;
-    padding-left: 7px;
-  }
-
-  .diff-panel > header strong,
-  .diff-panel > header span {
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .diff-panel > header strong {
-    color: var(--journal-emerald-dark);
-  }
-
-  .diff-panel > header span {
-    color: var(--journal-ink-muted);
-  }
-
-  .diff-lines {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .diff-line {
-    align-items: baseline;
-    display: grid;
-    flex: 0 0 auto;
-    grid-template-columns: 18px minmax(0, 1fr);
-    min-height: 15px;
-  }
-
-  .diff-line i {
-    color: var(--journal-ink-muted);
-    font-family: 'Journal Mono', monospace;
-    font-size: 10px;
-    font-style: normal;
-    padding-left: 7px;
-  }
-
-  .diff-line code {
-    color: var(--journal-graphite);
-    font-family: 'Journal Mono', monospace;
-    font-size: 12px;
-    line-height: 1.18;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-  }
-
-  .diff-line--before {
-    background: var(--journal-zinc-soft);
-  }
-
-  .diff-line--after {
-    background: color-mix(in srgb, var(--journal-emerald) 10%, var(--journal-white));
-  }
-
-  .diff-line--before i,
-  .diff-line--after i {
-    color: var(--journal-emerald-dark);
-    font-weight: 700;
-  }
-
-  .sequence-flow {
-    align-items: stretch;
-    display: flex;
-    height: 100%;
-    justify-content: center;
-  }
-
-  .sequence-item {
-    align-items: flex-start;
-    background: var(--journal-white);
-    border-bottom: 3px solid var(--journal-emerald);
-    display: flex;
-    flex: 1 1 min-content;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-    padding: 8px;
-  }
-
-  .sequence-item span {
-    color: var(--journal-emerald-dark);
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    letter-spacing: 0.08em;
-  }
-
-  .sequence-item strong {
-    font-size: 12px;
-    hyphens: none;
-    line-height: 1.1;
-    margin-top: 7px;
-    overflow-wrap: normal;
-    word-break: normal;
-  }
-
-  .sequence-flow i {
-    align-items: center;
-    color: var(--journal-emerald-dark);
-    display: flex;
-    font-family: 'Journal Mono', monospace;
-    font-size: 14px;
-    font-style: normal;
-    justify-content: center;
-    flex: 0 0 10px;
-    width: 10px;
-  }
-
-  .artifact[data-artifact-kind='command'] .artifact-body {
-    background: var(--journal-graphite);
-    padding: 14px;
-  }
-
-  .command-sheet {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    justify-content: space-between;
-  }
-
-  .command-line {
-    align-items: flex-start;
-    color: var(--journal-white);
-    display: flex;
-    font-family: 'Journal Mono', monospace;
-    font-size: 14px;
-    gap: 9px;
-    line-height: 1.45;
-  }
-
-  .command-line span {
-    color: var(--journal-emerald);
-    font-weight: 700;
-  }
-
-  .command-line code {
-    font-family: inherit;
-    overflow-wrap: anywhere;
-  }
-
-  .registry-reference {
-    border-top: 1px solid var(--journal-ink-muted);
-    color: var(--journal-zinc);
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    letter-spacing: 0.08em;
-    padding-top: 9px;
-  }
-
-  .route-preview {
-    background: var(--journal-white);
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) 25px;
-    height: 100%;
-    margin: 0;
-  }
-
-  .route-preview img {
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    width: 100%;
-  }
-
-  .route-preview figcaption {
-    align-items: center;
-    border-top: 1px solid var(--journal-zinc);
-    color: var(--journal-ink-muted);
-    display: flex;
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    padding: 0 8px;
-  }
-
-  .prompt {
-    align-self: stretch;
-    display: grid;
-    gap: 3px 11px;
-    grid-template-columns: 28px minmax(0, 1fr);
-    min-width: 0;
-    padding-top: 3px;
-  }
-
-  .prompt-mark {
-    align-items: center;
-    background: var(--journal-emerald);
-    color: var(--journal-white);
-    display: flex;
-    font-family: 'Journal Mono', monospace;
-    font-size: 17px;
-    grid-row: 1 / 3;
-    height: 28px;
-    justify-content: center;
-    margin-top: 1px;
-    width: 28px;
-  }
-
-  .prompt-label {
-    color: var(--journal-ink-muted);
-    font-family: 'Journal Mono', monospace;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.11em;
-    text-transform: uppercase;
-  }
-
-  .prompt p {
-    font-size: 14px;
-    line-height: 1.12;
-    margin: 0;
-  }
-
-  .provenance {
-    align-items: flex-start;
-    border-top: 1px solid var(--journal-zinc);
-    color: var(--journal-ink-muted);
-    display: flex;
-    flex-direction: column;
-    font-family: 'Journal Mono', monospace;
-    font-size: 7.5px;
-    gap: 3px;
-    justify-content: center;
-    letter-spacing: 0.01em;
-    line-height: 1.18;
-    min-width: 0;
-    padding: 4px 8px 0;
-  }
-
-  .provenance strong {
-    color: var(--journal-emerald-dark);
-    font-size: 7px;
-    letter-spacing: 0.11em;
-  }
-
-  .provenance code {
-    font-family: inherit;
-    overflow-wrap: anywhere;
-  }
-
-  .layout-1 .thesis { grid-column: 1 / 5; grid-row: 2 / 4; }
-  .layout-1 .artifact--primary { grid-column: 5 / 13; grid-row: 2 / 6; }
-  .layout-1 .artifact--secondary { grid-column: 1 / 5; grid-row: 4 / 6; }
-  .layout-1 .prompt { grid-column: 1 / 5; grid-row: 6; }
-  .layout-1 .provenance { grid-column: 5 / 11; grid-row: 6; }
-
-  .layout-2 .thesis { grid-column: 1 / 6; grid-row: 2 / 4; }
-  .layout-2 .artifact--primary { grid-column: 6 / 13; grid-row: 2 / 5; }
-  .layout-2 .artifact--primary { border-left: 7px solid var(--journal-emerald); }
-  .layout-2 .artifact--primary .artifact-header {
-    background: var(--journal-graphite);
-    border-bottom-color: var(--journal-graphite);
-    color: var(--journal-white);
-  }
-  .layout-2 .artifact--primary .artifact-header b {
-    border-color: var(--journal-ink-muted);
-    color: var(--journal-zinc);
-  }
-  .layout-2 .artifact--primary .artifact-header > span { color: var(--journal-emerald); }
-  .layout-2 .artifact--secondary { grid-column: 1 / 6; grid-row: 4 / 6; }
-  .layout-2 .prompt { grid-column: 1 / 6; grid-row: 6; }
-  .layout-2 .provenance { grid-column: 6 / 11; grid-row: 6; }
-
-  .layout-0 .thesis { grid-column: 1 / 9; grid-row: 2; }
-  .layout-0 .thesis h1 { font-size: 36px; line-height: 0.95; }
-  .layout-0 .thesis-rule { display: none; }
-  .layout-0 .artifact--primary { grid-column: 1 / 9; grid-row: 3 / 6; }
-  .layout-0 .artifact--secondary { grid-column: 9 / 13; grid-row: 3 / 5; }
-  .layout-0 .prompt { grid-column: 9 / 13; grid-row: 5; padding-left: 4px; }
-  .layout-0 .provenance { grid-column: 1 / 9; grid-row: 6; }
-
-  .folio {
-    grid-column: 11 / 13;
-    grid-row: 6;
-    padding-left: 12px;
-  }
-
-  .registration-mark--a { right: 29px; top: 152px; }
-  .registration-mark--b { bottom: 92px; left: 29px; }
-`
-
-export const renderCoverHtml = (
-  entry: BlogVisualEntry,
-  artifacts: CoverArtifacts,
-  fontData: CoverFontData,
-) => {
-  if (artifacts.primary.kind !== entry.primary.kind) {
-    throw new Error(`Primary artifact kind for ${entry.slug} does not match its catalog entry.`)
-  }
-  if (artifacts.secondary.kind !== entry.secondary.kind) {
-    throw new Error(`Secondary artifact kind for ${entry.slug} does not match its catalog entry.`)
-  }
-  if (artifacts.primary.kind === artifacts.secondary.kind) {
-    throw new Error(`Cover artifacts for ${entry.slug} must use different evidence kinds.`)
-  }
-
-  const issue = String(entry.order).padStart(2, '0')
-  const folio = String(entry.order).padStart(3, '0')
-  const layout = `layout-${entry.order % 3}`
-  const gridColumns = Array.from({ length: 12 }, () => '<span></span>').join('')
-
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=1200, initial-scale=1" name="viewport" />
-    <title>${escapeHtml(`Field Journal ${issue}: ${entry.thesis}`)}</title>
-    <style>${renderFontFaces(fontData)}${journalThemeCss}${coverCss}</style>
-  </head>
-  <body>
-    <main
-      aria-label="${escapeHtml(`Community Field Journal issue ${issue}: ${entry.thesis}`)}"
-      class="cover ${layout}"
-      data-cover-layout="${layout}"
-      data-slug="${escapeHtml(entry.slug)}"
-      role="img"
-    >
-      <div aria-hidden="true" class="journal-grid">${gridColumns}</div>
-      <i aria-hidden="true" class="crop-mark crop-mark--tl"></i>
-      <i aria-hidden="true" class="crop-mark crop-mark--tr"></i>
-      <i aria-hidden="true" class="crop-mark crop-mark--br"></i>
-      <i aria-hidden="true" class="crop-mark crop-mark--bl"></i>
-      <i aria-hidden="true" class="registration-mark registration-mark--a"></i>
-      <i aria-hidden="true" class="registration-mark registration-mark--b"></i>
-
-      <div class="canvas">
-        <header class="masthead" data-cover-part="masthead">
-          <div class="masthead-brand"><strong>Community Field Journal</strong></div>
-          <span class="masthead-series">${escapeHtml(seriesLabel(entry.series))}</span>
-          <span class="stamp">OPEN SOURCE<br />FIELD NOTE</span>
-          <span class="issue" data-cover-part="issue">ISSUE ${issue}</span>
-        </header>
-
-        <section class="thesis" data-cover-part="thesis">
-          <div class="thesis-label">Editorial thesis / ${escapeHtml(entry.slug)}</div>
-          <h1>${escapeHtml(entry.thesis)}</h1>
-          <div class="thesis-rule">repository evidence</div>
-        </section>
-
-        ${artifactRegion('primary', artifacts.primary)}
-        ${artifactRegion('secondary', artifacts.secondary)}
-
-        <aside class="prompt annotation" data-cover-part="prompt">
-          <span aria-hidden="true" class="prompt-mark">↗</span>
-          <span class="prompt-label">For the next builder</span>
-          <p>${escapeHtml(entry.prompt)}</p>
-        </aside>
-
-        <aside aria-label="Repository provenance" class="provenance" data-cover-part="provenance">
-          <strong>PROVENANCE / CHECK THE SOURCE</strong>
-          <code>01 ${escapeHtml(artifacts.primary.provenance)}</code>
-          <code>02 ${escapeHtml(artifacts.secondary.provenance)}</code>
-        </aside>
-
-        <footer class="folio" data-cover-part="folio">
-          <span>PAYLOAD COMPONENTS</span>
-          <strong>FIELD JOURNAL / ${folio}</strong>
-        </footer>
-      </div>
-    </main>
-  </body>
-</html>`
+const drawSky = (x: number, y: number, size: number) =>
+  path('url(#sky)', 'M0 0H1200V630H0Z') + disc('url(#ivory)', x, y, size)
+const stars = repeat(35, (i) =>
+  disc(paper, (i * 377 + 120) % 1200, (i ** 2 * 59 + 54) % 490, 1 + (i % 3) * 0.6),
+)
+const night = path('url(#night)', 'M0 0H1200V630H0Z') + stars
+const ridge = (p: Palette) => drawSky(704, 210, 146) + valley(p) + birds(282, 143, 0.9)
+const flag = (x: number, y: number, ink: string) =>
+  group(
+    `translate(${x} ${y})`,
+    path(ink, 'M0 0v-94h4V0Z') + path('#ff4d27', 'M4 -93l86 18 -86 16Z'),
+  )
+
+function road(p: Palette) {
+  const [ink, shadow, mid, light, sun] = p
+  return (
+    drawSky(765, 214, 172) +
+    birds(362, 120) +
+    path(light, 'M0 120L580 305L980 223L1200 142V640H0Z') +
+    path(mid, 'M0 221L588 344L1200 215V630H0Z') +
+    path(shadow, 'M0 369Q279 265 588 333Q970 415 1200 300V630H0Z') +
+    path(ink, 'M0 432Q390 368 710 451Q1007 528 1200 444V630H0Z') +
+    path(
+      'url(#ivory)',
+      'M227 630C300 496 901 526 891 455C881 392 407 416 407 364Q405 331 760 301Q461 337 461 364C461 392 1024 366 1024 459C1024 557 613 548 588 630Z',
+    ) +
+    flag(744, 306, ink) +
+    cypress(184, 390, 194, ink) +
+    cypress(126, 405, 132, ink) +
+    cypress(1007, 333, 102, shadow) +
+    repeat(4, (i) => disc(sun, 1054 + i * 32, 531 - i * 7, 4))
+  )
+}
+
+function sea([, shadow, mid, light, sun]: Palette) {
+  return (
+    path('url(#night)', 'M0 396H1200V630H0Z') +
+    repeat(48, (i) => {
+      const width = 22 + ((i * 71) % 145)
+      return path(
+        [shadow, light, mid][i % 3],
+        `M${(i * 333) % 1200} ${399 + ((i * 37) % 226)}h${width}l-22 2Z`,
+      )
+    }) +
+    repeat(13, (i) =>
+      path(
+        sun,
+        `M${732 + i * 5 + (i % 3) * 12} ${400 + i * 12}h${191 - i * 14}l-29 5H${735 + i * 5}Z`,
+      ),
+    )
+  )
+}
+
+function lighthouse(p: Palette) {
+  const [ink, shadow, mid, light] = p
+  return (
+    night +
+    disc(paper, 838, 344, 132) +
+    path(mid, 'M0 336L357 398H1200L1122 321L1040 365L1002 353L899 397H0Z') +
+    sea(p) +
+    path(ink, 'M0 351L246 322L317 347L460 347L575 491L744 557H528L691 630H0Z') +
+    path(shadow, 'M0 420L244 366L105 484L368 630H0Z') +
+    path(light, 'M300 348L327 169H389L417 348Z') +
+    path(paper, 'M358 169H389L417 348H358Z') +
+    path(p[5], 'M311 276L318 231H398L405 276Z') +
+    path(ink, 'M312 173H405V161H393V111H404L360 78L313 111H324V161H312Z') +
+    path(paper, 'M334 122H384V152H334Z') +
+    '<g opacity=".44">' +
+    path('url(#ivory)', 'M359 137L1200 -55V300Z') +
+    '</g>' +
+    cypress(200, 339, 107, ink) +
+    cypress(172, 344, 72, ink) +
+    birds(713, 234, 0.57)
+  )
+}
+
+function fleet(p: Palette) {
+  const [ink, shadow, mid] = p
+  const boat =
+    path(paper, 'M0 0V-290L-197 0ZM15 -234L134 0H15Z') +
+    path(ink, 'M-210 15H165L116 55H-152Z') +
+    path(p[5], 'M-152 -66L0 -290V-228L-104 -66Z')
+  return (
+    drawSky(836, 248, 176) +
+    birds(948, 104, 0.77) +
+    path(mid, 'M0 238L348 402H0ZM1200 257L890 400H1200Z') +
+    path(shadow, 'M0 307L221 397H0Z') +
+    sea(p) +
+    group('translate(422 435) scale(1.19)', boat) +
+    group('translate(992 409) scale(.48)', boat)
+  )
+}
+
+// A wall cut through with arches. Each opening looks out on the same landscape.
+function arcade(p: Palette, count: number, top: number) {
+  const [ink, shadow, mid, light] = p
+  const spacing = 1040 / count
+  const width = Math.min(spacing * 0.78, 468)
+  const arch = (i: number) =>
+    `M${600 + (i - (count - 1) / 2) * spacing - width / 2} 475V${top + width / 2}a${width / 2} ${width / 2} 0 0 1 ${width} 0V475Z`
+  return (
+    drawSky(600, 288, 110) +
+    valley(p) +
+    birds(535, 198, 0.52) +
+    path(ink, 'M0 0H1200V630H0Z' + repeat(count, arch)) +
+    path('url(#night)', 'M0 0H1200V476H0Z' + repeat(count, arch)) +
+    path(shadow, 'M0 475H1200V630H0Z') +
+    repeat(count, (i) => {
+      const x = 600 + (i - (count - 1) / 2) * spacing - width / 2
+      return group(
+        `translate(${x} 475)`,
+        path(
+          light,
+          `M0 0h${width}l${(x + width - 600) * 0.64 - 232} 156H${(x - 600) * 0.64 - 232}Z`,
+        ),
+      )
+    }) +
+    path(mid, 'M1200 475V630H1011Z') +
+    cypress(1097, 482, 221, ink) +
+    cypress(1133, 489, 137, ink)
+  )
+}
+
+function peak(p: Palette) {
+  const [ink, shadow, mid, light] = p
+  return (
+    ridge(p) +
+    path(shadow, 'M0 496L433 289L689 141L1200 554V630H0Z') +
+    path(ink, 'M0 510L421 342L689 141L555 390L626 359L451 630H0Z') +
+    path(light, 'M689 141L867 285L756 241L805 346L681 253L617 275Z') +
+    path(paper, 'M689 141L755 196L713 185L687 220L608 202Z') +
+    path(mid, 'M622 630L1033 385L1200 495V630Z') +
+    path(ink, 'M1200 410L763 630H1200Z') +
+    flag(689, 142, ink)
+  )
+}
+
+const cube = (x: number, y: number, w: number, h: number, [top, left, right]: readonly string[]) =>
+  group(
+    `translate(${x} ${y})`,
+    path(left, `M${-w} 0 0 ${w / 2}v${h}l${-w} ${-w / 2}Z`) +
+      path(right, `M0 ${w / 2} ${w} 0v${h}l${-w} ${w / 2}Z`) +
+      path(top, `M0 ${-w / 2} ${w} 0 0 ${w / 2} ${-w} 0Z`),
+  )
+
+function tiles(p: Palette, heights: number[][], lift = 0) {
+  const [ink, shadow, mid, light, sun, accent] = p
+  const n = heights.length
+  const unit = 340 / n
+  return (
+    night +
+    heights
+      .map((row, i) =>
+        row
+          .map((h, j) => {
+            const x = 600 + (j - i) * unit
+            const y = 226 + (i + j) * unit * 0.5
+            const colors =
+              h > 2 ? [sun, accent, shadow] : h === 2 ? [paper, light, mid] : [light, mid, shadow]
+            return h === 0
+              ? cube(x, y + 76, unit - 4, 12, [ink, shadow, ink])
+              : cube(x, y + 76 - h * 48 - (h > 2 ? lift : 0), unit - 4, h * 48, colors)
+          })
+          .join(''),
+      )
+      .join('')
+  )
+}
+
+function layers(p: Palette, count: number, offset = 0) {
+  const [ink, shadow, mid, light, sun, accent] = p
+  return (
+    night +
+    repeat(count, (i) =>
+      cube(
+        600 + offset * (i - (count - 1) / 2),
+        444 - (i * 285) / (count - 1),
+        288,
+        31,
+        i === count - 1
+          ? [paper, light, mid]
+          : i === count - 2
+            ? [sun, accent, shadow]
+            : [mid, shadow, ink],
+      ),
+    )
+  )
+}
+
+function book(p: Palette) {
+  const [ink, shadow, mid, light, sun] = p
+  return (
+    night +
+    disc('url(#ivory)', 600, 274, 171) +
+    path(ink, 'M597 583L165 413V204L597 369L1035 204V413Z') +
+    repeat(5, (i) =>
+      path(
+        [shadow, mid, light, sun, paper][i],
+        `M600 556Q370 ${427 - i * 43} ${182 + i * 32} 396V${186 - i * 24}Q501 ${215 - i * 29} 600 364Q699 ${215 - i * 29} ${1018 - i * 32} ${186 - i * 24}V396Q830 ${427 - i * 43} 600 556Z`,
+      ),
+    ) +
+    path('url(#mint)', 'M600 556V364Q698 99 890 90V396Q830 255 600 556Z') +
+    path(p[5], 'M724 392L761 367V523L742 514L724 546Z')
+  )
+}
+
+const orbit = (
+  x: number,
+  y: number,
+  rx: number,
+  ry: number,
+  angle: number,
+  color: string,
+  stroke = 3,
+) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${angle} ${x} ${y})" fill="none" stroke="${color}" stroke-width="${stroke}"/>`
+
+function lens(p: Palette) {
+  const [ink, shadow, mid, light, , accent] = p
+  return (
+    night +
+    repeat(5, (i) => cube(180 + i * 212, 291, 92, 60, [light, mid, shadow])) +
+    path(ink, 'M700 376L940 542L901 591L670 418Z') +
+    disc(paper, 568, 272, 205) +
+    disc(ink, 568, 272, 183) +
+    cube(568, 241, 142, 69, [paper, light, mid]) +
+    disc(accent, 568, 235, 36)
+  )
+}
+
+function moire(p: Palette, mode: 'loop' | 'focus' | 'motion' | 'chain') {
+  const [ink, shadow, mid, light, sun, accent] = p
+  const lines =
+    mode === 'focus'
+      ? repeat(13, (i) =>
+          orbit(600, 315, 418 - i * 27, 267 - i * 16, i * 3, i % 3 === 0 ? sun : light, 6),
+        )
+      : mode === 'motion'
+        ? repeat(19, (i) =>
+            orbit(
+              210 + 40 * i,
+              315 + 102 * Math.cos(i / 4),
+              113,
+              159,
+              18,
+              i % 3 === 0 ? sun : light,
+              5,
+            ),
+          )
+        : mode === 'loop'
+          ? repeat(16, (i) =>
+              orbit(
+                600,
+                315,
+                368,
+                168,
+                Math.sin((i / 15) * Math.PI * 2) * 31,
+                i % 2 === 0 ? sun : light,
+                4,
+              ),
+            )
+          : repeat(4, (i) =>
+              orbit(
+                310 + i * 192,
+                315,
+                192,
+                94,
+                i % 2 === 0 ? -40 : 40,
+                [mid, light, sun, accent][i],
+                43,
+              ),
+            )
+  return (
+    path('url(#night)', 'M0 0H1200V630H0Z') +
+    lines +
+    (mode === 'chain'
+      ? ''
+      : disc(ink, 600, 315, 75) +
+        disc(accent, 600, 309, 65) +
+        disc(sun, 579, 286, 20) +
+        disc(shadow, 599, 403, 6))
+  )
+}
+
+function orbitals(p: Palette) {
+  const [, shadow, mid, light, sun, accent] = p
+  return (
+    night +
+    repeat(3, (i) => orbit(600, 315, 394, 88, i * 55 - 55, light, 4)) +
+    disc('url(#ivory)', 600, 315, 116) +
+    disc(accent, 209, 315, 42) +
+    disc(mid, 991, 315, 33) +
+    disc(sun, 782, 69, 21) +
+    disc(shadow, 399, 561, 21)
+  )
+}
+
+function prism(p: Palette) {
+  const [ink, shadow, mid, light, sun, accent] = p
+  return (
+    night +
+    path(paper, 'M0 210L524 306V316L0 235Z') +
+    repeat(5, (i) =>
+      path([accent, sun, paper, light, mid][i], `M625 313L1200 ${38 + i * 108}v80Z`),
+    ) +
+    path(ink, 'M600 54L905 538H293Z') +
+    path('url(#mint)', 'M600 54L623 412L293 538Z') +
+    path(shadow, 'M600 54L905 538L623 412Z') +
+    path(paper, 'M436 279L623 310L758 306L623 320Z')
+  )
+}
+
+function shutters(p: Palette, mode: 'fold' | 'steps' | 'split' | 'fan') {
+  const [ink, shadow, mid, , sun, accent] = p
+  const panel =
+    path(paper, 'M-68 -163L68 -212V165L-68 212Z') +
+    path(mid, 'M-68 -163V212L-85 200V-173L50 -222L68 -212Z') +
+    path('url(#haze)', 'M-48 -137L48 -172V143L-48 178Z')
+  return (
+    night +
+    repeat(5, (i) => {
+      const turn = mode === 'fan' ? (i - 2) * 25 : mode === 'fold' ? (i % 2 === 0 ? -10 : 10) : 0
+      const y = mode === 'steps' ? 436 - i * 61 : mode === 'split' && i === 2 ? 225 : 320
+      const distance = mode === 'fan' ? 100 : 179
+      return group(
+        `translate(${600 + (i - 2) * distance} ${y}) rotate(${turn}) scale(.84)`,
+        panel + disc([sun, shadow, accent, ink, sun][i], 0, 80 - i * 40, 36),
+      )
+    })
+  )
+}
+
+function horizon(p: Palette) {
+  const [ink, shadow, mid, light] = p
+  return (
+    drawSky(600, 284, 191) +
+    birds(849, 138) +
+    repeat(7, (i) =>
+      path(
+        [light, mid, shadow, ink][i % 4],
+        `M0 ${300 + i * 50}Q280 ${222 + i * 28} 609 ${359 + i * 42}T1200 ${263 + i * 50}V640H0Z`,
+      ),
+    ) +
+    path(ink, 'M0 478L355 510L619 630H0Z') +
+    cypress(256, 521, 185, ink) +
+    cypress(200, 513, 143, ink)
+  )
+}
+
+const motifs = {
+  crossing,
+  road,
+  lighthouse,
+  fleet,
+  peak,
+  book,
+  lens,
+  prism,
+  orbitals,
+  horizon,
+  windows: (p: Palette) => arcade(p, 3, 64),
+  gateway: (p: Palette) => arcade(p, 1, 38),
+  twins: (p: Palette) => arcade(p, 2, 84),
+  stages: (p: Palette) => layers(p, 5),
+  copies: (p: Palette) => layers(p, 2, 177),
+  bundle: (p: Palette) => layers(p, 4, -90),
+  loop: (p: Palette) => moire(p, 'loop'),
+  motion: (p: Palette) => moire(p, 'motion'),
+  focus: (p: Palette) => moire(p, 'focus'),
+  chain: (p: Palette) => moire(p, 'chain'),
+  fold: (p: Palette) => shutters(p, 'fold'),
+  steps: (p: Palette) => shutters(p, 'steps'),
+  split: (p: Palette) => shutters(p, 'split'),
+  fan: (p: Palette) => shutters(p, 'fan'),
+  block: (p: Palette) => night + cube(600, 205, 272, 234, [paper, p[3], p[2]]),
+  gap: (p: Palette) =>
+    tiles(p, [
+      [2, 1, 2],
+      [1, 0, 1],
+      [2, 1, 2],
+    ]),
+  section: (p: Palette) =>
+    tiles(
+      p,
+      [
+        [1, 1, 1],
+        [1, 3, 1],
+        [1, 1, 1],
+      ],
+      125,
+    ),
+  terraces: (p: Palette) =>
+    tiles(p, [
+      [4, 3, 2, 1],
+      [4, 3, 2, 1],
+      [4, 3, 2, 1],
+      [4, 3, 2, 1],
+    ]),
+  pairs: (p: Palette) =>
+    tiles(
+      p,
+      [
+        [3, 1],
+        [1, 3],
+      ],
+      28,
+    ),
+  grid: (p: Palette) =>
+    tiles(p, [
+      [2, 2, 3, 1],
+      [2, 2, 1, 1],
+      [1, 3, 2, 2],
+      [1, 1, 2, 2],
+    ]),
+  strata: (p: Palette) =>
+    tiles(p, [
+      [1, 2, 3],
+      [1, 2, 3],
+      [1, 2, 3],
+    ]),
+  patch: (p: Palette) =>
+    tiles(
+      p,
+      [
+        [1, 1, 1, 1],
+        [1, 3, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+      ],
+      80,
+    ),
+  campus: (p: Palette) =>
+    tiles(
+      p,
+      [
+        [2, 1, 4],
+        [1, 3, 2],
+        [3, 1, 1],
+      ],
+      14,
+    ),
+  kit: (p: Palette) =>
+    tiles(
+      p,
+      [
+        [2, 3],
+        [1, 2],
+      ],
+      75,
+    ),
+}
+
+export type CoverArt = { palette: keyof typeof palettes; motif: keyof typeof motifs }
+
+export function renderCoverSvg({ palette, motif }: CoverArt) {
+  const p = palettes[palette]
+  const [ink, shadow, mid, light, sun] = p
+  return `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    ${gradient('sky', shadow, light, sun)}${gradient('haze', mid, light, sun)}
+    ${gradient('ivory', paper, sun)}${gradient('mint', paper, light)}
+    ${gradient('night', ink, shadow, mid)}
+  </defs>
+  ${motifs[motif](p)}
+  </svg>`
 }

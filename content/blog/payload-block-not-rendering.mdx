@@ -1,26 +1,26 @@
 ---
 title: Payload Block Not Rendering? Follow This Debugging Checklist
-description: Diagnose a missing Payload block from saved document to collection registration, renderer map, generated artifacts, and frontend output.
+description: Debug a blank Payload block by checking the saved document, collection config, renderer map, generated files, and component props in order.
 author: Ducksss
 date: 2026-07-14
 series: foundations
 publicationOrder: 8
 cover:
   src: /blog/payload-block-not-rendering/cover.webp
-  alt: Payload Components doctor command source beside a rendering checklist for data, registration, map, props, and generated output.
+  alt: A missing block leaves a square hole in the middle of a tiled platform.
 tags:
   - Payload CMS
   - Debugging
   - Next.js
 ---
 
-A missing block is rarely mysterious once you inspect the pipeline in order. The frustrating part is
-that several different failures look identical in the browser: an empty place where a section
-should be. Randomly editing the React component mixes the layers and usually wastes time.
+You added a block in Payload, saved the page, and there's a gap where the section should be. The
+cause could be missing data, an unregistered config, a `blockType` the renderer doesn't know, stale
+generated files, or a component that fails on the actual values. They can all look the same in the
+browser.
 
-I debug from the document outward. First prove the data exists. Then prove the collection accepts
-the config, the renderer recognizes the discriminator, the generated artifacts are current, and the
-component can render the actual values. Stop at the first broken contract.
+Check them in that order, starting from the saved document and working out to the frontend, and stop
+at the first one that fails. It's faster than editing the React component and hoping.
 
 <BlogFigure
   src="/blog/payload-block-not-rendering/figure-01-debug-tree.svg"
@@ -217,6 +217,5 @@ npx payload-components add hero-basic
 ```
 
 When you open a community issue, include the exact `blockType`, relevant collection and renderer
-snippets, whether the data exists, generator results, and a sanitized doctor report. That evidence
-turns “nothing renders” into the first failed contract—and often into a test that prevents the same
-failure for the next person.
+snippets, whether the data exists, generator results, and a sanitized doctor report. With those,
+it's usually possible to find the failing step and add a test for it.

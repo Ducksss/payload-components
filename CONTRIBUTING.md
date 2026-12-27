@@ -128,6 +128,38 @@ pnpm test:release
 CI requires `pnpm test:fresh` across four fresh-consumer shards; run an individual
 shard locally with `pnpm test:fresh -- --shard-index 0`.
 
+### Blog articles and artwork
+
+Write the article in `content/blog/<slug>.mdx`. Open with a problem readers can
+recognize and give them a way to check the result. The index uses the description
+as its summary and features the newest article automatically. Edit shared blog
+labels in `messages/en.json`.
+
+Choose a cover motif and palette in `tools/blog/visual-system/catalog.ts`. The
+drawings in `cover-template.ts` use paths and shapes so they work at thumbnail
+size without fonts or a browser. Describe the drawing in the cover alt text.
+Put commands and source excerpts in the article where readers can copy them.
+
+- Run `pnpm blog:visuals:covers --slug upgrade-payload-3-to-4` to render one
+  1200 × 630 WebP (250 KiB maximum). Omit the filter to render the set.
+- Run `pnpm blog:visuals:figures` after editing a diagram or its source.
+  Give each figure descriptive alt text and use its caption to explain what
+  readers should look for. Check the enlarged view as well as the inline image.
+- Render the covers and diagrams **before building the site**. Next embeds the
+  current WebP artwork in the build. Stop any previous capture server, run
+  `pnpm build:e2e`, then start the new build with `pnpm start -p 3100`.
+- In another terminal run `BLOG_CAPTURE_BASE_URL=http://localhost:3100 pnpm blog:visuals:captures`
+  for screenshots, or `BLOG_CAPTURE_BASE_URL=http://localhost:3100 pnpm blog:visuals`
+  to regenerate and validate the whole set. If a visible cover differs from the
+  generated file, capture stops before writing screenshots. Rebuild and restart
+  the server with the new artwork, then rerun the command.
+- Run `pnpm blog:visuals:review` to inspect the contact sheets in
+  `output/blog-visual-review/`. Commit the artwork under `public/blog/` with
+  its source. Next hashes WebP imports for the UI so replacing a cover also
+  refreshes cached thumbnails while the RSS URL stays stable.
+- Run `pnpm test:int tests/int/blog` and `pnpm test:e2e tests/e2e/blog.e2e.spec.ts`.
+  Check the [visual baselines](#visual-baselines) when the index or article changes.
+
 ### Visual baselines
 
 `components-visual`, `templates-visual`, `blog-visual`, and the landing screenshots

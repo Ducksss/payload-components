@@ -1,29 +1,26 @@
 ---
 title: Component Variants Without Prop Explosion
-description: Separate structural variants from content options so Payload schemas, React components, registry items, and editor choices stay understandable.
+description: When to add a field and when to ship a separate block variant, using the four Feature section layouts as the example.
 author: Ducksss
 date: 2026-07-14
 series: component-design
 publicationOrder: 15
 cover:
   src: /blog/component-variants-without-prop-explosion/cover.webp
-  alt: Feature Bento, Split, Steps, and Grid Basic catalog results beside a comparison of prop explosion and explicit family variants.
+  alt: Five overlapping panels spread out into a fan.
 tags:
   - Component design
   - Payload CMS
   - TypeScript
 ---
 
-Component families usually begin with one clean section and one innocent prop. Then another layout
-needs a different media relationship, another needs a stacked list, another needs unequal emphasis,
-and the component accumulates switches until no one knows which combinations are valid.
+A section starts with one layout. Then someone wants the image on the other side, then a stacked
+list, then one larger card. A few releases later the component has props for layout, media mode,
+density, alignment, and theme, and nobody knows which combinations were ever designed.
 
-Payload makes that problem visible in two places. The React component gets a prop explosion, while
-the editor gets a field explosion. A single block asks people to choose layout, media mode, density,
-alignment, emphasis, and theme even though only a handful of combinations were ever designed.
-
-My rule is simple: content-level variation stays in fields; structural variation becomes a named
-registry item.
+In Payload, the editor sees the same mess as a long form of switches. The rule used here:
+differences in content stay as fields, and differences in structure become separate registry items.
+The four Feature variants show where that line falls and what they can still share.
 
 <BlogFigure
   src="/blog/component-variants-without-prop-explosion/figure-01-family-vs-matrix.svg"
@@ -163,6 +160,5 @@ npx payload-components add feature-bento
 ```
 
 If your project exposes a combination that the current family cannot express, bring the page job,
-content shape, and breakpoint behavior to the [contributing guide](/docs/contributing). A concrete
-case makes it possible to decide whether the durable answer is a field, a shared primitive, or a
-new structural variant—without returning to one component that claims to be everything.
+content shape, and breakpoint behavior to the [contributing guide](/docs/contributing). With a
+concrete case, it's much easier to decide between a field, a shared primitive, and a new variant.

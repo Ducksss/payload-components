@@ -1,261 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="diagram-title diagram-description" class="diagram diagram--inspect" data-mode="inspect" data-series="open-source" data-issue="31">
-  <title id="diagram-title">Permission and lineage travel through different records</title>
+  <title id="diagram-title">How a component keeps its attribution</title>
   <desc id="diagram-description">Pinned upstream source, license review, adaptation notes, attribution surfaces, and shipped source comments preserve context.</desc>
-  <defs>
-    <pattern id="journal-grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e4e4e7" stroke-width="1" />
-    </pattern>
-    <marker id="journal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
-    </marker>
-    <style>
-      .diagram {
-        background: #f7f5ef;
-        color: #18181b;
-      }
-      .paper {
-        fill: #f7f5ef;
-      }
-      .grid {
-        fill: url(#journal-grid-pattern);
-      }
-      .masthead,
-      .mode-label,
-      .folio-label,
-      .footer-label,
-      .node-index,
-      .edge-label,
-      .node-title--mono,
-      .node-body--mono,
-      .provenance-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .masthead {
-        fill: #18181b;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1.7px;
-      }
-      .kicker {
-        fill: #047857;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.5px;
-      }
-      .headline {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 28px;
-        font-weight: 720;
-        letter-spacing: -0.4px;
-      }
-      .mode-box {
-        fill: #ffffff;
-        stroke: #047857;
-        stroke-width: 2;
-      }
-      .mode-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 1.4px;
-      }
-      .folio-label {
-        fill: #52525b;
-        font-size: 13px;
-        font-weight: 650;
-        letter-spacing: 1.2px;
-      }
-      .journal-rule {
-        stroke: #18181b;
-        stroke-width: 1;
-      }
-      .accent-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.5;
-      }
-      .edge-path {
-        fill: none;
-        stroke: #059669;
-        stroke-linecap: round;
-        stroke-width: 2.25;
-      }
-      .diagram--join .edge-path {
-        stroke-dasharray: 7 5;
-      }
-      .diagram--inspect .edge-path {
-        stroke-width: 1.75;
-      }
-      .edge-label-paper {
-        fill: #f7f5ef;
-        stroke: #e4e4e7;
-        stroke-width: 1;
-      }
-      .edge-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-card {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1.25;
-      }
-      .diagram--inspect .node-card {
-        stroke: #18181b;
-      }
-      .node--terminal .node-card {
-        fill: #18181b;
-        stroke: #18181b;
-      }
-      .node-rule {
-        stroke: #059669;
-        stroke-width: 5;
-      }
-      .node-index {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .node-title {
-        fill: #18181b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 15px;
-        font-weight: 720;
-      }
-      .node-body {
-        fill: #52525b;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        font-weight: 480;
-      }
-      .node--terminal .node-title,
-      .node--terminal .node-body {
-        fill: #ffffff;
-      }
-      .node--terminal .node-index {
-        fill: #059669;
-      }
-      .footer-paper {
-        fill: #ffffff;
-        stroke: #d4d4d8;
-        stroke-width: 1;
-      }
-      .footer-label {
-        fill: #047857;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-      .provenance-line,
-      .evidence-line {
-        fill: #52525b;
-        font-size: 13px;
-      }
-      .evidence-line {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .prompt {
-        fill: #047857;
-        font-family: Georgia, serif;
-        font-size: 16px;
-        font-style: italic;
-        font-weight: 650;
-      }
-      .registration {
-        fill: none;
-        stroke: #047857;
-        stroke-width: 1.5;
-      }
-    </style>
-  </defs>
-  <rect class="paper" width="1200" height="675" />
-  <rect class="grid" data-journal-part="grid" x="28" y="24" width="1144" height="627" />
-  <path class="journal-rule" d="M 36 62 H 1164" />
-  <g data-journal-part="masthead">
-    <text class="masthead" x="48" y="49">OPEN SOURCE · ISSUE 31</text>
-  </g>
-  <g data-journal-part="mode">
-    <rect class="mode-box" x="876" y="27" width="96" height="27" rx="2" />
-    <text class="mode-label" x="924" y="46" text-anchor="middle">INSPECT</text>
-  </g>
-  <g data-journal-part="folio">
-    <text class="folio-label" x="1152" y="47" text-anchor="end">FIELD NOTE 31 / 32</text>
-  </g>
-  <text class="kicker" x="48" y="86">PROVENANCE CHAIN</text>
-  <text class="headline" x="48" y="119">Permission and lineage travel through different records</text>
-  <path class="accent-path" d="M 941 96 C 1004 83, 1054 105, 1138 81" />
-  <circle class="registration" cx="1139" cy="81" r="8" />
-  <g data-diagram-layer="edges">
-    <g class="edge">
-  <path class="edge-path" data-edge-from="upstream" data-edge-to="license" data-edge-axis="horizontal" d="M 263.6 337 C 265.1 337, 265.1 337, 266.6 337" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="license" data-edge-to="adaptation" data-edge-axis="horizontal" d="M 485.20000000000005 337 C 486.70000000000005 337, 486.70000000000005 337, 488.2 337" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="adaptation" data-edge-to="attribution" data-edge-axis="horizontal" d="M 706.8 337 C 708.3 337, 708.3 337, 709.8 337" marker-end="url(#journal-arrow)" />
-
-</g>
-<g class="edge">
-  <path class="edge-path" data-edge-from="attribution" data-edge-to="distribution" data-edge-axis="horizontal" d="M 928.3999999999999 337 C 929.9 337, 929.9 337, 931.4000000000001 337" marker-end="url(#journal-arrow)" />
-
-</g>
-  </g>
-  <g data-diagram-layer="nodes">
-    <g class="node node--standard" data-node-id="upstream" data-node-kind="standard">
-  <rect class="node-card" x="52" y="279" width="209.6" height="116" rx="2" />
-  <path class="node-rule" d="M 52 284 H 261.6" />
-  <text class="node-index" x="68" y="305">01</text>
-  <text class="node-title" x="95" y="306">Upstream source</text>
-  <text class="node-body" data-role="body-line" x="68" y="336">repository · item ·</text>
-<text class="node-body" data-role="body-line" x="68" y="352">pinned commit</text>
-</g>
-<g class="node node--standard" data-node-id="license" data-node-kind="standard">
-  <rect class="node-card" x="273.6" y="279" width="209.6" height="116" rx="2" />
-  <path class="node-rule" d="M 273.6 284 H 483.20000000000005" />
-  <text class="node-index" x="289.6" y="305">02</text>
-  <text class="node-title" x="316.6" y="306">License review</text>
-  <text class="node-body" data-role="body-line" x="289.6" y="336">MIT · permission +</text>
-<text class="node-body" data-role="body-line" x="289.6" y="352">notice duties</text>
-</g>
-<g class="node node--standard" data-node-id="adaptation" data-node-kind="standard">
-  <rect class="node-card" x="495.2" y="279" width="209.6" height="116" rx="2" />
-  <path class="node-rule" d="M 495.2 284 H 704.8" />
-  <text class="node-index" x="511.2" y="305">03</text>
-  <text class="node-title" x="538.2" y="306">Adaptation</text>
-  <text class="node-body" data-role="body-line" x="511.2" y="336">retokenization · Payload</text>
-<text class="node-body" data-role="body-line" x="511.2" y="352">fields · divergence</text>
-</g>
-<g class="node node--standard" data-node-id="attribution" data-node-kind="standard">
-  <rect class="node-card" x="716.8" y="279" width="209.6" height="116" rx="2" />
-  <path class="node-rule" d="M 716.8 284 H 926.4" />
-  <text class="node-index" x="732.8" y="305">04</text>
-  <text class="node-title" x="759.8" y="306">Attribution</text>
-  <text class="node-body" data-role="body-line" x="732.8" y="336">source comment · docs</text>
-<text class="node-body" data-role="body-line" x="732.8" y="352">footer · provenance</text>
-<text class="node-body" data-role="body-line" x="732.8" y="368">ledger</text>
-</g>
-<g class="node node--standard" data-node-id="distribution" data-node-kind="standard">
-  <rect class="node-card" x="938.4" y="279" width="209.6" height="116" rx="2" />
-  <path class="node-rule" d="M 938.4 284 H 1148" />
-  <text class="node-index" x="954.4" y="305">05</text>
-  <text class="node-title" x="981.4" y="306">Distribution</text>
-  <text class="node-body" data-role="body-line" x="954.4" y="336">Source comment ships in</text>
-<text class="node-body" data-role="body-line" x="954.4" y="352">registry file content</text>
-</g>
-  </g>
-  <rect class="footer-paper" x="36" y="546" width="1128" height="105" rx="2" />
-  <g data-journal-part="provenance" data-provenance="LICENSE">
-    <text class="footer-label" x="48" y="571">PROVENANCE</text>
-    <text class="provenance-line" x="48" y="590">LICENSE</text>
-  </g>
-  <g data-journal-part="evidence" data-evidence-excerpt="MIT License
+  <metadata data-provenance="LICENSE" data-prompt="Record enough lineage for the next maintainer.">MIT License
 
 Copyright (c) 2026 Ducksss
 
@@ -264,14 +10,97 @@ of this software and associated documentation files (the &quot;Software&quot;), 
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:" data-evidence-truncated="true">
-  <text class="footer-label" x="48" y="607">EVIDENCE EXCERPT</text>
-  <text class="evidence-line" x="48" y="626">MIT License · Copyright (c) 2026 Ducksss · Permission is hereby</text>
-<text class="evidence-line" x="48" y="641">granted, free of charge, to any person obtaining a copy · of this …</text>
+furnished to do so, subject to the following conditions:</metadata>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
+    </marker>
+    <style>
+      text {
+        fill: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .headline { font-size: 36px; font-weight: 700; letter-spacing: -0.7px; }
+      .edge-path {
+        fill: none;
+        stroke: #059669;
+        stroke-linecap: round;
+        stroke-width: 3;
+      }
+      .edge-label-paper { fill: #ffffff; }
+      .edge-label { fill: #047857; font-size: 20px; font-weight: 600; }
+      .node-card { fill: #ffffff; stroke: #d4d4d8; stroke-width: 2; }
+      .node-title { font-size: 26px; font-weight: 700; }
+      .node-body { fill: #52525b; font-size: 22px; }
+      .node--narrow .node-title { font-size: 22px; }
+      .node--narrow .node-body { font-size: 20px; }
+      .node--outcome .node-card {
+        fill: #059669;
+        fill-opacity: 0.06;
+        stroke: #059669;
+      }
+      .node--outcome .node-title { fill: #047857; }
+      .node--terminal .node-card {
+        fill: #18181b;
+        fill-opacity: 1;
+        stroke: #18181b;
+      }
+      .node--terminal .node-title,
+      .node--terminal .node-body { fill: #ffffff; }
+      .node--terminal .node-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect fill="#ffffff" width="1200" height="675" />
+  <g text-anchor="middle">
+    <text class="headline" x="600" y="64">How a component keeps its attribution</text>
+  </g>
+  <g data-diagram-layer="edges">
+    <g class="edge">
+  <path class="edge-path" data-edge-from="upstream" data-edge-to="license" data-edge-axis="horizontal" d="M 379.3333333333333 230.5 H 422.33333333333337" marker-end="url(#arrow)" />
+
 </g>
-  <g data-journal-part="prompt" data-prompt="Record enough lineage for the next maintainer.">
-    <text class="footer-label" x="744" y="571">QUESTION FOR THE NEXT BUILDER</text>
-    <text class="prompt" x="744" y="594">Record enough lineage for the next</text>
-<text class="prompt" x="744" y="613">maintainer.</text>
+<g class="edge">
+  <path class="edge-path" data-edge-from="license" data-edge-to="adaptation" data-edge-axis="horizontal" d="M 772.6666666666666 230.5 H 815.6666666666666" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="adaptation" data-edge-to="attribution" data-edge-axis="vertical" d="M 993.3333333333333 333.5 V 348 Q 993.3333333333333 360, 981.3333333333333 360 H 317 Q 305 360, 305 372 V 398.5" marker-end="url(#arrow)" />
+
+</g>
+<g class="edge">
+  <path class="edge-path" data-edge-from="attribution" data-edge-to="distribution" data-edge-axis="horizontal" d="M 576 506.5 H 619" marker-end="url(#arrow)" />
+
+</g>
+  </g>
+  <g data-diagram-layer="nodes">
+    <g class="node node--standard" data-node-id="upstream" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="36" y="129.5" width="341.3333333333333" height="202" rx="16" />
+  <text class="node-title" x="206.66666666666666" y="207.3">Upstream source</text>
+  <text class="node-body" data-role="body-line" x="206.66666666666666" y="244.3">Record the repository,</text>
+<text class="node-body" data-role="body-line" x="206.66666666666666" y="272.3">item and commit.</text>
+</g>
+<g class="node node--standard" data-node-id="license" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="429.3333333333333" y="129.5" width="341.3333333333333" height="202" rx="16" />
+  <text class="node-title" x="600" y="207.3">License review</text>
+  <text class="node-body" data-role="body-line" x="600" y="244.3">Check the license and</text>
+<text class="node-body" data-role="body-line" x="600" y="272.3">required notices.</text>
+</g>
+<g class="node node--standard" data-node-id="adaptation" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="822.6666666666666" y="129.5" width="341.3333333333333" height="202" rx="16" />
+  <text class="node-title" x="993.3333333333333" y="207.3">Adaptation</text>
+  <text class="node-body" data-role="body-line" x="993.3333333333333" y="244.3">Note changes to tokens,</text>
+<text class="node-body" data-role="body-line" x="993.3333333333333" y="272.3">fields and layout.</text>
+</g>
+<g class="node node--standard" data-node-id="attribution" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="36" y="405.5" width="538" height="202" rx="16" />
+  <text class="node-title" x="305" y="483.3">Attribution</text>
+  <text class="node-body" data-role="body-line" x="305" y="520.3">Credit the source in code, docs and the</text>
+<text class="node-body" data-role="body-line" x="305" y="548.3">ledger.</text>
+</g>
+<g class="node node--standard node--outcome" data-node-id="distribution" data-node-kind="standard" text-anchor="middle">
+  <rect class="node-card" x="626" y="405.5" width="538" height="202" rx="16" />
+  <text class="node-title" x="895" y="497.3">Distribution</text>
+  <text class="node-body" data-role="body-line" x="895" y="534.3">Keep the notice in the files you ship.</text>
+</g>
   </g>
 </svg>

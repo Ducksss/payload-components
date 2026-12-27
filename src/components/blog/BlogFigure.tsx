@@ -1,4 +1,6 @@
-import Image from 'next/image'
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
+
+import { blogImageSrc } from './blogImageSrc'
 
 type BlogFigureProps = {
   alt: string
@@ -8,24 +10,27 @@ type BlogFigureProps = {
   width?: number
 }
 
-export function BlogFigure({ alt, caption, height = 675, src, width = 1200 }: BlogFigureProps) {
+export async function BlogFigure({
+  alt,
+  caption,
+  height = 675,
+  src,
+  width = 1200,
+}: BlogFigureProps) {
   return (
-    <figure
-      data-blog-figure
-      className="my-9 overflow-hidden rounded-panel border border-border bg-muted/30 shadow-[var(--shadow-card)]"
-    >
-      <div className="relative overflow-hidden bg-background">
-        <Image
+    <figure data-blog-figure className="not-prose my-10 sm:my-12">
+      <div className="overflow-hidden rounded-xl border border-border/80 bg-muted/20">
+        <ImageZoom
+          caption={caption}
           alt={alt}
-          className="h-auto w-full"
+          className="block h-auto w-full"
           height={height}
-          sizes="(min-width: 768px) 768px, 100vw"
-          src={src}
-          unoptimized={src.endsWith('.svg')}
+          sizes="(min-width: 1024px) 896px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
+          src={await blogImageSrc(src)}
           width={width}
         />
       </div>
-      <figcaption className="border-t border-border px-4 py-3 text-sm leading-6 text-muted-foreground sm:px-5">
+      <figcaption className="mt-3 max-w-[44rem] text-[0.875rem] leading-6 text-muted-foreground">
         {caption}
       </figcaption>
     </figure>

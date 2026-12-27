@@ -1,28 +1,26 @@
 ---
 title: Why We Patch Source with Text Anchors Instead of Rewriting the AST
-description: Learn the trade-offs behind narrow text-anchor patches, explicit starter support, dedup checks, and readable installation diffs.
+description: Why the installer inserts small text patches into Payload projects instead of reprinting files from an AST, and what that limits.
 author: Ducksss
 date: 2026-07-14
 series: installer-internals
 publicationOrder: 12
 cover:
   src: /blog/text-anchors-vs-ast/cover.webp
-  alt: Scoped RenderBlocks text patcher beside a before-and-after renderer-map diff that inserts HeroBasic.
+  alt: A small orange piece hovers above its place in a larger square.
 tags:
   - Installer internals
   - Code generation
   - TypeScript
 ---
 
-Editing someone else's TypeScript is the riskiest part of a source installer. An abstract syntax tree
-sounds like the principled tool: parse the file, find a node, mutate it, print the tree. For Payload
-Components, I chose narrower text anchors instead. The decision is not that text is universally
-better. It is that our supported edits are small, the host shape is explicit, and diff quality is a
-core product constraint.
+To register a block, an installer has to edit TypeScript you wrote. Parsing the file into an
+abstract syntax tree and printing it back handles more code shapes, but reprinting can change
+formatting and comments you didn't ask it to touch.
 
-A text-anchor patch can add one import or one object entry without reprinting the surrounding file.
-When its assumptions fail, it stops. That gives up broad compatibility in exchange for legible
-changes and failure modes a contributor can reproduce.
+Payload Components instead looks for known lines and inserts next to them. The edits are small, such
+as one import or one map entry, and if the expected line isn't there the install stops. This post
+explains that trade-off: readable diffs in exchange for supporting fewer project shapes.
 
 <BlogFigure
   src="/blog/text-anchors-vs-ast/figure-01-scoped-diff.svg"
@@ -143,5 +141,5 @@ npx payload-components add hero-basic
 
 Inspect the Pages and RenderBlocks diffs. Then rerun the command and confirm they remain unchanged.
 If a common supported starter version has moved an anchor, bring a minimal fixture and the narrow
-diff you expect. Updating detection, fragment metadata, tests, and the [architecture docs](/docs/architecture)
-together is the durable way to expand support.
+diff you expect. Updating detection, fragment metadata, tests, and the [architecture
+docs](/docs/architecture) together is how support expands.

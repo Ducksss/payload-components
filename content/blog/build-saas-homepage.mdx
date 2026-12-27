@@ -1,29 +1,26 @@
 ---
 title: Build a Complete SaaS Homepage with Payload Components
-description: Assemble a typed SaaS homepage from hero, proof, features, integrations, pricing, FAQ, and call-to-action blocks.
+description: Plan and assemble a SaaS homepage with Payload blocks for the hero, proof, features, integrations, pricing, FAQ, and call to action.
 author: Ducksss
 date: 2026-07-14
 series: production-guides
 publicationOrder: 21
 cover:
   src: /blog/build-saas-homepage/cover.webp
-  alt: Hero Basic, Logo Cloud Grid, Feature Bento, and Pricing Cards catalog results beside a homepage sequence from promise through proof, explanation, trust, and action.
+  alt: A cluster of towers rises from a common base.
 tags:
   - Payload CMS
   - SaaS
   - Tutorial
 ---
 
-A complete SaaS homepage is not a stack of every section in the catalog. It is an argument. The hero
-makes a promise, proof makes that promise credible, features explain the mechanism, integrations
-reduce adoption anxiety, pricing frames the commitment, FAQ resolves remaining objections, and the
-final action gives the reader a clear next step.
+A SaaS homepage doesn't need every section in the catalog. It needs to say what the product does,
+show why that claim is believable, explain how it works, deal with adoption worries such as
+integrations and price, and tell the reader what to do next.
 
-Every section must earn its place.
-
-Payload blocks make that argument editable without turning the page into an unrestricted visual
-builder. Each section has a focused content contract and React implementation. Editors control the
-sequence and content; the application preserves design, accessibility, and type safety.
+This guide plans those jobs first, then picks and installs a block for each one. Every section stays
+an ordinary Payload block, so editors can change the copy and order while layout, accessibility, and
+types stay in code. It also covers links, forms, motion, and testing the page as a whole.
 
 <BlogFigure
   src="/blog/build-saas-homepage/figure-01-page-blueprint.svg"
@@ -67,8 +64,8 @@ Do not use structural variants as cosmetic themes. The guides on
 
 <BlogFigure
   src="/blog/build-saas-homepage/figure-02-component-montage.webp"
-  alt="Four source-backed component contract panels for Hero Basic, Logo Cloud Grid, Feature Bento, and Pricing Cards, labeled by their homepage jobs"
-  caption="This contract inventory maps promise, proof slot, explanation, and commitment without presenting a fictional assembled product page or a complete eight-section template."
+  alt="Field descriptions for Hero Basic, Logo Cloud Grid, Feature Bento and Pricing Cards"
+  caption="Compare the fields with your draft. If you have a headline and features but no approved logos, leave the logo section out."
 />
 
 ## Install in narrative order
@@ -197,5 +194,5 @@ whole contract.
 
 Then share what you learned. A real SaaS homepage can expose missing array states, awkward chooser
 labels, or a component transition no isolated demo reveals. Bring a sanitized reproduction through
-the [contributing guide](/docs/contributing). The registry improves when complete pages feed their
-hard-won details back into components, docs, and tests.
+the [contributing guide](/docs/contributing). Those details are useful input for the components,
+docs, and tests.

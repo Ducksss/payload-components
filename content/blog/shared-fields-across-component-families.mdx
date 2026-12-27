@@ -1,27 +1,26 @@
 ---
 title: Sharing Payload Fields Across a Component Family
-description: Reuse a stable editorial vocabulary across structural variants with real shipped source, explicit registry files, and honest generated types.
+description: Share eyebrow, title, and description fields across Payload block variants with a source file that every registry item ships.
 author: Ducksss
 date: 2026-07-14
 series: component-design
 publicationOrder: 16
 cover:
   src: /blog/shared-fields-across-component-families/cover.webp
-  alt: Shared featureFields source beside a shell loop that installs the Feature Grid Basic, Split, Bento, and Steps variants that consume it.
+  alt: Three orbits share a single bright center.
 tags:
   - Payload CMS
   - Component families
   - Content modeling
 ---
 
-Structural variants often share the same opening vocabulary: eyebrow, title, and description, while
-their item arrays and links express the structure. Copying the shared definitions into every Payload
-config seems harmless until one label,
-validation rule, or relationship target changes in only three of four places.
+Several variants in a component family start with the same fields: eyebrow, title, and description.
+Copy them into each config and sooner or later a label or validation rule gets changed in three of
+four.
 
-The durable pattern is a real shared source file that every consuming registry item ships. Each
-variant spreads the common fields and adds only its structural requirements. The editor sees
-consistent content language, while generated types still describe distinct block shapes.
+A shared source file fixes that, as long as every registry item ships it, so installing one variant
+on its own still works. Each config spreads the common fields and adds what's specific to it. This
+post covers the file layout, the generated types, and how to test variants alone and together.
 
 <BlogFigure
   src="/blog/shared-fields-across-component-families/figure-01-shared-fields.svg"
@@ -208,5 +207,4 @@ npx payload-components add feature-bento
 
 If a family repeats a field contract today, a good contribution includes the shared module, updated
 registry and manifest file lists, all consuming imports, content-model documentation, and isolated
-installer tests. That complete change turns copy-and-paste similarity into a durable, reviewable
-source contract.
+installer tests. Send those together so a single variant still installs cleanly.

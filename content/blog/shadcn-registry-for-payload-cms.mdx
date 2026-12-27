@@ -1,28 +1,26 @@
 ---
 title: Using a shadcn Registry with Payload CMS
-description: Understand how a shadcn-compatible registry packages Payload source, public dependencies, targets, and reviewable consumer installs.
+description: How a shadcn-compatible registry delivers Payload block source and dependencies, and which wiring steps it leaves to you or the CLI.
 author: Ducksss
 date: 2026-07-14
 series: installer-internals
 publicationOrder: 10
 cover:
   src: /blog/shadcn-registry-for-payload-cms/cover.webp
-  alt: Hero Basic registry item beside its delivery path from registry source through public JSON to a consumer repository.
+  alt: Two sailboats carry matching striped sails across the water.
 tags:
   - shadcn
   - Payload CMS
   - Registry
 ---
 
-The shadcn registry format is useful beyond buttons and dialogs. Its central idea is source
-distribution: describe files and dependencies in JSON, publish the item at an address, and let a
-consumer copy the source into their repository. Payload blocks benefit from exactly that ownership
-model.
+A shadcn registry is a set of JSON files that list source files and dependencies. It isn't limited
+to buttons and dialogs, so it can deliver a Payload block's config and React component into your
+repo, where you own them.
 
-The format does not make a Payload block self-registering. It gives us a standard delivery layer on
-which a Payload-aware installer can build. Keeping those responsibilities separate lets people use
-the public registry directly while the companion CLI handles collection, renderer, and generator
-work for supported projects.
+It won't register the block in your collection, add it to your renderer, or run Payload's
+generators. This post shows how the registry item is put together, how to use it directly, and where
+the `payload-components` CLI takes over for supported projects.
 
 <BlogFigure
   src="/blog/shadcn-registry-for-payload-cms/figure-01-registry-delivery.svg"
@@ -170,5 +168,4 @@ npx payload-components add hero-basic
 
 Compare the two diffs. If the public item is missing a file or the manifest owns a path the registry
 does not deliver, that is a concrete contract bug. Open an issue or pull request with the failing
-item and validation output. A standard registry becomes genuinely useful when its boring details are
-kept accurate by the people who install it.
+item and validation output. Reports like that keep the registry accurate for the next install.

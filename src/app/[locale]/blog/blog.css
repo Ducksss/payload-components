@@ -1,3 +1,375 @@
 /* The Fumadocs Tailwind entry, shared with the docs so the two routes cannot
    drift from globals.css separately. */
 @import '../../fumadocs.css';
+
+/* ------------------------------------------------------------------ */
+/* Blog reading experience. Calm, high-contrast editorial typography  */
+/* scoped to .blog-toc and .blog-prose so site chrome and docs are    */
+/* untouched. Zero @theme re-declarations live here.                  */
+/* ------------------------------------------------------------------ */
+
+/* Collapsible table of contents (mobile and desktop). Hairline rules
+   instead of a boxed card so it reads as part of the page margin. */
+.blog-toc {
+  border-inline: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.blog-toc > button {
+  min-height: 2.75rem;
+  padding-inline: 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.blog-toc > button:hover {
+  color: var(--brand-600);
+}
+
+.blog-toc > button:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+.blog-toc > button > svg {
+  color: var(--muted-foreground);
+}
+
+.blog-toc > [data-state] > div {
+  padding-inline: 0;
+  padding-top: 0.25rem;
+  padding-bottom: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.blog-toc a {
+  border-inline-start-color: var(--border);
+  padding-block: 0.375rem;
+  padding-inline-end: 0.5rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.blog-toc a:hover {
+  border-inline-start-color: var(--brand-600);
+  color: var(--foreground);
+}
+
+.blog-toc a:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+/* Long-form article body. Default children stay inside a 44rem reading
+   measure (~65-72 characters per line); figures, tables, and code blocks
+   expand gently within the outer 56rem column without negative margins. */
+.blog-prose {
+  max-width: none;
+  color: color-mix(in oklab, var(--foreground) 90%, var(--background));
+  font-size: 1rem;
+  line-height: 1.72;
+  overflow-wrap: break-word;
+}
+
+@media (width >= 40rem) {
+  .blog-prose {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+}
+
+.blog-prose > * {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.blog-prose > figure.shiki {
+  max-width: 50rem;
+  margin-block: 1.875rem;
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.blog-prose > [data-blog-figure],
+.blog-prose > div:has(> table) {
+  max-width: 56rem;
+}
+
+/* Editorial lede on the opening paragraph. */
+.blog-prose > p:first-of-type {
+  color: var(--foreground);
+  font-size: clamp(1.125rem, 1.45vw, 1.25rem);
+  line-height: 1.62;
+  letter-spacing: -0.008em;
+}
+
+/* Paragraphs and lists. */
+.blog-prose > p {
+  margin-block: 1.35em;
+  text-wrap: pretty;
+}
+
+.blog-prose > :is(ul, ol) {
+  margin-block: 1.35em;
+  padding-inline-start: 1.375em;
+}
+
+.blog-prose :is(ul, ol) > li {
+  margin-block: 0.45em;
+  padding-inline-start: 0.25em;
+  text-wrap: pretty;
+}
+
+.blog-prose :is(ul, ol) > li::marker {
+  color: var(--muted-foreground);
+}
+
+.blog-prose :is(ul, ol) :is(ul, ol) {
+  margin-block: 0.4em;
+}
+
+/* Headings. Hairline dividers above major sections create calm pacing
+   without heavy visual chrome; scroll margin clears the sticky header. */
+.blog-prose :is(h2, h3, h4) {
+  color: var(--foreground);
+  font-weight: 600;
+  text-wrap: balance;
+  scroll-margin-top: 5.5rem;
+}
+
+.blog-prose > h2 {
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.blog-prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.blog-prose > h3 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.175rem, 1.8vw, 1.325rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.blog-prose > h2 + h3 {
+  margin-top: 1.5rem;
+}
+
+.blog-prose > h4 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.blog-prose > :is(h2, h3, h4) + p {
+  margin-top: 0;
+}
+
+.blog-prose :is(h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Inline links. */
+.blog-prose :is(p, li, td, th, blockquote) a:not([data-card]) {
+  color: var(--brand-600);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--brand-600) 40%, transparent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.blog-prose :is(p, li, td, th, blockquote) a:not([data-card]):hover {
+  text-decoration-color: var(--brand-600);
+}
+
+/* Strong text stays crisp without excessive heaviness. */
+.blog-prose strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Inline code. Wraps cleanly on narrow viewports to avoid page overflow. */
+.blog-prose :not(pre) > code {
+  padding: 0.14em 0.36em;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  border-radius: 0.3125rem;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.85em;
+  font-weight: 450;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks keep internal scroll with a comfortable line-height. */
+.blog-prose figure.shiki pre {
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.blog-prose figure.shiki pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+/* Editorial data tables: horizontal hairline rules only, internal scroll
+   on narrow screens, calm cell padding. */
+.blog-prose > div:has(> table) {
+  margin-block: 2.25rem;
+  overflow-x: auto;
+  border-block: 1px solid var(--border);
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-prose table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.blog-prose thead th {
+  padding: 0.8rem 1.25rem 0.8rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.blog-prose tbody td {
+  padding: 0.85rem 1.25rem 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: color-mix(in oklab, var(--foreground) 88%, var(--background));
+  vertical-align: top;
+}
+
+.blog-prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.blog-prose :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.blog-prose td :not(pre) > code {
+  font-size: 0.82em;
+}
+
+/* Blockquotes as quiet editorial pull-quotes without decorative glyphs. */
+.blog-prose blockquote {
+  margin-block: 2rem;
+  padding: 0.25rem 0 0.25rem 1.35rem;
+  border: 0;
+  border-inline-start: 2px solid var(--brand-600);
+  color: var(--foreground);
+  font-size: 1.1rem;
+  font-style: normal;
+  line-height: 1.65;
+}
+
+.blog-prose blockquote p {
+  margin-block: 0.5em;
+}
+
+.blog-prose blockquote p:first-child {
+  margin-top: 0;
+}
+
+.blog-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-prose blockquote p::before,
+.blog-prose blockquote p::after {
+  content: none;
+}
+
+/* Dividers and callouts. */
+.blog-prose > hr {
+  margin-block: 3rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.blog-prose > div[style*='--callout-color'] {
+  margin-block: 2rem;
+  padding: 1rem 1.125rem 1rem 0.75rem;
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--muted) 45%, var(--background));
+  font-size: 0.9375rem;
+  line-height: 1.62;
+}
+
+/* The viewer trigger defaults to fit-content. SVG diagrams have no intrinsic
+   pixel width and would collapse to the browser's 300px fallback. */
+.blog-prose [data-blog-figure] [role='button'] {
+  width: 100%;
+}
+
+.blog-prose [data-blog-figure] [role='button']:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: -3px;
+}
+
+.blog-prose .not-prose > code[tabindex] {
+  background: transparent;
+  border: 0;
+  padding: 0.4rem 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 40rem) {
+  .blog-prose > h2 {
+    margin-top: 2.75rem;
+    padding-top: 1.5rem;
+  }
+
+  .blog-prose > h3 {
+    margin-top: 2rem;
+  }
+
+  .blog-prose table {
+    font-size: 0.875rem;
+  }
+
+  .blog-prose :is(thead th, tbody td) {
+    padding-inline-end: 0.9rem;
+  }
+}
