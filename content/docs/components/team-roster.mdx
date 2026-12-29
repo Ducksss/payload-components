@@ -21,12 +21,13 @@ icon: Users
 ## Content model
 
 The `eyebrow` and `title` fields come from the shared Team family base
-(`src/blocks/shared/teamFields.ts`); the `groups` list is specific to this variant.
+(`src/blocks/shared/teamFields.ts`). The roster adds an optional introduction and a list of groups.
 
 <TypeTable
   type={{
     eyebrow: { type: 'text', description: 'Optional small label shown above the title.' },
     title: { type: 'text', required: true, description: 'The section heading.' },
+    description: { type: 'textarea', description: 'Optional introduction shown between the heading and the first group.' },
     groups: {
       type: 'array',
       required: true,

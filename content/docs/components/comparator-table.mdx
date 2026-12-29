@@ -39,6 +39,8 @@ Each item in `plans` carries:
 <TypeTable
   type={{
     name: { type: 'text', required: true, description: 'Plan name shown in the column header.' },
+    price: { type: 'text', description: 'Optional price shown below the plan name.' },
+    period: { type: 'text', description: 'Optional billing period or availability. Can stand alone, for example “by application”.' },
     badge: { type: 'text', description: 'Optional pill above the name, e.g. "Most popular".' },
     highlighted: { type: 'checkbox', description: 'Tints this column to mark the recommended plan.' },
     links: { type: 'array', description: 'Optional single CTA shown under the plan name.' },

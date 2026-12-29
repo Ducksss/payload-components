@@ -67,7 +67,7 @@ Commands:
 Flags:
   --verbose  Include per-component and registry output during batch installs.
   --page  Select one template page by path. Use home for the root page.
-  --curated  With --page and --demo, use authored copy for a supported page. Review unfinished links before publishing.
+  --curated  With --demo, use authored copy for every page or just the selected --page. Check links, media and form actions.
   --hue  Brand hue in degrees from 0 to 360.
   --radius  Corner radius in rem from 0 to 2.
   --demo  After a successful add, write the demo seed script; with add-template, one runner plus individual page scripts.
@@ -502,8 +502,8 @@ export const runCli = async ({
         throw new Error('--demo and --dry-run cannot be used together.')
       }
 
-      if (curated && (!page || !demo)) {
-        throw new Error('--curated requires --page and --demo.')
+      if (curated && !demo) {
+        throw new Error('--curated requires --demo.')
       }
 
       if (command === 'convert') {

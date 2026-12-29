@@ -44,8 +44,9 @@ styling, media and site navigation.
    use **Reset block** to discard an edit. Experiments live only in this browser tab.
 2. Check the install scope. The curated Home draft preserves the authored copy.
    **Before publishing** lists destinations and media that need your attention.
-   Pages without a complete mapping offer sample drafts and explain which fields
-   prevented a curated version.
+   Choose **Prepare all 5 curated drafts** for the entire site. The checklist
+   groups links, media and inactive forms by page. Choose a sample draft
+   instead if you prefer generic block examples.
 3. Choose **Changes** to see expected source files, Payload registration and generated
    files. Copy the dry run to check your actual project. The dry run skips draft scripts.
 4. Choose **Copy block recipe** and save the JSON as `recipes/client.json` to reuse the
@@ -84,7 +85,7 @@ interrupted batch, check `npx payload-components doctor` first.
 {
   "schemaVersion": 1,
   "components": [
-    { "slug": "hero-basic", "version": "0.3.0", "localized": true },
+    { "slug": "hero-basic", "version": "0.4.0", "localized": true },
     { "slug": "feature-grid-basic", "version": "0.3.0" }
   ],
   "theme": { "hue": 210, "radiusRem": 0.75 }

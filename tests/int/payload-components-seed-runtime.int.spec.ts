@@ -549,7 +549,7 @@ describe('generated demo seed runtime', () => {
     expect(firstLogo.logo).toBe(result.media[0].id)
   })
 
-  it('fills missing upload references declared at the block root', async () => {
+  it('assigns the generated image only to the poster and leaves video empty', async () => {
     const fixture = await createRuntimeFixture({ manifestName: 'hero-video' })
     tempDirs.push(fixture.fixtureDir)
 
@@ -558,10 +558,8 @@ describe('generated demo seed runtime', () => {
     const result = await readState(fixture.statePath)
     const hero = (result.pages[0].layout as Array<{ poster: unknown; video: unknown }>)[0]
 
-    expect(hero).toMatchObject({
-      poster: result.media[0].id,
-      video: result.media[0].id,
-    })
+    expect(hero.poster).toBe(result.media[0].id)
+    expect(hero).not.toHaveProperty('video')
   })
 
   it('fills missing upload references inside arbitrary nested arrays', async () => {

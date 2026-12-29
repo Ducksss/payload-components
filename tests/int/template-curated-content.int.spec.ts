@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { assert, describe, expect, it } from 'vitest'
 
 import { getCuratedIssues, getCuratedPage } from '../../src/lib/templates/curated'
 import { templateShowcases } from '../../src/lib/templates/registry'
@@ -25,8 +25,8 @@ type Field = {
   maxRows?: number
   min?: number
   max?: number
-  options?: { value: string }[]
-  validate?: (value: unknown) => boolean | string
+  options?: (string | { value: string })[]
+  validate?: (value: unknown, context: { siblingData: Record<string, unknown> }) => boolean | string
 }
 
 async function loadConfig(component: string) {
@@ -74,11 +74,11 @@ function checkFields(
     if (field.options)
       expect
         .soft(
-          field.options.map(({ value }) => value),
+          field.options.map((option) => (typeof option === 'string' ? option : option.value)),
           label,
         )
         .toContain(value)
-    if (field.validate) expect.soft(field.validate(value), label).toBe(true)
+    if (field.validate) expect.soft(field.validate(value, { siblingData: data }), label).toBe(true)
     if (field.type === 'array') {
       expect.soft(Array.isArray(value), label).toBe(true)
       const rows = value as Record<string, unknown>[]
@@ -109,11 +109,13 @@ function strings(value: unknown): string[] {
 describe('curated template content', () => {
   it('keeps authored values and fits actual Payload fields across the catalog', async () => {
     const configs = new Map<string, Field[]>()
+    let placements = 0
     for (const template of templateShowcases) {
       for (const page of template.pages) {
         for (const section of page.sections) {
           const adapted = getCuratedPage(template, { ...page, sections: [section] })
-          if (!adapted) continue
+          assert.isDefined(adapted, template.slug + '/' + page.path + '/' + section.id)
+          placements++
           const { component, content } = adapted.sections[0]
           const label = `${template.slug}/${page.path || 'home'}:${component}`
           if (!configs.has(component)) configs.set(component, await loadConfig(component))
@@ -137,10 +139,11 @@ describe('curated template content', () => {
         }
       }
     }
-    expect(configs.size).toBe(39)
+    expect(configs.size).toBe(41)
+    expect(placements).toBe(443)
   })
 
-  it('matches page selection, coverage and fallback reasons across site and CLI', async () => {
+  it('covers every authored page individually and as a complete template', async () => {
     let eligible = 0
     for (const template of templateShowcases) {
       const manifest = await loadTemplateManifest(template.slug)
@@ -152,21 +155,27 @@ describe('curated template content', () => {
         expect(selected.components).toEqual([
           ...new Set(page.sections.map(({ componentSlug }) => componentSlug)),
         ])
-        if (curated) {
-          eligible++
-          const [install] = selectTemplatePages(manifest, key, true).pages
-          expect(install.curated).toEqual(JSON.parse(JSON.stringify(curated)))
-          expect(install.curatedIssues).toBeUndefined()
-        } else {
-          const issues = getCuratedIssues(page)
-          expect(issues.length).toBeGreaterThan(0)
-          expect(selected.pages[0].curatedIssues).toEqual(issues)
-          expect(selected.pages[0].curated).toBeUndefined()
-          expect(() => selectTemplatePages(manifest, key, true)).toThrow(issues[0].reason)
-        }
+        expect(getCuratedIssues(page)).toEqual([])
+        assert.isDefined(curated)
+        const [install] = selectTemplatePages(manifest, key, true).pages
+        expect(install.curated).toEqual(JSON.parse(JSON.stringify(curated)))
+        expect(install.curatedIssues).toBeUndefined()
+        eligible++
       }
+      expect(selectTemplatePages(manifest, undefined, true)).toBe(manifest)
     }
-    expect(eligible).toBeGreaterThanOrEqual(43)
+    expect(eligible).toBe(75)
+  })
+
+  it('rejects a future incomplete projection for both a single page and a full template', async () => {
+    const manifest = await loadTemplateManifest('restaurant-bistro')
+    const [page] = manifest.pages
+    delete page.curated
+    page.curatedIssues = [{ section: 'welcome', component: 'hero-basic', reason: 'Unmapped field' }]
+    for (const key of [undefined, 'home']) {
+      expect(() => selectTemplatePages(manifest, key, true)).toThrow(/unavailable.*Unmapped field/)
+    }
+    expect(selectTemplatePages(manifest, 'menu', true).pages).toHaveLength(1)
   })
 
   it('refuses stale placement data and reserved block fields before seeding', async () => {

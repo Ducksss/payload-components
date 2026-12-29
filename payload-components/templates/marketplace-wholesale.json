@@ -1227,13 +1227,163 @@
         "contact-routing-form",
         "faq-split"
       ],
-      "curatedIssues": [
-        {
-          "section": "contact",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Support is a person named Dolly and the people she has trained, weekdays nine to six. Say which side you are on and the right desk answers.",
+              "eyebrow": "Contact",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "How it works",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Weekdays 9–6"
+                },
+                {
+                  "label": "Answers inside a working day"
+                },
+                {
+                  "label": "The old till is in the office"
+                }
+              ],
+              "title": "Talk to a person."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "Orders, terms, returns, and applications from anyone with a shelf. Answered inside a working day.",
+                  "label": "The shops desk",
+                  "value": "shops@trestle.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Listings, dispatch, payments, and applications from anyone with a studio. Also read by people who have packed a kiln.",
+                  "label": "The makers desk",
+                  "value": "makers@trestle.example",
+                  "type": "email"
+                },
+                {
+                  "description": "For anything urgent enough to need a voice — a broken crate, a missed van, a wrong invoice.",
+                  "label": "Ring the office",
+                  "value": "01632 960 512",
+                  "type": "phone"
+                },
+                {
+                  "description": "The Trestle office, with Gather’s old till by the door. Visitors welcome by arrangement.",
+                  "label": "The office",
+                  "value": "Unit 9, Rope Court, Ellsworth",
+                  "type": "text"
+                }
+              ],
+              "description": "Email the right desk and a person answers inside a working day. The form does the routing if you would rather write once.",
+              "eyebrow": "Contact",
+              "formDescription": "Say which side you stand on — shop or studio — and what you need. It lands on the right desk, not in a queue.",
+              "customFields": [
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Shop or studio",
+                  "inputType": "text",
+                  "fieldName": "field2",
+                  "isRequired": false
+                },
+                {
+                  "label": "Which side are you on?",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "Email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "What do you need?",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Or write it once",
+              "submitLabel": "Send it to the right desk",
+              "title": "Two desks, one door."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "The practical ones, before you write.",
+              "eyebrow": "Practical",
+              "items": [
+                {
+                  "answer": "Inside one working day, from a person. If it needs the ledger team it says so, with a date — nothing disappears into “we have received your message”.",
+                  "question": "How fast do you answer?"
+                },
+                {
+                  "answer": "Yes — ring the office and Dolly will walk you through your first cart or your first listing on a shared screen. Most people need it once.",
+                  "question": "Can someone walk me through it?"
+                },
+                {
+                  "answer": "By arrangement, gladly — the office keeps a shelf of every maker who has ever listed, and visitors leave with strong opinions about stoneware.",
+                  "question": "Can we visit the office?"
+                },
+                {
+                  "answer": "Write to the makers desk with the listing in question. Disputes are read against the ledger and the terms, and the terms win — that cuts both ways, which is the point.",
+                  "question": "Who settles a disagreement?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "How it works",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Before you write"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "How it works"
+          },
+          {
+            "section": "practical",
+            "label": "How it works"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "contact",
+            "label": "Or write it once"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Contact",
       "path": "contact",
       "title": "Trestle — Contact"

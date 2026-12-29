@@ -75,10 +75,10 @@ function Inspector({
   const plan =
     scope === 'one'
       ? `${commands.one} --dry-run`
-      : scope === 'all' || scope === 'drafts'
+      : scope === 'all' || scope === 'drafts' || scope === 'curatedDrafts'
         ? `${commands.all} --dry-run`
         : commands.plan
-  const curated = scope === 'curated' ? page.curated : undefined
+  const curated = scope === 'curated' || scope === 'curatedDrafts' ? page.curated : undefined
   const properties = {
     page: page.path,
     revision: data.revision,
@@ -111,12 +111,13 @@ function Inspector({
     if (inspector && inspector.getBoundingClientRect().top > 64) {
       inspector.scrollIntoView({ block: 'start' })
     }
-    if (!['page', 'drafts', 'curated'].includes(scope)) setScope(page.curated ? 'curated' : 'page')
+    if (!['page', 'drafts', 'curated', 'curatedDrafts'].includes(scope))
+      setScope(page.curated ? 'curated' : 'page')
   }
 
   function selectScope(value: InstallScope) {
     setScope(value)
-    const showDraft = value === 'page' || value === 'drafts' || value === 'curated'
+    const showDraft = ['page', 'drafts', 'curated', 'curatedDrafts'].includes(value)
     setDraft(showDraft)
     if (value === 'plan') setPanel('changes')
     else if (showDraft) setPanel('fields')

@@ -18,7 +18,9 @@ const editorialWork = (page: TemplateInstallPage) => {
     ...unresolvedLinks.map(({ label, section }) => `    Replace # for "${label}" in ${section}.`),
     ...unresolvedActions.map(
       ({ action, label, section }) =>
-        `    Configure a handler for "${label}" in ${section} (${action}) before using this form.`,
+        action
+          ? `    Configure a handler for "${label}" in ${section} (${action}) before using this form.`
+          : `    "${label}" in ${section} is disabled. Set a same-origin action and verify the form fields before publishing.`,
     ),
     ...(placeholderMedia.length
       ? [`    Replace the generated placeholder media in ${placeholderMedia.join(', ')}.`]
@@ -67,7 +69,7 @@ const formatPlan = ({
             page.curated
               ? `    Preview copy available with --page ${templatePageKey(page)} --demo --curated.`
               : '    Editable samples only.',
-            ...(dryRun && template.pages.length === 1 ? editorialWork(page) : []),
+            ...(dryRun ? editorialWork(page) : []),
             ...(page.curatedIssues?.map(({ section, reason }) => `    ${section} — ${reason}`) ??
               []),
           ]),
@@ -105,7 +107,7 @@ export const addTemplateCommand = async ({
   templateSlug: string
   verbose?: boolean
 }) => {
-  if (curated && (!demo || !page)) throw new Error('--curated requires --page and --demo.')
+  if (curated && !demo) throw new Error('--curated requires --demo.')
   const template = selectTemplatePages(await loadTemplateManifest(templateSlug), page, curated)
   const project = await detectProject(cwd)
   const state = await loadState(cwd)

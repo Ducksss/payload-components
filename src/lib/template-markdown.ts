@@ -31,6 +31,16 @@ export function getTemplateLLMText(template: TemplateShowcase, locale: SiteLocal
     templateInstallCommand(template),
     '```',
     '',
+    ...(template.pages.every((page) => getCuratedPage(template, page))
+      ? [
+          'All pages with authored copy',
+          '',
+          '```bash',
+          templateInstallCommand(template) + ' --demo --curated',
+          '```',
+          '',
+        ]
+      : []),
     'All pages with sample copy',
     '',
     '```bash',

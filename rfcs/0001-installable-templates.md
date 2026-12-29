@@ -1,12 +1,13 @@
 # RFC 0001 — Installable templates: seeding the curated concept content
 
-- **Status:** Phase 1 implemented for eligible pages. Further discussion — comment via [GitHub issues](https://github.com/Ducksss/payload-components/issues)
+- **Status:** Phase 1 implemented for all 75 pages across 15 concepts. Further discussion — comment via [GitHub issues](https://github.com/Ducksss/payload-components/issues)
 - **Audience:** anyone who has browsed [/templates](https://www.payload-components.xyz/templates) and wondered how much of what they saw they can actually have
 - **Decides:** whether the curated copy on the template previews becomes installable, and through which mechanism
 
 ## Implementation status
 
-Use `add-template <slug> --page <key> --demo --curated` for authored fields.
+Use `add-template <slug> --demo --curated` for all five pages with authored fields.
+Add `--page <key>` for a single page.
 The default `--demo` behavior still produces samples. Page selection works for
 all templates and preserves every placement in the layout while installing
 each block once. The page runner and full-template runner share one
@@ -15,7 +16,8 @@ revision-bound ownership record per page. Both skip verified existing drafts.
 The adapters in `src/lib/templates/curated.ts` produce either complete
 `pages[].curated` data or `pages[].curatedIssues`. The CLI rejects a request
 for unavailable copy before changing the project. Its plan identifies each
-unresolved link, signup action and section that needs placeholder Media.
+unresolved link, form action and section that needs placeholder Media.
+Custom contact forms remain disabled until configured. Video heroes accept a poster alone.
 Internal references remain an open question. The original proposal below
 describes the alternatives considered.
 

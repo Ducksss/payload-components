@@ -343,7 +343,7 @@
     "questionsHeading": "Payload CMS template questions, answered",
     "questionsIntro": "The concepts are intentionally open about what works today and what remains a design reference.",
     "q1": "Are these Payload CMS templates installable?",
-    "a1": "You can install any block set in an existing Payload project. Choose a single page or all pages and run the generated script to create unpublished drafts. The inspector shows which pages include curated copy.",
+    "a1": "You can install any block set in an existing Payload project. Choose a single page or all pages and run the generated script to create unpublished drafts. All 75 pages support the preview’s own copy.",
     "q2": "How do these differ from Payload’s official template?",
     "a2": "The official website template gives a new project a complete application foundation. These concepts show how a full marketing site can look and which typed blocks compose each page, without replacing that starter-project role.",
     "q3": "Can I use the recipes in an existing Payload project?",
@@ -644,7 +644,7 @@
     },
     "contact-routing-form": {
       "title": "Contact Routing Form",
-      "description": "A contact section with validated channels and a fixed accessible form that posts to a same-origin endpoint.",
+      "description": "A contact section with editable channels and an accessible inquiry form that posts to a same-origin endpoint.",
       "target": "Contact section"
     },
     "contact-channels": {
@@ -1061,6 +1061,7 @@
     "page": "Prepare {page} sample draft",
     "curated": "Prepare {page} curated draft",
     "all": "Install all {count} blocks",
+    "curatedDrafts": "Prepare all {count} curated drafts",
     "drafts": "Prepare {count} sample drafts",
     "plan": "Preview {page} changes",
     "copy": "Copy command",
@@ -1073,7 +1074,8 @@
     "styleNote": "The concept’s shell and styling stay here.",
     "setup": "Before publishing",
     "links": "Assign destinations for these placeholder links.",
-    "actions": "Connect these sample form actions to your backend.",
+    "actions": "Check the fields and connect each form to your backend.",
+    "disabledForm": "Disabled until you set a same-origin action",
     "media": "Supply media for these sections.",
     "localPlan": "Expected changes for a starter project. Run a dry run locally to check your exact files.",
     "files": "{count} block source files",

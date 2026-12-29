@@ -1,8 +1,12 @@
 {
   "$schema": "../schema/poc-manifest.schema.json",
   "name": "contact-routing-form",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "changelog": [
+    {
+      "version": "0.5.0",
+      "summary": "Supports ordered custom fields and plain text channels. Forms without an action stay disabled."
+    },
     {
       "version": "0.4.1",
       "summary": "Works with every shadcn component library: the submit button is disabled in a way React Aria's version also understands."
@@ -29,7 +33,7 @@
     }
   ],
   "title": "Contact Routing Form",
-  "description": "A contact section with validated channels and a fixed accessible form that posts to a same-origin endpoint.",
+  "description": "A contact section with editable channels and an accessible inquiry form that posts to a same-origin endpoint.",
   "registryItemName": "contact-routing-form",
   "dependencies": {},
   "peerDependencies": {

@@ -1079,13 +1079,187 @@
         "content-columns",
         "faq-split"
       ],
-      "curatedIssues": [
-        {
-          "section": "book",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Number 4 Weir Street — the blue door beside the old chandlery crane, two minutes up from the harbour steps. Dinner from six, Wednesday to Sunday; Sunday lunch from twelve.",
+              "eyebrow": "Find us",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Tonight’s menu",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Wed–Sun from six"
+                },
+                {
+                  "label": "Sunday lunch from twelve"
+                },
+                {
+                  "label": "The blue door on Weir Street"
+                }
+              ],
+              "title": "Two minutes up from the harbour."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "Joan, from three each afternoon we cook. The fastest way to a table tonight, and the only way to the four we hold back for the phone.",
+                  "label": "Ring the room",
+                  "value": "01632 960 447",
+                  "type": "phone"
+                },
+                {
+                  "description": "For dates further out, the Long Room, and anything with a question mark in it. Answered before the first covers sit.",
+                  "label": "Email",
+                  "value": "joan@tansy.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Tonight’s menu is in the window from five. If you are standing in front of it, come in — the counter may have a stool.",
+                  "label": "The blue door",
+                  "value": "4 Weir Street, Porthmere",
+                  "type": "text"
+                }
+              ],
+              "description": "Ring for tonight — the book lives by the phone, and Joan can see it and you cannot. The form is for everything with more notice than that.",
+              "eyebrow": "Bookings",
+              "formDescription": "The date, the number of you, and anything the kitchen should know before the menu is written at four.",
+              "customFields": [
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Phone",
+                  "inputType": "tel",
+                  "fieldName": "phone",
+                  "isRequired": false
+                },
+                {
+                  "label": "How many of you",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "The date",
+                  "inputType": "date",
+                  "fieldName": "date",
+                  "isRequired": false
+                },
+                {
+                  "label": "Anything we should know",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Ask for a table",
+              "submitLabel": "Send it to Joan",
+              "title": "The book lives by the phone."
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Getting here",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Book a table",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Weir Street is foot traffic only from five, which is half the charm and all of the parking problem. The harbour car park is two minutes down the steps and free after six; the last town bus leaves the quay at 10:40, and Joan knows the timetable better than the driver."
+                },
+                {
+                  "text": "The room is level from the street through the blue door, and the counter keeps two low stools for anyone who wants them. The Long Room is up one flight of the old chandlery stairs — tell us if stairs are a problem and we will seat your party downstairs instead."
+                }
+              ],
+              "title": "Steps, buses, and the car park."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "The practical questions, answered the way Joan answers them.",
+              "eyebrow": "Small print",
+              "items": [
+                {
+                  "answer": "Well-behaved dogs are welcome at the counter and the two window tables. Biscuit, the clock dog, was here first and will make that clear.",
+                  "question": "Can I bring the dog?"
+                },
+                {
+                  "answer": "Children are welcome and get the same menu smaller, not a different menu worse. High chairs live behind the counter — ask when you book.",
+                  "question": "What about children?"
+                },
+                {
+                  "answer": "Life happens. Ring by three and the table goes back in the book, no quibble. Long Room dates ask for a week, because the room turns away a whole night for you.",
+                  "question": "What if we have to cancel?"
+                },
+                {
+                  "answer": "The evening — we run one sitting in the room, so nobody is hovering for your table. The counter turns at its own pace, which is why it cannot be booked.",
+                  "question": "How long do we get the table?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the menu",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Before you set out"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Tonight’s menu"
+          },
+          {
+            "section": "getting-here",
+            "label": "Book a table"
+          },
+          {
+            "section": "small-print",
+            "label": "See the menu"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "book",
+            "label": "Ask for a table"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Find us",
       "path": "visit",
       "title": "Tansy — Find us"

@@ -167,6 +167,7 @@ describe('GA4 production-host gate', () => {
     for (const [tail, scope] of [
       ['', 'blocks'],
       [' --demo', 'drafts'],
+      [' --demo --curated', 'curated-template'],
       [' --page home --demo', 'page'],
       [' --page home --demo --curated', 'curated-page'],
       [' --page home --dry-run', 'preview'],
@@ -184,7 +185,7 @@ describe('GA4 production-host gate', () => {
     trackInstallCommandCopy(
       'npx payload-components add-template restaurant-bistro --cwd /private/client',
     )
-    expect(gtag).toHaveBeenCalledTimes(5)
+    expect(gtag).toHaveBeenCalledTimes(6)
     trackInstallCommandCopy(installCommand, 'restaurant-bistro')
     expect(gtag).toHaveBeenLastCalledWith('event', 'copy_install_command', {
       command: installCommand,

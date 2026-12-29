@@ -297,7 +297,7 @@ export function getComponentSlugFromCommand(command: string) {
 
 function templateCopyScope([, , page, mode, curated]: RegExpMatchArray) {
   if (mode === '--dry-run') return 'preview'
-  if (curated) return 'curated-page'
+  if (curated) return page ? 'curated-page' : 'curated-template'
   if (page) return 'page'
   return mode === '--demo' ? 'drafts' : 'blocks'
 }

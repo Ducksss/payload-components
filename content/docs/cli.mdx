@@ -264,9 +264,35 @@ can restore the block defaults in a Tailwind v4 project.
 
 Use `--page home` for the root or the path shown in the inspector for another page.
 Omit `--demo` to install just that page's blocks. Omit `--curated` for sample content.
-If an authored page cannot fit its fields, the curated command stops before installing.
-Review the page plan for the exact incompatible sections. A change of content mode
-does not overwrite an existing verified draft.
+Changing the content mode preserves any existing verified draft.
+
+### Prepare every page with authored copy
+
+All 15 templates support editable copy on all five pages. Omit `--page` to install
+the combined block set once. The dry run shows the project diff and the checklist
+for each page.
+
+```bash
+npx payload-components add-template restaurant-bistro --dry-run
+npx payload-components add-template restaurant-bistro --demo --curated
+```
+
+Review the generated runner and confirm that you are using a development
+database with drafts enabled. Then run it to create the missing drafts.
+
+```bash
+npx payload run payload-components/seed-template-restaurant-bistro--curated.ts
+```
+
+If you already edited Home, the runner keeps it and adds the four missing pages.
+Open **Find us** to edit the reservation fields. The form stays disabled until
+you provide a same-origin endpoint. Check POST keys, field types, required fields
+and server validation. Replace placeholder links and media. Video heroes display
+a poster until you upload a video.
+
+For an existing install, review `npx payload-components update --dry-run` first.
+The new form fields, plan prices and roster introduction change the Payload schema.
+Review and apply your project's database migration before running the scripts.
 
 ### Prepare every page with sample copy
 
@@ -287,7 +313,7 @@ npx payload run payload-components/seed-template-saas-launch.ts
 Open **Pages** in `/admin`. SaaS Launch creates five unpublished drafts for Home, Product,
 Pricing, About and Contact. Their slugs start with `payload-components-demo-saas-launch-`.
 Each layout keeps every section in order, including repeated blocks. The drafts use the
-blocks' sample copy and one placeholder upload per page that needs media. Use the single-page option above to choose curated copy on supported pages. Replace the examples and check links,
+blocks' sample copy and one placeholder upload per page that needs media. Replace the examples and check links,
 form destinations and uploads before publishing.
 
 **To resume after a failure**, rerun the template runner. It checks every private record in

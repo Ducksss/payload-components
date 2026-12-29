@@ -233,6 +233,30 @@ describe('writeTemplateSeedScripts', () => {
     }
   })
 
+  it('prepares five curated pages in one runner and keeps the contact form inactive', async () => {
+    const { fixtureDir, template } = await installTemplateFixture('restaurant-bistro')
+    const messages: string[] = []
+    vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+      messages.push(String(chunk))
+      return true
+    })
+    await addTemplateCommand({
+      cwd: fixtureDir,
+      demo: true,
+      curated: true,
+      templateSlug: template.slug,
+    })
+    const dir = path.join(fixtureDir, 'payload-components')
+    const runner = 'seed-template-restaurant-bistro--curated.ts'
+    const script = await readFile(path.join(dir, runner), 'utf8')
+    expect(await readdir(dir)).toHaveLength(6)
+    for (const page of template.pages) expect(script).toContain(page.title)
+    expect(script).toContain('Anything we should know')
+    expect(script).not.toContain('payload.update')
+    expect(messages.join('')).toContain('"Ask for a table" in book is disabled.')
+    expect(messages.join('')).toContain(`pnpm exec payload run payload-components/${runner}`)
+  })
+
   it('writes a single self-contained runner with every draft in page order', async () => {
     const { fixtureDir, project, template } = await installTemplateFixture()
     const plans = await writeTemplateSeedScripts({ cwd: fixtureDir, project, template })

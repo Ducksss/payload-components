@@ -1,4 +1,5 @@
 import { demoLogoNames } from '../demo-logo-names'
+import { adaptContact } from './curated-contact'
 
 import type { DemoLinkData } from '../demo-content'
 import type { TemplatePage, TemplateSection, TemplateShowcase } from './types'
@@ -8,7 +9,7 @@ export type CuratedIssue = { section: string; component: string; reason: string 
 export type CuratedPage = {
   sections: { component: string; content: Record<string, unknown> }[]
   unresolvedLinks: { section: string; label: string }[]
-  unresolvedActions: { section: string; label: string; action: string }[]
+  unresolvedActions: { section: string; label: string; action?: string }[]
   placeholderMedia: string[]
 }
 
@@ -27,9 +28,14 @@ const adaptSection = (
 
   switch (section.componentSlug) {
     case 'contact-routing-form':
-      return 'The custom contact form needs a handler and matching input fields.'
+      // The preview has labels and contact details, but no real submission endpoint.
+      page.unresolvedActions.push({ section: section.id, label: section.content.formTitle })
+      return adaptContact(section.content)
     case 'hero-video':
-      return 'The required video cannot be supplied by a placeholder image.'
+      // The seed runner supplies an image for the poster. Leave the optional
+      // video empty until the editor provides a playable asset.
+      page.placeholderMedia.push(section.id)
+      return { ...section.content, links: links(section.content.links), poster: null }
     case 'call-to-action-signup': {
       const { action, description, emailPlaceholder, submitLabel, title } = section.content
       if (!action || !/^\/[a-z0-9-]+$/.test(action))
@@ -52,20 +58,18 @@ const adaptSection = (
     case 'hero-aurora':
     case 'hero-basic':
     case 'hero-kinetic':
-      // Several showcase-only heroes intentionally have no CTA or more
-      // items than the editor allows. Preserve the recipe without truncation.
-      if (!section.content.links.length)
+      if (section.componentSlug !== 'hero-basic' && !section.content.links.length)
         return 'The hero requires a link and this preview has none.'
-      if (section.componentSlug === 'hero-aurora' && section.content.metrics.length > 3)
-        return 'The hero allows at most three metrics.'
-      if (section.componentSlug === 'hero-kinetic' && section.content.marqueeItems.length > 8)
-        return 'The hero allows at most eight marquee items.'
+      if (section.componentSlug === 'hero-aurora' && section.content.metrics.length > 4)
+        return 'The hero allows at most four metrics.'
+      if (section.componentSlug === 'hero-kinetic' && section.content.marqueeItems.length > 12)
+        return 'The hero allows at most twelve marquee items.'
       return { ...section.content, links: links(section.content.links) }
     case 'hero-product-tilt':
       page.placeholderMedia.push(section.id)
       return { ...section.content, links: links(section.content.links), productImage: null }
     case 'feature-cards-media':
-      if (section.content.items.length > 4) return 'The block allows at most four cards.'
+      if (section.content.items.length > 6) return 'The block allows at most six cards.'
       page.placeholderMedia.push(section.id)
       return {
         ...section.content,
@@ -91,9 +95,6 @@ const adaptSection = (
         })),
       }
     case 'comparator-table':
-      // The table variant has no price or period fields on its plans.
-      if (section.content.plans.some(({ period, price }) => period || price))
-        return 'The table has no fields for plan prices or periods.'
       return {
         ...section.content,
         plans: section.content.plans.map((plan) => ({ ...plan, links: links(plan.links) })),
@@ -123,16 +124,17 @@ const adaptSection = (
       }
     }
     case 'team-roster':
-      if (section.content.description) return 'The roster has no description field.'
-      page.placeholderMedia.push(section.id)
-      return section.content
     case 'team-grid':
     case 'content-community':
       page.placeholderMedia.push(section.id)
       return section.content
     case 'content-rows':
-      if (!section.content.rows || section.content.rows.length > 4)
-        return 'The block needs two to four rows.'
+      if (
+        !section.content.rows ||
+        section.content.rows.length < 2 ||
+        section.content.rows.length > 6
+      )
+        return 'The block needs two to six rows.'
       return section.content
     case 'content-feature-split':
     case 'content-image-frame':

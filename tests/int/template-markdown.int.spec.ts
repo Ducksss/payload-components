@@ -20,6 +20,7 @@ describe('template markdown', () => {
           commands.page,
           commands.all,
           commands.drafts,
+          commands.curatedDrafts,
         ])
           expect(text).toContain(command)
         expect(text.includes(commands.curated)).toBe(Boolean(getCuratedPage(template, page)))

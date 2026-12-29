@@ -37,13 +37,343 @@
         "faq-accordion",
         "call-to-action-boxed"
       ],
-      "curatedIssues": [
-        {
-          "section": "signage",
-          "component": "hero-kinetic",
-          "reason": "The hero allows at most eight marquee items."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-kinetic",
+            "content": {
+              "description": "A family firm in Ashcombe since 1991. Dad started it with one van; we run it now, and he still does the Friday services. Four engineers, three vans, one number — and no callout fee.",
+              "eyebrow": "Halloran & Sons · Est. 1991",
+              "imageCaption": "The roller door at Unit 4, Tannery Row. Half six on a Tuesday.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See what we fix",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Areas we cover",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "marqueeItems": [
+                {
+                  "label": "Boiler repairs"
+                },
+                {
+                  "label": "New boilers"
+                },
+                {
+                  "label": "Cylinders"
+                },
+                {
+                  "label": "Leaks"
+                },
+                {
+                  "label": "Blocked drains"
+                },
+                {
+                  "label": "Radiators"
+                },
+                {
+                  "label": "Bathrooms"
+                },
+                {
+                  "label": "Landlord checks"
+                },
+                {
+                  "label": "Power flushing"
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "No callout fee"
+                },
+                {
+                  "label": "Same day, most days"
+                },
+                {
+                  "label": "Family firm since 1991"
+                }
+              ],
+              "title": "Boilers, leaks, drains. Sorted today."
+            }
+          },
+          {
+            "component": "logo-cloud-inline-wrap",
+            "content": {
+              "heading": "On the books for",
+              "logos": [
+                {
+                  "name": "Northwind"
+                },
+                {
+                  "name": "Globex"
+                },
+                {
+                  "name": "Initech"
+                },
+                {
+                  "name": "Vandelay"
+                },
+                {
+                  "name": "Soylent"
+                },
+                {
+                  "name": "Hooli"
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-icon-grid",
+            "content": {
+              "description": "If it carries water or gas, we work on it. Repairs first — we would rather fix your boiler than sell you a new one, and we will tell you honestly when it is past that.",
+              "eyebrow": "What we do",
+              "items": [
+                {
+                  "description": "No heat, no hot water, or a boiler locked out on a fault code. Ring before eleven and it is almost always the same day.",
+                  "icon": "zap",
+                  "title": "Boiler repairs"
+                },
+                {
+                  "description": "Swaps, new cylinders, unvented systems, and moving a boiler somewhere it should have been in the first place.",
+                  "icon": "database",
+                  "title": "New boilers and cylinders"
+                },
+                {
+                  "description": "Cold radiators, half-warm radiators, air in the system, balancing a house that has never been balanced, power flushing.",
+                  "icon": "chart",
+                  "title": "Radiators and heating"
+                },
+                {
+                  "description": "We trace a leak before we lift a floorboard. Burst pipes, dripping stopcocks, blocked drains, and the smell you cannot place.",
+                  "icon": "fingerprint",
+                  "title": "Leaks and blocked drains"
+                },
+                {
+                  "description": "Every engineer on our vans is gas-qualified and carries their card. Ask to see it at the door — we bring them out without being asked.",
+                  "icon": "shield",
+                  "title": "Gas work, done safely"
+                },
+                {
+                  "description": "Annual checks and paperwork for landlords and letting agents, booked in a block and emailed the same afternoon.",
+                  "icon": "id-card",
+                  "title": "Landlord checks"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See what we fix",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Heating and plumbing. Nothing else."
+            }
+          },
+          {
+            "component": "stats-proof",
+            "content": {
+              "author": "Rosalind Achebe",
+              "body": "The money is just as plain. No callout fee, a fixed first-hour rate, then by the half hour — and you know both numbers before we set off. Anything longer than half a day gets a written quote first, and the quote is the price.",
+              "description": "Thirty-five years, three vans, and the same four pairs of hands. Here is the honest version, including the number we are not proud of.",
+              "eyebrow": "The ledger",
+              "metrics": [
+                {
+                  "label": "the year Dad bought the first van",
+                  "value": "1991"
+                },
+                {
+                  "label": "vans, and the same four engineers",
+                  "value": "3"
+                },
+                {
+                  "label": "callouts last year",
+                  "value": "1,140"
+                },
+                {
+                  "label": "of them needed a second visit",
+                  "value": "9"
+                }
+              ],
+              "quote": "We look after ninety-odd rented properties and Halloran do the heating on all of them. They turn up when they say, they ring the tenant themselves, and I have never once had to chase an invoice or an argument.",
+              "logoLabel": "NORTHWIND LETTINGS",
+              "role": "Property manager, Northwind Lettings",
+              "title": "The numbers, including the bad one."
+            }
+          },
+          {
+            "component": "testimonials-rating",
+            "content": {
+              "description": "Left on our page by people in Ashcombe. We have not tidied the wording.",
+              "eyebrow": "Recent reviews",
+              "testimonials": [
+                {
+                  "author": "Prue Hetherington",
+                  "quote": "Boiler died on the Sunday of the cold snap. Sean was on Cobb Lane within the hour, found a seized pump, and had it running by half nine. Charged me the out-of-hours rate he quoted on the phone and not a penny over.",
+                  "rating": 5,
+                  "role": "Cobb Lane, Ashcombe"
+                },
+                {
+                  "author": "Marcus Ofori",
+                  "quote": "They came out three times over two years for the same old boiler and kept patching it. When it finally went, Kieran said so straight and quoted a swap. No hard sell in any of it.",
+                  "rating": 5,
+                  "role": "Fenn Street, Ashcombe"
+                },
+                {
+                  "author": "Jean Whitlow",
+                  "quote": "Late by about forty minutes and rang twice to tell me so, which I would rather have than silence. Fixed the leak under the bath and took the old lino out to the van.",
+                  "rating": 4,
+                  "role": "Harkness Close, Sattersfield"
+                }
+              ],
+              "title": "What people said last month."
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Why us",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Read the reviews",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "You get one of four people, and you will recognise all of them by the second visit. Bernie answers the phone in the office on Tannery Row, not a call centre, and she books what we can actually do rather than what fills the diary."
+                },
+                {
+                  "text": "We text you a two-hour window before we set off and ring if we are going to miss it. Boots come off or covers go down. Old parts and packaging leave in the van. If we get something wrong we come back and put it right, and we do not bill you twice for the same fault."
+                }
+              ],
+              "title": "Same four faces. Same phone number. Since 1991."
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "description": "The five things people ask Bernie before they book. If yours is not here, ring and ask her.",
+              "eyebrow": "Before you ring",
+              "items": [
+                {
+                  "answer": "No, and there never has been. You pay for the time we are actually working and the parts we actually fit. Getting the van to your door is on us.",
+                  "question": "Do you charge a callout fee?"
+                },
+                {
+                  "answer": "A fixed rate for the first hour, then by the half hour after that. Bernie tells you both figures on the phone before we set off, and out of hours carries one flat surcharge she will also tell you.",
+                  "question": "How do you work out the bill?"
+                },
+                {
+                  "answer": "Ring before eleven and no heat or no hot water is almost always the same day. Everything else is usually within two working days, and we text you a two-hour window before we leave the yard.",
+                  "question": "How soon can you get someone out?"
+                },
+                {
+                  "answer": "Anything expected to run longer than half a day gets a written quote before we start, and the quote is the price. Parts go on the invoice at what we paid for them plus a flat handling charge.",
+                  "question": "Will you quote before you start?"
+                },
+                {
+                  "answer": "Every engineer on our vans is gas-qualified and carries their card, and we hold public liability cover — ask at the door or on the phone and we will show you both.",
+                  "question": "Are you qualified and insured?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Get in touch",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Questions people ask first"
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Ring the office and Bernie will tell you when we can be there and what it will cost to find out. If it is out of hours, one of us picks up the mobile.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Tell us what is wrong",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Areas we cover",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "No heat? Ring us now."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "signage",
+            "label": "See what we fix"
+          },
+          {
+            "section": "signage",
+            "label": "Areas we cover"
+          },
+          {
+            "section": "what-we-do",
+            "label": "See what we fix"
+          },
+          {
+            "section": "why-us",
+            "label": "Read the reviews"
+          },
+          {
+            "section": "faq",
+            "label": "Get in touch"
+          },
+          {
+            "section": "cta",
+            "label": "Tell us what is wrong"
+          },
+          {
+            "section": "cta",
+            "label": "Areas we cover"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "on-the-books"
+        ]
+      },
       "label": "Home",
       "path": "",
       "title": "Halloran & Sons — Heating and plumbing in Ashcombe"
@@ -780,13 +1110,163 @@
         "contact-routing-form",
         "faq-split"
       ],
-      "curatedIssues": [
-        {
-          "section": "contact",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "The office number is the one to ring in the day. Out of hours, one of us has the mobile — every night, every weekend, and Christmas.",
+              "eyebrow": "Contact",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See what we fix",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Mon–Fri 7:30–6"
+                },
+                {
+                  "label": "Sat 8–1"
+                },
+                {
+                  "label": "Emergencies any hour"
+                }
+              ],
+              "title": "Get hold of us."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "Bernadette answers this one, Monday to Friday half seven to six and Saturday until one. She can tell you the day, the window, and what the first hour costs.",
+                  "label": "Ring the office",
+                  "value": "01632 960 118",
+                  "type": "phone"
+                },
+                {
+                  "description": "Evenings, weekends, and bank holidays — one of the four of us, not an agency. Flat surcharge, told to you before we set off.",
+                  "label": "Out of hours",
+                  "value": "01632 960 204",
+                  "type": "phone"
+                },
+                {
+                  "description": "Best for landlord paperwork, quotes, and anything with a photograph attached. Answered by the end of the next working day.",
+                  "label": "Email",
+                  "value": "hello@halloran.example",
+                  "type": "email"
+                },
+                {
+                  "description": "There is a bell on the roller door and somebody is usually in it before eight. Weekday mornings are the safest bet.",
+                  "label": "The yard",
+                  "value": "Unit 4, Tannery Row",
+                  "type": "text"
+                }
+              ],
+              "description": "Ring if it is urgent — a phone is faster than a form and Bernie can usually tell you what is wrong before anyone gets in a van. Otherwise send the details and we will come back to you.",
+              "eyebrow": "Contact",
+              "formDescription": "What it is doing, how long it has been doing it, and the make of the boiler if you can see it. A photograph of the fault code saves everybody an hour.",
+              "customFields": [
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Phone",
+                  "inputType": "tel",
+                  "fieldName": "phone",
+                  "isRequired": false
+                },
+                {
+                  "label": "Where you are",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "Boiler make",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "What is it doing?",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Or tell us what is wrong",
+              "submitLabel": "Send it to the office",
+              "title": "One number, and a person on the end of it."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "The practical ones. Anything else, ring the office and ask Bernie directly.",
+              "eyebrow": "Booking in",
+              "items": [
+                {
+                  "answer": "Ring before eleven and no heat or no hot water is almost always the same day. Everything else is usually within two working days.",
+                  "question": "How quickly will you come out?"
+                },
+                {
+                  "answer": "Yes — we text a two-hour window before leaving the yard and ring if we are going to miss it. Nobody is waiting in all day for us.",
+                  "question": "Do I get a time, or a whole day?"
+                },
+                {
+                  "answer": "Nothing to get us there and nothing to look. You pay for the time we work and the parts we fit, and you hear both figures before we set off.",
+                  "question": "What does it cost just to come and look?"
+                },
+                {
+                  "answer": "Give Bernie the tenant’s number and we will arrange it with them directly, then send you the certificate and the invoice the same day.",
+                  "question": "Can you deal with my tenant instead of me?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the reviews",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Before you send it"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "See what we fix"
+          },
+          {
+            "section": "faq",
+            "label": "Read the reviews"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "contact",
+            "label": "Or tell us what is wrong"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Contact",
       "path": "contact",
       "title": "Halloran & Sons — Get hold of us"

@@ -123,7 +123,7 @@ describe('add-template', () => {
     expect(install).not.toHaveBeenCalled()
   })
 
-  it('rejects invalid page requests and unavailable copy before touching the project', async () => {
+  it('rejects invalid page requests and missing --demo before touching the project', async () => {
     const { cwd, install } = await setup()
     const options = { cwd, templateSlug: 'restaurant-bistro' }
     await expect(addTemplateCommand({ ...options, page: '../menu' })).rejects.toThrow(
@@ -132,13 +132,14 @@ describe('add-template', () => {
     await expect(addTemplateCommand({ ...options, page: 'home', curated: true })).rejects.toThrow(
       '--curated requires',
     )
-    await expect(addTemplateCommand({ ...options, demo: true, curated: true })).rejects.toThrow(
-      '--curated requires',
-    )
-    await expect(
-      addTemplateCommand({ ...options, page: 'visit', demo: true, curated: true }),
-    ).rejects.toThrow(/Curated copy is unavailable.*visit.*home, menu/)
     expect(install).not.toHaveBeenCalled()
+  })
+
+  it('shows unresolved forms and uploads for all pages in a full-template dry run', async () => {
+    const { cwd, output } = await setup()
+    await addTemplateCommand({ cwd, dryRun: true, templateSlug: 'agency-studio' })
+    expect(output()).toContain('is disabled. Set a same-origin action')
+    expect(output()).toContain('Replace the generated placeholder media in hero')
   })
 
   it('preflights the final block before installing the first one', async () => {
@@ -163,7 +164,7 @@ describe('add-template', () => {
     const cwd = await makeFixture()
     const output = captureOutput()
     await templatesCommand({ cwd })
-    expect(output()).toContain('--page home*, menu*, private-dining*, story*, visit')
+    expect(output()).toContain('--page home*, menu*, private-dining*, story*, visit*')
     expect(output()).toContain('--demo --curated')
   })
 })

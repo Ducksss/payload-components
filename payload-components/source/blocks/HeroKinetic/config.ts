@@ -34,7 +34,7 @@ export const HeroKinetic: Block = {
           required: true,
         },
       ],
-      maxRows: 8,
+      maxRows: 12,
     },
     {
       name: 'image',

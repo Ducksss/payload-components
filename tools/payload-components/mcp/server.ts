@@ -310,12 +310,19 @@ export const createMcpServer = ({ cwd }: { cwd: string }) => {
             instructions:
               'Preview project changes with a dry run. Draft commands only prepare scripts. Review and run them separately against a development database. Check links, actions and media before publishing.',
             pages: template.pages.map((page) => {
-              const { curated, ...commands } = templateCommands(
+              const { curated, curatedDrafts, ...commands } = templateCommands(
                 template.slug,
                 page.path,
                 page.components[0],
               )
-              return { ...page, commands: page.curated ? { ...commands, curated } : commands }
+              return {
+                ...page,
+                commands: {
+                  ...commands,
+                  ...(page.curated ? { curated } : {}),
+                  ...(template.pages.every((item) => item.curated) ? { curatedDrafts } : {}),
+                },
+              }
             }),
           },
           null,

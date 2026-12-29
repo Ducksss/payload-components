@@ -13,6 +13,10 @@ export default defineConfig({
         replacement: `${process.cwd()}/payload-components/source/base/fields/$1`,
       },
       {
+        find: /^@\/components\/ui\/(badge|card)$/,
+        replacement: `${process.cwd()}/src/components/ui/$1.tsx`,
+      },
+      {
         find: '@/components/ui/button',
         replacement: `${process.cwd()}/tests/int/fixtures/target-ui-button.tsx`,
       },

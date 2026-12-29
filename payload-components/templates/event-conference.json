@@ -38,13 +38,388 @@
         "pricing-cards",
         "call-to-action-signup"
       ],
-      "curatedIssues": [
-        {
-          "section": "hero",
-          "component": "hero-aurora",
-          "reason": "The hero allows at most three metrics."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-aurora",
+            "content": {
+              "description": "Two days at Halle Nord with the engineers and designers who put the modern web into production. Three rooms, sixty-two sessions, and not one vendor keynote.",
+              "eyebrow": "Berlin · 12–13 March 2026",
+              "imageCaption": "Attendance by edition since 2019 — Halle Nord is the largest room we have ever booked.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "metrics": [
+                {
+                  "label": "Speakers",
+                  "value": "48"
+                },
+                {
+                  "label": "Sessions",
+                  "value": "62"
+                },
+                {
+                  "label": "Attendees",
+                  "value": "2,400"
+                },
+                {
+                  "label": "Editions",
+                  "value": "7"
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Three rooms, two days"
+                },
+                {
+                  "label": "Hallway track all day"
+                },
+                {
+                  "label": "Every session captioned live"
+                },
+                {
+                  "label": "Recordings up within 72 hours"
+                }
+              ],
+              "title": "Frameworks come and go. The craft compounds."
+            }
+          },
+          {
+            "component": "logo-cloud-inline-wrap",
+            "content": {
+              "heading": "Underwritten by the teams who maintain the tools:",
+              "logos": [
+                {
+                  "name": "Northwind"
+                },
+                {
+                  "name": "Globex"
+                },
+                {
+                  "name": "Initech"
+                },
+                {
+                  "name": "Vandelay"
+                },
+                {
+                  "name": "Soylent"
+                },
+                {
+                  "name": "Hooli"
+                }
+              ]
+            }
+          },
+          {
+            "component": "stats-proof",
+            "content": {
+              "author": "Halvard Ness",
+              "body": "Nothing is pre-recorded and nothing is a product demo. The programme committee rejects any proposal that cannot name the trade-off it made.",
+              "description": "Every session ships something real — a migration, a rendering budget, a design system that survived a reorg — and the speaker stays in the room afterwards to answer for it.",
+              "eyebrow": "Seven editions",
+              "logoLabel": "NORTHWIND",
+              "metrics": [
+                {
+                  "label": "Attendees across seven editions",
+                  "value": "11,600"
+                },
+                {
+                  "label": "Sessions that published their source",
+                  "value": "94%"
+                },
+                {
+                  "label": "Speakers who had never keynoted",
+                  "value": "31"
+                },
+                {
+                  "label": "Vendor keynotes, ever",
+                  "value": "Zero"
+                }
+              ],
+              "quote": "I have been to conferences that made me feel behind. Frameworks made me want to open my laptop on the train home and fix something.",
+              "role": "Principal engineer, Northwind",
+              "title": "The room where shipped work gets taken apart."
+            }
+          },
+          {
+            "component": "feature-split",
+            "content": {
+              "description": "The committee is nine working engineers and designers. They read every proposal blind and cut anything that reads like a launch post.",
+              "eyebrow": "Why clear two days",
+              "items": [
+                {
+                  "description": "Main Stage sets the argument each morning; Systems and Craft take it apart all afternoon. Nothing is ever scheduled against its own audience.",
+                  "title": "Three rooms, one argument"
+                },
+                {
+                  "description": "Every speaker commits to both days. You will find them at the Long Table, in the corridor, or on the workshop floor — never in a green room.",
+                  "title": "Speakers stay for both days"
+                },
+                {
+                  "description": "Twenty-four seats, three hours, one machine each. You leave a workshop with something running on your own laptop, not a slide deck.",
+                  "title": "Workshops with a seat limit"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "A programme built by people who still have to merge it."
+            }
+          },
+          {
+            "component": "team-grid",
+            "content": {
+              "description": "The full lineup by room is on the Speakers page — including the eleven first-time speakers the committee pulled out of blind review.",
+              "eyebrow": "The lineup",
+              "members": [
+                {
+                  "name": "Ines Okonjo",
+                  "role": "Opening keynote · streaming media"
+                },
+                {
+                  "name": "Dmitri Vance",
+                  "role": "Closing keynote · type systems at scale"
+                },
+                {
+                  "name": "Priya Raman",
+                  "role": "Main Stage · design engineering"
+                },
+                {
+                  "name": "Amara Diallo",
+                  "role": "Main Stage · accessibility architecture"
+                },
+                {
+                  "name": "Tobias Lindqvist",
+                  "role": "Systems · rendering runtimes"
+                },
+                {
+                  "name": "Ren Nakamura",
+                  "role": "Craft · editorial systems"
+                }
+              ],
+              "title": "Forty-eight speakers. These six open the rooms."
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "description": "Two days, one continuous argument. This is the shape of it.",
+              "eyebrow": "How the two days run",
+              "items": [
+                {
+                  "description": "Opening keynote at ten, then Systems and Craft run in parallel until six. The coffee is real and the queue is not.",
+                  "title": "Wednesday — Foundations"
+                },
+                {
+                  "description": "One very long table, three hundred seats, no seating plan. Speakers, first-timers, and the committee all eating the same thing.",
+                  "title": "Wednesday night — The Long Table"
+                },
+                {
+                  "description": "Workshops all morning on the top floor, the closing keynote at half past four, and the hallway track until they turn the lights off.",
+                  "title": "Thursday — Frontiers"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Doors at nine. Last talk at six. Long Table until late."
+            }
+          },
+          {
+            "component": "testimonials-quote",
+            "content": {
+              "author": "Béatrice Okafor",
+              "quote": "Three of the four things we changed about our rendering pipeline last year came out of one Frameworks afternoon. I have never had that from a conference before.",
+              "role": "Head of engineering, Vandelay"
+            }
+          },
+          {
+            "component": "pricing-cards",
+            "content": {
+              "description": "One band for everyone, a genuinely free community allocation, and an invoice if your studio is sending a table.",
+              "eyebrow": "Wave two",
+              "plans": [
+                {
+                  "description": "Released in November. Gone in nine hours.",
+                  "name": "Early bird",
+                  "period": "wave one",
+                  "price": "Closed",
+                  "features": [
+                    {
+                      "feature": "Both days, all three rooms"
+                    },
+                    {
+                      "feature": "Long Table seat included"
+                    },
+                    {
+                      "feature": "Workshop ballot entry"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Wave one closed",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "The main allocation. Roughly six hundred left.",
+                  "featured": true,
+                  "name": "Standard",
+                  "period": "wave two",
+                  "price": "On sale",
+                  "features": [
+                    {
+                      "feature": "Both days, all three rooms"
+                    },
+                    {
+                      "feature": "Long Table seat included"
+                    },
+                    {
+                      "feature": "Workshop ballot entry"
+                    },
+                    {
+                      "feature": "Recordings within 72 hours"
+                    },
+                    {
+                      "feature": "Transferable until 1 March"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "default",
+                        "label": "Get your ticket",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "Students, maintainers, and first-time speakers.",
+                  "name": "Community pass",
+                  "period": "by application",
+                  "price": "Free",
+                  "features": [
+                    {
+                      "feature": "Both days, all three rooms"
+                    },
+                    {
+                      "feature": "Long Table seat included"
+                    },
+                    {
+                      "feature": "Travel bursary considered"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Applications open",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "title": "Three ways in. No corporate tier."
+            }
+          },
+          {
+            "component": "call-to-action-signup",
+            "content": {
+              "action": "/programme-updates",
+              "description": "One email when the board lands, one when the last workshop seats open. That is the entire list.",
+              "emailPlaceholder": "you@yourteam.dev",
+              "submitLabel": "Keep me posted",
+              "title": "The full session board goes live on Friday."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "hero",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "why-attend",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "schedule-teaser",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "tickets",
+            "label": "Wave one closed"
+          },
+          {
+            "section": "tickets",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "tickets",
+            "label": "Applications open"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "cta",
+            "label": "Keep me posted",
+            "action": "/programme-updates"
+          }
+        ],
+        "placeholderMedia": [
+          "sponsors",
+          "featured-speakers"
+        ]
+      },
       "label": "Home",
       "path": "",
       "title": "Frameworks ’26 — Two days for people who ship the web"
@@ -794,13 +1169,462 @@
         "faq-grouped",
         "call-to-action-signup"
       ],
-      "curatedIssues": [
-        {
-          "section": "compare",
-          "component": "comparator-table",
-          "reason": "The table has no fields for plan prices or periods."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "There is no VIP line at Frameworks and no corporate tier. Everyone gets the same badge, the same seat at the Long Table, and the same shot at a workshop ballot.",
+              "eyebrow": "Wave two · on sale",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Both days included"
+                },
+                {
+                  "label": "Long Table seat included"
+                },
+                {
+                  "label": "Community allocation open"
+                },
+                {
+                  "label": "Transferable until 1 March"
+                }
+              ],
+              "title": "One ticket. Both days. Every room."
+            }
+          },
+          {
+            "component": "pricing-cards",
+            "content": {
+              "description": "Same rooms, same seat at the Long Table, same recordings. The only difference is how you pay and when you booked.",
+              "eyebrow": "Three ways in",
+              "plans": [
+                {
+                  "description": "Released in November. Gone in nine hours.",
+                  "name": "Early bird",
+                  "period": "wave one",
+                  "price": "Closed",
+                  "features": [
+                    {
+                      "feature": "Both days, all three rooms"
+                    },
+                    {
+                      "feature": "Long Table seat included"
+                    },
+                    {
+                      "feature": "Workshop ballot entry"
+                    },
+                    {
+                      "feature": "Your name on the badge"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Wave one closed",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "The main allocation. Roughly six hundred left.",
+                  "featured": true,
+                  "name": "Standard",
+                  "period": "wave two",
+                  "price": "On sale",
+                  "features": [
+                    {
+                      "feature": "Both days, all three rooms"
+                    },
+                    {
+                      "feature": "Long Table seat included"
+                    },
+                    {
+                      "feature": "Workshop ballot entry"
+                    },
+                    {
+                      "feature": "Recordings within 72 hours"
+                    },
+                    {
+                      "feature": "Transferable until 1 March"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "default",
+                        "label": "Get your ticket",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "Students, maintainers, and first-time speakers.",
+                  "name": "Community pass",
+                  "period": "by application",
+                  "price": "Free",
+                  "features": [
+                    {
+                      "feature": "Both days, all three rooms"
+                    },
+                    {
+                      "feature": "Long Table seat included"
+                    },
+                    {
+                      "feature": "Workshop ballot entry"
+                    },
+                    {
+                      "feature": "Travel bursary considered"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Applications open",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "title": "Pick the row that describes you."
+            }
+          },
+          {
+            "component": "comparator-table",
+            "content": {
+              "description": "The full matrix, including the things people write in about after they have already booked.",
+              "features": [
+                {
+                  "feature": "Both days, all three rooms",
+                  "groupLabel": "In the rooms",
+                  "values": [
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Main Stage seating",
+                  "values": [
+                    {
+                      "label": "Unreserved"
+                    },
+                    {
+                      "label": "Unreserved"
+                    },
+                    {
+                      "label": "Unreserved"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Live captions in every room",
+                  "values": [
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Workshop ballot entry",
+                  "values": [
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Long Table seat",
+                  "groupLabel": "After the talks",
+                  "values": [
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Reserved Long Table run",
+                  "values": [
+                    {},
+                    {
+                      "label": "On request"
+                    },
+                    {}
+                  ]
+                },
+                {
+                  "feature": "Recordings within 72 hours",
+                  "values": [
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Transfer to a colleague",
+                  "groupLabel": "Practical",
+                  "values": [
+                    {
+                      "label": "Until 1 March"
+                    },
+                    {
+                      "label": "Until 1 March"
+                    },
+                    {
+                      "label": "Not transferable"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Invoice instead of card",
+                  "values": [
+                    {},
+                    {
+                      "included": true
+                    },
+                    {}
+                  ]
+                },
+                {
+                  "feature": "Travel bursary considered",
+                  "values": [
+                    {},
+                    {},
+                    {
+                      "included": true
+                    }
+                  ]
+                }
+              ],
+              "plans": [
+                {
+                  "badge": "Closed",
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Wave one closed",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ],
+                  "name": "Early bird",
+                  "period": "wave one"
+                },
+                {
+                  "badge": "On sale",
+                  "highlighted": true,
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "default",
+                        "label": "Get your ticket",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ],
+                  "name": "Standard",
+                  "period": "wave two"
+                },
+                {
+                  "badge": "Free",
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Applications open",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ],
+                  "name": "Community",
+                  "period": "by application"
+                }
+              ],
+              "title": "What each way in includes."
+            }
+          },
+          {
+            "component": "faq-grouped",
+            "content": {
+              "description": "Straight answers. If we get one wrong, the front desk will fix it for you on the day.",
+              "eyebrow": "Ticket questions",
+              "groups": [
+                {
+                  "icon": "credit-card",
+                  "items": [
+                    {
+                      "answer": "Card at checkout for a single ticket, or an invoice if you are booking five seats or more. Invoices are issued the same day and settle on thirty-day terms.",
+                      "question": "How can we pay?"
+                    },
+                    {
+                      "answer": "Yes. Five seats or more are booked as one order under one invoice, and the badges are issued individually with each attendee’s own name.",
+                      "question": "Can a studio book a group on one invoice?"
+                    },
+                    {
+                      "answer": "There is no student rate as such — students apply for the community allocation instead, which covers both days and includes the Long Table.",
+                      "question": "Is there a student rate?"
+                    }
+                  ],
+                  "title": "Paying and invoicing"
+                },
+                {
+                  "icon": "package",
+                  "items": [
+                    {
+                      "answer": "Standard and early-bird tickets transfer to a colleague until 1 March, from your order page, as many times as you need. Community passes are issued to a person and cannot be transferred.",
+                      "question": "Can I transfer my ticket?"
+                    },
+                    {
+                      "answer": "Refunds in full until 1 February and half up to 1 March. After that a transfer is the only option, and the front desk will help you find someone if you ask.",
+                      "question": "What if I cannot come?"
+                    },
+                    {
+                      "answer": "Nothing arrives in the post. Your badge is printed at the front desk when you arrive, and it carries your name and nothing else — no employer, no logo.",
+                      "question": "When do I get my badge?"
+                    }
+                  ],
+                  "title": "Changes and transfers"
+                },
+                {
+                  "icon": "help-circle",
+                  "items": [
+                    {
+                      "answer": "Students, maintainers of open-source the programme depends on, and anyone who has never spoken at a conference before. Applications are read by the same committee, in the same blind way.",
+                      "question": "Who is the community allocation for?"
+                    },
+                    {
+                      "answer": "A travel bursary is considered alongside every community application. It is a fixed contribution towards the journey, decided when the pass is offered.",
+                      "question": "Does it cover travel?"
+                    }
+                  ],
+                  "title": "The community allocation"
+                }
+              ],
+              "title": "Everything people write in about."
+            }
+          },
+          {
+            "component": "call-to-action-signup",
+            "content": {
+              "action": "/ticket-updates",
+              "description": "One email the morning it opens and one when the workshop ballot closes. Nothing else, and nothing from a sponsor.",
+              "emailPlaceholder": "you@yourteam.dev",
+              "submitLabel": "Keep me posted",
+              "title": "Wave three opens on 20 February."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "hero",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "tiers",
+            "label": "Wave one closed"
+          },
+          {
+            "section": "tiers",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "tiers",
+            "label": "Applications open"
+          },
+          {
+            "section": "compare",
+            "label": "Wave one closed"
+          },
+          {
+            "section": "compare",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "compare",
+            "label": "Applications open"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "cta",
+            "label": "Keep me posted",
+            "action": "/ticket-updates"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Tickets",
       "path": "tickets",
       "title": "Frameworks ’26 — Tickets"

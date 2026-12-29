@@ -12,7 +12,8 @@ export function installSelection(
   scope: InstallScope,
 ) {
   if (scope === 'one') return [blocks[page.sections[index].componentSlug]]
-  if (scope === 'all' || scope === 'drafts') return Object.values(blocks)
+  if (scope === 'all' || scope === 'drafts' || scope === 'curatedDrafts')
+    return Object.values(blocks)
   return [...new Set(page.sections.map(({ componentSlug }) => blocks[componentSlug]))]
 }
 
@@ -39,12 +40,17 @@ export function twinContent(slug: TemplateComponentSlug, content: DraftContent):
           link: plan.links[0].link,
         })),
       }
-    case 'contact-routing-form':
+    case 'contact-routing-form': {
+      const custom = content.customFields as DraftContent[] | undefined
+      const labels = content.formLabels as DraftContent | undefined
       return {
         ...content,
         formConfigured: Boolean(content.action),
-        formLabels: Object.values(content.formLabels as DraftContent),
+        formLabels: custom?.length
+          ? custom.map((field) => field.label)
+          : ['name', 'email', 'organization', 'phone', 'message'].map((name) => labels?.[name]),
       }
+    }
     case 'integration-grid':
       // This twin repeats a shared caption. Never repeat the first item's
       // description across the others if the registry has six different ones.

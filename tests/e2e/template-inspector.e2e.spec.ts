@@ -45,7 +45,15 @@ for (const template of templateShowcases) {
     )
     const commands = templateCommands(template.slug, example.path, block)
     await expect(scope.locator('option[value="curated"]')).toHaveCount(curated ? 1 : 0)
-    for (const key of ['one', 'all', 'plan', 'drafts', 'page', 'curated'] as const) {
+    for (const key of [
+      'one',
+      'all',
+      'plan',
+      'drafts',
+      'curatedDrafts',
+      'page',
+      'curated',
+    ] as const) {
       if (key === 'curated' && !curated) continue
       await scope.selectOption(key)
       await expect(action).toHaveAttribute('data-copy-command', commands[key])
@@ -155,7 +163,7 @@ test('mobile navigation keeps the embedded recipe in sync and standalone retains
   await expect(page.locator('[data-template-preview-exit]')).toBeVisible()
 })
 
-test('switching to an unsupported page shows reasons and never substitutes a curated command', async ({
+test('switching to Find us keeps the curated command and editable reservation fields', async ({
   page,
 }) => {
   await page.goto(`${restaurant}?draft=home#inspector`)
@@ -163,13 +171,36 @@ test('switching to an unsupported page shows reasons and never substitutes a cur
   const scope = inspector.getByLabel('Install scope')
   await expect(scope).toHaveValue('curated')
   await inspector.getByRole('button', { name: 'Find us', exact: true }).click()
-  await expect(scope).toHaveValue('page')
-  await expect(scope.locator('option[value="curated"]')).toHaveCount(0)
-  await expect(inspector.getByText(/This page uses block samples/)).toBeVisible()
+  await expect(scope).toHaveValue('curated')
   await expect(inspector.locator('[data-cta-level="primary"]')).toHaveAttribute(
     'data-copy-command',
-    templateCommands('restaurant-bistro', 'visit', 'hero-basic').page,
+    templateCommands('restaurant-bistro', 'visit', 'hero-basic').curated,
   )
+  await inspector.getByText(/^Before publishing/).click()
+  await expect(inspector.getByText(/Ask for a table · Disabled/)).toBeVisible()
+  await inspector.getByText(/^Before publishing/).click()
+  const form = page.frameLocator('iframe').locator('[data-draft-section="book"]')
+  await expect(form).toContainText('Anything we should know')
+  await expect(form.locator('form')).toHaveCount(0)
+  const visit = templateShowcases
+    .find((t) => t.slug === 'restaurant-bistro')!
+    .pages.find((p) => p.path === 'visit')!
+  const index = visit.sections.findIndex((s) => s.componentSlug === 'contact-routing-form')
+  await inspector.getByLabel('Selected block').selectOption(String(index))
+  await inspector.locator('summary').filter({ hasText: 'customFields' }).click()
+  await inspector
+    .getByRole('textbox', { name: 'customFields[2].label', exact: true })
+    .fill('Party size')
+  await expect(form).toContainText('Party size')
+  await scope.selectOption('curatedDrafts')
+  await expect(inspector.locator('[data-cta-level="primary"]')).toHaveAttribute(
+    'data-copy-command',
+    'npx payload-components add-template restaurant-bistro --demo --curated',
+  )
+  await expect(inspector.getByText(/^Find us · Before publishing/)).toBeVisible()
   await inspector.getByRole('button', { name: 'Home', exact: true }).click()
-  await expect(scope).toHaveValue('curated')
+  await expect(scope).toHaveValue('curatedDrafts')
+  await expect(page.frameLocator('iframe').locator('[data-template-draft]')).toContainText(
+    'A dining room by the harbour wall.',
+  )
 })

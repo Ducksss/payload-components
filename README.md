@@ -329,8 +329,20 @@ npx payload run payload-components/seed-template-restaurant-bistro--page-home--c
 ```
 
 Edit the headline and FAQ in Payload. Repeat the same runner to keep verified edits.
-The inspector shows which pages support curated copy. All pages support samples.
-Maintainers can run `pnpm test:curated` to verify this workflow in a temporary SQLite starter.
+All 75 pages across 15 templates support authored copy and generic samples.
+Omit `--page home` to prepare all five drafts with the template’s writing.
+
+```sh
+npx payload-components add-template restaurant-bistro --demo --curated
+# After reviewing the script and checking the development database
+npx payload run payload-components/seed-template-restaurant-bistro--curated.ts
+```
+
+In **Find us**, the contact form has editable fields and no submission endpoint.
+Connect a same-origin action before taking bookings. Video heroes start with a
+poster and accept a real video later. Review link targets and uploads before publishing.
+Maintainers can run `pnpm test:curated` for the edit-and-retry check or
+`pnpm test:curated:all` for the complete catalog in a fresh SQLite website.
 
 - [Export themes and reuse recipes](content/docs/recipes.mdx). Download CSS or a versioned JSON selection from the catalog.
 - [Review a React section conversion](content/docs/convert.mdx). Generate a local block config and renderer from supported TSX props.

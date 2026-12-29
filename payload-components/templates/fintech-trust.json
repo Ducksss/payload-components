@@ -1573,18 +1573,128 @@
         "contact-routing-form",
         "faq-card"
       ],
-      "curatedIssues": [
-        {
-          "section": "hero",
-          "component": "hero-basic",
-          "reason": "The hero requires a link and this preview has none."
-        },
-        {
-          "section": "contact",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "New programmes, live implementations, and security reviews each have their own desk — staffed by people who work on the ledger, not a routing queue.",
+              "eyebrow": "Contact",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "Replies within one business day"
+                },
+                {
+                  "label": "Engineers on every thread"
+                },
+                {
+                  "label": "No routing queue"
+                }
+              ],
+              "title": "Three desks, one business day."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "Rates, rail coverage, and a sandbox reconciliation run against your own settlement files.",
+                  "label": "New programmes",
+                  "value": "programs@ledgerline.example",
+                  "type": "email"
+                },
+                {
+                  "description": "For live programmes — median first reply under three hours during rail hours.",
+                  "label": "Implementation",
+                  "value": "build@ledgerline.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Questionnaires, control-matrix requests, and vulnerability reports, acknowledged the same business day.",
+                  "label": "Security desk",
+                  "value": "security@ledgerline.example",
+                  "type": "email"
+                }
+              ],
+              "description": "Pick a desk or send the details — both land in the same triage, reviewed at the start of every rail day.",
+              "eyebrow": "Contact Ledgerline",
+              "formDescription": "Volume, rails, currencies, and what you reconcile today. We reply with specifics and a rate range, not a sequence.",
+              "customFields": [
+                {
+                  "label": "Name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Work email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Company",
+                  "inputType": "text",
+                  "fieldName": "organization",
+                  "isRequired": false
+                },
+                {
+                  "label": "Monthly settled volume",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "What are you moving, and on which rails?",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Tell us about the money you move",
+              "submitLabel": "Send to the desk",
+              "title": "Reach the desk that owns the answer."
+            }
+          },
+          {
+            "component": "faq-card",
+            "content": {
+              "description": "What happens after you press send.",
+              "eyebrow": "What to expect",
+              "items": [
+                {
+                  "answer": "Within one business day, from a named person. Live programmes see a median first reply under three hours while rails are open.",
+                  "question": "How fast will someone reply?"
+                },
+                {
+                  "answer": "Yes. Send a week of settlement files and we reconcile them against a sandbox ledger on the call, then hand back the exception report to keep.",
+                  "question": "Can you reconcile our real files first?"
+                },
+                {
+                  "answer": "The security desk returns standard questionnaires within two business days and attaches the current control matrix under mutual NDA.",
+                  "question": "How do security reviews work?"
+                },
+                {
+                  "answer": "A named implementation engineer, a shared channel with your team, and a migration plan that moves one rail at a time so volume never stops.",
+                  "question": "What does onboarding look like?"
+                }
+              ],
+              "links": [],
+              "title": "Answered before you ask."
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [
+          {
+            "section": "contact",
+            "label": "Tell us about the money you move"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Contact",
       "path": "contact",
       "title": "Ledgerline — Contact"

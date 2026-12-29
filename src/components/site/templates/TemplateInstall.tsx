@@ -20,7 +20,8 @@ export function TemplateInstall({
   scope: InstallScope
 }) {
   const t = useTranslations('TemplateInspector')
-  const showDraft = scope === 'curated' || scope === 'page' || scope === 'drafts'
+  const allDrafts = scope === 'drafts' || scope === 'curatedDrafts'
+  const showDraft = scope === 'curated' || scope === 'page' || allDrafts
   const common = useTranslations('Common')
   const pageCount = new Set(page.sections.map((section) => section.componentSlug)).size
   const total = Object.keys(data.blocks).length
@@ -29,6 +30,7 @@ export function TemplateInstall({
     curated: t('curated', { page: page.label }),
     page: t('page', { page: page.label }),
     all: t('all', { count: total }),
+    curatedDrafts: t('curatedDrafts', { count: data.pages.length }),
     drafts: t('drafts', { count: data.pages.length }),
     plan: t('plan', { page: page.label }),
   }
@@ -39,7 +41,7 @@ export function TemplateInstall({
         ? t('allNote')
         : scope === 'plan'
           ? t('planNote', { count: pageCount })
-          : t('script', { count: scope === 'drafts' ? total : pageCount })
+          : t('script', { count: allDrafts ? total : pageCount })
 
   return (
     <div className="grid min-w-0 gap-2 border-b border-border bg-muted/30 p-3 sm:p-4">
@@ -56,7 +58,8 @@ export function TemplateInstall({
         onChange={(event) => onScope(event.target.value as InstallScope)}
       >
         {Object.entries(labels).map(([key, label]) =>
-          key === 'curated' && !page.curated ? null : (
+          (key === 'curated' && !page.curated) ||
+          (key === 'curatedDrafts' && !data.pages.every((p) => p.curated)) ? null : (
             <option key={key} value={key}>
               {label}
             </option>
@@ -92,6 +95,16 @@ export function TemplateInstall({
         {note} {scope === 'plan' ? null : t('styleNote')}
       </p>
       {scope === 'curated' && page.curated && <TemplateSetup curated={page.curated} />}
+      {scope === 'curatedDrafts' && (
+        <div className="max-h-36 overflow-y-auto">
+          {data.pages.map(
+            (item) =>
+              item.curated && (
+                <TemplateSetup key={item.path} label={item.label} curated={item.curated} />
+              ),
+          )}
+        </div>
+      )}
       {showDraft && page.curatedIssues && (
         <details className="max-h-28 overflow-y-auto text-xs leading-5 text-muted-foreground">
           <summary className="cursor-pointer rounded-md font-medium text-foreground focus-visible:outline-ring">
@@ -110,7 +123,13 @@ export function TemplateInstall({
   )
 }
 
-function TemplateSetup({ curated }: { curated: NonNullable<InspectorPage['curated']> }) {
+function TemplateSetup({
+  curated,
+  label,
+}: {
+  label?: string
+  curated: NonNullable<InspectorPage['curated']>
+}) {
   const t = useTranslations('TemplateInspector')
   const { placeholderMedia, unresolvedActions, unresolvedLinks } = curated
   const count = placeholderMedia.length + unresolvedActions.length + unresolvedLinks.length
@@ -118,6 +137,7 @@ function TemplateSetup({ curated }: { curated: NonNullable<InspectorPage['curate
   return (
     <details className="max-h-28 overflow-y-auto text-xs leading-5 text-muted-foreground">
       <summary className="cursor-pointer font-medium text-foreground focus-visible:outline-ring">
+        {label && `${label} · `}
         {t('setup')} ({count})
       </summary>
       {unresolvedLinks.length > 0 && (
@@ -136,9 +156,9 @@ function TemplateSetup({ curated }: { curated: NonNullable<InspectorPage['curate
         <>
           <p className="my-2">{t('actions')}</p>
           <ul className="list-disc pl-4">
-            {unresolvedActions.map(({ label, action }, index) => (
+            {unresolvedActions.map(({ label, action, section }, index) => (
               <li key={index}>
-                {label} · {action}
+                {section} · {label} · {action ?? t('disabledForm')}
               </li>
             ))}
           </ul>

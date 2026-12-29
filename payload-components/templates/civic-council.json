@@ -601,13 +601,255 @@
         "content-stats",
         "faq-card"
       ],
-      "curatedIssues": [
-        {
-          "section": "report-form",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Potholes, street lights, fly-tipping, blocked drains, missed bins, park damage. Reporting takes about three minutes and you get a reference at once and a fix date within two working days.",
+              "eyebrow": "Report a problem",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start a report",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "What happens next",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Reference at once"
+                },
+                {
+                  "label": "Fix date in two working days"
+                },
+                {
+                  "label": "A photo helps, not required"
+                }
+              ],
+              "title": "Tell us what’s broken."
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "description": "The whole journey of a report, stated up front so the reference in your inbox means something.",
+              "eyebrow": "What happens",
+              "items": [
+                {
+                  "description": "Say what you found and where — a street name and a landmark is enough, a photo is better. You get a reference number on the spot.",
+                  "title": "You report it"
+                },
+                {
+                  "description": "An inspector grades it within two working days and you get a fix date by email. Dangerous faults are made safe first, usually the same day.",
+                  "title": "We grade it and give you a date"
+                },
+                {
+                  "description": "The crew fixes it, the reference closes, and you are told. If a date moves, you hear why before it moves, not after.",
+                  "title": "It gets fixed, and you hear"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start a report",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Report. Date. Fixed."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "For danger right now — a fallen tree across a road, a gas smell, flooding into homes — contact your local emergency number first, then tell us.",
+                  "label": "If it is dangerous now",
+                  "value": "Emergency services first",
+                  "type": "text"
+                },
+                {
+                  "description": "Weekdays 8:30 to 5. The same reporting form, filled in with you by a person — nothing online-only lives here.",
+                  "label": "Ring the line",
+                  "value": "01632 960 700",
+                  "type": "phone"
+                },
+                {
+                  "description": "Reports with photographs attached are graded fastest. One report per problem helps the crews more than one report per neighbour.",
+                  "label": "Email",
+                  "value": "report@marleford.example",
+                  "type": "email"
+                }
+              ],
+              "description": "The form is the fastest route — it goes straight to the grading queue. Ring if you would rather a person filled it in with you.",
+              "eyebrow": "Start a report",
+              "formDescription": "Say what you found, where it is, and how to reach you for the fix date. A photo helps the inspector grade it right first time.",
+              "customFields": [
+                {
+                  "label": "What have you found?",
+                  "inputType": "text",
+                  "fieldName": "field1",
+                  "isRequired": false
+                },
+                {
+                  "label": "Where is it?",
+                  "inputType": "text",
+                  "fieldName": "field2",
+                  "isRequired": false
+                },
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Email for the fix date",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Anything else we should know",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Report a problem",
+              "submitLabel": "Send the report",
+              "title": "Three minutes, one reference."
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "eyebrow": "Fixed lately",
+              "features": [
+                {
+                  "description": "Resurfaced end to end after the winter, eleven days from the first report to the roller leaving.",
+                  "title": "Rope Walk, Marleford"
+                },
+                {
+                  "description": "Four lights out on the school route, reported by three households, all four lit again inside a week.",
+                  "title": "Church Lane, Netherfield"
+                },
+                {
+                  "description": "Fly-tipping at the layby cleared within two days, and the camera the panel asked for is now up.",
+                  "title": "Whitmoor Lane layby"
+                },
+                {
+                  "description": "The blocked culvert that flooded the path every autumn was rebuilt, not rodded — the path stayed dry through the storms.",
+                  "title": "Riverside path, Combe Ash"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "What reporting produced near you last month. References close only when the fix is real — a patched pothole that fails within a year reopens the original reference, not a new one."
+                }
+              ],
+              "stats": [
+                {
+                  "label": "reports closed last month",
+                  "value": "341"
+                },
+                {
+                  "label": "days, the median fix",
+                  "value": "9"
+                },
+                {
+                  "label": "fix dates kept",
+                  "value": "9 in 10"
+                },
+                {
+                  "label": "reopened under the one-year rule",
+                  "value": "12"
+                }
+              ],
+              "title": "What reporting fixed near you."
+            }
+          },
+          {
+            "component": "faq-card",
+            "content": {
+              "description": "How references, fix dates, and the one-year rule work.",
+              "eyebrow": "Reporting questions",
+              "items": [
+                {
+                  "answer": "No. A street name and a landmark is enough — the inspector finds it. An account is never needed to report; the email is only for sending you the fix date.",
+                  "question": "Do I need an exact address or an account?"
+                },
+                {
+                  "answer": "Look it up with your reference on this page, or ring and read the reference to us. Either route shows the same grading and the same date.",
+                  "question": "How do I check on a report?"
+                },
+                {
+                  "answer": "Report it again quoting the old reference. Under the one-year rule it reopens the original — the crew that did it comes back, and the fix is on them, not on the queue.",
+                  "question": "What if the fix does not hold?"
+                },
+                {
+                  "answer": "Private land is its owner’s job, but report it anyway — we will tell you who owns it and write to them ourselves if it affects the street.",
+                  "question": "What about problems on private land?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "All services",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "About reporting"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Start a report"
+          },
+          {
+            "section": "hero",
+            "label": "What happens next"
+          },
+          {
+            "section": "what-happens",
+            "label": "Start a report"
+          },
+          {
+            "section": "reporting-questions",
+            "label": "All services"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "report-form",
+            "label": "Report a problem"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Report a problem",
       "path": "report",
       "title": "Marleford District Council — Report a problem"
@@ -851,13 +1093,193 @@
         "content-columns",
         "faq-split"
       ],
-      "curatedIssues": [
-        {
-          "section": "contact",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "One phone line, one email, one building. The phone is answered by a person weekdays 8:30 to 5, and the Guildhall desk is open the same hours plus Saturday morning.",
+              "eyebrow": "Contact",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Report a problem",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Weekdays 8:30–5"
+                },
+                {
+                  "label": "Saturday desk 9–12"
+                },
+                {
+                  "label": "Step-free from Bridge Street"
+                }
+              ],
+              "title": "Reach the council."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "A person answers, weekdays 8:30 to 5. If your question belongs to the county or the water company, we say so and give you the right number.",
+                  "label": "Ring the council",
+                  "value": "01632 960 700",
+                  "type": "phone"
+                },
+                {
+                  "description": "For anything that suits writing. Answered within three working days, in plain words, by the service that owns the answer.",
+                  "label": "Email",
+                  "value": "hello@marleford.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Questions for meetings, requests to speak, and anything for the members. Three working days’ notice gets you on the agenda.",
+                  "label": "The clerk",
+                  "value": "clerk@marleford.example",
+                  "type": "email"
+                },
+                {
+                  "description": "The desk handles everything the site does, on paper, with a person. Step-free from Bridge Street, hearing loop at every counter.",
+                  "label": "The Guildhall",
+                  "value": "Bridge Street, Marleford",
+                  "type": "text"
+                }
+              ],
+              "description": "Ring for anything urgent. The form suits everything else and goes to the service that owns the answer, not a general inbox.",
+              "eyebrow": "Contact",
+              "formDescription": "Say what you need and how to reach you. If it is about a report you already made, include the reference and it joins that file.",
+              "customFields": [
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "How to reach you",
+                  "inputType": "text",
+                  "fieldName": "field2",
+                  "isRequired": false
+                },
+                {
+                  "label": "Which service is this about?",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "Your reference, if you have one",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "What do you need?",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Write to the council",
+              "submitLabel": "Send it to the right desk",
+              "title": "One line, one desk, one door."
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Access",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "The council",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "The Guildhall is step-free from Bridge Street, with a hearing loop at every desk and a quiet room you can ask for without explaining why. Blue badge spaces are directly outside, and the public gallery lift is signed from the door."
+                },
+                {
+                  "text": "Everything on this site exists on paper at the desk, and in large print on request. If English is not your first language, ring and we will arrange an interpreter for any appointment — allow three working days."
+                }
+              ],
+              "title": "The Guildhall is built to be used."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "Queue times and reply times, stated plainly.",
+              "eyebrow": "Practical",
+              "items": [
+                {
+                  "answer": "Phone and desk queues are shortest before ten. Tuesday mornings are busiest — that is bin day in town, and the two facts are not unrelated.",
+                  "question": "When is the quietest time to ring?"
+                },
+                {
+                  "answer": "Three working days for email and the form, with the reference number in the first reply. Anything with a legal clock on it states its own deadline on its page.",
+                  "question": "How fast are written answers?"
+                },
+                {
+                  "answer": "Yes — the desk does everything the site does, on paper, with a person, no appointment needed. Saturday mornings included.",
+                  "question": "Can I do all of this in person?"
+                },
+                {
+                  "answer": "Tell us the page and what confused you — the plain-words promise means unclear pages are faults, and they get references and fix dates like any other fault.",
+                  "question": "A page did not make sense. Who do I tell?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "All services",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Before you get in touch"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Report a problem"
+          },
+          {
+            "section": "access",
+            "label": "The council"
+          },
+          {
+            "section": "practical",
+            "label": "All services"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "contact",
+            "label": "Write to the council"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Contact",
       "path": "contact",
       "title": "Marleford District Council — Contact"

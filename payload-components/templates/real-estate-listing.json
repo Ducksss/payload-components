@@ -317,13 +317,263 @@
         "content-quote",
         "call-to-action-signup"
       ],
-      "curatedIssues": [
-        {
-          "section": "for-sale",
-          "component": "feature-cards-media",
-          "reason": "The block allows at most four cards."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Every home we are selling in Abbotsmoor and the Vale, kept current daily. Guides on request; particulars posted, emailed, or read to you down the phone, whichever you prefer.",
+              "eyebrow": "Properties",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Register your search",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Book a valuation",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Updated daily"
+                },
+                {
+                  "label": "Every home walked by us"
+                },
+                {
+                  "label": "Particulars on request"
+                }
+              ],
+              "title": "Homes on the market now."
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "description": "The current list, newest first. If nothing here fits, register your search — half our sales never reach this page.",
+              "eyebrow": "For sale",
+              "items": [
+                {
+                  "description": "Four bedrooms, walled garden, hayloft with conversion potential. Chain free. Guide on request.",
+                  "title": "The Old Dairy, Lower Cray",
+                  "image": null
+                },
+                {
+                  "description": "Three-bedroom terrace by the market square, re-roofed, long east garden. Guide on request.",
+                  "title": "14 Ropewalk, Abbotsmoor",
+                  "image": null
+                },
+                {
+                  "description": "Two-bedroom cottage on the green, workshop with planning history. Offers over the guide.",
+                  "title": "Wren Cottage, Steeple Vale",
+                  "image": null
+                },
+                {
+                  "description": "Five bedrooms behind the long brick wall on Priory Lane, with the orchard intact and the cellar dry. A house we have sold twice before.",
+                  "title": "The Priory House, Abbotsmoor",
+                  "image": null
+                },
+                {
+                  "description": "A two-bedroom quarryman’s cottage with the best view in the Vale and honest work needed under it. Priced for the work — ask us which jobs come first.",
+                  "title": "3 Quarry Row, Marle Hill",
+                  "image": null
+                },
+                {
+                  "description": "Three bedrooms, single storey, level from the lane, in the paddock corner of a village that rarely sells. Chain free.",
+                  "title": "The Bield, Fenny Cross",
+                  "image": null
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Ask for particulars",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "The list, in full."
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Just agreed",
+              "paragraphs": [
+                {
+                  "text": "Agreed this month. We publish these because they are the honest advertisement: what actually sells, and how fast, matters more than what is merely listed."
+                }
+              ],
+              "rows": [
+                {
+                  "description": "Agreed in eleven days to a chain-free buyer registered with us since spring. Nine viewings.",
+                  "title": "The Malthouse, Abbotsmoor"
+                },
+                {
+                  "description": "Agreed over the guide after two written offers on the same Friday. The under-bidder is now registered for the next one on the row.",
+                  "title": "7 Weavers Bank, Steeple Vale"
+                },
+                {
+                  "description": "Agreed to the third viewer — a family trading up from Ropewalk, whose own sale we agreed the same week. Two boards, one chain, no gaps.",
+                  "title": "Applecroft, Fenny Cross"
+                }
+              ],
+              "title": "Agreed this month."
+            }
+          },
+          {
+            "component": "comparator-table",
+            "content": {
+              "description": "Three homes people keep asking us to choose between, compared the way we would on the phone. The right answer depends on which compromise you can live with.",
+              "features": [
+                {
+                  "feature": "Bedrooms",
+                  "values": [
+                    {
+                      "label": "Four"
+                    },
+                    {
+                      "label": "Three"
+                    },
+                    {
+                      "label": "Two"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Garden",
+                  "values": [
+                    {
+                      "label": "Walled, south"
+                    },
+                    {
+                      "label": "Long, east"
+                    },
+                    {
+                      "label": "Green-front"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Chain",
+                  "values": [
+                    {
+                      "label": "None"
+                    },
+                    {
+                      "label": "Selling on"
+                    },
+                    {
+                      "label": "None"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Work needed",
+                  "values": [
+                    {
+                      "label": "Cosmetic"
+                    },
+                    {},
+                    {
+                      "label": "The workshop"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Walk to the market square",
+                  "values": [
+                    {},
+                    {
+                      "included": true
+                    },
+                    {}
+                  ]
+                }
+              ],
+              "plans": [
+                {
+                  "badge": "Chain free",
+                  "name": "The Old Dairy",
+                  "links": []
+                },
+                {
+                  "highlighted": true,
+                  "name": "14 Ropewalk",
+                  "links": []
+                },
+                {
+                  "name": "Wren Cottage",
+                  "links": []
+                }
+              ],
+              "title": "Three homes, honestly compared."
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "citation": "Davey Kent, partner",
+              "eyebrow": "Buying through us",
+              "paragraphs": [
+                {
+                  "text": "Buyers do not pay us and never will, but half of this job is matching, not marketing. Tell us what you actually want — not the specification, the life — and you go in the book Davey has kept since 1994."
+                }
+              ],
+              "quote": "The book is just a notebook, and it has sold more houses than the window has. People tell me the three things they cannot compromise on, and when the right door comes up I ring them before the board goes in the van.",
+              "title": "Get in the book."
+            }
+          },
+          {
+            "component": "call-to-action-signup",
+            "content": {
+              "action": "/register-search",
+              "description": "Tell us what you are looking for and you will hear about the right homes before they reach this page. No lists you did not ask for — Davey rings, once, when it is actually right.",
+              "emailPlaceholder": "you@yourhouse.example",
+              "submitLabel": "Register",
+              "title": "Register your search."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Register your search"
+          },
+          {
+            "section": "hero",
+            "label": "Book a valuation"
+          },
+          {
+            "section": "for-sale",
+            "label": "Ask for particulars"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "register",
+            "label": "Register",
+            "action": "/register-search"
+          }
+        ],
+        "placeholderMedia": [
+          "for-sale"
+        ]
+      },
       "label": "Properties",
       "path": "properties",
       "title": "Moorhouse & Kent — Homes for sale"
@@ -894,13 +1144,163 @@
         "contact-routing-form",
         "faq-split"
       ],
-      "curatedIssues": [
-        {
-          "section": "contact",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "One office, one number, six people who can all actually help. Weekdays nine to half five, Saturday mornings nine to one, and viewings whenever the light suits the house.",
+              "eyebrow": "Contact",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Homes for sale",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Weekdays 9–5:30"
+                },
+                {
+                  "label": "Saturdays 9–1"
+                },
+                {
+                  "label": "12 Sheep Street"
+                }
+              ],
+              "title": "Talk to the office."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "The main line, answered by whoever is nearest the kettle. Valuations, viewings, offers, and where-is-my-sale — all of it starts here.",
+                  "label": "Ring the office",
+                  "value": "01632 960 233",
+                  "type": "phone"
+                },
+                {
+                  "description": "For buyers: tell Davey the three things you cannot compromise on and go in the book. He rings, once, when it is actually right.",
+                  "label": "The buyers’ book",
+                  "value": "book@moorhouseandkent.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Particulars, paperwork, and anything best put in writing. Read every morning before the phones go on.",
+                  "label": "Email",
+                  "value": "office@moorhouseandkent.example",
+                  "type": "email"
+                },
+                {
+                  "description": "The blue-framed window between the bakery and the bank. The window list is current — we change it the morning a sale is agreed.",
+                  "label": "The office",
+                  "value": "12 Sheep Street, Abbotsmoor",
+                  "type": "text"
+                }
+              ],
+              "description": "Ring if it is about a viewing today or an offer — minutes matter for both. The form suits everything else, and it goes to a person, not a queue.",
+              "eyebrow": "Contact",
+              "formDescription": "Tell us which house — yours or one of ours — and what you want to happen next. The right one of six people replies before the end of the next working day.",
+              "customFields": [
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Phone",
+                  "inputType": "tel",
+                  "fieldName": "phone",
+                  "isRequired": false
+                },
+                {
+                  "label": "The property",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "Selling or buying?",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "What should happen next",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Or put it in writing",
+              "submitLabel": "Send it to Sheep Street",
+              "title": "One number, six people."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "The practical ones, before you ring.",
+              "eyebrow": "Practical",
+              "items": [
+                {
+                  "answer": "Ring the office and we will usually have you walked through within the week — sooner if the house is empty. Evenings and Saturdays are fine; houses show best when you are not rushing out of them.",
+                  "question": "How soon can you value the house?"
+                },
+                {
+                  "answer": "Yes — ring or use the form and name the house. Viewings are accompanied and usually within two days; the light decides the hour more than the diary does.",
+                  "question": "Can I view one of the listed homes?"
+                },
+                {
+                  "answer": "In writing, always — email or the form — and we relay it to the seller the same day, with our honest read of where it stands. You will never learn your offer’s fate from silence.",
+                  "question": "How do I make an offer?"
+                },
+                {
+                  "answer": "We sell homes in Abbotsmoor and the five villages of the Vale, and nothing beyond it. Further out, we will name you the right local firm — being recommendable matters more than being everywhere.",
+                  "question": "Do you cover my village?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "More on selling",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Before you ring"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Homes for sale"
+          },
+          {
+            "section": "practical",
+            "label": "More on selling"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "contact",
+            "label": "Or put it in writing"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Contact",
       "path": "contact",
       "title": "Moorhouse & Kent — Contact the office"

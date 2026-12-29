@@ -342,6 +342,17 @@ describe('payload-components CLI parsing and orchestration', () => {
     })
     await cli.runCli?.({
       ...options,
+      argv: ['add-template', 'restaurant-bistro', '--demo', '--curated'],
+    })
+    expect(commands.addTemplateCommand).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        templateSlug: 'restaurant-bistro',
+        demo: true,
+        curated: true,
+      }),
+    )
+    await cli.runCli?.({
+      ...options,
       argv: ['theme', '--radius', '0', '--hue', '165.6', '--dry-run'],
     })
     expect(commands.themeCommand).toHaveBeenCalledWith({
@@ -370,7 +381,7 @@ describe('payload-components CLI parsing and orchestration', () => {
   })
 
   it.each([
-    'add-template restaurant-bistro --curated --demo',
+    'add-template restaurant-bistro --curated',
     'add-template restaurant-bistro --page home --curated',
     'add-template restaurant-bistro --page',
     'add-template restaurant-bistro --page home --page home',

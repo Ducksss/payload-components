@@ -11,6 +11,7 @@ export function templateCommands(slug: string, page: string, block: string) {
     plan: `${selected} --dry-run`,
     all,
     drafts: `${all} --demo`,
+    curatedDrafts: `${all} --demo --curated`,
     curated: `${selected} --demo --curated`,
   }
 }

@@ -37,7 +37,7 @@ describe('Template inspector', () => {
         for (const scope of ['page', 'plan', 'curated'] as const) {
           expect(installSelection(data, page, 0, scope).map(({ slug }) => slug)).toEqual(pageSlugs)
         }
-        for (const scope of ['all', 'drafts'] as const) {
+        for (const scope of ['all', 'drafts', 'curatedDrafts'] as const) {
           expect(installSelection(data, page, 0, scope)).toEqual(Object.values(data.blocks))
         }
         page.sections.forEach(({ componentSlug }, index) => {

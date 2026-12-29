@@ -36,7 +36,7 @@ export const templatesCommand = async ({ cwd, json = false }: { cwd: string; jso
     '',
     'Install one with "payload-components add-template <template>".',
     'Select a page with --page <key>. Add --demo for editable sample drafts.',
-    '* These pages also support the preview copy with --demo --curated.',
+    '* Use --demo --curated for authored copy. Omit --page to prepare every page in a template.',
   )
 
   writeCommandOutput(`${lines.join('\n')}\n`)

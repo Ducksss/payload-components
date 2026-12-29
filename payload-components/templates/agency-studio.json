@@ -633,13 +633,166 @@
         "testimonials-wall",
         "call-to-action-centered"
       ],
-      "curatedIssues": [
-        {
-          "section": "hero",
-          "component": "hero-video",
-          "reason": "The required video cannot be supplied by a placeholder image."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "description": "We publish little, deliberately — client work should speak in its own market first. These five projects show the range: heritage retail, regional banking, coastal transit, healthcare, and independent publishing.",
+              "links": [],
+              "eyebrow": "Selected work",
+              "proofItems": [
+                {
+                  "label": "2017–2026"
+                },
+                {
+                  "label": "Identity · Product · Editorial"
+                }
+              ],
+              "title": "Thirty-one brands. Five stories worth your time.",
+              "poster": null
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Hollis & Crane — Heritage retail",
+              "paragraphs": [
+                {
+                  "text": "Hollis & Crane came to us with three floors of archive and a website that apologised for both. We rebuilt the identity from the 1926 ledger stamps, wrote a voice that sounds like the shop floor, and shipped a commerce experience that made the archive the storefront. Online revenue tripled in the first year; the letterpress department is profitable for the first time since 1989."
+                }
+              ],
+              "title": "A 140-year-old stationer learns to sell online without selling out."
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Meridian Mutual & Tidewater",
+              "paragraphs": [
+                {
+                  "text": "Different sectors, same brief underneath: institutions people depend on, speaking a language nobody trusted. Both projects began with the words, not the visuals."
+                }
+              ],
+              "rows": [
+                {
+                  "description": "A 96-branch credit union with paperwork nobody could read. We rewrote the product language first, then rebuilt the identity and app around it. Complaint volume fell by a third; new accounts among under-35s doubled.",
+                  "title": "Meridian Mutual — Banking in plain language"
+                },
+                {
+                  "description": "Nine islands, four seasons, one confusing timetable. A new mark, a signage system that survives salt spray, and live-service screens run from a small CMS the crew updates from the dock.",
+                  "title": "Tidewater Ferries — Wayfinding for a coastline"
+                }
+              ],
+              "title": "Two institutions, one discipline."
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "Aster Health — Digital product",
+              "features": [
+                {
+                  "description": "No tracking, no dark patterns, and health data that never leaves the region.",
+                  "icon": "lock",
+                  "title": "Private by design"
+                },
+                {
+                  "description": "Median booking time across 40,000 appointments in the first six months.",
+                  "icon": "gauge",
+                  "title": "Ninety seconds, measured"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Aster runs nineteen clinics and was losing patients to a phone queue. We designed and built the booking flow, the triage language, and the design system behind both — then trained their team to own it."
+                }
+              ],
+              "title": "Booking a clinic visit in ninety seconds."
+            }
+          },
+          {
+            "component": "testimonials-wall",
+            "content": {
+              "description": "Collected from post-project reviews, quoted with permission, edited only for length.",
+              "testimonials": [
+                {
+                  "author": "Petra Molnar",
+                  "quote": "The first deck they showed us was the one we launched. I have never seen that before.",
+                  "role": "Managing Director, Hollis & Crane"
+                },
+                {
+                  "author": "Sam Idowu",
+                  "quote": "They killed our favourite idea in week two, and they were right. The one that replaced it won over our own board.",
+                  "role": "Head of Brand, Meridian Mutual"
+                },
+                {
+                  "author": "Jonas Verhoeven",
+                  "quote": "Our crew updates the ferry screens from a phone on the dock. That sentence was science fiction two years ago.",
+                  "role": "Founder, Tidewater Ferries"
+                },
+                {
+                  "author": "Amara Sy",
+                  "quote": "Northline writes like clinicians and designs like publishers. Our patients noticed within a week.",
+                  "role": "Clinical Director, Aster Health"
+                },
+                {
+                  "author": "Ruth Ellison",
+                  "quote": "The brand book is the most-read document in the company — including the payroll calendar.",
+                  "role": "Publisher, Cobalt Editions"
+                },
+                {
+                  "author": "Felix Braun",
+                  "quote": "Expensive, punctual, and worth it. Hire them before your competitor does.",
+                  "role": "CEO, Larkspur Markets"
+                }
+              ],
+              "title": "What clients say when we are out of the room."
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "description": "We take on eight to ten projects a year and choose them carefully. Tell us what you are making and where it needs to go.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start a project",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read about the studio",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "The next story on this page could be yours."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "cta",
+            "label": "Start a project"
+          },
+          {
+            "section": "cta",
+            "label": "Read about the studio"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "hero"
+        ]
+      },
       "label": "Work",
       "path": "work",
       "title": "Northline — Work"
@@ -654,18 +807,250 @@
         "content-community",
         "call-to-action-boxed"
       ],
-      "curatedIssues": [
-        {
-          "section": "hero",
-          "component": "hero-basic",
-          "reason": "The hero requires a link and this preview has none."
-        },
-        {
-          "section": "roster",
-          "component": "team-roster",
-          "reason": "The roster has no description field."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Twenty-three people in Amsterdam and New York who believe clarity is a competitive advantage and taste is a discipline. Independent since 2017, profitable since 2018, never acquired.",
+              "links": [],
+              "eyebrow": "About",
+              "proofItems": [
+                {
+                  "label": "23 people"
+                },
+                {
+                  "label": "Two cities"
+                },
+                {
+                  "label": "Zero investors"
+                }
+              ],
+              "title": "A studio, not an agency."
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "What we believe",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See it in the work",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Most brands do not have a design problem; they have a decision problem. The logo is fine. The product is fine. What is missing is one clear sentence everyone upstream agreed to — so we start there, and we do not touch a typeface until it is written."
+                }
+              ],
+              "title": "Clarity is a design decision."
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "citation": "Mara Lindqvist, founding partner",
+              "eyebrow": "From the founders",
+              "paragraphs": [
+                {
+                  "text": "We founded Northline after a decade inside large agencies, watching good work die in handoffs between departments that never met. The fix was structural, not motivational: keep the room small enough that everyone hears the client say the important thing."
+                }
+              ],
+              "quote": "Every brand we admire says one true thing, repeatedly, in a voice you could pick out of a crowd. That is the entire method. The rest is craft and stamina.",
+              "title": "Why we kept the studio small."
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "eyebrow": "The record",
+              "features": [
+                {
+                  "description": "Practised daily: crits every Thursday, no exceptions, partners included.",
+                  "icon": "sparkles",
+                  "title": "Taste is a discipline"
+                },
+                {
+                  "description": "No investors, no network, no upsell quota — advice with nothing behind it but the work.",
+                  "icon": "shield",
+                  "title": "Independence keeps us honest"
+                },
+                {
+                  "description": "Constraint sharpens judgement. Every project ships on a named date.",
+                  "icon": "gauge",
+                  "title": "Deadlines are design tools"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "We have turned down more work than we have taken, kept the team under twenty-five, and never chased a pitch we did not believe. These are the numbers we actually watch."
+                }
+              ],
+              "stats": [
+                {
+                  "label": "Founded in Amsterdam",
+                  "value": "2017"
+                },
+                {
+                  "label": "People across two studios",
+                  "value": "23"
+                },
+                {
+                  "label": "Brands shipped",
+                  "value": "31"
+                },
+                {
+                  "label": "Clients who return",
+                  "value": "74%"
+                }
+              ],
+              "title": "Slow growth, on purpose."
+            }
+          },
+          {
+            "component": "team-roster",
+            "content": {
+              "description": "No account layer, no juniors hidden in the back. This is the whole senior bench.",
+              "eyebrow": "The roster",
+              "groups": [
+                {
+                  "label": "Founding partners",
+                  "members": [
+                    {
+                      "name": "Mara Lindqvist",
+                      "role": "Strategy & Voice"
+                    },
+                    {
+                      "name": "Deniz Okur",
+                      "role": "Design Director"
+                    },
+                    {
+                      "name": "August Rhee",
+                      "role": "Product & Engineering"
+                    },
+                    {
+                      "name": "Ines Beaumont",
+                      "role": "Editorial Director"
+                    }
+                  ]
+                },
+                {
+                  "label": "Studio",
+                  "members": [
+                    {
+                      "name": "Noor El-Amin",
+                      "role": "Senior Brand Designer"
+                    },
+                    {
+                      "name": "Tomas Brandt",
+                      "role": "Design Engineer"
+                    },
+                    {
+                      "name": "Yuki Onodera",
+                      "role": "Motion Designer"
+                    },
+                    {
+                      "name": "Callum Doyle",
+                      "role": "Senior Writer"
+                    }
+                  ]
+                }
+              ],
+              "title": "Everyone here makes things."
+            }
+          },
+          {
+            "component": "content-community",
+            "content": {
+              "avatars": [
+                {
+                  "name": "Mara Lindqvist"
+                },
+                {
+                  "name": "Deniz Okur"
+                },
+                {
+                  "name": "August Rhee"
+                },
+                {
+                  "name": "Ines Beaumont"
+                },
+                {
+                  "name": "Noor El-Amin"
+                },
+                {
+                  "name": "Tomas Brandt"
+                },
+                {
+                  "name": "Yuki Onodera"
+                },
+                {
+                  "name": "Callum Doyle"
+                }
+              ],
+              "eyebrow": "Open door",
+              "paragraphs": [
+                {
+                  "text": "The Amsterdam studio opens once a month for talks, crits, and arguments about typography — free, recorded, and open to anyone. Students get first crack at the portfolio reviews."
+                }
+              ],
+              "title": "Northline Nights, first Thursday of the month."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "We hire slowly and answer everyone. If the work on this site looks like the work you want to make, introduce yourself.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Introduce yourself",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the work",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Work here, or work with us."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "philosophy",
+            "label": "See it in the work"
+          },
+          {
+            "section": "cta",
+            "label": "Introduce yourself"
+          },
+          {
+            "section": "cta",
+            "label": "See the work"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "roster",
+          "community"
+        ]
+      },
       "label": "About",
       "path": "about",
       "title": "Northline — About"
@@ -676,18 +1061,140 @@
         "contact-routing-form",
         "faq-split"
       ],
-      "curatedIssues": [
-        {
-          "section": "hero",
-          "component": "hero-basic",
-          "reason": "The hero requires a link and this preview has none."
-        },
-        {
-          "section": "routes",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Skip the RFP. Two honest paragraphs — what you are making, where it is stuck, when it needs to exist — and we will come back with a yes, a no, or a better idea.",
+              "links": [],
+              "eyebrow": "Contact",
+              "proofItems": [
+                {
+                  "label": "Replies within two working days"
+                },
+                {
+                  "label": "No pitch theatre"
+                }
+              ],
+              "title": "Tell us what you are trying to say."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "Projects, retainers, and first conversations. Read by a founding partner every morning.",
+                  "label": "New business",
+                  "value": "new@northline.studio",
+                  "type": "email"
+                },
+                {
+                  "description": "Amsterdam, Monday to Friday, 9:30–18:00 CET. New York picks up after 15:00.",
+                  "label": "The studio",
+                  "value": "+31 20 555 0141",
+                  "type": "phone"
+                },
+                {
+                  "description": "Post, portfolios, and the occasional pigeon. Visits by appointment.",
+                  "label": "Everything else",
+                  "value": "Herengracht 480, 1017 CB Amsterdam",
+                  "type": "text"
+                }
+              ],
+              "description": "Every message lands with a partner, not a shared inbox rota.",
+              "eyebrow": "Routes",
+              "formDescription": "The form feeds straight into our Monday review. Budget honesty gets you a faster, better answer.",
+              "customFields": [
+                {
+                  "label": "Name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Company",
+                  "inputType": "text",
+                  "fieldName": "organization",
+                  "isRequired": false
+                },
+                {
+                  "label": "Timeline",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "What are you making?",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Start the conversation",
+              "submitLabel": "Send it north",
+              "title": "Three ways to reach the studio."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "The questions that decide it, answered plainly.",
+              "eyebrow": "Fit",
+              "items": [
+                {
+                  "answer": "Sprints typically land in the range of a senior annual hire; retainers are scoped per quarter. If that is out of reach, ask anyway — we keep a shortlist of smaller studios we rate.",
+                  "question": "What budgets do you work with?"
+                },
+                {
+                  "answer": "Rarely, and only alongside a paid engagement with a founder we already know. Cash keeps the advice clean.",
+                  "question": "Do you take equity or performance deals?"
+                },
+                {
+                  "answer": "Yes. Roughly a third of our work is evolution rather than reinvention — the discipline is knowing which one you actually need.",
+                  "question": "Can you work with our existing brand?"
+                },
+                {
+                  "answer": "The thinking happens in rooms; the making happens anywhere. Expect two or three in-person weeks per engagement — in Amsterdam, New York, or your office.",
+                  "question": "Do you work remotely?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Start a project",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Are we the right studio for you?"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "fit",
+            "label": "Start a project"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "routes",
+            "label": "Start the conversation"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Contact",
       "path": "contact",
       "title": "Northline — Contact"

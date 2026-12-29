@@ -1001,18 +1001,143 @@
         "contact-routing-form",
         "faq-split"
       ],
-      "curatedIssues": [
-        {
-          "section": "hero",
-          "component": "hero-basic",
-          "reason": "The hero requires a link and this preview has none."
-        },
-        {
-          "section": "request",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Fill this in and we will ring you back to agree a time. If you need to be seen today, ring reception at 8:00 instead — the form is not read out of hours.",
+              "eyebrow": "Booking",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "We ring back the same working day"
+                },
+                {
+                  "label": "No symptoms needed on the form"
+                },
+                {
+                  "label": "Interpreters can be booked"
+                }
+              ],
+              "title": "Ask for an appointment."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "Lines open at 8:00 on weekdays and 9:00 on Saturday mornings. Ask for a same-day slot if it cannot wait.",
+                  "label": "Ring reception",
+                  "value": "555 0118",
+                  "type": "phone"
+                },
+                {
+                  "description": "For repeat prescriptions, forms, and anything that is not urgent. We answer inside two working days.",
+                  "label": "Email the practice team",
+                  "value": "reception@alderpractice.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Please do not use this form or email for anything urgent. Neither is read out of hours.",
+                  "label": "If this is an emergency",
+                  "value": "Contact your local emergency number",
+                  "type": "text"
+                }
+              ],
+              "description": "The form is the slowest of the three, so ring instead if the day matters.",
+              "eyebrow": "Getting in touch",
+              "formDescription": "We will ring you back to agree a time. Please keep it brief — there is no need to describe symptoms here.",
+              "customFields": [
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Date of birth",
+                  "inputType": "date",
+                  "fieldName": "birthDate",
+                  "isRequired": false
+                },
+                {
+                  "label": "Phone number",
+                  "inputType": "tel",
+                  "fieldName": "phone",
+                  "isRequired": false
+                },
+                {
+                  "label": "Email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Anything we should know before we ring you",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Ask us to ring you back",
+              "submitLabel": "Send request",
+              "title": "Three ways to reach us."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "Four things worth knowing before you send it.",
+              "eyebrow": "Before you send",
+              "items": [
+                {
+                  "answer": "On weekday mornings, usually the same day. Requests sent after 16:00 are read the next working morning.",
+                  "question": "When will you ring back?"
+                },
+                {
+                  "answer": "No. A name, a date of birth and a number are enough. We will ask the rest on the phone, where you can say it once and be heard properly.",
+                  "question": "Do I have to say what it is about?"
+                },
+                {
+                  "answer": "Yes. Add their name in the last box and say who they are, and we will ring them instead of you.",
+                  "question": "Can somebody request on my behalf?"
+                },
+                {
+                  "answer": "Ring reception when the lines open at 8:00 and ask for a same-day slot. If this is an emergency, contact your local emergency number.",
+                  "question": "What if it cannot wait?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Visiting us",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Before you send it."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "faq",
+            "label": "Visiting us"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "request",
+            "label": "Ask us to ring you back"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Book",
       "path": "book",
       "title": "Alder Practice — Book an appointment"

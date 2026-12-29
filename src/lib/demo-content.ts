@@ -123,7 +123,12 @@ export type ContactChannelsDemoContent = {
 }
 
 export type ContactRoutingFormDemoContent = {
-  channels: { description?: string; label: string; value: string }[]
+  channels: {
+    description?: string
+    label: string
+    type?: 'email' | 'phone' | 'text' | 'url'
+    value: string
+  }[]
   description?: string
   eyebrow?: string
   formConfigured: boolean

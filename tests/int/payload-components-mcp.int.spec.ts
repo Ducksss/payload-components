@@ -278,7 +278,12 @@ describe('MCP tools', () => {
       'npx payload-components add-template restaurant-bistro --page home --demo --curated',
     )
     const visit = template.pages.find((page: { path: string }) => page.path === 'visit')
-    expect(visit.commands.curated).toBeUndefined()
+    expect(visit.commands.curated).toBe(
+      'npx payload-components add-template restaurant-bistro --page visit --demo --curated',
+    )
+    expect(visit.commands.curatedDrafts).toBe(
+      'npx payload-components add-template restaurant-bistro --demo --curated',
+    )
     expect(visit.commands.plan).toBe(
       'npx payload-components add-template restaurant-bistro --page visit --dry-run',
     )

@@ -1456,18 +1456,128 @@
         "contact-routing-form",
         "faq-card"
       ],
-      "curatedIssues": [
-        {
-          "section": "hero",
-          "component": "hero-basic",
-          "reason": "The hero requires a link and this preview has none."
-        },
-        {
-          "section": "contact",
-          "component": "contact-routing-form",
-          "reason": "The custom contact form needs a handler and matching input fields."
-        }
-      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Sales questions, support threads, security reviews — everything routes to a human who works on Relay every day.",
+              "eyebrow": "Contact",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "Replies within one business day"
+                },
+                {
+                  "label": "Engineers on every thread"
+                },
+                {
+                  "label": "No ticket maze"
+                }
+              ],
+              "title": "Ask the people who built it."
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "description": "Pricing, procurement, and guided walkthroughs on your own data.",
+                  "label": "Sales and demos",
+                  "value": "sales@relay.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Implementation help for existing workspaces — median first reply under four hours.",
+                  "label": "Support",
+                  "value": "support@relay.example",
+                  "type": "email"
+                },
+                {
+                  "description": "Vulnerability reports and security questionnaires, acknowledged the same day.",
+                  "label": "Security desk",
+                  "value": "security@relay.example",
+                  "type": "email"
+                }
+              ],
+              "description": "Pick a channel or use the form — both land in the same queue, triaged every morning.",
+              "eyebrow": "Reach us",
+              "formDescription": "Tell us about your stack and what you want to measure; we reply with specifics, not a sequence.",
+              "customFields": [
+                {
+                  "label": "Name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Work email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Company",
+                  "inputType": "text",
+                  "fieldName": "organization",
+                  "isRequired": false
+                },
+                {
+                  "label": "Role",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "What do you want to measure?",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Send the details",
+              "submitLabel": "Send message",
+              "title": "Route your question to the right desk."
+            }
+          },
+          {
+            "component": "faq-card",
+            "content": {
+              "description": "What to expect after you press send.",
+              "eyebrow": "Before you write",
+              "items": [
+                {
+                  "answer": "Within one business day, from a named person. Support threads for existing workspaces see a median first reply under four hours.",
+                  "question": "How fast will someone reply?"
+                },
+                {
+                  "answer": "Yes — demos run on your own data against a sandbox workspace, driven by an engineer, not a slide deck.",
+                  "question": "Can we get a guided demo?"
+                },
+                {
+                  "answer": "Growth and Enterprise plans include guided onboarding; we migrate metric definitions from your current stack with you on the call.",
+                  "question": "Do you help with migration?"
+                },
+                {
+                  "answer": "Email the security desk. Reports are acknowledged the same day, and our disclosure policy commits to a fix timeline with every triage.",
+                  "question": "Where do I report a security issue?"
+                }
+              ],
+              "links": [],
+              "title": "Answered before you ask."
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [
+          {
+            "section": "contact",
+            "label": "Send the details"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Contact",
       "path": "contact",
       "title": "Relay — Contact"

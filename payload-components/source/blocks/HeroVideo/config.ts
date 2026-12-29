@@ -17,14 +17,17 @@ export const HeroVideo: Block = {
     },
   },
   fields: [
-    // Shared hero core (eyebrow, title, description, CTA links). Variant-specific
-    // fields follow; edit the shared shape in @/blocks/shared/heroFields.
-    ...heroFields,
+    // A page introduction can stand alone without a call to action.
+    ...heroFields.map((field) =>
+      field.type === 'array' && field.name === 'links' ? { ...field, minRows: 0 } : field,
+    ),
     {
       name: 'video',
       type: 'upload',
       relationTo: 'media',
-      required: true,
+      admin: {
+        description: 'Choose a video file or leave this empty to display the poster alone.',
+      },
     },
     {
       name: 'poster',
