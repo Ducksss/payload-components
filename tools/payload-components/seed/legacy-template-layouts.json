@@ -1,0 +1,152 @@
+{
+  "agency-studio": {
+    "versions": ["5.0.0", "6.0.0"],
+    "pages": {
+      "home": "hero-kinetic content-showcase logo-cloud-inline-wrap feature-split stats-proof testimonials-quote team-roster call-to-action-centered",
+      "services": "hero-basic content-columns feature-icon-grid feature-steps feature-cards-media faq-accordion call-to-action-boxed",
+      "work": "hero-video content-image-frame content-rows content-feature-split testimonials-wall call-to-action-centered",
+      "about": "hero-basic content-image-lead content-quote content-stats team-roster content-community call-to-action-boxed",
+      "contact": "hero-basic contact-routing-form faq-split"
+    }
+  },
+  "civic-council": {
+    "versions": ["1.0.0"],
+    "pages": {
+      "home": "hero-basic feature-icon-grid content-rows stats-proof faq-accordion call-to-action-boxed",
+      "services": "hero-basic content-stats content-rows comparator-table faq-grouped call-to-action-centered",
+      "report": "hero-basic feature-steps contact-routing-form content-stats faq-card",
+      "council": "hero-basic content-columns team-roster content-rows content-quote faq-split",
+      "contact": "hero-basic contact-routing-form content-columns faq-split"
+    }
+  },
+  "commerce-brand": {
+    "versions": ["4.0.0"],
+    "pages": {
+      "home": "hero-kinetic logo-cloud-marquee content-showcase feature-cards-media stats-proof testimonials-wall pricing-cards call-to-action-centered",
+      "collection": "hero-video content-rows feature-cards-media content-image-lead faq-card call-to-action-boxed",
+      "story": "hero-basic content-image-lead content-quote content-stats team-grid content-community call-to-action-boxed",
+      "journal": "hero-basic content-rows content-showcase content-image-frame call-to-action-centered",
+      "contact": "hero-basic contact-routing-form faq-split"
+    }
+  },
+  "education-course": {
+    "versions": ["2.0.0"],
+    "pages": {
+      "home": "hero-product-tilt logo-cloud-inline-wrap feature-steps content-showcase stats-proof testimonials-spotlight pricing-cards-muted faq-split call-to-action-boxed",
+      "curriculum": "hero-basic feature-steps content-rows content-columns faq-accordion call-to-action-centered",
+      "instructors": "hero-basic team-roster content-quote testimonials-wall call-to-action-boxed",
+      "outcomes": "hero-basic content-stats stats-proof content-showcase testimonials-rating call-to-action-centered",
+      "enroll": "hero-basic pricing-cards comparator-table faq-grouped call-to-action-signup"
+    }
+  },
+  "event-conference": {
+    "versions": ["3.0.0", "4.0.0"],
+    "pages": {
+      "home": "hero-aurora logo-cloud-inline-wrap stats-proof feature-split team-grid feature-steps testimonials-quote pricing-cards call-to-action-signup",
+      "speakers": "hero-basic team-roster content-quote testimonials-wall call-to-action-centered",
+      "schedule": "hero-basic feature-steps content-rows faq-grouped call-to-action-boxed",
+      "venue": "hero-basic content-image-lead content-image-frame content-stats faq-card call-to-action-boxed",
+      "tickets": "hero-basic pricing-cards comparator-table faq-grouped call-to-action-signup"
+    }
+  },
+  "fintech-trust": {
+    "versions": ["3.0.0"],
+    "pages": {
+      "home": "hero-aurora logo-cloud-marquee feature-bento stats-proof integration-grid testimonials-spotlight pricing-cards-muted faq-split call-to-action-boxed",
+      "product": "hero-basic feature-split feature-cards-media feature-steps integration-cluster content-quote call-to-action-centered",
+      "security": "hero-basic feature-icon-grid content-stats content-columns faq-grouped call-to-action-boxed",
+      "pricing": "hero-basic pricing-cards comparator-table testimonials-rating faq-grouped call-to-action-signup",
+      "contact": "hero-basic contact-routing-form faq-card"
+    }
+  },
+  "healthcare-clinic": {
+    "versions": ["2.0.0"],
+    "pages": {
+      "home": "hero-basic content-columns feature-icon-grid feature-steps team-grid content-community faq-accordion call-to-action-centered",
+      "services": "hero-basic content-rows feature-icon-grid content-columns faq-grouped call-to-action-boxed",
+      "team": "hero-basic team-roster content-quote content-image-lead testimonials-quote call-to-action-boxed",
+      "visiting": "hero-basic content-image-frame content-columns content-stats faq-card call-to-action-centered",
+      "book": "hero-basic contact-routing-form faq-split"
+    }
+  },
+  "marketplace-wholesale": {
+    "versions": ["1.0.0"],
+    "pages": {
+      "home": "hero-basic logo-cloud-inline-wrap feature-split feature-split stats-proof testimonials-quote faq-accordion call-to-action-boxed",
+      "buyers": "hero-basic feature-steps feature-cards-media content-stats testimonials-rating faq-card call-to-action-signup",
+      "suppliers": "hero-basic feature-steps content-rows comparator-table testimonials-spotlight faq-split call-to-action-signup",
+      "how-it-works": "hero-basic feature-steps comparator-table content-quote integration-cluster faq-grouped call-to-action-centered",
+      "contact": "hero-basic contact-routing-form faq-split"
+    }
+  },
+  "music-artist": {
+    "versions": ["1.0.0"],
+    "pages": {
+      "home": "hero-kinetic content-image-lead content-rows testimonials-quote content-quote call-to-action-signup",
+      "tour": "hero-basic content-rows content-rows stats-proof faq-card call-to-action-centered",
+      "music": "hero-basic content-rows content-quote integration-cluster testimonials-wall call-to-action-signup",
+      "about": "hero-basic content-columns team-grid content-image-frame content-community call-to-action-boxed",
+      "contact": "hero-basic contact-routing-form faq-split call-to-action-signup"
+    }
+  },
+  "nonprofit-cause": {
+    "versions": ["2.0.0"],
+    "pages": {
+      "home": "hero-video logo-cloud-marquee content-showcase stats-proof content-image-lead testimonials-quote team-roster call-to-action-centered",
+      "work": "hero-basic content-columns feature-icon-grid content-rows content-image-frame faq-accordion call-to-action-boxed",
+      "impact": "hero-basic content-stats stats-proof content-quote testimonials-wall call-to-action-boxed",
+      "involved": "hero-basic feature-steps content-columns content-community faq-split call-to-action-centered",
+      "donate": "hero-basic feature-cards-media content-stats contact-routing-form faq-card"
+    }
+  },
+  "portfolio-solo": {
+    "versions": ["2.0.0"],
+    "pages": {
+      "home": "hero-kinetic content-showcase content-rows stats-proof content-quote call-to-action-centered",
+      "work": "hero-basic content-rows content-image-frame content-feature-split testimonials-wall call-to-action-centered",
+      "about": "hero-basic content-image-lead content-quote content-stats content-community call-to-action-boxed",
+      "writing": "hero-basic content-rows content-columns call-to-action-centered",
+      "contact": "hero-basic contact-routing-form faq-split"
+    }
+  },
+  "real-estate-listing": {
+    "versions": ["1.0.0"],
+    "pages": {
+      "home": "hero-basic feature-cards-media stats-proof feature-steps testimonials-rating faq-accordion call-to-action-boxed",
+      "properties": "hero-basic feature-cards-media content-rows comparator-table content-quote call-to-action-signup",
+      "selling": "hero-basic feature-steps content-stats comparator-table testimonials-spotlight faq-grouped call-to-action-boxed",
+      "about": "hero-basic content-columns team-grid content-image-frame testimonials-wall call-to-action-centered",
+      "contact": "hero-basic contact-routing-form faq-split"
+    }
+  },
+  "restaurant-bistro": {
+    "versions": ["1.0.0"],
+    "pages": {
+      "home": "hero-basic content-image-lead content-rows stats-proof testimonials-quote faq-accordion call-to-action-boxed",
+      "menu": "hero-basic content-stats content-rows pricing-cards-muted faq-card call-to-action-centered",
+      "private-dining": "hero-basic content-image-frame feature-steps comparator-table testimonials-spotlight call-to-action-signup",
+      "story": "hero-basic content-quote team-grid content-stats content-community call-to-action-boxed",
+      "visit": "hero-basic contact-routing-form content-columns faq-split"
+    }
+  },
+  "saas-launch": {
+    "versions": ["5.0.0"],
+    "pages": {
+      "home": "hero-aurora logo-cloud-marquee feature-bento stats-proof integration-cluster testimonials-spotlight pricing-cards-muted faq-split call-to-action-boxed",
+      "product": "hero-product-tilt feature-split feature-cards-media feature-steps integration-grid content-quote call-to-action-centered",
+      "pricing": "hero-basic pricing-cards comparator-table testimonials-rating faq-grouped call-to-action-signup",
+      "about": "hero-basic content-image-lead content-stats team-grid content-community call-to-action-boxed",
+      "contact": "hero-basic contact-routing-form faq-card"
+    }
+  },
+  "trade-service": {
+    "versions": ["2.0.0"],
+    "pages": {
+      "home": "hero-kinetic logo-cloud-inline-wrap feature-icon-grid stats-proof testimonials-rating content-columns faq-accordion call-to-action-boxed",
+      "services": "hero-basic feature-cards-media content-rows feature-steps faq-grouped call-to-action-centered",
+      "areas": "hero-basic content-columns content-stats content-image-frame faq-card call-to-action-boxed",
+      "reviews": "hero-basic testimonials-rating testimonials-wall testimonials-spotlight content-quote call-to-action-centered",
+      "contact": "hero-basic contact-routing-form faq-split"
+    }
+  }
+}

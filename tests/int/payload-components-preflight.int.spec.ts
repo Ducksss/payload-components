@@ -8,6 +8,9 @@ import {
   withCommandOutput,
 } from '../../tools/payload-components/command-output'
 import { addCommand, preflightAdd } from '../../tools/payload-components/commands/add'
+import { addBatchCommand } from '../../tools/payload-components/commands/add-batch'
+import { addTemplateCommand } from '../../tools/payload-components/commands/add-template'
+import { seedCommand } from '../../tools/payload-components/commands/seed'
 import { updateCommand } from '../../tools/payload-components/commands/update'
 import { hashSource } from '../../tools/payload-components/component-files'
 import { PAGES_LAYOUT_FILE, RENDER_BLOCKS_FILE } from '../../tools/payload-components/constants'
@@ -15,6 +18,7 @@ import {
   applyPreparedPayloadFragments,
   formatPayloadFragmentDiff,
   preparePayloadFragments,
+  removePayloadFragments,
   verifyInstalledPayloadFragments,
 } from '../../tools/payload-components/project'
 import { readFixtureFile, readInstallState } from './payload-components-assertions'
@@ -49,6 +53,122 @@ const snapshot = async (cwd: string) => {
     ),
   )
 }
+
+const pageImport = "import { HeroBasic } from '../../blocks/HeroBasic/config'\n"
+const layout = "{ name: 'layout', type: 'blocks', blocks: [Existing, HeroBasic] }"
+const pages = (field: string) => `export const Pages: CollectionConfig = { fields: [${field}] }\n`
+const legacyLayouts = [
+  ['named tab', `{ type: 'tabs', tabs: [{ name: 'body', fields: [${layout}] }] }`],
+  ['group', `{ name: 'body', type: 'group', fields: [${layout}] }`],
+  ['leading options spread', layout.replace('{ name:', '{ ...common, name:')],
+] as const
+
+describe('existing Pages layout registrations', () => {
+  it.each(legacyLayouts)(
+    'verifies, updates and removes a block in a %s without extending or seeding it',
+    async (_, field) => {
+      const { cwd, manifest } = await fixture(true)
+      await captureCommandOutput(() => addCommand({ componentName, cwd }))
+      const host = path.join(cwd, PAGES_LAYOUT_FILE)
+      const original = pageImport + pages(field)
+      await writeFile(host, original)
+      expect((await verifyInstalledPayloadFragments({ cwd, manifest })).isValid).toBe(true)
+      expect((await preparePayloadFragments(cwd, manifest.payloadFragments)).changes).toEqual([])
+      await captureCommandOutput(async () => {
+        await updateCommand({ componentNames: [componentName], cwd })
+      })
+      expect(await readFile(host, 'utf8')).toBe(original)
+
+      const before = await snapshot(cwd)
+      await expect(seedCommand({ componentName, cwd })).rejects.toThrow(/Cannot seed/)
+      for (const dryRun of [true, false]) {
+        const options = { cwd, demo: true, dryRun }
+        await expect(addCommand({ ...options, componentName })).rejects.toThrow(/Cannot seed/)
+        await expect(
+          addBatchCommand({ ...options, componentNames: [componentName] }),
+        ).rejects.toThrow(/Cannot seed/)
+        await expect(
+          addTemplateCommand({ ...options, templateSlug: 'agency-studio' }),
+        ).rejects.toThrow(/Cannot seed/)
+      }
+      expect(await snapshot(cwd)).toEqual(before)
+
+      await removePayloadFragments(cwd, manifest.payloadFragments)
+      expect(await readFile(host, 'utf8')).toBe(pages(field.replace(', HeroBasic', '')))
+      expect(await removePayloadFragments(cwd, manifest.payloadFragments)).toEqual([])
+      // Neither a matching import alone nor a bare identifier is proof of a prior install.
+      for (const source of [original.replace(', HeroBasic', ''), pages(field)]) {
+        await writeFile(host, source)
+        await expect(preparePayloadFragments(cwd, manifest.payloadFragments)).rejects.toThrow(
+          /Unable to wire/,
+        )
+        expect(await readFile(host, 'utf8')).toBe(source)
+      }
+    },
+    60_000,
+  )
+
+  it('never removes an identically named block from a different module', async () => {
+    const { cwd, manifest } = await fixture()
+    const host = path.join(cwd, PAGES_LAYOUT_FILE)
+    await writeFile(host, "import { HeroBasic } from './custom'\n" + pages(layout))
+    const before = await snapshot(cwd)
+    await expect(removePayloadFragments(cwd, manifest.payloadFragments)).rejects.toThrow(
+      /matching import/,
+    )
+    expect(await snapshot(cwd)).toEqual(before)
+  })
+
+  it('keeps a legacy registration intact if another field uses its import', async () => {
+    const { cwd, manifest } = await fixture()
+    const other = "{ name: 'footer', type: 'blocks', blocks: [HeroBasic] }"
+    await writeFile(
+      path.join(cwd, PAGES_LAYOUT_FILE),
+      pageImport + pages(`${legacyLayouts[0][1]}, ${other}`),
+    )
+    const before = await snapshot(cwd)
+    await expect(removePayloadFragments(cwd, manifest.payloadFragments)).rejects.toThrow(
+      /still referenced/,
+    )
+    expect(await snapshot(cwd)).toEqual(before)
+  })
+
+  it('accepts literal as const assertions for new installs, seed and removal', async () => {
+    const { cwd, manifest } = await fixture(true)
+    const original = pages(
+      "{ name: 'layout' as const, type: 'blocks' as const, blocks: [Existing] }",
+    )
+    await writeFile(path.join(cwd, PAGES_LAYOUT_FILE), original)
+    await captureCommandOutput(() => addCommand({ componentName, cwd, demo: true }))
+    expect((await verifyInstalledPayloadFragments({ cwd, manifest })).isValid).toBe(true)
+    expect((await preparePayloadFragments(cwd, manifest.payloadFragments)).changes).toEqual([])
+    await removePayloadFragments(cwd, manifest.payloadFragments)
+    expect(await readFixtureFile(cwd, PAGES_LAYOUT_FILE)).toBe(original)
+  }, 60_000)
+
+  it.each([
+    layout.replace(' }', ', ...common }'),
+    layout.replace(' }', ', [key]: other }'),
+    layout.replace(' }', ', blockReferences: refs }'),
+    layout.replace(' }', ', blocks: [] }'),
+    layout.replace("'blocks'", 'getType() as const'),
+    layout.replace('HeroBasic]', 'HeroBasic, HeroBasic]'),
+    `${layout}, { type: 'group', name: 'body', fields: [${layout}] }`,
+  ])('refuses ambiguous or overridden registrations even with an import in %s', async (field) => {
+    const { cwd, manifest } = await fixture()
+    await writeFile(path.join(cwd, PAGES_LAYOUT_FILE), pageImport + pages(field))
+    const before = await snapshot(cwd)
+    const check = await verifyInstalledPayloadFragments({ cwd, manifest })
+    expect(check.missingFragments).toContain('pagesLayout.block:HeroBasic')
+    await expect(preparePayloadFragments(cwd, manifest.payloadFragments)).rejects.toThrow(
+      /Unable to wire/,
+    )
+    await expect(removePayloadFragments(cwd, manifest.payloadFragments)).rejects.toThrow(
+      /Unable to remove/,
+    )
+    expect(await snapshot(cwd)).toEqual(before)
+  })
+})
 
 describe('project-specific install preflight', () => {
   it.each([

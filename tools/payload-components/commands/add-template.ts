@@ -1,4 +1,4 @@
-import { detectProject } from '../project'
+import { assertSeedLayout, detectProject } from '../project'
 import { TEMPLATE_DEMO_RECOVERY_URL } from '../seed/seed-script'
 import { selectedTemplateRunnerPath, writeTemplateSeedScripts } from '../seed/template-seed'
 import { loadState } from '../state'
@@ -110,6 +110,7 @@ export const addTemplateCommand = async ({
   if (curated && !demo) throw new Error('--curated requires --demo.')
   const template = selectTemplatePages(await loadTemplateManifest(templateSlug), page, curated)
   const project = await detectProject(cwd)
+  if (demo) await assertSeedLayout(project)
   const state = await loadState(cwd)
   const installedNames = template.components.filter(
     (name) => state.components[name]?.status === 'installed',
@@ -175,7 +176,8 @@ export const addTemplateCommand = async ({
         : []),
       'Keep at least one original block on each Page so the runner can verify its ID and marker.',
       'To finish after a conflict, run individual scripts only for Pages that were never created.',
-      `Running a page script again resets its verified draft to ${curated ? 'curated copy' : 'samples'}.`,
+      `Running a page script again resets its verified draft to ${curated ? 'curated copy' : 'samples'} and discards edits.`,
+      'An explicit reset requires the original slug, a generated title and the original first block. Back up your draft first.',
       `For a deleted Page, check the database and Trash first. See ${TEMPLATE_DEMO_RECOVERY_URL}`,
     ].join('\n'),
   )

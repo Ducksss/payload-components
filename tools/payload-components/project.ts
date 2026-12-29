@@ -49,6 +49,7 @@ export { CANONICAL_HOST_FILES } from './project-paths'
 export {
   applyPayloadFragments,
   applyPreparedPayloadFragments,
+  assertSeedLayout,
   formatPayloadFragmentDiff,
   preparePayloadFragments,
   preparePayloadFragmentRemoval,

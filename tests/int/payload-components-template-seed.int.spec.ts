@@ -12,7 +12,11 @@ import {
   writeTemplateSeedScripts,
 } from '../../tools/payload-components/seed/template-seed'
 import { recordInstalledState } from '../../tools/payload-components/state'
-import { loadTemplateManifest, selectTemplatePages } from '../../tools/payload-components/templates'
+import {
+  loadAllTemplateManifests,
+  loadTemplateManifest,
+  selectTemplatePages,
+} from '../../tools/payload-components/templates'
 import { loadManifest } from '../../tools/payload-components/manifest'
 
 import { createInstallFixtureForComponents } from './payload-components-fixture'
@@ -72,8 +76,33 @@ describe('template seed targets', () => {
     expect(target.slug).toBe(`payload-components-demo-${TEMPLATE_SLUG}-home`)
     expect(target.ownership).toEqual({
       id: `template:${TEMPLATE_SLUG}:home`,
-      version: `${template.revision}.0.0`,
+      version: '2.0.0',
     })
+  })
+
+  it('keys every ownership version to the ordered layout, independently of previews and scope', async () => {
+    for (const template of await loadAllTemplateManifests()) {
+      for (const page of template.pages) {
+        const configFileRelPath = 'src/payload.config.ts'
+        const target = buildTemplateSeedTarget({ configFileRelPath, page, template })
+        const selected = selectTemplatePages(template, templatePageKey(page), true)
+        const preview = { ...selected, revision: template.revision + 1 }
+        const ownership = (components: string[]) =>
+          buildTemplateSeedTarget({
+            configFileRelPath,
+            curated: true,
+            template: preview,
+            page: { ...page, components },
+          }).ownership!
+        expect(ownership(page.components)).toEqual(target.ownership)
+        const repeated = [...page.components, page.components[0]]
+        const changed = ownership(repeated)
+        expect(changed.id).toBe(target.ownership!.id)
+        expect(changed.version).not.toBe(target.ownership!.version)
+        expect(changed.compatibleVersions).toBeUndefined()
+        expect(ownership([...repeated].reverse()).version).not.toBe(changed.version)
+      }
+    }
   })
 
   it('derives a distinct identity, script, and state path for every page', async () => {

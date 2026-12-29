@@ -1,8 +1,11 @@
+import { createHash } from 'node:crypto'
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 
 import { assertSeedableInstall, getPayloadConfigFile } from '../commands/seed'
 import { assertTemplatePages, templatePageKey } from '../templates'
-import { writeSeedBatch, type SeedTarget } from './seed-script'
+import legacyLayouts from './legacy-template-layouts.json' with { type: 'json' }
+import { writeSeedBatch, type SeedOwnershipIdentity, type SeedTarget } from './seed-script'
 
 import type { ComponentManifest, DetectedProject } from '../types'
 import type { TemplateInstallManifest, TemplateInstallPage } from '../templates'
@@ -35,6 +38,33 @@ export type TemplateSeedPlan = {
 
 export { templatePageKey }
 
+// Frozen page plans from the revision-based seed format. Two previews also
+// wrote a newer version for the identical plan. Never regenerate this table
+// from current templates: it describes what an existing record can prove.
+const previousLayouts = new Map<string, { pages: Record<string, string>; versions: string[] }>(
+  Object.entries(legacyLayouts),
+)
+
+const pageOwnership = (slug: string, page: TemplateInstallPage): SeedOwnershipIdentity => {
+  const key = templatePageKey(page)
+  const id = `template:${slug}:${key}`
+  const legacy = previousLayouts.get(slug)
+  const layout = legacy?.pages[key]
+  if (
+    legacy &&
+    typeof layout === 'string' &&
+    isDeepStrictEqual(layout.split(' '), page.components)
+  ) {
+    const [version, ...compatibleVersions] = legacy.versions
+    return compatibleVersions.length ? { id, version, compatibleVersions } : { id, version }
+  }
+
+  // Only the ordered block list determines compatibility. Visual changes,
+  // copy edits and selecting one page must never invalidate another draft.
+  const digest = createHash('sha256').update(JSON.stringify(page.components)).digest('hex')
+  return { id, version: `layout-v1:${digest}` }
+}
+
 export const buildTemplateSeedTarget = ({
   configFileRelPath,
   curated = false,
@@ -48,16 +78,12 @@ export const buildTemplateSeedTarget = ({
 }): SeedTarget => {
   const pageKey = templatePageKey(page)
   const identity = `${template.slug}-${pageKey}`
+  const sampleTitle = `${template.title} — ${page.label}`
 
   return {
     configFileRelPath,
     marker: `payload-components:demo:template:${identity}`,
-    ownership: {
-      id: `template:${template.slug}:${pageKey}`,
-      /* The template revision changes exactly when its composition does, so a
-         stale record is refused rather than silently reused against new blocks. */
-      version: `${template.revision}.0.0`,
-    },
+    ownership: pageOwnership(template.slug, page),
     ownershipStateRelPath: path.join(
       '.payload-components',
       'demo-state',
@@ -70,7 +96,8 @@ export const buildTemplateSeedTarget = ({
       `seed-template-${identity}${curated ? '--curated' : ''}.ts`,
     ),
     slug: `payload-components-demo-${identity}`,
-    title: curated ? page.title : `${template.title} — ${page.label}`,
+    title: curated ? page.title : sampleTitle,
+    alternateTitle: curated ? sampleTitle : page.title,
   }
 }
 

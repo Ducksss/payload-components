@@ -209,7 +209,8 @@ async function smoke() {
   const { pageCount, sections } = await verify(cwd, JSON.parse(first))
   const retry = await seed()
   assert(first === retry, 'Retry changed the saved drafts or Media')
-  await rm(root, { recursive: true, force: true })
+  // Payload can finish writing src/payload-types.ts during fixture cleanup.
+  await rm(root, { recursive: true, force: true, maxRetries: 5 })
   console.log(
     `[catalog] ${blocks.length} blocks, ${pageCount} private drafts, ${sections} sections. No changes on retry.`,
   )

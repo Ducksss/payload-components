@@ -206,8 +206,16 @@ your own media in Admin. The template runner never uploads a fake video.
 
 **Use the printed runner to resume.** Both content modes share the same
 private page record. A rerun skips an existing verified draft, even after you
-switch modes. Running the separate individual script can reset its verified
-draft and discard edits. Keep the generated scripts and private state together.
+switch modes. Keep the generated scripts and private state together. A change to
+preview artwork or styling leaves the draft compatible. If the ordered block
+list changes, use the matching CLI and review the draft before migrating it.
+
+**To replace sample content with authored copy**, first back up the draft.
+Regenerate the scripts with `--page home --demo --curated` and review the
+individual script `seed-template-restaurant-bistro-home--curated.ts`.
+Running that script resets the same Page and discards edits. To reset to samples,
+generate the scripts without `--curated` and use `seed-template-restaurant-bistro-home.ts`.
+The printed runner with `--page-home` in its filename always preserves a verified draft.
 
 ## What the generated demo owns
 
@@ -235,8 +243,9 @@ The [template runner](/docs/cli#install-a-template) creates new drafts. It can
 skip a renamed or rearranged Page when the saved ID matches and at least one original
 block still has its expected type and exact marker, including the private token and
 operation token. If the ID was never saved, recovering an interrupted create still
-requires the original slug, title and first block. Individual page scripts keep those
-stricter checks when resetting a draft.
+requires the original slug, title and first block. An individual reset with a
+recorded ID accepts either generated title for that page. It still requires the
+exact ID, slug, first block type and private marker. A custom title blocks a reset.
 
 <Callout type="warn" title="Keep the private demo-state file">
   Deleting or editing `.payload-components/demo-state/hero-basic.json` removes the

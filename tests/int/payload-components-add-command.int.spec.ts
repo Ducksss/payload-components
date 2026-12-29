@@ -82,6 +82,7 @@ describe('payload-components add command orchestration', () => {
     const loadManifest = vi.fn().mockResolvedValue(manifest)
     const detectProject = vi.fn().mockResolvedValue(detectedProject)
     const assertManifestSupport = vi.fn()
+    const assertSeedLayout = vi.fn().mockResolvedValue(undefined)
     const verifyInstalledManifestFiles = vi.fn().mockResolvedValue({
       isValid: true,
       missingFiles: [],
@@ -143,6 +144,7 @@ describe('payload-components add command orchestration', () => {
         preparePayloadFragments,
         assertPostInstallScripts: vi.fn().mockResolvedValue(undefined),
         assertManifestSupport,
+        assertSeedLayout,
         detectProject,
         resolveRecoveryPatchedFiles: ({
           recoveryPatchedFiles,
@@ -210,6 +212,7 @@ describe('payload-components add command orchestration', () => {
       mocks: {
         applyLocalizedFields,
         applyPreparedPayloadFragments,
+        assertSeedLayout,
         buildRegistry,
         checkDependencyRequirements,
         compareInstalledFiles,
@@ -685,7 +688,11 @@ describe('payload-components add command orchestration', () => {
 
     await addCommand({ cwd: '/tmp/fixture', componentName: 'hero-basic', demo: true })
 
+    expect(mocks.assertSeedLayout).toHaveBeenCalledWith(detectedProject)
     expect(mocks.recordInstalledState).toHaveBeenCalledOnce()
+    expect(mocks.assertSeedLayout.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.recordInstalledState.mock.invocationCallOrder[0],
+    )
     expect(mocks.seedCommand).toHaveBeenCalledOnce()
     expect(mocks.seedCommand).toHaveBeenCalledWith({
       componentName: 'hero-basic',
@@ -706,6 +713,7 @@ describe('payload-components add command orchestration', () => {
     await addCommand({ cwd: '/tmp/fixture', componentName: 'hero-basic' })
 
     expect(mocks.recordInstalledState).toHaveBeenCalledOnce()
+    expect(mocks.assertSeedLayout).not.toHaveBeenCalled()
     expect(mocks.seedCommand).not.toHaveBeenCalled()
   })
 })

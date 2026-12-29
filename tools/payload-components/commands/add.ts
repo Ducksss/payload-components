@@ -8,6 +8,7 @@ import { editorHosts } from '../constants'
 import {
   applyLocalizedFields,
   applyPreparedPayloadFragments,
+  assertSeedLayout,
   formatPayloadFragmentDiff,
   detectProject,
   isBlockConfigFile,
@@ -523,6 +524,7 @@ const installComponent = async ({
     localized,
     prewrittenFiles,
   })
+  if (demo) await assertSeedLayout(project)
   const missingRegistryDependencies = fileCheck.missingRegistryDependencies ?? []
   if (styleWarning) printHeader(styleWarning)
   if (dryRun) {

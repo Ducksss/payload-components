@@ -124,9 +124,10 @@ the generator scripts. Run your project's type check after installation as well.
 
 ### Check the layout field
 
-The page installer needs a single `layout` field with an inline `blocks` array.
-It can find that field inside the starter's unnamed tabs. To reuse an existing
-array, spread it inside the field and keep the rest of the configuration intact.
+New page blocks need a single inline `blocks` array stored at `page.layout`.
+The installer recognizes unnamed tabs, rows, collapsible sections and literal
+assertions such as `type: 'blocks' as const`. To reuse an existing array, spread
+it inside the field and keep the rest of the configuration intact.
 
 ```ts
 {
@@ -141,6 +142,13 @@ A variable such as `blocks: layoutBlocks`, a computed list, or a field with
 an attempt. If you use global block references, keep that registration model and
 wire the source manually using the [direct registry instructions](#direct-registry-installs).
 Do not add inline blocks beside `blockReferences`.
+
+If an earlier install used a named tab, a group, or an options spread before
+explicit `name`, `type` and `blocks` properties, `doctor`, `update` and `remove`
+still recognize a single unambiguous registration. Keep its original import and
+the block identifier directly in the array. To add another block or use `--demo`
+or `seed`, make the field options explicit and ensure the field stores data at
+`page.layout`. A named tab or group stores the blocks under a different key.
 
 ### Install several blocks
 

@@ -15,6 +15,7 @@ import {
 } from '../namespaced'
 import {
   applyPreparedPayloadFragments,
+  assertSeedLayout,
   formatPayloadFragmentDiff,
   preparePayloadFragments,
 } from '../payload-fragments'
@@ -102,6 +103,7 @@ const prepareBatch = async ({
     entries.push(await preflightAdd({ componentName, cwd, localized: wrap, project }))
   }
 
+  if (demo) await assertSeedLayout(project)
   const changed = entries.filter((entry) => !entry.alreadyInstalled)
   const pending = changed.filter((entry) => !entry.recordOnly)
   const files = unique(pending.flatMap(({ fileCheck }) => fileCheck.missingFiles))

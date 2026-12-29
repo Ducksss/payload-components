@@ -103,6 +103,13 @@ Two bookkeeping rules make the after-the-fact wrap safe. `recordLocalizedInstall
 
 **MCP:** `payload-components mcp` is a hand-rolled JSON-RPC 2.0 stdio MCP server (`tools/payload-components/mcp/server.ts`) — no SDK, because the published CLI ships only `ajv` and `semver` at runtime. Every tool is read-only and stdout _is_ the transport. Command reporting goes through the request-scoped `command-output.ts` port, so MCP captures tool text without monkey-patching process globals; overlapping requests stay isolated.
 
+Template draft ownership follows the page's ordered blocks. Visual revisions
+and switching sample or curated copy keep that identity. The historical plans
+in `tools/payload-components/seed/legacy-template-layouts.json` are frozen.
+Do not refresh them when editing templates. A new layout gets its own version
+automatically. Keep recovery without a recorded Page ID strict. Only explicit
+resets of an exact recorded ID accept the other mode's generated title.
+
 **Three install modes:**
 
 - _payload-components-required_ page blocks (`hero-basic`, `feature-grid-basic`) — need the full wiring above.

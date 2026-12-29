@@ -647,6 +647,132 @@ describe('generated demo seed runtime', () => {
     ])
   })
 
+  it.each([
+    ['agency-studio', '5.0.0'],
+    ['agency-studio', '6.0.0'],
+    ['event-conference', '3.0.0'],
+    ['event-conference', '4.0.0'],
+  ])(
+    'keeps existing %s drafts and pins regenerated scripts to the saved %s record',
+    async (slug, version) => {
+      const { fixtureDir, statePath, target } = await createRuntimeFixture()
+      tempDirs.push(fixtureDir)
+      const template = await loadTemplateManifest(slug)
+      const manifests = new Map(
+        await Promise.all(
+          template.components.map(async (name) => [name, await loadManifest(name)] as const),
+        ),
+      )
+      const options = { configFileRelPath: target.configFileRelPath, manifests, template }
+      const samples = prepareTemplateSeedPages(options)
+      const oldRunner = templateRunnerPath(slug)
+      for (const { target } of samples) {
+        target.ownership = { id: target.ownership!.id, version }
+      }
+      await writeSeedBatch(fixtureDir, oldRunner, samples)
+      await runScript(path.join(fixtureDir, oldRunner), statePath)
+      const before = await readState(statePath)
+      before.pages[0].title = 'An editor renamed this page'
+      await writeFile(statePath, JSON.stringify(before))
+      const records = () =>
+        Promise.all(
+          samples.map(({ target }) =>
+            readFile(path.join(fixtureDir, target.ownershipStateRelPath), 'utf8'),
+          ),
+        )
+      const original = await records()
+      for (const curated of [true, false]) {
+        const pages = prepareTemplateSeedPages({ ...options, curated })
+        const runner = selectedTemplateRunnerPath(template, curated)
+        await writeSeedBatch(fixtureDir, runner, pages)
+        await runScript(path.join(fixtureDir, runner), statePath)
+      }
+      expect(await records()).toEqual(original)
+      const after = await readState(statePath)
+      expect(after.pages).toEqual(before.pages)
+      expect(after.media).toEqual(before.media)
+      expect(after.calls.slice(before.calls.length).every(({ method }) => method === 'find')).toBe(
+        true,
+      )
+
+      const stateFile = path.join(fixtureDir, samples[0].target.ownershipStateRelPath)
+      const changed = { ...JSON.parse(original[0]), manifestVersion: '999.0.0' }
+      await writeFile(stateFile, JSON.stringify(changed))
+      await expect(
+        writeSeedBatch(fixtureDir, oldRunner, prepareTemplateSeedPages(options)),
+      ).rejects.toThrow('mismatched demo ownership')
+      await expect(runScript(path.join(fixtureDir, oldRunner), statePath)).rejects.toMatchObject({
+        stderr: expect.stringContaining('does not match this generated script'),
+      })
+      expect(await readState(statePath)).toEqual(after)
+    },
+    20_000,
+  )
+
+  it('resets a verified Page between generated modes but refuses edited titles and ambiguous recovery', async () => {
+    const { fixtureDir, statePath, target } = await createRuntimeFixture()
+    tempDirs.push(fixtureDir)
+    const template = selectTemplatePages(await loadTemplateManifest('restaurant-bistro'), 'home')
+    const manifests = new Map(
+      await Promise.all(
+        template.components.map(async (name) => [name, await loadManifest(name)] as const),
+      ),
+    )
+    const prepare = async (curated: boolean) => {
+      const pages = prepareTemplateSeedPages({
+        configFileRelPath: target.configFileRelPath,
+        curated,
+        manifests,
+        template,
+      })
+      const runner = selectedTemplateRunnerPath(template, curated)
+      await writeSeedBatch(fixtureDir, runner, pages)
+      return {
+        runner: path.join(fixtureDir, runner),
+        reset: path.join(fixtureDir, pages[0].target.scriptRelPath),
+        record: path.join(fixtureDir, pages[0].target.ownershipStateRelPath),
+      }
+    }
+    const sample = await prepare(false)
+    await runScript(sample.runner, statePath)
+    const first = await readState(statePath)
+    const curated = await prepare(true)
+    await runScript(curated.runner, statePath)
+    expect((await readState(statePath)).pages).toEqual(first.pages)
+    await runScript(curated.reset, statePath)
+    const second = await readState(statePath)
+    const [home] = template.pages
+    expect(second.pages).toHaveLength(1)
+    expect(second.pages[0]).toMatchObject({
+      id: first.pages[0].id,
+      title: home.title,
+      _status: 'draft',
+    })
+    expect((second.pages[0].layout as StubDocument[])[0]).toMatchObject(
+      home.curated!.sections[0].content,
+    )
+    await runScript(sample.reset, statePath)
+    const third = await readState(statePath)
+    expect(third.pages).toEqual(first.pages)
+    expect(third.calls.filter(({ method }) => method === 'update')).toEqual([
+      expect.objectContaining({ id: first.pages[0].id, draft: true, overrideLock: false }),
+      expect.objectContaining({ id: first.pages[0].id, draft: true, overrideLock: false }),
+    ])
+    const record = await readOwnershipState(sample.record)
+    await writeFile(sample.record, JSON.stringify({ ...record, pageId: null }))
+    await expect(runScript(curated.reset, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('no matching local ownership record'),
+    })
+    expect((await readOwnershipState(sample.record)).pageId).toBeNull()
+    await writeFile(sample.record, JSON.stringify(record))
+    third.pages[0].title = 'Edited title'
+    await writeFile(statePath, JSON.stringify(third))
+    await expect(runScript(curated.reset, statePath)).rejects.toMatchObject({
+      stderr: expect.stringContaining('does not match its private ownership record'),
+    })
+    expect((await readState(statePath)).pages).toEqual(third.pages)
+  }, 20_000)
+
   it.each(['restaurant-bistro', 'civic-council', 'marketplace-wholesale'])(
     'creates the editable %s homepage and preserves edits across curated and sample reruns',
     async (slug) => {

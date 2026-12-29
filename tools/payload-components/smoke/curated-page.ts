@@ -19,6 +19,8 @@ import { DEFAULT_TIMEOUT_MS, getCreatePayloadAppArgs } from './fresh-payload-rep
 
 const home = restaurantBistroTemplate.pages.find(({ path }) => !path)!
 const runner = 'payload-components/seed-template-restaurant-bistro--page-home--curated.ts'
+const sampleRunner = 'payload-components/seed-template-restaurant-bistro--page-home.ts'
+const individual = 'payload-components/seed-template-restaurant-bistro-home'
 const database = 'file:./curated-smoke.db'
 
 // Run inside the consumer so the generated discriminated union and real
@@ -43,7 +45,9 @@ try {
   assert.equal(pages.totalDocs, 1, 'Expected exactly one Page')
   const page = pages.docs[0]
   assert.equal(page.slug, 'payload-components-demo-restaurant-bistro-home')
-  assert.equal(page.title, ${JSON.stringify(home.title)})
+  const phase = process.env.CURATED_CHECK
+  const sampleTitle = ${JSON.stringify(`${restaurantBistroTemplate.title} — ${home.label}`)}
+  assert.equal(page.title, phase === 'samples' ? sampleTitle : ${JSON.stringify(home.title)})
   assert.equal(page._status, 'draft')
   const visible = await payload.count({ collection: 'pages', overrideAccess: false })
   assert.equal(visible.totalDocs, 0, 'Anonymous visitors can see a Page')
@@ -57,17 +61,19 @@ try {
   const faq = layout[5]
   assert(hero.blockType === 'heroBasic' && faq.blockType === 'faqAccordion')
   const links = layout.flatMap(row => 'links' in row ? row.links ?? [] : [])
-  assert.deepEqual(links.map(({ link }) => link.url), Array(6).fill('#'))
+  if (phase !== 'samples') assert.deepEqual(links.map(({ link }) => link.url), Array(6).fill('#'))
 
   const record = '.payload-components/curated-smoke-check.json'
   const heading = 'An evening by the harbour.'
   const answer = 'Call us after four to reserve a table.'
-  if (process.env.CURATED_CHECK === 'edit') {
+  if (phase === 'edit' || phase === 'restored') {
     layout.forEach((row, index) => assert.partialDeepStrictEqual(row, expected[index]))
     assert.equal(hero.blockName, hero.title)
     assert.equal(faq.blockName, faq.title)
     assert.notEqual(hero.title, heading)
     assert.notEqual(faq.items[0].answer, answer)
+  }
+  if (phase === 'edit') {
     hero.title = heading
     faq.items[0].answer = answer
     const saved = await payload.update({
@@ -77,9 +83,16 @@ try {
     await writeFile(record, JSON.stringify({ id: saved.id, updatedAt: saved.updatedAt }), {flag: 'wx'})
   } else {
     const saved = JSON.parse(await readFile(record, 'utf8'))
-    assert.deepEqual({ id: page.id, updatedAt: page.updatedAt }, saved)
-    assert.equal(hero.title, heading)
-    assert.equal(faq.items[0].answer, answer)
+    assert.equal(page.id, saved.id)
+    if (phase === 'verify') {
+      assert.equal(page.updatedAt, saved.updatedAt)
+      assert.equal(hero.title, heading)
+      assert.equal(faq.items[0].answer, answer)
+    }
+    if (phase === 'samples') {
+      assert.notEqual(hero.title, heading)
+      assert.notEqual(faq.items[0].answer, answer)
+    }
   }
 } finally {
   await payload.destroy()
@@ -102,7 +115,7 @@ async function smoke() {
   }
   const pnpm = (args: string[], dir = cwd) =>
     runCommand({ args, command: 'pnpm', cwd: dir, env, timeoutMs: DEFAULT_TIMEOUT_MS })
-  const install = () =>
+  const install = (curated = true) =>
     pnpm([
       'exec',
       'payload-components',
@@ -111,10 +124,10 @@ async function smoke() {
       '--page',
       'home',
       '--demo',
-      '--curated',
+      ...(curated ? ['--curated'] : []),
     ])
-  const seed = () => pnpm(['exec', 'payload', 'run', runner])
-  const check = (phase: 'edit' | 'verify') =>
+  const seed = (script = runner) => pnpm(['exec', 'payload', 'run', script])
+  const check = (phase: 'edit' | 'verify' | 'samples' | 'restored') =>
     runCommand({
       command: 'pnpm',
       args: ['exec', 'payload', 'run', 'check-draft.ts'],
@@ -144,9 +157,17 @@ async function smoke() {
   await install()
   await seed()
   await check('verify')
-  await rm(root, { recursive: true, force: true })
+  await install(false)
+  await seed(sampleRunner)
+  await check('verify')
+  await seed(individual + '.ts')
+  await check('samples')
+  await seed(individual + '--curated.ts')
+  await check('restored')
+  // Payload can finish writing src/payload-types.ts during fixture cleanup.
+  await rm(root, { recursive: true, force: true, maxRetries: 5 })
   console.log(
-    '[curated] Tansy Home passed. Seven blocks, one private draft and both edits retained on retry.',
+    '[curated] Tansy Home passed. Both runners kept editor changes and both explicit resets kept the same private draft.',
   )
 }
 

@@ -332,7 +332,9 @@ Keep the records and scripts together and run one script at a time.
 <Callout type="warn">
   Only run a separate page script, such as `seed-template-saas-launch-pricing.ts`, if you
   intend to create or reset that page. It can overwrite edits on its own verified draft.
-  The template runner skips that draft instead.
+  The template runner skips that draft. To [reset between sample and curated copy](/docs/payload-cms-seed),
+  back up your edits and regenerate the individual script for the desired mode.
+  The Page must still have a generated title, its original slug and its first marked block.
 </Callout>
 
 To inspect the plan without writing files, use `add-template saas-launch --dry-run` on its
