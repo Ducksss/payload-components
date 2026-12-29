@@ -321,7 +321,12 @@ const installBatch = async (batch: Batch, verbose = false) => {
     stage = 'post-install'
     for (const script of scripts) {
       printHeader(`payload-components: running ${script}`)
-      await runPostInstallScript({ cwd, packageManager, script })
+      await runPostInstallScript({
+        cwd,
+        fragments: pending.flatMap(({ plan }) => plan.payloadFragments),
+        packageManager,
+        script,
+      })
     }
     await recordInstalledBatch({
       cwd,

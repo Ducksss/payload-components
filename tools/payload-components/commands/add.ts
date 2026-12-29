@@ -742,6 +742,7 @@ const installComponent = async ({
     await executeStage('post-install', () =>
       runPostInstallScript({
         cwd,
+        fragments: plan.payloadFragments,
         packageManager: project.packageManager,
         script,
       }),

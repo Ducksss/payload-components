@@ -159,9 +159,12 @@ npx payload-components add hero-basic feature-grid-basic faq-card --dry-run
 ```
 
 The CLI checks every component before installing the first one. It combines
-shared files and dependencies, prepares one diff per host file, and runs each
-required generator once. Blocks that are already installed and wired need no
-further work. Template installs use the same checks.
+shared files and dependencies, prepares one diff per host file, and runs the
+generators for the whole batch. If the standard Payload type generator exits
+successfully but a new page block type is missing, the CLI [retries type
+generation once](/docs/payload-types-errors#3-regenerate-and-verify).
+Blocks that are already installed and wired need no further work. Template
+installs use the same checks.
 
 ## Optional draft demo
 
