@@ -57,8 +57,10 @@ the public project surfaces.
 Docs, blog posts, and template detail pages accept `Accept: text/markdown` as well
 as the `.md` suffix. Their markdown responses carry `X-Robots-Tag: noindex` so the
 HTML page stays the search target. Locale-prefixed URLs follow the same content
-fallback as HTML. Template markdown includes the installation boundary: the CLI
-installs the block set; it does not seed the concept's curated page content.
+fallback as HTML. Template Markdown lists the commands for one block, a single page or the complete set.
+Supported pages also expose a curated draft command. The read-only MCP tool `get_template`
+includes the same choices, unresolved actions and compatibility details. Always show the
+project dry run first and leave database writes to the operator after review.
 
 ## Evidence states and tags
 

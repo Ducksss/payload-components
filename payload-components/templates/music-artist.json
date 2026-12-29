@@ -32,6 +32,13 @@
         "content-quote",
         "call-to-action-signup"
       ],
+      "curatedIssues": [
+        {
+          "section": "marquee-hero",
+          "component": "hero-kinetic",
+          "reason": "The hero allows at most eight marquee items."
+        }
+      ],
       "label": "Home",
       "path": "",
       "title": "Pale Meridian — Sodium Lights, out now"
@@ -44,6 +51,18 @@
         "stats-proof",
         "faq-card",
         "call-to-action-centered"
+      ],
+      "curatedIssues": [
+        {
+          "section": "october-leg",
+          "component": "content-rows",
+          "reason": "The block needs two to four rows."
+        },
+        {
+          "section": "november-leg",
+          "component": "content-rows",
+          "reason": "The block needs two to four rows."
+        }
       ],
       "label": "Tour",
       "path": "tour",
@@ -58,6 +77,205 @@
         "testimonials-wall",
         "call-to-action-signup"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Four records in nine years, all on Laundrette Tapes, all recorded within a mile of the laundrette. The songs got quieter as the amps got better, which nobody predicted.",
+              "eyebrow": "The records",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Join the mailing list",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the tour dates",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Four records"
+                },
+                {
+                  "label": "One label, our own"
+                },
+                {
+                  "label": "All recorded off Meridian Street"
+                }
+              ],
+              "title": "The records, in order."
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Discography",
+              "paragraphs": [
+                {
+                  "text": "Oldest first, because that is the order the street heard them. The vinyl for all four is at the shows and on the shelf at the label."
+                }
+              ],
+              "rows": [
+                {
+                  "description": "The first one: nine songs recorded in six days, drums in the stairwell. Rough, hopeful, and still the loudest thing we have made.",
+                  "title": "Meridian Street (their first)"
+                },
+                {
+                  "description": "The one written in the van. Ten songs about other people’s towns, with the first of Kit’s tape loops holding the seams together.",
+                  "title": "Passing Places"
+                },
+                {
+                  "description": "The quiet one. Made in a winter when nobody was sure the band would keep going; it is why the band kept going.",
+                  "title": "The Slow Hours"
+                },
+                {
+                  "description": "The new one: eleven songs, strings, the driers underneath. The first record that sounds like the room it was made in.",
+                  "title": "Sodium Lights (the new one)"
+                }
+              ],
+              "title": "Four records, nine years."
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "citation": "Vesper Lindqvist, from the liner notes",
+              "eyebrow": "Liner notes",
+              "paragraphs": [
+                {
+                  "text": "The title track was cut once, live, at four in the morning, with the streetlight doing through the blind exactly what it does on the cover. Nobody would let anybody fix the bass note in the second verse. It is the band’s favourite mistake to date."
+                }
+              ],
+              "quote": "We kept trying to record the songs somewhere better, and the songs kept sounding worse. So we carried everything back up the stairs, put the microphones where the damp had been, and got it in one take with the driers going. Home won.",
+              "title": "The room won."
+            }
+          },
+          {
+            "component": "integration-cluster",
+            "content": {
+              "heading": "Wherever you listen, we are there.",
+              "subtext": "All four records live on the listening services you already use, and the vinyl lives at the shows. The letters carry the early versions nothing else gets.",
+              "integrations": [
+                {
+                  "name": "Northwind"
+                },
+                {
+                  "name": "Globex"
+                },
+                {
+                  "name": "Initech"
+                },
+                {
+                  "name": "Vandelay"
+                },
+                {
+                  "name": "Soylent"
+                },
+                {
+                  "name": "Hooli"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Join the mailing list",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "testimonials-wall",
+            "content": {
+              "description": "What the zines and the late shows said — every publication here is as invented as the band.",
+              "eyebrow": "Clippings",
+              "testimonials": [
+                {
+                  "author": "The Night Bus",
+                  "quote": "The best thing they have done, and the first one that sounds like the room it was made in. The driers deserve a credit.",
+                  "role": "Issue 44"
+                },
+                {
+                  "author": "Corrugated",
+                  "quote": "Four records in and Pale Meridian still write like the last bus is coming. Sodium Lights is the sound of deciding not to run for it.",
+                  "role": "Autumn print edition"
+                },
+                {
+                  "author": "The Small Hours, community radio",
+                  "quote": "We played the title track three nights running and the phone lines did the rest. A record for everyone who has ever loved a street.",
+                  "role": "Presenter’s pick"
+                },
+                {
+                  "author": "Margin Notes",
+                  "quote": "The Slow Hours was the sound of a band saving itself. Sodium Lights is what it saved. The strings on the seated nights will take your knees.",
+                  "role": "Live review, The Lantern Rooms"
+                },
+                {
+                  "author": "Flyover",
+                  "quote": "Juno Marsh remains the most interesting drummer in this scene — playing the songs, not the kit, and grinning about it.",
+                  "role": "Scene report"
+                },
+                {
+                  "author": "The Kettle Pages",
+                  "quote": "Passing Places turned five this year and still smells of the van. That is a compliment. It has always been a compliment.",
+                  "role": "Anniversary piece"
+                }
+              ],
+              "title": "What got written."
+            }
+          },
+          {
+            "component": "call-to-action-signup",
+            "content": {
+              "action": "/mailing-list",
+              "description": "Demos, early versions, and the songs that never make the records go to the list first — usually with a note from whoever wrote them explaining what went wrong.",
+              "emailPlaceholder": "you@thenightbus.example",
+              "submitLabel": "Join the list",
+              "title": "Hear the early versions."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Join the mailing list"
+          },
+          {
+            "section": "hero",
+            "label": "See the tour dates"
+          },
+          {
+            "section": "listen",
+            "label": "Join the mailing list"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "mailing-list",
+            "label": "Join the list",
+            "action": "/mailing-list"
+          }
+        ],
+        "placeholderMedia": [
+          "listen"
+        ]
+      },
       "label": "Music",
       "path": "music",
       "title": "Pale Meridian — The records"
@@ -71,6 +289,207 @@
         "content-community",
         "call-to-action-boxed"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Pale Meridian formed nine years ago in the practice room above the laundrette on Meridian Street, and never really left it. Four people, four records, one van, and a label run off the same kitchen table.",
+              "eyebrow": "About",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See the tour dates",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Hear the records",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Formed nine years ago"
+                },
+                {
+                  "label": "Above the laundrette"
+                },
+                {
+                  "label": "Label of our own"
+                }
+              ],
+              "title": "The band above the laundrette."
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "The story",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Ask us anything",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "The room came first. Row found it — above the laundrette, cheap because of the noise, perfect because of the noise — and the band assembled around it the way bands do: a flatmate, a flatmate’s cousin, and the drummer from the pub quiz team."
+                },
+                {
+                  "text": "Nine years later the rent has tripled and nobody will move. The driers are on every record. The laundrette’s owner, Mrs Okonkwo, has heard every song first for nine years and remains the only critic the band is afraid of."
+                }
+              ],
+              "title": "The room came first."
+            }
+          },
+          {
+            "component": "team-grid",
+            "content": {
+              "description": "The four of us, plus the two people without whom the four of us would still be arguing in a stairwell.",
+              "eyebrow": "The band",
+              "members": [
+                {
+                  "name": "Vesper Lindqvist",
+                  "role": "Voice, guitar, the letters"
+                },
+                {
+                  "name": "Row Okafor",
+                  "role": "Bass, the van"
+                },
+                {
+                  "name": "Juno Marsh",
+                  "role": "Drums, the setlist"
+                },
+                {
+                  "name": "Kit Aldercott",
+                  "role": "Keys, tape loops, production"
+                },
+                {
+                  "name": "Mabel Finch",
+                  "role": "Manager, Laundrette Tapes"
+                },
+                {
+                  "name": "Dot Szabó",
+                  "role": "Front of house, every night"
+                }
+              ],
+              "title": "Four, plus the two that matter."
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "The wall",
+              "paragraphs": [
+                {
+                  "text": "The practice-room wall is nine years of tour laminates, water-damaged setlists, and photographs nobody remembers taking. When a record is finished, one object from the sessions goes on the wall and never comes down."
+                },
+                {
+                  "text": "For Sodium Lights it was the blind from the window on the cover. The room is darker now, which everybody agrees is somehow correct."
+                }
+              ],
+              "title": "Nine years on one wall."
+            }
+          },
+          {
+            "component": "content-community",
+            "content": {
+              "avatars": [
+                {
+                  "name": "Vesper Lindqvist"
+                },
+                {
+                  "name": "Row Okafor"
+                },
+                {
+                  "name": "Juno Marsh"
+                },
+                {
+                  "name": "Kit Aldercott"
+                },
+                {
+                  "name": "Mabel Finch"
+                }
+              ],
+              "eyebrow": "The scene",
+              "paragraphs": [
+                {
+                  "text": "Nobody does this alone. Old Casino open most of our nights because they should be headlining their own; the zines wrote about us when nobody else would; and the list — the letters — is the nearest thing the band has to a hometown that travels."
+                }
+              ],
+              "title": "The scene is the point."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Booking, press, and the label all go through Mabel — one email, read every morning, answered in the order it deserves rather than the order it arrived.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Booking & press",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the tour dates",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Want the band for something?"
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "See the tour dates"
+          },
+          {
+            "section": "hero",
+            "label": "Hear the records"
+          },
+          {
+            "section": "the-story",
+            "label": "Ask us anything"
+          },
+          {
+            "section": "booking-cta",
+            "label": "Booking & press"
+          },
+          {
+            "section": "booking-cta",
+            "label": "See the tour dates"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "the-band",
+          "the-scene"
+        ]
+      },
       "label": "About",
       "path": "about",
       "title": "Pale Meridian — About the band"
@@ -81,6 +500,13 @@
         "contact-routing-form",
         "faq-split",
         "call-to-action-signup"
+      ],
+      "curatedIssues": [
+        {
+          "section": "booking",
+          "component": "contact-routing-form",
+          "reason": "The custom contact form needs a handler and matching input fields."
+        }
       ],
       "label": "Contact",
       "path": "contact",

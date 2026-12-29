@@ -7,6 +7,11 @@ it('skips consumer jobs only for known site-only changes', () => {
   ).toBe(false)
   for (const file of [
     'tools/payload-components/project.ts',
+    'src/lib/install-recipe.ts',
+    'src/lib/demo-logo-names.ts',
+    'src/lib/templates/commands.ts',
+    'src/lib/templates/curated.ts',
+    'src/lib/templates/restaurant-bistro.ts',
     'payload-components/source/base/collections/Pages/index.ts',
     'pnpm-lock.yaml',
     '.github/workflows/registry-verification.yml',

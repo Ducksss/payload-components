@@ -41,6 +41,292 @@
         "team-roster",
         "call-to-action-centered"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-kinetic",
+            "content": {
+              "description": "Northline is a twenty-three-person studio in Amsterdam and New York. We design identities, digital products, and the editorial systems that keep them coherent long after launch.",
+              "eyebrow": "Two cities, one studio",
+              "imageCaption": "From the studio reel — dusk, one rust horizon.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See the work",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Start a project",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "marqueeItems": [
+                {
+                  "label": "Brand strategy"
+                },
+                {
+                  "label": "Identity systems"
+                },
+                {
+                  "label": "Naming & voice"
+                },
+                {
+                  "label": "Digital product"
+                },
+                {
+                  "label": "Design systems"
+                },
+                {
+                  "label": "Editorial"
+                },
+                {
+                  "label": "Motion & film"
+                },
+                {
+                  "label": "Brand guardianship"
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Independent since 2017"
+                },
+                {
+                  "label": "Amsterdam · New York"
+                },
+                {
+                  "label": "31 brands shipped"
+                }
+              ],
+              "title": "Brands with a spine. Products with a pulse."
+            }
+          },
+          {
+            "component": "content-showcase",
+            "content": {
+              "eyebrow": "The practice",
+              "features": [
+                {
+                  "description": "Naming, marks, and visual languages built to be used, not framed.",
+                  "icon": "sparkles",
+                  "title": "Identity"
+                },
+                {
+                  "description": "Sites and products designed and shipped with the identity, not after it.",
+                  "icon": "cpu",
+                  "title": "Digital product"
+                },
+                {
+                  "description": "Voice, content systems, and the discipline to say less, better.",
+                  "icon": "zap",
+                  "title": "Editorial"
+                },
+                {
+                  "description": "Title sequences, product film, and the thirty seconds people remember.",
+                  "icon": "gauge",
+                  "title": "Motion & film"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Strategy, identity, product, and editorial sit at the same table from the first week. Nothing gets thrown over a wall, and nobody presents work they did not help make."
+                }
+              ],
+              "title": "One studio. Four disciplines. No handoffs."
+            }
+          },
+          {
+            "component": "logo-cloud-inline-wrap",
+            "content": {
+              "heading": "Nine years of good company:",
+              "logos": [
+                {
+                  "name": "Northwind"
+                },
+                {
+                  "name": "Globex"
+                },
+                {
+                  "name": "Initech"
+                },
+                {
+                  "name": "Vandelay"
+                },
+                {
+                  "name": "Soylent"
+                },
+                {
+                  "name": "Hooli"
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-split",
+            "content": {
+              "description": "No account layer, no B-team. The people who pitch the work make the work — and they will tell you when you are wrong.",
+              "eyebrow": "How we work",
+              "items": [
+                {
+                  "description": "Every engagement is led by a founding partner, from kickoff to launch day.",
+                  "title": "Principals in the room"
+                },
+                {
+                  "description": "Focused cycles with something real on the table every Friday — no big reveals.",
+                  "title": "Weeks, not quarters"
+                },
+                {
+                  "description": "You leave with a living system your own team can run, not a folder of finals.",
+                  "title": "Systems, not files"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read about the studio",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Small rooms. Senior people. Real decisions."
+            }
+          },
+          {
+            "component": "stats-proof",
+            "content": {
+              "author": "Petra Molnar",
+              "body": "Hollis & Crane relaunched across 140 years of archive material without losing a single regular customer.",
+              "description": "We measure the work by what it does after we leave: brands that stay coherent, products that ship, and teams that keep the system alive without us.",
+              "eyebrow": "The record",
+              "logoLabel": "HOLLIS & CRANE",
+              "metrics": [
+                {
+                  "label": "brands shipped since 2017",
+                  "value": "31"
+                },
+                {
+                  "label": "of clients come back",
+                  "value": "74%"
+                },
+                {
+                  "label": "median engagement",
+                  "value": "11 wks"
+                },
+                {
+                  "label": "cities, one studio",
+                  "value": "2"
+                }
+              ],
+              "quote": "Northline told us the truth about our brand, then gave us the tools to act on it. Three years on, we still open their brand book every week.",
+              "role": "Managing Director, Hollis & Crane",
+              "title": "Quiet studio, loud results."
+            }
+          },
+          {
+            "component": "testimonials-quote",
+            "content": {
+              "author": "Jonas Verhoeven",
+              "quote": "They treat a brand the way an editor treats a manuscript — nothing precious, everything considered. The work got sharper every single week.",
+              "role": "Founder, Tidewater Ferries"
+            }
+          },
+          {
+            "component": "team-roster",
+            "content": {
+              "eyebrow": "The studio",
+              "groups": [
+                {
+                  "label": "Founding partners",
+                  "members": [
+                    {
+                      "name": "Mara Lindqvist",
+                      "role": "Strategy & Voice"
+                    },
+                    {
+                      "name": "Deniz Okur",
+                      "role": "Design Director"
+                    },
+                    {
+                      "name": "August Rhee",
+                      "role": "Product & Engineering"
+                    },
+                    {
+                      "name": "Ines Beaumont",
+                      "role": "Editorial Director"
+                    }
+                  ]
+                }
+              ],
+              "title": "The people you will actually work with."
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "description": "A first conversation costs nothing and usually saves a quarter of wandering. Tell us what you are making.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start a project",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the work",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Say the hard thing. We will help you say it well."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "cover",
+            "label": "See the work"
+          },
+          {
+            "section": "cover",
+            "label": "Start a project"
+          },
+          {
+            "section": "approach",
+            "label": "Read about the studio"
+          },
+          {
+            "section": "cta",
+            "label": "Start a project"
+          },
+          {
+            "section": "cta",
+            "label": "See the work"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "clients",
+          "principals"
+        ]
+      },
       "label": "Home",
       "path": "",
       "title": "Northline — A brand and digital product studio"
@@ -55,6 +341,285 @@
         "faq-accordion",
         "call-to-action-boxed"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Two engagement shapes, six disciplines, one team. Everything we sell is on this page, priced by conversation rather than rate card.",
+              "eyebrow": "Services",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Ask about availability",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Principal-led"
+                },
+                {
+                  "label": "Fixed teams"
+                },
+                {
+                  "label": "Weekly cadence"
+                }
+              ],
+              "title": "From first question to shipped work."
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Two ways in",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Ask about availability",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "The Sprint is six to twelve weeks with a fixed team and a fixed promise: a full identity, a launched product, or both. It suits founders with momentum and institutions with a deadline."
+                },
+                {
+                  "text": "The Retainer is for brands we have already built together. A standing team keeps the system honest — campaigns, product cycles, and the hundred small decisions that erode a brand when nobody owns them."
+                }
+              ],
+              "title": "The Sprint, or the long game."
+            }
+          },
+          {
+            "component": "feature-icon-grid",
+            "content": {
+              "description": "Every discipline is practiced in-house by the people who lead it. When a project needs something outside this list, we say so and recommend someone better.",
+              "eyebrow": "Disciplines",
+              "items": [
+                {
+                  "description": "Positioning, architecture, and the argument your brand makes before design begins.",
+                  "icon": "chart",
+                  "title": "Brand strategy"
+                },
+                {
+                  "description": "Marks, typography, and colour built as a system, with rules your team can hold.",
+                  "icon": "fingerprint",
+                  "title": "Identity systems"
+                },
+                {
+                  "description": "Names that clear trademark and survive the boardroom; a voice your writers can keep.",
+                  "icon": "id-card",
+                  "title": "Naming & voice"
+                },
+                {
+                  "description": "Marketing sites and product interfaces, designed and built by the same hands.",
+                  "icon": "zap",
+                  "title": "Digital products"
+                },
+                {
+                  "description": "Tokens, components, and documentation that keep product and brand in step.",
+                  "icon": "database",
+                  "title": "Design systems"
+                },
+                {
+                  "description": "Standing counsel on retainer: reviews, refreshes, and a firm no when it matters.",
+                  "icon": "shield",
+                  "title": "Brand guardianship"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the work",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Six things we do well. Nothing we do not."
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "description": "The process is not the product, so we keep it short enough to explain in one breath.",
+              "eyebrow": "Method",
+              "items": [
+                {
+                  "description": "Two weeks inside your world — customers, archives, numbers, and the questions nobody has asked out loud.",
+                  "title": "Immerse"
+                },
+                {
+                  "description": "One page that states what the brand is, what it refuses, and what the work must prove. Everyone signs it.",
+                  "title": "Define"
+                },
+                {
+                  "description": "Design and build in weekly cycles, with something real on the table every Friday until launch.",
+                  "title": "Make"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Book a first conversation",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Three moves. No mystery."
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "description": "Everything we hand over is built to be used by your team on an ordinary Tuesday, without us in the room.",
+              "eyebrow": "What you keep",
+              "items": [
+                {
+                  "description": "Strategy, system, and voice in one working document — with the reasoning attached, so future decisions stay easy.",
+                  "icon": "chart",
+                  "title": "A brand book that gets opened",
+                  "image": null
+                },
+                {
+                  "description": "Production code, a documented design system, and a content model your editors actually enjoy.",
+                  "icon": "zap",
+                  "title": "A product your team can run",
+                  "image": null
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the work",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Deliverables that outlive the engagement."
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "description": "What most clients want to know before the first call, answered the way we would answer in person.",
+              "eyebrow": "Before you ask",
+              "items": [
+                {
+                  "answer": "Sprints start where a senior annual hire would, and we will give you a number in the first call — no discovery-phase suspense.",
+                  "question": "What does an engagement cost?"
+                },
+                {
+                  "answer": "We run three teams and book six to eight weeks out. If your deadline is real, say so — we occasionally re-sequence for the right project.",
+                  "question": "How fast can we start?"
+                },
+                {
+                  "answer": "Preferably. The system lands better when the people who will run it help build it. Your designers and writers get a seat, not a review link.",
+                  "question": "Do you work with in-house teams?"
+                },
+                {
+                  "answer": "Yes. A founding partner leads every engagement from kickoff to launch — it is the only way we know to keep the bar where we put it.",
+                  "question": "Will the partners actually be involved?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Ask us directly",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "The honest answers."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Two paragraphs about your project beats a forty-page brief. We reply within two working days — with a yes, a no, or a better idea.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start a project",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the work",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Tell us what you are making."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Ask about availability"
+          },
+          {
+            "section": "offers",
+            "label": "Ask about availability"
+          },
+          {
+            "section": "disciplines",
+            "label": "See the work"
+          },
+          {
+            "section": "method",
+            "label": "Book a first conversation"
+          },
+          {
+            "section": "deliverables",
+            "label": "See the work"
+          },
+          {
+            "section": "faq",
+            "label": "Ask us directly"
+          },
+          {
+            "section": "cta",
+            "label": "Start a project"
+          },
+          {
+            "section": "cta",
+            "label": "See the work"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "deliverables"
+        ]
+      },
       "label": "Services",
       "path": "services",
       "title": "Northline — Services"
@@ -67,6 +632,13 @@
         "content-feature-split",
         "testimonials-wall",
         "call-to-action-centered"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-video",
+          "reason": "The required video cannot be supplied by a placeholder image."
+        }
       ],
       "label": "Work",
       "path": "work",
@@ -82,6 +654,18 @@
         "content-community",
         "call-to-action-boxed"
       ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        },
+        {
+          "section": "roster",
+          "component": "team-roster",
+          "reason": "The roster has no description field."
+        }
+      ],
       "label": "About",
       "path": "about",
       "title": "Northline — About"
@@ -91,6 +675,18 @@
         "hero-basic",
         "contact-routing-form",
         "faq-split"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        },
+        {
+          "section": "routes",
+          "component": "contact-routing-form",
+          "reason": "The custom contact form needs a handler and matching input fields."
+        }
       ],
       "label": "Contact",
       "path": "contact",

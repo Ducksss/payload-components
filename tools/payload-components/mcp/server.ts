@@ -1,12 +1,14 @@
 import { compareInstalledFiles, resolveRecordedFileHashes } from '../component-files'
 import { captureCommandOutput } from '../command-output'
 import { addCommand } from '../commands/add'
+import { addTemplateCommand } from '../commands/add-template'
 import { diffCommand } from '../commands/diff'
 import { doctorCommand } from '../commands/doctor'
 import { listCommand } from '../commands/list'
 import { buildInventory } from '../inventory'
 import { loadAllManifests, loadManifest } from '../manifest'
 import { loadState } from '../state'
+import { templateBlockSetCommand, templateCommands } from '../../../src/lib/templates/commands'
 import { loadAllTemplateManifests, loadTemplateManifest } from '../templates'
 
 /* A Model Context Protocol server so coding agents can browse this registry and
@@ -269,7 +271,10 @@ export const createMcpServer = ({ cwd }: { cwd: string }) => {
           {
             templates: templates.map((template) => ({
               blocks: template.components.length,
-              installCommand: `npx payload-components add-template ${template.slug}`,
+              installCommand: templateBlockSetCommand(template.slug),
+              curatedPages: template.pages
+                .filter((page) => page.curated)
+                .map((page) => page.path || 'home'),
               pages: template.pages.length,
               slug: template.slug,
               summary: template.summary,
@@ -297,9 +302,56 @@ export const createMcpServer = ({ cwd }: { cwd: string }) => {
         type: 'object',
       },
       name: 'get_template',
-      run: async (args) =>
-        JSON.stringify(await loadTemplateManifest(requireString(args, 'template')), null, 2),
+      run: async (args) => {
+        const template = await loadTemplateManifest(requireString(args, 'template'))
+        return JSON.stringify(
+          {
+            ...template,
+            instructions:
+              'Preview project changes with a dry run. Draft commands only prepare scripts. Review and run them separately against a development database. Check links, actions and media before publishing.',
+            pages: template.pages.map((page) => {
+              const { curated, ...commands } = templateCommands(
+                template.slug,
+                page.path,
+                page.components[0],
+              )
+              return { ...page, commands: page.curated ? { ...commands, curated } : commands }
+            }),
+          },
+          null,
+          2,
+        )
+      },
       title: 'Get template',
+    },
+    {
+      name: 'plan_template',
+      title: 'Preview a page or template install',
+      description:
+        'Preview the project-specific changes for one page or a whole template. Uses the CLI dry run without writing files or running generators.',
+      inputSchema: {
+        additionalProperties: false,
+        properties: {
+          template: { type: 'string', description: 'Template slug from list_templates.' },
+          page: {
+            type: 'string',
+            description:
+              'Use home for the root page or a path from get_template. Omit for every page.',
+          },
+        },
+        required: ['template'],
+        type: 'object',
+      },
+      run: async (args) => {
+        if (Object.keys(args).some((key) => key !== 'template' && key !== 'page')) {
+          throw new Error('plan_template accepts only template and optional page.')
+        }
+        const templateSlug = requireString(args, 'template')
+        const page = args.page === undefined ? undefined : requireString(args, 'page')
+        return captureCommandOutput(() =>
+          addTemplateCommand({ cwd, dryRun: true, page, templateSlug }),
+        )
+      },
     },
   ]
 
@@ -360,7 +412,7 @@ export const createMcpServer = ({ cwd }: { cwd: string }) => {
         return respond({
           capabilities: { tools: { listChanged: false } },
           instructions:
-            "Read-only registry access. Use search_components or list_components to find a block, get_component for its contract, and plan_install to see what an install would change. To actually install, run the printed npx command in the user's shell.",
+            "Read-only registry access. Use search_components or list_components to find a block, get_component for its contract, and plan_install to see what a block would change. Use get_template and plan_template for whole templates or single pages. To actually install, run the printed npx command in the user's shell.",
           protocolVersion:
             typeof requested === 'string' && SUPPORTED_PROTOCOL_VERSIONS.includes(requested)
               ? requested

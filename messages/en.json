@@ -28,10 +28,11 @@
       "templates": "Templates",
       "blog": "Blog",
       "about": "About"
-    }
+    },
+    "mainNavigation": "Main"
   },
   "Consent": {
-    "title": "Analytics cookies",
+    "title": "Allow analytics cookies?",
     "description": "Google Analytics and PostHog show us which components and docs get used. Decline and neither loads: no cookie, no identifier. Page-speed checks run either way and store nothing.",
     "privacy": "Privacy",
     "decline": "Decline",
@@ -192,11 +193,12 @@
       "blocksGuide": "Block guide",
       "templates": "Templates"
     },
-    "description": "Browse all {count} installable Payload CMS components. One CLI command wires blocks into page layouts or the Lexical post editor. Choose from heroes, features, pricing, integrations, stats, FAQs, content, teams, embeds, and footers, or compose file-only components in your article template.",
+    "description": "Browse all {count} installable Payload CMS components. One CLI command wires blocks into Pages or the Lexical post editor. Compose file-only components in React.",
     "installation": "See how one-command installation works",
     "blocksGuide": "Follow a block from config to live page",
     "templates": "Explore Payload CMS template concepts",
-    "license": "MIT licensed"
+    "license": "MIT licensed",
+    "breakdown": "{pages} Page blocks · {editor} Post editor blocks · {files} file-only components"
   },
   "CatalogBrowser": {
     "filter": "Filter components",
@@ -271,6 +273,20 @@
         "default": "Default",
         "round": "Round"
       }
+    },
+    "export": {
+      "theme": "Export CSS",
+      "recipe": "Save recipe",
+      "themeHeading": "Take this theme with you",
+      "recipeHeading": "Reuse this selection",
+      "recipeNote": "Save the block versions and theme together. Move the JSON file into your project and review the plan before applying it.",
+      "themeNote": "Import the downloaded CSS after Tailwind in your frontend stylesheet. You can also preview the same theme with the CLI.",
+      "scope": "Add data-payload-theme to the wrapper around the blocks you want to style.",
+      "guide": "Read the guide",
+      "close": "Close export",
+      "download": "Download {format}",
+      "palette": "Hue {hue}° · Radius {radius}rem",
+      "review": "Preview changes"
     }
   },
   "EditorialRoadmap": {
@@ -316,7 +332,7 @@
     "eyebrow": "Templates",
     "title": "Payload CMS template concepts, built from installable blocks",
     "status": "Concept preview",
-    "disclosure": "This is a browsable full-site concept. Every section is composed from blocks in the open registry, and one command installs the whole block set — the curated copy shown here is not seeded, so you assemble the pages yourself in the admin.",
+    "disclosure": "Install one block, a page or the full block set. Supported pages include editable copy. The preview’s navigation, imagery and styling stay here.",
     "startingPoint": "Choose a starting point",
     "description": "Explore complete Payload CMS and Next.js site concepts across fifteen verticals — SaaS, agency, commerce, healthcare, restaurant, real estate, music and more. Open every page in a live preview, then trace each section back to a typed block you can install today.",
     "components": "Browse installable components",
@@ -327,14 +343,14 @@
     "questionsHeading": "Payload CMS template questions, answered",
     "questionsIntro": "The concepts are intentionally open about what works today and what remains a design reference.",
     "q1": "Are these Payload CMS templates installable?",
-    "a1": "No. They are browsable full-site concepts, not packaged starter repositories. The individual blocks in each recipe are installable, and every recipe links to the relevant component documentation.",
+    "a1": "You can install any block set in an existing Payload project. Choose a single page or all pages and run the generated script to create unpublished drafts. The inspector shows which pages include curated copy.",
     "q2": "How do these differ from Payload’s official template?",
     "a2": "The official website template gives a new project a complete application foundation. These concepts show how a full marketing site can look and which typed blocks compose each page, without replacing that starter-project role.",
     "q3": "Can I use the recipes in an existing Payload project?",
     "a3": "Yes. Open a concept, inspect its ordered recipe, and choose the sections that fit your site. The catalog documents each block’s fields and the supported Payload CMS v3 installation path.",
     "communityEyebrow": "Community",
-    "communityHeading": "Templates are decided in the open",
-    "communityIntro": "These concepts exist to answer one question with the community: should full-site templates become installable? The recipes, fictional brands, and installer RFC all live in the public repository — nothing gated, no email capture.",
+    "communityHeading": "Help improve these templates",
+    "communityIntro": "The recipes and fictional brands are public. Share a field that needs work, a layout your team uses or a draft you would like to see supported.",
     "allConcepts": "All concepts",
     "filter": "Filter concepts by category",
     "showing": "Showing {visible} of {total} concepts",
@@ -364,7 +380,14 @@
       "restaurant": "Restaurant",
       "saas": "SaaS",
       "trade": "Trade"
-    }
+    },
+    "jobs": {
+      "products": "Launch a product",
+      "business": "Sell a service",
+      "community": "Serve a community",
+      "creative": "Showcase work"
+    },
+    "curatedCount": "{count, plural, =0 {Sample drafts} one {# curated draft} other {# curated drafts}}"
   },
   "Blog": {
     "metadataTitle": "Payload CMS block and installer guides",
@@ -1009,5 +1032,59 @@
       "description": "Render a LaTeX equation with KaTeX and an optional caption.",
       "target": "Post editor block · Lexical · Posts.content"
     }
+  },
+  "TemplateInspector": {
+    "livePreview": "{title} live preview",
+    "size": "{pages} pages · {blocks} unique blocks",
+    "view": "Preview content",
+    "concept": "Concept",
+    "draft": "Editable draft",
+    "draftFrameTitle": "{title} · {page} draft preview",
+    "draftSummary": "{page} draft with {count} sections. Use Editor fields to try changes.",
+    "loading": "Loading draft…",
+    "inspect": "Inspect {page}",
+    "recipe": "Recipe",
+    "fields": "Editor fields",
+    "changes": "Changes",
+    "section": "Selected block",
+    "docs": "Open {block} docs in a new tab",
+    "draftSource": "Draft content",
+    "sample": "Sample copy",
+    "authored": "Curated copy",
+    "sampleOnly": "This page uses block samples. The concept’s copy is unavailable as a draft.",
+    "draftNote": "Try the text fields here. Changes stay in this tab and won’t transfer with the command.",
+    "draftStyle": "Site preview with neutral styles. Your project supplies the theme, media and working links.",
+    "reset": "Reset block",
+    "fieldCount": "{count, plural, one {# row} other {# rows}}",
+    "install": "Install scope",
+    "one": "Install {block}",
+    "page": "Prepare {page} sample draft",
+    "curated": "Prepare {page} curated draft",
+    "all": "Install all {count} blocks",
+    "drafts": "Prepare {count} sample drafts",
+    "plan": "Preview {page} changes",
+    "copy": "Copy command",
+    "copyBlock": "Copy the {block} install command",
+    "copyScope": "Copy command · {scope}",
+    "only": "This installs only {block}.",
+    "allNote": "Installs the blocks for every page. Assemble the layouts in Payload.",
+    "script": "Installs {count} blocks. Review and run the generated script yourself to create unpublished drafts.",
+    "planNote": "Checks {count} blocks in your project and prints the proposed edits without writing files.",
+    "styleNote": "The concept’s shell and styling stay here.",
+    "setup": "Before publishing",
+    "links": "Assign destinations for these placeholder links.",
+    "actions": "Connect these sample form actions to your backend.",
+    "media": "Supply media for these sections.",
+    "localPlan": "Expected changes for a starter project. Run a dry run locally to check your exact files.",
+    "files": "{count} block source files",
+    "registration": "Payload registration",
+    "generated": "Generated files",
+    "extras": "Packages",
+    "recipeGuide": "Reuse these blocks and customize styles",
+    "previewPlan": "Copy dry run",
+    "copyPlan": "Copy the dry run for this scope",
+    "copyRecipe": "Copy block recipe",
+    "recipeHelp": "Save the JSON for the selected scope as a recipe. It contains block versions only.",
+    "openDocs": "Docs"
   }
 }

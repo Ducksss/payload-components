@@ -149,6 +149,9 @@ describe('release gate configuration', () => {
 
     expect(getWorkflowJob(workflow, 'fresh-payload-smoke')).toContain('needs: changes')
     const parsed = parse(workflow)
+    const smokeJob = getWorkflowJob(workflow, 'fresh-payload-smoke')
+    expect(smokeJob).toContain("if: matrix.scenario == 'website' && matrix.shard-index == 0")
+    expect(smokeJob).toContain('run: pnpm test:curated')
     const cases = parsed.jobs['fresh-payload-smoke'].strategy.matrix.include
     expect(cases.filter((entry: { scenario: string }) => entry.scenario === 'bare')).toHaveLength(1)
     expect(

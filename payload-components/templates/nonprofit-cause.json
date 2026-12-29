@@ -39,6 +39,13 @@
         "team-roster",
         "call-to-action-centered"
       ],
+      "curatedIssues": [
+        {
+          "section": "catchment",
+          "component": "hero-video",
+          "reason": "The required video cannot be supplied by a placeholder image."
+        }
+      ],
       "label": "Home",
       "path": "",
       "title": "Rivermouth Trust — Restoring a river, reach by reach"
@@ -53,6 +60,13 @@
         "faq-accordion",
         "call-to-action-boxed"
       ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        }
+      ],
       "label": "Our Work",
       "path": "work",
       "title": "Rivermouth Trust — Our Work"
@@ -65,6 +79,13 @@
         "content-quote",
         "testimonials-wall",
         "call-to-action-boxed"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        }
       ],
       "label": "Impact",
       "path": "impact",
@@ -79,6 +100,13 @@
         "faq-split",
         "call-to-action-centered"
       ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        }
+      ],
       "label": "Get Involved",
       "path": "involved",
       "title": "Rivermouth Trust — Get Involved"
@@ -90,6 +118,18 @@
         "content-stats",
         "contact-routing-form",
         "faq-card"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        },
+        {
+          "section": "contact",
+          "component": "contact-routing-form",
+          "reason": "The custom contact form needs a handler and matching input fields."
+        }
       ],
       "label": "Donate",
       "path": "donate",

@@ -202,14 +202,15 @@ test.describe('Template detail pages (/templates/<slug>)', () => {
             properties: {
               command: starterInstallCommand,
               component: starterBlockSlug,
+              template: template.slug,
+              scope: 'block',
               source_path: detailHref,
             },
           },
         ]),
       )
 
-      /* Scoped to main — the only command is one real block from the recipe;
-         the full concept remains explicitly non-installable. */
+      /* The inspector shows only the active scope’s copyable command. */
       const text = await page.locator('main').innerText()
       expect(text.match(/payload-components\s+add/gi)).toHaveLength(1)
       expect(text).not.toMatch(/\bwaitlist\b/i)

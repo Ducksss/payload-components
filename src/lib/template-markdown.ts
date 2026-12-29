@@ -1,5 +1,7 @@
 import { localizeHref, type SiteLocale } from '@/i18n/config'
 import { siteUrl } from '@/lib/site'
+import { templateCommands } from '@/lib/templates/commands'
+import { getCuratedPage } from '@/lib/templates/curated'
 import {
   templateDetailHref,
   templateInstallCommand,
@@ -21,8 +23,18 @@ export function getTemplateLLMText(template: TemplateShowcase, locale: SiteLocal
     '',
     '## Installation',
     '',
+    'Choose a scope. Run a dry run in your project before installing. The CLI only writes scripts for drafts. Review them and run the printed Payload command yourself against a development database. Check links, media and actions before publishing.',
+    '',
+    'All blocks, without drafts',
+    '',
     '```bash',
     templateInstallCommand(template),
+    '```',
+    '',
+    'All pages with sample copy',
+    '',
+    '```bash',
+    templateInstallCommand(template) + ' --demo',
     '```',
     '',
     '## Included blocks',
@@ -32,17 +44,31 @@ export function getTemplateLLMText(template: TemplateShowcase, locale: SiteLocal
     ),
     '',
     '## Page plan',
-    ...template.pages.flatMap((page) => [
-      '',
-      `### ${page.label} (/${page.path})`,
-      '',
-      page.title,
-      page.description,
-      '',
-      ...page.sections.map(
-        (section, index) => `${index + 1}. ${section.componentSlug} — ${section.id}`,
-      ),
-    ]),
+    ...template.pages.flatMap((page) => {
+      const commands = templateCommands(template.slug, page.path, page.sections[0].componentSlug)
+      const curated = getCuratedPage(template, page)
+      return [
+        '',
+        `### ${page.label} (/${page.path})`,
+        '',
+        page.title,
+        page.description,
+        '',
+        `- First block only · \`${commands.one}\``,
+        `- Preview page changes · \`${commands.plan}\``,
+        `- Prepare a sample draft · \`${commands.page}\``,
+        ...(curated
+          ? [
+              `- Prepare a curated draft · \`${commands.curated}\``,
+              `- Check ${curated.unresolvedLinks.length} placeholder links, ${curated.unresolvedActions.length} actions and ${curated.placeholderMedia.length} media slots.`,
+            ]
+          : ['- Sample copy only.']),
+        '',
+        ...page.sections.map(
+          (section, index) => `${index + 1}. ${section.componentSlug} — ${section.id}`,
+        ),
+      ]
+    }),
     '',
     '## Visual direction',
     '',

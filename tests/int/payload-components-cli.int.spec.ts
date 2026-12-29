@@ -27,6 +27,10 @@ type CliModule = {
     argv: string[]
     commands: {
       addCommand: (options: unknown) => Promise<void>
+      addBatchCommand: (options: unknown) => Promise<void>
+      convertCommand: (options: unknown) => Promise<void>
+      recipeCommand: (options: unknown) => Promise<void>
+      themeCommand: (options: unknown) => Promise<void>
       addTemplateCommand: (options: unknown) => Promise<void>
       diffCommand: (options: unknown) => Promise<boolean>
       doctorCommand: (options: unknown) => Promise<0 | 1 | 2>
@@ -47,6 +51,10 @@ type CliModule = {
 
 const makeCommands = () => ({
   addCommand: vi.fn().mockResolvedValue(undefined),
+  addBatchCommand: vi.fn().mockResolvedValue(undefined),
+  convertCommand: vi.fn().mockResolvedValue(undefined),
+  recipeCommand: vi.fn().mockResolvedValue(undefined),
+  themeCommand: vi.fn().mockResolvedValue(undefined),
   addTemplateCommand: vi.fn().mockResolvedValue(undefined),
   diffCommand: vi.fn().mockResolvedValue(true),
   doctorCommand: vi.fn().mockResolvedValue(0),
@@ -79,7 +87,7 @@ describe('payload-components CLI parsing and orchestration', () => {
 
   it('describes the localize mutation flags accurately', () => {
     expect(cli.usage).toContain(
-      '--dry-run  Validate and preview an add, localize, update, or remove without changing files or running commands.',
+      '--dry-run  Show the plan without writing project files. Use separately from --demo.',
     )
     expect(cli.usage).toContain(
       '--force  Let localize replace configured locales and wrap edited configs, update overwrite edits, remove delete unverifiable source, or init replace edited managed base files.',
@@ -176,8 +184,8 @@ describe('payload-components CLI parsing and orchestration', () => {
   })
 
   it('rejects unknown flags and missing --cwd values', () => {
-    expect(() => cli.parseArgs?.(['seed', 'hero-basic', '--verbose'])).toThrow(
-      'Unknown option "--verbose".',
+    expect(() => cli.parseArgs?.(['seed', 'hero-basic', '--unknown'])).toThrow(
+      'Unknown option "--unknown".',
     )
     expect(() => cli.parseArgs?.(['seed', 'hero-basic', '--cwd', '--demo'])).toThrow(
       'Missing value for --cwd.',
@@ -290,12 +298,106 @@ describe('payload-components CLI parsing and orchestration', () => {
       write: vi.fn(),
     })
 
-    expect(commands.addCommand).toHaveBeenCalledTimes(2)
-    expect(
-      commands.addCommand.mock.calls.map(
-        ([options]) => (options as { componentName: string }).componentName,
-      ),
-    ).toEqual(['hero-basic', 'faq-card'])
+    expect(commands.addCommand).not.toHaveBeenCalled()
+    expect(commands.addBatchCommand).toHaveBeenCalledExactlyOnceWith({
+      componentNames: ['hero-basic', 'faq-card'],
+      cwd: '/tmp/workspace',
+      demo: false,
+      dryRun: false,
+      localized: false,
+    })
+  })
+
+  it('opts in to registry tracing for a batch and a template', async () => {
+    const commands = makeCommands()
+    const options = { commands, defaultCwd: '/tmp/workspace', write: vi.fn() }
+    await cli.runCli?.({ ...options, argv: ['add', 'hero-basic', 'hero-split', '--verbose'] })
+    await cli.runCli?.({ ...options, argv: ['add-template', 'saas-launch', '--verbose'] })
+    expect(commands.addBatchCommand).toHaveBeenCalledWith(
+      expect.objectContaining({ verbose: true }),
+    )
+    expect(commands.addTemplateCommand).toHaveBeenCalledWith(
+      expect.objectContaining({ verbose: true }),
+    )
+    expect(() => cli.parseArgs?.(['add', '--verbose', '--verbose'])).toThrow(
+      'only be specified once',
+    )
+  })
+
+  it('keeps explicit page, recipe, style and conversion choices across dispatch', async () => {
+    const commands = makeCommands()
+    const options = { commands, defaultCwd: '/tmp/workspace', write: vi.fn() }
+    await cli.runCli?.({
+      ...options,
+      argv: ['add-template', 'restaurant-bistro', '--page', 'home', '--curated', '--demo'],
+    })
+    expect(commands.addTemplateCommand).toHaveBeenCalledWith({
+      cwd: options.defaultCwd,
+      templateSlug: 'restaurant-bistro',
+      page: 'home',
+      demo: true,
+      curated: true,
+      dryRun: false,
+      localized: false,
+    })
+    await cli.runCli?.({
+      ...options,
+      argv: ['theme', '--radius', '0', '--hue', '165.6', '--dry-run'],
+    })
+    expect(commands.themeCommand).toHaveBeenCalledWith({
+      cwd: options.defaultCwd,
+      radiusRem: 0,
+      hue: 165.6,
+      dryRun: true,
+    })
+    await cli.runCli?.({
+      ...options,
+      argv: ['recipe', 'export', 'client.json', 'hero-basic', '--hue', '0', '--radius', '.5'],
+    })
+    expect(commands.recipeCommand).toHaveBeenCalledWith({
+      cwd: options.defaultCwd,
+      args: ['export', 'client.json', 'hero-basic'],
+      radiusRem: 0.5,
+      hue: 0,
+      dryRun: false,
+    })
+    await cli.runCli?.({ ...options, argv: ['convert', './Intro.tsx', '--dry-run'] })
+    expect(commands.convertCommand).toHaveBeenCalledWith({
+      cwd: options.defaultCwd,
+      source: './Intro.tsx',
+      dryRun: true,
+    })
+  })
+
+  it.each([
+    'add-template restaurant-bistro --curated --demo',
+    'add-template restaurant-bistro --page home --curated',
+    'add-template restaurant-bistro --page',
+    'add-template restaurant-bistro --page home --page home',
+    'theme --hue 361',
+    'theme --radius 2.5',
+    'theme --hue 0 --hue 90',
+    'theme --hue NaN',
+    'theme --radius 1rem',
+    'theme extra',
+    'seed hero-basic --verbose',
+    'recipe apply client.json --radius 0',
+    'add hero-basic --hue 0',
+    'add hero-basic --page home',
+    'convert',
+    'convert one.tsx two.tsx',
+    'convert one.tsx --demo',
+  ])('refuses unsupported inputs before mutation for %s', async (input) => {
+    const commands = makeCommands()
+    await expect(
+      cli.runCli?.({
+        commands,
+        defaultCwd: '/tmp/workspace',
+        write: vi.fn(),
+        argv: input.split(' '),
+      }),
+    ).rejects.toThrow()
+    for (const handler of Object.values(commands)) expect(handler).not.toHaveBeenCalled()
   })
 
   it('dispatches list and diff with --json and exits non-zero on drift', async () => {

@@ -72,6 +72,7 @@
     "thumbnails:build": "cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/build-block-thumbnails.ts",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "tsx tools/run-e2e.ts",
+    "test:curated": "cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/smoke/curated-page.ts",
     "test:fresh": "cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/smoke/fresh-payload-repo.ts",
     "test:install": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts tests/int/payload-components.int.spec.ts tests/int/payload-components-registry.int.spec.ts tests/int/payload-components-add-command.int.spec.ts tests/int/payload-components-doctor-command.int.spec.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",

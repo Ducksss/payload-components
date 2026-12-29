@@ -316,7 +316,25 @@ npx payload run payload-components/seed-template-saas-launch.ts
 The script creates five unpublished Pages in layout order, using each block's
 sample content. The preview's copy and theme stay on the site. Rerun the same
 script after an interruption to resume without replacing verified Pages.
-[Read how template demos work](https://www.payload-components.xyz/docs/cli#install-a-template).
+[Read how template demos work](content/docs/cli.mdx).
+
+To install one page with the concept’s writing, check the plan first. This example
+installs seven blocks. Review the generated script and the six placeholder links,
+and verify the development database before running the last command.
+
+```sh
+npx payload-components add-template restaurant-bistro --page home --dry-run
+npx payload-components add-template restaurant-bistro --page home --demo --curated
+npx payload run payload-components/seed-template-restaurant-bistro--page-home--curated.ts
+```
+
+Edit the headline and FAQ in Payload. Repeat the same runner to keep verified edits.
+The inspector shows which pages support curated copy. All pages support samples.
+Maintainers can run `pnpm test:curated` to verify this workflow in a temporary SQLite starter.
+
+- [Export themes and reuse recipes](content/docs/recipes.mdx). Download CSS or a versioned JSON selection from the catalog.
+- [Review a React section conversion](content/docs/convert.mdx). Generate a local block config and renderer from supported TSX props.
+- [Check Tailwind v4 styles](content/docs/installation.mdx#portable-styles). Preview default tokens and scoped theme changes with `npx payload-components theme --dry-run`.
 
 ### Localize A Project
 

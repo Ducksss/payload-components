@@ -1,169 +1,340 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 
-import { ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react'
 
+import Link from '@/i18n/Link'
 import { localizeHref, normalizeSiteLocale } from '@/i18n/config'
-import type { TemplateShowcase, TemplateViewportPreset } from '@/lib/templates/types'
-
 import { trackTemplateEvent } from '@/lib/analytics'
-import { templatePreviewHref } from '@/lib/templates/registry'
+import { templateCommands } from '@/lib/templates/commands'
+import { installSelection, type DraftContent, type InstallScope } from '@/lib/templates/inspector'
+import type { InspectorData } from '@/lib/templates/inspector-data'
+import type { TemplateViewportPreset } from '@/lib/templates/types'
 import { cn } from '@/utilities/ui'
 
-/* Detail-page preview: one same-origin iframe onto the raw full-preview route,
- * with a page switcher and real-width viewport presets. Like the docs
- * ComponentPreviewFrame, the presets change the iframe's actual width so the
- * template's Tailwind breakpoints genuinely reflow — never CSS-scale a desktop
- * render to fake mobile. The frame keeps a fixed visible height and lets the
- * document inside scroll naturally. Only this one iframe exists per detail
- * page; the gallery mounts none.
- *
- * Interaction events (page switch, viewport switch, open full preview) are
- * reported here with the approved anonymous properties only. */
+import { TemplateChanges } from './TemplateChanges'
+import { TemplateEditorFields } from './TemplateEditorFields'
+import { TemplateInspectorFrame } from './TemplateInspectorFrame'
+import { TemplateInstall } from './TemplateInstall'
 
-const PRESETS: {
-  icon: typeof Monitor
-  label: string
-  value: TemplateViewportPreset
-  width: number | null
-}[] = [
-  { icon: Monitor, label: 'Desktop', value: 'desktop', width: null },
-  { icon: Tablet, label: 'Tablet', value: 'tablet', width: 768 },
-  { icon: Smartphone, label: 'Mobile', value: 'mobile', width: 390 },
-]
+const PRESETS = [
+  { icon: Monitor, value: 'desktop', width: undefined },
+  { icon: Tablet, value: 'tablet', width: 768 },
+  { icon: Smartphone, value: 'mobile', width: 390 },
+] as const
+const PANELS = ['recipe', 'fields', 'changes'] as const
+type Panel = (typeof PANELS)[number]
 
-export function TemplateDetailPreview({
-  onPageChange,
-  onViewportChange,
-  template,
+const toggle =
+  'inline-flex min-h-9 items-center justify-center gap-1 rounded-md px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-pressed:bg-brand/10 aria-pressed:text-brand-600'
+
+function subscribeToHistory(onChange: () => void) {
+  window.addEventListener('popstate', onChange)
+  return () => window.removeEventListener('popstate', onChange)
+}
+
+const draftParam = () => new URLSearchParams(window.location.search).get('draft')
+
+// Keep the static detail page cacheable. Deep links can select a known
+// page but cannot inject field content, paths or installation arguments.
+export function TemplateDetailPreview({ data }: { data: InspectorData }) {
+  const intent = useSyncExternalStore(subscribeToHistory, draftParam, () => null)
+  const initial = data.pages.find(({ path }) => (path || 'home') === intent)
+  return <Inspector key={`${data.slug}/${intent}`} data={data} initial={initial} />
+}
+
+function Inspector({
+  data,
+  initial,
 }: {
-  onPageChange?: (path: string) => void
-  onViewportChange?: (preset: TemplateViewportPreset) => void
-  template: TemplateShowcase
+  data: InspectorData
+  initial?: InspectorData['pages'][number]
 }) {
-  const [activePath, setActivePath] = useState('')
+  const [activePath, setActivePath] = useState(initial?.path ?? '')
   const [preset, setPreset] = useState<TemplateViewportPreset>('desktop')
+  const [selected, setSelected] = useState(0)
+  const [panel, setPanel] = useState<Panel>(initial ? 'fields' : 'recipe')
+  const [draft, setDraft] = useState(!!initial)
+  const [requestedScope, setScope] = useState<InstallScope>(
+    initial ? (initial.curated ? 'curated' : 'page') : 'one',
+  )
+  const [edits, setEdits] = useState<Record<string, DraftContent>>({})
   const locale = normalizeSiteLocale(useLocale())
-  const t = useTranslations('Templates')
+  const t = useTranslations('TemplateInspector')
+  const templates = useTranslations('Templates')
 
-  const activePage = template.pages.find((page) => page.path === activePath) ?? template.pages[0]
-  const src = localizeHref(templatePreviewHref(template.slug, activePage.path), locale)
+  const page = data.pages.find((item) => item.path === activePath) ?? data.pages[0]
+  const scope = requestedScope === 'curated' && !page.curated ? 'page' : requestedScope
+  const src = localizeHref(page.href, locale)
+  const section = page.sections[selected]
+  const block = data.blocks[section.componentSlug]
+  const commands = templateCommands(data.slug, page.path, block.slug)
+  const installing = installSelection(data, page, selected, scope)
+  const plan =
+    scope === 'one'
+      ? `${commands.one} --dry-run`
+      : scope === 'all' || scope === 'drafts'
+        ? `${commands.all} --dry-run`
+        : commands.plan
+  const curated = scope === 'curated' ? page.curated : undefined
+  const properties = {
+    page: page.path,
+    revision: data.revision,
+    source: 'detail',
+    template: data.slug,
+  } as const
+
+  // Keep edits separate for repeated placements of the same block and for
+  // each source. They never enter the install command, analytics or storage.
+  const keyFor = (id: string) => `${page.path}/${id}/${curated ? 'curated' : 'sample'}`
+  const editKey = keyFor(section.id)
+  const content = page.sections.map(({ id, componentSlug }, index) => {
+    const sample = data.blocks[componentSlug].sampleContent
+    const authored = curated?.sections[index].content
+    return edits[keyFor(id)] ?? (authored ? { blockType: sample.blockType, ...authored } : sample)
+  })
+
+  function selectPage(path: string) {
+    const next = data.pages.find((item) => item.path === path)
+    if (!next) return
+    setActivePath(path)
+    setSelected(0)
+    trackTemplateEvent('template_preview_page_change', { ...properties, page: path })
+  }
+
+  function editDraft() {
+    setDraft(true)
+    setPanel('fields')
+    const inspector = document.getElementById('inspector')
+    if (inspector && inspector.getBoundingClientRect().top > 64) {
+      inspector.scrollIntoView({ block: 'start' })
+    }
+    if (!['page', 'drafts', 'curated'].includes(scope)) setScope(page.curated ? 'curated' : 'page')
+  }
+
+  function selectScope(value: InstallScope) {
+    setScope(value)
+    const showDraft = value === 'page' || value === 'drafts' || value === 'curated'
+    setDraft(showDraft)
+    if (value === 'plan') setPanel('changes')
+    else if (showDraft) setPanel('fields')
+    else if (panel === 'fields') setPanel('recipe')
+  }
 
   return (
-    <div className="overflow-hidden rounded-frame border border-border bg-card shadow-card">
-      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/60 px-3 py-2">
+    <div className="overflow-clip rounded-frame border border-border bg-card shadow-card">
+      <div className="flex flex-wrap items-center gap-2 border-b border-border p-2 sm:px-3">
         <div
           role="group"
-          aria-label={t('previewPageLabel', { title: template.title })}
-          className="flex flex-wrap items-center gap-0.5"
+          aria-label={templates('previewPageLabel', { title: data.title })}
+          className="flex flex-wrap items-center gap-0.5 max-sm:w-full max-sm:justify-between"
         >
-          {template.pages.map((page) => (
+          {data.pages.map((item) => (
             <button
-              key={page.path}
+              key={item.path}
               type="button"
-              aria-pressed={page.path === activePage.path}
-              onClick={() => {
-                setActivePath(page.path)
-                onPageChange?.(page.path)
-                trackTemplateEvent('template_preview_page_change', {
-                  page: page.path,
-                  revision: template.revision,
-                  source: 'detail',
-                  template: template.slug,
-                })
-              }}
-              className={cn(
-                'rounded-md px-2.5 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                page.path === activePage.path
-                  ? // brand-600 (not brand) — 14px text on the brand/15 tint over the
-                    // muted toolbar needs the darker step to clear WCAG AA 4.5:1.
-                    'bg-brand/15 font-medium text-brand-600'
-                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
-              )}
+              aria-pressed={item.path === page.path}
+              onClick={() => selectPage(item.path)}
+              className={cn(toggle, 'max-sm:px-1.5 max-sm:text-xs')}
             >
-              {page.label}
+              {item.label}
             </button>
           ))}
         </div>
-
-        <div
-          role="group"
-          aria-label={t('previewViewport')}
-          className="ml-auto flex items-center gap-0.5 rounded-md border border-border bg-background p-0.5"
-        >
-          {PRESETS.map(({ icon: Icon, value }) => {
-            const localizedLabel = t(value)
-
-            return (
+        <div className="ml-auto flex flex-wrap items-center gap-1 sm:gap-2">
+          <div
+            role="group"
+            aria-label={t('view')}
+            className="flex items-center rounded-md border border-border p-0.5"
+          >
+            <button
+              type="button"
+              aria-pressed={!draft}
+              className={cn(toggle, 'text-xs')}
+              onClick={() => {
+                setDraft(false)
+                if (panel === 'fields') setPanel('recipe')
+              }}
+            >
+              {t('concept')}
+            </button>
+            <button
+              type="button"
+              aria-pressed={draft}
+              className={cn(toggle, 'text-xs')}
+              onClick={editDraft}
+            >
+              {t('draft')}
+            </button>
+          </div>
+          <div role="group" aria-label={templates('previewViewport')} className="flex items-center">
+            {PRESETS.map(({ icon: Icon, value }) => (
               <button
                 key={value}
                 type="button"
-                aria-label={localizedLabel}
+                aria-label={templates(value)}
                 aria-pressed={preset === value}
-                title={localizedLabel}
+                title={templates(value)}
                 onClick={() => {
                   setPreset(value)
-                  onViewportChange?.(value)
                   trackTemplateEvent('template_preview_viewport_change', {
-                    page: activePage.path,
-                    revision: template.revision,
-                    source: 'detail',
-                    template: template.slug,
+                    ...properties,
                     viewport: value,
                   })
                 }}
-                className={cn(
-                  'inline-flex size-7 items-center justify-center rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  preset === value
-                    ? 'bg-brand/15 text-brand-600'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
-                )}
+                className={cn(toggle, 'size-9 px-0')}
               >
                 <Icon className="size-4" aria-hidden="true" />
               </button>
-            )
-          })}
+            ))}
+          </div>
+          <a
+            href={src}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              trackTemplateEvent('template_preview_open', { ...properties, viewport: preset })
+            }
+            title={templates('openPreview')}
+            className={cn(toggle, 'px-2 text-xs')}
+          >
+            <ExternalLink className="size-4" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">{templates('openPreview')}</span>
+          </a>
         </div>
-
-        <a
-          href={src}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() =>
-            trackTemplateEvent('template_preview_open', {
-              page: activePage.path,
-              revision: template.revision,
-              source: 'detail',
-              template: template.slug,
-              viewport: preset,
-            })
-          }
-          className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ExternalLink className="size-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">{t('openPreview')}</span>
-          <span className="sr-only sm:hidden">{t('openPreview')}</span>
-        </a>
       </div>
 
-      <div className="flex justify-center bg-dots bg-muted/30 p-3 sm:p-4">
+      <div className="grid min-w-0 lg:grid-cols-[minmax(0,1fr)_21rem] lg:h-[clamp(42rem,78svh,56rem)]">
         <div
           className={cn(
-            'w-full transition-[max-width] duration-300 ease-out',
-            preset !== 'desktop' && 'rounded-lg border border-border shadow-card',
+            'flex h-[34svh] min-h-60 min-w-0 justify-center bg-dots bg-background sm:h-[60svh] lg:h-full lg:min-h-0',
+            draft && 'max-sm:sticky max-sm:top-14 max-sm:z-10 max-sm:min-h-44 max-sm:h-[30svh]',
           )}
-          style={{ maxWidth: PRESETS.find((p) => p.value === preset)?.width ?? undefined }}
         >
-          <iframe
-            src={src}
-            title={t('previewFrameTitle', { page: activePage.label, title: template.title })}
-            loading="lazy"
-            className="block w-full bg-background"
-            style={{ height: 'min(75vh, 900px)' }}
-          />
+          <div
+            className="h-full w-full motion-safe:transition-[max-width] motion-safe:duration-200"
+            style={{ maxWidth: PRESETS.find((item) => item.value === preset)?.width }}
+          >
+            <TemplateInspectorFrame
+              key={src}
+              content={content}
+              data={data}
+              draft={draft}
+              onPage={selectPage}
+              page={page}
+              selected={selected}
+              src={src}
+            />
+          </div>
         </div>
+
+        <aside
+          aria-label={t('inspect', { page: page.label })}
+          className="flex min-h-0 min-w-0 flex-col border-t border-border lg:border-l lg:border-t-0"
+        >
+          <TemplateInstall
+            block={block}
+            command={commands[scope]}
+            data={data}
+            onScope={selectScope}
+            page={page}
+            scope={scope}
+          />
+          <div>
+            <div className="flex min-w-0 items-center gap-2 px-4 pt-4">
+              <select
+                value={selected}
+                aria-label={t('section')}
+                onChange={(event) => setSelected(Number(event.target.value))}
+                className="h-10 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-sm font-medium text-foreground focus-visible:outline-ring"
+              >
+                {page.sections.map(({ id, componentSlug }, index) => (
+                  <option key={id} value={index}>
+                    {String(index + 1).padStart(2, '0')} · {data.blocks[componentSlug].title}
+                  </option>
+                ))}
+              </select>
+              <Link
+                href={`/docs/components/${block.slug}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackTemplateEvent('template_recipe_click', properties)}
+                aria-label={t('docs', { block: block.title })}
+                className="inline-flex min-h-10 items-center gap-1 rounded-md px-1 text-sm font-medium text-brand-600 hover:underline focus-visible:outline-ring"
+              >
+                {t('openDocs')} <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div
+              role="group"
+              aria-label={t('inspect', { page: page.label })}
+              className="flex items-center justify-between gap-1 border-b border-border p-3"
+            >
+              {PANELS.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={panel === value}
+                  className={cn(toggle, 'flex-1 whitespace-nowrap px-2 text-xs')}
+                  onClick={() => (value === 'fields' ? editDraft() : setPanel(value))}
+                >
+                  {t(value)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div
+            key={`${page.path}/${panel}/${panel === 'fields' ? editKey : ''}`}
+            className="min-h-0 min-w-0 overflow-y-auto p-4 lg:flex-1"
+          >
+            {panel === 'recipe' && (
+              <ol className="grid gap-1">
+                {page.sections.map(({ id, componentSlug }, index) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      aria-pressed={selected === index}
+                      className={cn(toggle, 'w-full justify-start gap-3 py-1 text-left')}
+                      onClick={() => setSelected(index)}
+                    >
+                      <span className="font-mono text-xs">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {data.blocks[componentSlug].title}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {panel === 'fields' && (
+              <TemplateEditorFields
+                key={editKey}
+                content={content[selected]}
+                dirty={!!edits[editKey]}
+                onChange={(value) => setEdits((current) => ({ ...current, [editKey]: value }))}
+                onReset={() =>
+                  setEdits((current) => {
+                    const next = { ...current }
+                    delete next[editKey]
+                    return next
+                  })
+                }
+              />
+            )}
+            {panel === 'changes' && <TemplateChanges blocks={installing} plan={plan} />}
+            {draft && (
+              <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                <span className="font-medium text-foreground">
+                  {t('draftSource')} · {curated ? t('authored') : t('sample')}
+                </span>
+                <br />
+                {t('draftStyle')}
+              </p>
+            )}
+          </div>
+        </aside>
       </div>
     </div>
   )

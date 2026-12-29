@@ -225,7 +225,7 @@ describe('landing styles', () => {
 })
 
 describe('landing copy', () => {
-  it('sells blocks, not full-site templates', async () => {
+  it('links the block walkthrough to one editable page', async () => {
     const files = await readdir(path.join(repoRoot, 'src', 'components', 'site', 'landing'))
     const sources = await Promise.all(files.map(landing))
     const copy = JSON.stringify([
@@ -237,7 +237,7 @@ describe('landing copy', () => {
       landingSteps,
     ])
 
-    expect(sources.join('\n')).not.toMatch(/\/templates|site\/templates/)
+    expect(sources.join('\n')).toContain('/templates/restaurant-bistro?draft=home#inspector')
     expect(copy).not.toMatch(/template/i)
   })
 })

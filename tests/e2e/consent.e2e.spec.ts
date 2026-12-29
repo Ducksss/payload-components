@@ -40,6 +40,76 @@ test.describe('Analytics consent gate', () => {
     ).toBeNull()
   })
 
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1280, height: 900 },
+  ]) {
+    test(`the undecided banner leaves catalog and template actions reachable at ${viewport.width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto(`${baseURL}/components?add=hero-basic`)
+      const panel = page.locator(banner)
+      const tray = page.getByRole('region', { name: 'Selected components' })
+      await expect(panel).toBeVisible()
+      await expect(tray).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
+      const expectTrayClear = async () => {
+        await expect
+          .poll(async () => {
+            const bar = await panel.boundingBox()
+            const selection = await tray.boundingBox()
+            return !!bar && !!selection && selection.y + selection.height <= bar.y + 1
+          })
+          .toBe(true)
+        await tray.getByRole('button', { name: 'Copy install command' }).click({ trial: true })
+        await tray.getByRole('button', { name: 'Clear selection' }).click({ trial: true })
+      }
+      await expectTrayClear()
+      expect((await panel.boundingBox())!.height).toBeLessThan(100)
+      await expect(panel.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy')
+      for (const name of ['Decline', 'Accept']) {
+        await expect(panel.getByRole('button', { name })).toBeInViewport({ ratio: 1 })
+      }
+      if (viewport.width === 390) {
+        const toggle = panel.getByRole('button', { name: 'Allow analytics cookies?' })
+        await toggle.press('Enter')
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+        await expect(panel.locator('#consent-mobile-description')).toBeVisible()
+        await expectTrayClear()
+        await toggle.press('Space')
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        await expectTrayClear()
+        await page.setViewportSize({ width: 320, height: 680 })
+        await expectTrayClear()
+        await tray.getByRole('button', { name: 'Save recipe' }).click({ trial: true })
+        await page.setViewportSize(viewport)
+        await expectTrayClear()
+      }
+      await tray.getByRole('button', { name: 'Clear selection' }).click()
+      await expect(tray).toHaveCount(0)
+
+      await page.goto(`${baseURL}/templates/saas-launch`)
+      await expect(panel).toBeVisible()
+      const copy = page.locator('#template-install-scope + div button[data-copy-command]')
+      await expect(copy).toBeInViewport({ ratio: 1 })
+      await copy.click({ trial: true })
+      await page.evaluate(() =>
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
+      )
+      const last = page.getByRole('contentinfo').getByRole('link').last()
+      await expect(last).toBeInViewport({ ratio: 1 })
+      const finalLink = (await last.boundingBox())!
+      expect(finalLink.y + finalLink.height).toBeLessThanOrEqual((await panel.boundingBox())!.y)
+      await last.click({ trial: true })
+      expect(await page.evaluate(() => localStorage.getItem('pc_consent'))).toBeNull()
+      await expect(page.locator(gatedScripts)).toHaveCount(0)
+      await panel.getByRole('button', { name: 'Decline' }).click()
+      await expect(panel).toHaveCount(0)
+      await expect(page.locator('html')).toHaveCSS('scroll-padding-bottom', '0px')
+    })
+  }
+
   test('still measures Web Vitals before a choice is made', async ({ page }) => {
     // Cookieless providers carry no consent requirement, and gating them would
     // blind Core Web Vitals on most traffic for no privacy gain.

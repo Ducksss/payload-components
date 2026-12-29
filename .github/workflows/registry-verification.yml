@@ -356,6 +356,18 @@ jobs:
             pnpm test:fresh -- --scenario "${{ matrix.scenario }}" --shard-index "${{ matrix.shard-index }}" --keep-temp 2>&1 | tee payload-components-fresh.log
           fi
 
+      # The curated check uses a separate SQLite website. Run it once, after
+      # the ordinary smoke so its Node version cannot change other fixtures.
+      - name: Select Node for the editable-page fixture
+        if: matrix.scenario == 'website' && matrix.shard-index == 0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.3
+
+      - name: Verify draft edits survive a reinstall
+        if: matrix.scenario == 'website' && matrix.shard-index == 0
+        run: pnpm test:curated
+
       - name: Upload failure artifacts
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

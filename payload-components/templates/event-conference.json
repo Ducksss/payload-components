@@ -38,6 +38,13 @@
         "pricing-cards",
         "call-to-action-signup"
       ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-aurora",
+          "reason": "The hero allows at most three metrics."
+        }
+      ],
       "label": "Home",
       "path": "",
       "title": "Frameworks ’26 — Two days for people who ship the web"
@@ -50,6 +57,248 @@
         "testimonials-wall",
         "call-to-action-centered"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Every talk on this list was proposed blind, read by nine working engineers and designers, and accepted on the strength of the trade-off it names. Eleven of these speakers have never keynoted anywhere.",
+              "eyebrow": "The lineup · 48 speakers",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Blind review, every edition"
+                },
+                {
+                  "label": "Eleven first-time speakers"
+                },
+                {
+                  "label": "Everyone stays both days"
+                }
+              ],
+              "title": "Forty-eight people who had to ship it first."
+            }
+          },
+          {
+            "component": "team-roster",
+            "content": {
+              "eyebrow": "By room",
+              "groups": [
+                {
+                  "label": "Main Stage — Halle Nord",
+                  "members": [
+                    {
+                      "name": "Ines Okonjo",
+                      "role": "Opening keynote"
+                    },
+                    {
+                      "name": "Dmitri Vance",
+                      "role": "Closing keynote"
+                    },
+                    {
+                      "name": "Priya Raman",
+                      "role": "Design engineering"
+                    },
+                    {
+                      "name": "Amara Diallo",
+                      "role": "Accessibility architecture"
+                    }
+                  ]
+                },
+                {
+                  "label": "Systems — The Annex",
+                  "members": [
+                    {
+                      "name": "Tobias Lindqvist",
+                      "role": "Rendering runtimes"
+                    },
+                    {
+                      "name": "Wren Alcázar",
+                      "role": "Data at the edge"
+                    },
+                    {
+                      "name": "Kofi Mensah",
+                      "role": "Build pipelines"
+                    },
+                    {
+                      "name": "Sana Beric",
+                      "role": "Observability"
+                    }
+                  ]
+                },
+                {
+                  "label": "Craft — The Gallery",
+                  "members": [
+                    {
+                      "name": "Ren Nakamura",
+                      "role": "Editorial systems"
+                    },
+                    {
+                      "name": "Lucía Ferrand",
+                      "role": "Motion and interaction"
+                    },
+                    {
+                      "name": "Elias Thorne",
+                      "role": "Typography on screen"
+                    },
+                    {
+                      "name": "Nour Haddad",
+                      "role": "Design tokens"
+                    }
+                  ]
+                },
+                {
+                  "label": "Workshop floor — Level three",
+                  "members": [
+                    {
+                      "name": "Marguerite Oyelaran",
+                      "role": "Content modelling"
+                    },
+                    {
+                      "name": "Jonas Vermeer",
+                      "role": "Migrations without downtime"
+                    },
+                    {
+                      "name": "Thandi Nkosi",
+                      "role": "Testing the front end"
+                    },
+                    {
+                      "name": "Vikram Sahu",
+                      "role": "Performance clinic"
+                    }
+                  ]
+                }
+              ],
+              "title": "The rooms, and who is in them."
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "citation": "Amara Diallo, programme chair",
+              "eyebrow": "Blind review",
+              "paragraphs": [
+                {
+                  "text": "Proposals arrive with the speaker’s name, employer, and links stripped out. The committee reads the argument and the trade-off, scores it, and only afterwards finds out who wrote it."
+                },
+                {
+                  "text": "It is slower and it is far more work, and it is the reason a first-time speaker from a four-person studio has opened Main Stage two editions running."
+                }
+              ],
+              "quote": "We rejected a proposal from someone on our own committee this year. That is the entire point of doing it blind.",
+              "title": "Nine readers. No names. No logos."
+            }
+          },
+          {
+            "component": "testimonials-wall",
+            "content": {
+              "description": "Six things people wrote to us after Frameworks ’25, lightly trimmed and otherwise left alone.",
+              "eyebrow": "Past editions",
+              "testimonials": [
+                {
+                  "author": "Halvard Ness",
+                  "quote": "The Systems room ran a live terminal on every talk. Watching someone actually break their own build in front of nine hundred people did more for me than a year of blog posts.",
+                  "role": "Principal engineer, Northwind"
+                },
+                {
+                  "author": "Meret Buchholz",
+                  "quote": "I came on a community pass with no employer behind me and nobody treated me differently. The badge has your name on it and nothing else, and that changes every conversation.",
+                  "role": "Independent design engineer"
+                },
+                {
+                  "author": "Osei Boateng",
+                  "quote": "Every speaker was still in the building at six. I got twenty minutes with the person whose migration we had copied wholesale, and she told me which half of it not to.",
+                  "role": "Platform lead, Globex"
+                },
+                {
+                  "author": "Lena Þórsdóttir",
+                  "quote": "Captions in all three rooms, a quiet room with nothing programmed in it, and a step-free route to every seat. I did not have to ask for any of it in advance.",
+                  "role": "Accessibility consultant"
+                },
+                {
+                  "author": "Rafael Idrissi",
+                  "quote": "The workshop had twenty-four people and one machine each. Three hours later my laptop was serving the thing we had spent two sprints failing to serve.",
+                  "role": "Staff engineer, Initech"
+                },
+                {
+                  "author": "Suvi Karhu",
+                  "quote": "No sponsor stage, no lanyard logo, no keynote that was secretly a launch. It is a conference that behaves as if your attention costs something.",
+                  "role": "Engineering manager, Umbra"
+                }
+              ],
+              "title": "Seven editions of people telling us what actually stuck."
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "description": "Wave two is on sale now, and the community allocation is still open for students, maintainers, and first-time speakers.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Forty-eight speakers. One ticket. Two days."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "hero",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "cta",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "cta",
+            "label": "Read the schedule"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "lineup"
+        ]
+      },
       "label": "Speakers",
       "path": "speakers",
       "title": "Frameworks ’26 — Speakers"
@@ -62,6 +311,222 @@
         "faq-grouped",
         "call-to-action-boxed"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Main Stage sets the argument, Systems and Craft take it apart, and the workshop floor makes you type. The full session board goes live on Friday — this is the shape of both days.",
+              "eyebrow": "Programme · 12–13 March",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Find the venue",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Doors 09:00"
+                },
+                {
+                  "label": "Last talk 18:00"
+                },
+                {
+                  "label": "Long Table 19:30"
+                },
+                {
+                  "label": "Captioned live"
+                }
+              ],
+              "title": "Sixty-two sessions across three rooms."
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "description": "Every session is fifty minutes with ten to move between rooms. Workshops are the exception: three hours, top floor, ballot only.",
+              "eyebrow": "The three rooms",
+              "items": [
+                {
+                  "description": "Nine hundred seats under the original crane rails. Keynotes, the state-of-the-web panel, and the closing talk. Nothing is ever programmed against it.",
+                  "title": "Main Stage — Halle Nord"
+                },
+                {
+                  "description": "Two hundred and forty seats, one very large screen, and a live terminal on every talk. Runtimes, data, builds, and observability.",
+                  "title": "Systems — The Annex"
+                },
+                {
+                  "description": "A hundred and eighty seats with daylight on three sides. Typography, motion, tokens, editorial systems, and the accessibility clinic.",
+                  "title": "Craft — The Gallery"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Find the venue",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Three rooms, never scheduled against their own audience."
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Both days",
+              "paragraphs": [
+                {
+                  "text": "You can follow one room end to end or move every fifty minutes — the timings line up on purpose, and the corridors are wide enough to count as part of the programme."
+                }
+              ],
+              "rows": [
+                {
+                  "description": "Doors at nine, coffee from the freight door. Ines Okonjo opens Main Stage at ten. Systems and Craft run from half past eleven until six, with the accessibility clinic open all afternoon. The Long Table seats at half past seven.",
+                  "title": "Wednesday 12 March — Foundations"
+                },
+                {
+                  "description": "Workshops from half past nine on level three, ballot seats confirmed the night before. Main Stage returns after lunch, and Dmitri Vance closes the edition at half past four.",
+                  "title": "Thursday 13 March — Frontiers"
+                },
+                {
+                  "description": "Two hundred metres of corridor, forty-one working demos on trestle tables, and every speaker committed to being findable. More than one migration has been sketched on the back of a lanyard here.",
+                  "title": "Both days — The hallway track"
+                }
+              ],
+              "title": "Wednesday builds the argument. Thursday tests it."
+            }
+          },
+          {
+            "component": "faq-grouped",
+            "content": {
+              "description": "If it is not here, the crew at the front desk will know — they have run the same conference for seven years.",
+              "eyebrow": "Before you plan your day",
+              "groups": [
+                {
+                  "icon": "clock",
+                  "items": [
+                    {
+                      "answer": "Doors at nine on both days, first talk at ten on Wednesday and half past nine on Thursday. Last talk ends at six on Wednesday and half past four on Thursday.",
+                      "question": "What time does each day actually start and finish?"
+                    },
+                    {
+                      "answer": "Fifty-minute sessions with ten minutes between them, and the same ten minutes in all three rooms. You will not miss the opening of a talk by leaving another one late.",
+                      "question": "Can I move between rooms mid-session?"
+                    },
+                    {
+                      "answer": "Workshops are three hours and run only on Thursday morning. Seats go to a ballot that opens the moment your ticket is confirmed, and results land the evening before.",
+                      "question": "How do workshop seats work?"
+                    }
+                  ],
+                  "title": "Times and rooms"
+                },
+                {
+                  "icon": "globe",
+                  "items": [
+                    {
+                      "answer": "Halle Nord, on the canal side of Ostkreuz in Berlin. Eleven minutes on foot from the station along a lit, step-free path, or four stops on the tram if the weather turns.",
+                      "question": "Where is the venue?"
+                    },
+                    {
+                      "answer": "Bag drop is staffed by the freight door from eight in the morning on both days, so you can come straight from the train and collect on your way out.",
+                      "question": "Can I arrive with luggage?"
+                    }
+                  ],
+                  "title": "Getting there"
+                },
+                {
+                  "icon": "help-circle",
+                  "items": [
+                    {
+                      "answer": "Every session in every room is captioned live on a second screen, and the captions are burned into the recordings that go up within 72 hours.",
+                      "question": "Are the sessions captioned?"
+                    },
+                    {
+                      "answer": "The front two rows of every room are held for anyone who needs them, no request required. The freight lift reaches all three floors and the whole route is step-free.",
+                      "question": "Is the venue step-free?"
+                    },
+                    {
+                      "answer": "Level two has a quiet room with nothing programmed in it for the whole two days. No screens, no talks, no queue.",
+                      "question": "Is there somewhere quiet?"
+                    }
+                  ],
+                  "title": "Access and captions"
+                }
+              ],
+              "title": "The practical questions, answered honestly."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Wave two covers both days and all three rooms, and the workshop ballot opens the moment your ticket is confirmed.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the lineup",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "The session board lands Friday. Tickets are on sale now."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "hero",
+            "label": "Find the venue"
+          },
+          {
+            "section": "tracks",
+            "label": "Find the venue"
+          },
+          {
+            "section": "cta",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "cta",
+            "label": "See the lineup"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
       "label": "Schedule",
       "path": "schedule",
       "title": "Frameworks ’26 — Schedule"
@@ -75,6 +540,248 @@
         "faq-card",
         "call-to-action-boxed"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Halle Nord stood empty for nineteen years before a cooperative of set builders took it over. It has nine hundred seats, a working freight lift, and the best coffee cart in the district.",
+              "eyebrow": "Halle Nord · Berlin",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Step-free throughout"
+                },
+                {
+                  "label": "Eleven minutes from Ostkreuz"
+                },
+                {
+                  "label": "Quiet room on level two"
+                }
+              ],
+              "title": "A turbine hall with the crane rails left in."
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "The city",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Flights land into BER all morning and the express train runs from the terminal to Ostkreuz in forty minutes without a change. From there it is an eleven-minute walk along the canal to the hall."
+                },
+                {
+                  "text": "March is the honest month here. Bring a coat you can carry, expect four degrees and horizontal light, and take the long way back along the water at least once."
+                }
+              ],
+              "title": "Berlin in March: cold, cheap, and wide awake."
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "The hall",
+              "paragraphs": [
+                {
+                  "text": "Main Stage sits on the turbine floor under the original crane rails. The Annex is the old switch room directly behind it, and the Gallery runs the length of level two with daylight on three sides."
+                },
+                {
+                  "text": "The freight lift reaches every floor and every room is step-free. Seating is unreserved except the front two rows, which are held for anyone who needs them."
+                }
+              ],
+              "title": "One building, three floors, no bad seat."
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "eyebrow": "Getting there and staying",
+              "features": [
+                {
+                  "description": "BER to Ostkreuz on the express or the S9 — forty minutes, no change, and one ticket covers the whole trip including the tram.",
+                  "icon": "gauge",
+                  "title": "From the airport"
+                },
+                {
+                  "description": "Eleven minutes on foot along the canal path, lit and step-free the whole way. Trams run every six minutes if the weather turns.",
+                  "icon": "zap",
+                  "title": "From Ostkreuz"
+                },
+                {
+                  "description": "Step-free entry, a freight lift to all three floors, live captions in every room, and a quiet room on level two with nothing programmed in it.",
+                  "icon": "shield",
+                  "title": "Access"
+                },
+                {
+                  "description": "Two kitchens on site, both with vegan and gluten-free as the default rather than a request. The Long Table is included with every ticket.",
+                  "icon": "sparkles",
+                  "title": "Food"
+                },
+                {
+                  "description": "Staffed bag drop by the freight door from eight in the morning on both days. Bring your case straight from the train and collect on the way out.",
+                  "icon": "lock",
+                  "title": "Left luggage"
+                },
+                {
+                  "description": "A socket per seat in the Annex and the Gallery, a hard-wired line on the workshop floor, and a network that has survived six editions.",
+                  "icon": "cpu",
+                  "title": "Power and wifi"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "No shuttle bus, no conference hotel block, no lanyard sponsor. The hall is eleven minutes from a major interchange and the neighbourhood has beds at every price."
+                }
+              ],
+              "stats": [
+                {
+                  "label": "seats on the turbine floor",
+                  "value": "900"
+                },
+                {
+                  "label": "walk from Ostkreuz station",
+                  "value": "11 min"
+                },
+                {
+                  "label": "step-free floors, lift to all of them",
+                  "value": "3"
+                },
+                {
+                  "label": "sponsor logos on the walls",
+                  "value": "Zero"
+                }
+              ],
+              "title": "Everything practical, in one place."
+            }
+          },
+          {
+            "component": "faq-card",
+            "content": {
+              "description": "Five things people ask us every March.",
+              "eyebrow": "Venue questions",
+              "items": [
+                {
+                  "answer": "No. We do not hold a hotel block and we do not take a cut of one. The neighbourhood around Ostkreuz has beds at every price and the walk to the hall is eleven minutes from most of them.",
+                  "question": "Is there a conference hotel?"
+                },
+                {
+                  "answer": "Yes — both kitchens treat vegan and gluten-free as the default rather than a request, and the Long Table on Wednesday night is included with every ticket.",
+                  "question": "Is food included?"
+                },
+                {
+                  "answer": "Step-free from the street to every seat in all three rooms, with a freight lift serving all three floors. The front two rows are held for anyone who needs them, with no request required.",
+                  "question": "How accessible is the building?"
+                },
+                {
+                  "answer": "A socket per seat in the Annex and the Gallery, and a hard-wired line on the workshop floor. Main Stage has power along the aisle rows only, so charge over lunch.",
+                  "question": "Will there be power at my seat?"
+                },
+                {
+                  "answer": "March in Berlin runs around four degrees with a wind off the water. The hall is heated and the corridors are not, so bring a layer you are happy to carry all day.",
+                  "question": "What is the weather like?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Before you book a bed."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Wave two is on sale, the community allocation is open, and the turbine floor holds nine hundred.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Get your ticket",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the lineup",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Halle Nord, 12–13 March. Bring a coat."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "hero",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "city",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "faq",
+            "label": "Read the schedule"
+          },
+          {
+            "section": "cta",
+            "label": "Get your ticket"
+          },
+          {
+            "section": "cta",
+            "label": "See the lineup"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
       "label": "Venue",
       "path": "venue",
       "title": "Frameworks ’26 — Venue"
@@ -86,6 +793,13 @@
         "comparator-table",
         "faq-grouped",
         "call-to-action-signup"
+      ],
+      "curatedIssues": [
+        {
+          "section": "compare",
+          "component": "comparator-table",
+          "reason": "The table has no fields for plan prices or periods."
+        }
       ],
       "label": "Tickets",
       "path": "tickets",

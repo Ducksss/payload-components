@@ -9,6 +9,10 @@ export default defineConfig({
         replacement: `${process.cwd()}/payload-components/source/blocks/shared/$1`,
       },
       {
+        find: /^@\/fields\/(link|linkGroup)$/,
+        replacement: `${process.cwd()}/payload-components/source/base/fields/$1`,
+      },
+      {
         find: '@/components/ui/button',
         replacement: `${process.cwd()}/tests/int/fixtures/target-ui-button.tsx`,
       },

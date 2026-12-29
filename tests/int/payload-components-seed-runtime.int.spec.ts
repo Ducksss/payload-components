@@ -14,9 +14,11 @@ import {
 } from '../../tools/payload-components/seed/seed-script'
 import {
   buildTemplateSeedTarget,
+  prepareTemplateSeedPages,
+  selectedTemplateRunnerPath,
   templateRunnerPath,
 } from '../../tools/payload-components/seed/template-seed'
-import { loadTemplateManifest } from '../../tools/payload-components/templates'
+import { loadTemplateManifest, selectTemplatePages } from '../../tools/payload-components/templates'
 import type { ComponentManifest } from '../../tools/payload-components/types'
 
 type StubCall = {
@@ -646,6 +648,70 @@ describe('generated demo seed runtime', () => {
       'payload-components-demo-demo-template-about',
     ])
   })
+
+  it.each(['restaurant-bistro', 'civic-council', 'marketplace-wholesale'])(
+    'creates the editable %s homepage and preserves edits across curated and sample reruns',
+    async (slug) => {
+      const { fixtureDir, statePath, target } = await createRuntimeFixture({
+        manifestName: 'hero-basic',
+      })
+      tempDirs.push(fixtureDir)
+      const template = selectTemplatePages(await loadTemplateManifest(slug), 'home', true)
+      const manifests = new Map(
+        await Promise.all(
+          template.components.map(async (name) => [name, await loadManifest(name)] as const),
+        ),
+      )
+      const [home] = template.pages
+      const createRunner = async (curated: boolean) => {
+        const runner = selectedTemplateRunnerPath(template, curated)
+        const pages = prepareTemplateSeedPages({
+          configFileRelPath: target.configFileRelPath,
+          curated,
+          manifests,
+          template,
+        })
+        await writeSeedBatch(fixtureDir, runner, pages)
+        return path.join(fixtureDir, runner)
+      }
+
+      const runner = await createRunner(true)
+      await runScript(runner, statePath)
+      const once = await readState(statePath)
+      expect(once.pages).toHaveLength(1)
+      const [draft] = once.pages
+      expect(draft).toMatchObject({
+        title: home.title,
+        _status: 'draft',
+        slug: `payload-components-demo-${slug}-home`,
+      })
+      const layout = draft.layout as StubDocument[]
+      expect(layout).toHaveLength(home.components.length)
+      expect(new Set(layout.map(({ id }) => id)).size).toBe(layout.length)
+      for (const [index, section] of home.curated!.sections.entries()) {
+        expect(layout[index]).toMatchObject({
+          ...section.content,
+          blockType: manifests.get(section.component)!.sampleContent.blockType,
+        })
+      }
+      expect(once.media).toHaveLength(home.curated!.placeholderMedia.length ? 1 : 0)
+
+      draft.title = 'Editor title'
+      layout[0].title = 'Edited main heading'
+      await writeFile(statePath, JSON.stringify(once))
+      const samples = await createRunner(false)
+      expect(samples).not.toBe(runner)
+      await runScript(samples, statePath)
+      await runScript(runner, statePath)
+      const after = await readState(statePath)
+      expect(after.pages).toEqual(once.pages)
+      expect(after.media).toEqual(once.media)
+      expect(after.calls.slice(once.calls.length).every((call) => call.method === 'find')).toBe(
+        true,
+      )
+    },
+    20_000,
+  )
 
   it('resumes a real template in order, keeps editor changes and repeats blocks with unique IDs', async () => {
     const fixture = await templateRunnerFixture()

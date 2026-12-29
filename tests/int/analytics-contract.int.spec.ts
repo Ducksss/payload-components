@@ -14,7 +14,7 @@ const envExamplePath = path.join(repoRoot, '.env.example')
 
 const eventFields = {
   $pageview: ['page_path', 'source_path', 'traffic_source', 'verification_run'],
-  copy_install_command: ['command', 'component', 'source_path', 'entry_page'],
+  copy_install_command: ['command', 'component', 'source_path', 'template', 'scope', 'entry_page'],
   primary_link_click: ['destination', 'href', 'source_path', 'entry_page'],
 } as const
 
@@ -22,7 +22,7 @@ const documentedEventRows = {
   $pageview:
     '| `$pageview` | A public route loads or changes | `page_path`, `source_path`, `traffic_source`, `verification_run` |',
   copy_install_command:
-    '| `copy_install_command` | A visitor copies a supported install command | `command`, `component`, `source_path`, `entry_page` |',
+    '| `copy_install_command` | A visitor copies a supported install command | `command`, `component`, `source_path`, `template`, `scope`, `entry_page` |',
   primary_link_click:
     '| `primary_link_click` | A visitor follows a repository, docs, or components link | `destination`, `href`, `source_path`, `entry_page` |',
 } as const
@@ -159,6 +159,40 @@ describe('GA4 production-host gate', () => {
 
     stubOptedInBrowser('localhost', { testHook: true })
     expect(isGoogleTagHost()).toBe(true)
+  })
+
+  it('tracks the template slug and scope without passing through unknown options', async () => {
+    const { trackInstallCommandCopy } = await import('../../src/lib/analytics')
+    const gtag = stubOptedInBrowser('www.payload-components.xyz')
+    for (const [tail, scope] of [
+      ['', 'blocks'],
+      [' --demo', 'drafts'],
+      [' --page home --demo', 'page'],
+      [' --page home --demo --curated', 'curated-page'],
+      [' --page home --dry-run', 'preview'],
+    ]) {
+      const command = 'npx payload-components add-template restaurant-bistro' + tail
+      trackInstallCommandCopy(command)
+      expect(gtag).toHaveBeenLastCalledWith('event', 'copy_install_command', {
+        command,
+        component: 'template',
+        template: 'restaurant-bistro',
+        scope,
+        source_path: '/',
+      })
+    }
+    trackInstallCommandCopy(
+      'npx payload-components add-template restaurant-bistro --cwd /private/client',
+    )
+    expect(gtag).toHaveBeenCalledTimes(5)
+    trackInstallCommandCopy(installCommand, 'restaurant-bistro')
+    expect(gtag).toHaveBeenLastCalledWith('event', 'copy_install_command', {
+      command: installCommand,
+      component: 'hero-basic',
+      template: 'restaurant-bistro',
+      scope: 'block',
+      source_path: '/',
+    })
   })
 
   it('sends opted-in events to gtag from the production hosts only', async () => {

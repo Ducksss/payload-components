@@ -67,7 +67,7 @@ export function TemplateCardPoster({
           alt={alt}
           className="block h-auto w-full"
           height={height}
-          priority={priority}
+          preload={priority}
           sizes={sizes}
           src={src}
           width={width}

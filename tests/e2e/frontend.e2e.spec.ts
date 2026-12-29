@@ -330,8 +330,9 @@ test.describe('Light shadcn frontend', () => {
     await expect(copy).toBeInViewport()
     await expect(page.getByRole('tab', { name: /Pick a block/ })).toBeInViewport()
 
-    /* Full-site templates stay off the landing: blocks are the product. */
-    await expect(page.locator('a[href*="/templates"]')).toHaveCount(0)
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Templates' }),
+    ).toHaveAttribute('href', '/templates')
   })
 
   test('carries the picked block through the whole landing', async ({ page, context }) => {
@@ -432,6 +433,8 @@ test.describe('Light shadcn frontend', () => {
 
     const add = await waitForLandingTourAdvance(page)
     await page.locator(landingCopyButton).focus()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: /Try an editable restaurant page/ })).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(add).toBeFocused()
 

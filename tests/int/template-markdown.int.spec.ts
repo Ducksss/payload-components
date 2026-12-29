@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { templateCommands } from '../../src/lib/templates/commands'
+import { getCuratedPage } from '../../src/lib/templates/curated'
 import { getTemplateLLMText } from '../../src/lib/template-markdown'
 import { templateShowcases } from '../../src/lib/templates/registry'
 
@@ -8,9 +10,19 @@ describe('template markdown', () => {
     for (const template of templateShowcases) {
       const text = getTemplateLLMText(template)
       expect(text).toContain(`npx payload-components add-template ${template.slug}`)
-      expect(text).toContain('curated copy shown here is not seeded')
+      expect(text).toContain('development database')
       for (const page of template.pages) {
         expect(text).toContain(`### ${page.label} (/${page.path})`)
+        const commands = templateCommands(template.slug, page.path, page.sections[0].componentSlug)
+        for (const command of [
+          commands.one,
+          commands.plan,
+          commands.page,
+          commands.all,
+          commands.drafts,
+        ])
+          expect(text).toContain(command)
+        expect(text.includes(commands.curated)).toBe(Boolean(getCuratedPage(template, page)))
         const recipe = page.sections
           .map((section, index) => `${index + 1}. ${section.componentSlug} — ${section.id}`)
           .join('\n')

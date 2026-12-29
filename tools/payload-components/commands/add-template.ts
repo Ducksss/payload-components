@@ -1,17 +1,33 @@
-import { buildInventory } from '../inventory'
-import { checkDependencyRequirements } from '../dependencies'
-import { resolveInstallPlan } from '../install-plan'
-import { loadManifest } from '../manifest'
-import { assertManifestSupport, detectProject } from '../project'
+import { detectProject } from '../project'
 import { TEMPLATE_DEMO_RECOVERY_URL } from '../seed/seed-script'
-import { templateRunnerPath, writeTemplateSeedScripts } from '../seed/template-seed'
-import { loadTemplateManifest, type TemplateInstallManifest } from '../templates'
+import { selectedTemplateRunnerPath, writeTemplateSeedScripts } from '../seed/template-seed'
+import { loadState } from '../state'
+import { loadTemplateManifest, selectTemplatePages, templatePageKey } from '../templates'
 import { printHeader } from '../utils'
 
-import { addCommand, warnWhenNoLocalesDeclared } from './add'
+import { warnWhenNoLocalesDeclared } from './add'
+import { addBatchCommand } from './add-batch'
 import { getPayloadRunCommand } from './seed'
 
+import type { TemplateInstallManifest, TemplateInstallPage } from '../templates'
+
+const editorialWork = (page: TemplateInstallPage) => {
+  if (!page.curated) return []
+  const { placeholderMedia, unresolvedActions, unresolvedLinks } = page.curated
+  return [
+    ...unresolvedLinks.map(({ label, section }) => `    Replace # for "${label}" in ${section}.`),
+    ...unresolvedActions.map(
+      ({ action, label, section }) =>
+        `    Configure a handler for "${label}" in ${section} (${action}) before using this form.`,
+    ),
+    ...(placeholderMedia.length
+      ? [`    Replace the generated placeholder media in ${placeholderMedia.join(', ')}.`]
+      : []),
+  ]
+}
+
 const formatPlan = ({
+  curated,
   cwd,
   demo,
   dryRun,
@@ -19,6 +35,7 @@ const formatPlan = ({
   localized,
   template,
 }: {
+  curated: boolean
   cwd: string
   demo: boolean
   dryRun: boolean
@@ -38,10 +55,22 @@ const formatPlan = ({
       (name) => `  ${name}${installedNames.includes(name) ? ' (already installed)' : ''}`,
     ),
     '',
-    demo ? 'Draft layout plan (sample content):' : 'Pages to assemble in /admin:',
+    demo
+      ? `Draft layout plan (${curated ? 'curated copy' : 'sample content'}):`
+      : 'Pages to assemble in /admin:',
     ...template.pages.flatMap((page) => [
       `  /${page.path} — ${page.label}`,
       `    ${page.components.join(' → ')}`,
+      ...(curated
+        ? editorialWork(page)
+        : [
+            page.curated
+              ? `    Preview copy available with --page ${templatePageKey(page)} --demo --curated.`
+              : '    Editable samples only.',
+            ...(dryRun && template.pages.length === 1 ? editorialWork(page) : []),
+            ...(page.curatedIssues?.map(({ section, reason }) => `    ${section} — ${reason}`) ??
+              []),
+          ]),
     ]),
     ...(localized
       ? [
@@ -52,107 +81,99 @@ const formatPlan = ({
       : []),
   ]
 
-  if (dryRun) {
-    lines.push('', 'No files were changed and no commands ran.')
-  }
-
   return lines.join('\n')
 }
 
 /* With --demo the CLI only writes scripts. The operator reviews and runs
  * the template seed inside the target project. */
 export const addTemplateCommand = async ({
+  curated = false,
   cwd,
   demo = false,
   dryRun = false,
   localized = false,
+  page,
   templateSlug,
+  verbose,
 }: {
+  curated?: boolean
   cwd: string
   demo?: boolean
   dryRun?: boolean
   localized?: boolean
+  page?: string
   templateSlug: string
+  verbose?: boolean
 }) => {
-  const template = await loadTemplateManifest(templateSlug)
-
-  /* Fail on an unsupported repo shape before installing anything, rather than
-     part-way through a 20-block template. */
+  if (curated && (!demo || !page)) throw new Error('--curated requires --page and --demo.')
+  const template = selectTemplatePages(await loadTemplateManifest(templateSlug), page, curated)
   const project = await detectProject(cwd)
-
-  /* Resolve every manifest, registry dependency, target constraint, and peer
-   * dependency before the first block mutates the project. The install remains
-   * resumable component-by-component, but a bad twentieth block can no longer
-   * be discovered only after nineteen successful installs. */
-  await Promise.all(
-    template.components.map(async (componentName) => {
-      const manifest = await loadManifest(componentName)
-
-      assertManifestSupport(project, manifest)
-      const plan = await resolveInstallPlan({ cwd, manifest })
-
-      await checkDependencyRequirements({
-        allowMissing: false,
-        cwd,
-        dependencies: plan.peerDependencies,
-        label: 'peerDependencies',
-      })
-    }),
+  const state = await loadState(cwd)
+  const installedNames = template.components.filter(
+    (name) => state.components[name]?.status === 'installed',
   )
 
-  const inventory = await buildInventory({ cwd })
-  const installedNames = inventory.entries
-    .filter((entry) => entry.installed?.status === 'installed')
-    .map(({ name }) => name)
+  printHeader(formatPlan({ curated, cwd, demo, dryRun, installedNames, localized, template }))
 
-  printHeader(formatPlan({ cwd, demo, dryRun, installedNames, localized, template }))
+  // The shared batch preflights the full union, previews the combined diff
+  // and runs each generator once. Template seeds always run separately.
+  await addBatchCommand({
+    componentNames: template.components,
+    cwd,
+    deferLocaleNotice: true,
+    ...(verbose ? { verbose } : {}),
+    dryRun,
+    localized,
+    project,
+  })
 
   if (dryRun) {
+    printHeader('No files were changed and no commands ran.')
     return
   }
 
-  for (const componentName of template.components) {
-    /* One notice for the template, not one per block: a 20-block template would
-       otherwise repeat the same locale warning 20 times. */
-    await addCommand({ componentName, cwd, deferLocaleNotice: true, localized })
-  }
-
-  if (localized) {
-    await warnWhenNoLocalesDeclared({ cwd, project })
-  }
+  if (localized) await warnWhenNoLocalesDeclared({ cwd, project })
 
   const installed = `payload-components: installed ${template.components.length} blocks for "${template.slug}".`
-  const preview = `  Preview the concept: https://www.payload-components.xyz/templates/${template.slug}`
+  const preview = `  Preview the concept: https://www.payload-components.xyz/templates/${template.slug}${page ? '/preview' + (page === 'home' ? '' : '/' + page) : ''}`
 
   if (!demo) {
     printHeader(
       [
         installed,
-        `  Next: create the ${template.pages.length} pages above in /admin and add each page's blocks in order.`,
+        `  Next: create ${template.pages.length === 1 ? 'the page' : `the ${template.pages.length} pages`} above in /admin and add the blocks in order.`,
         preview,
       ].join('\n'),
     )
     return
   }
 
-  const plans = await writeTemplateSeedScripts({ cwd, project, template })
-  const runner = getPayloadRunCommand(project.packageManager, templateRunnerPath(template.slug))
+  const plans = await writeTemplateSeedScripts({ curated, cwd, project, template })
+  const runner = getPayloadRunCommand(
+    project.packageManager,
+    selectedTemplateRunnerPath(template, curated),
+  )
 
   printHeader(
     [
       installed,
       preview,
       '',
-      `Review the generated script, then run it to create ${plans.length} draft Pages:`,
+      `Review the generated script, then run it to create ${plans.length} draft Page${plans.length === 1 ? '' : 's'}:`,
       `  ${runner}`,
       '',
       ...plans.map((plan) => `  /${plan.slug} — ${plan.label}`),
       '',
       'The CLI has not opened your database. The script creates unpublished drafts with',
-      'block samples. Edit them in /admin. Reruns skip verified existing Pages.',
+      `${curated ? 'curated copy' : 'block samples'}. Edit them in /admin. Reruns skip verified existing Pages, even when switching content modes.`,
+      ...(curated
+        ? [
+            'Review links, forms and media before publishing. Preview themes and site navigation stay separate.',
+          ]
+        : []),
       'Keep at least one original block on each Page so the runner can verify its ID and marker.',
       'To finish after a conflict, run individual scripts only for Pages that were never created.',
-      'Running a page script again resets its verified draft to samples.',
+      `Running a page script again resets its verified draft to ${curated ? 'curated copy' : 'samples'}.`,
       `For a deleted Page, check the database and Trash first. See ${TEMPLATE_DEMO_RECOVERY_URL}`,
     ].join('\n'),
   )

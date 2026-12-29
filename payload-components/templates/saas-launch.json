@@ -44,6 +44,427 @@
         "faq-split",
         "call-to-action-boxed"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-aurora",
+            "content": {
+              "description": "Relay turns raw product events into governed metrics, live dashboards, and alerts your whole company can act on — connected to your warehouse in an afternoon.",
+              "eyebrow": "Relay Analytics",
+              "imageCaption": "One workspace for events, metrics, dashboards, and alerts.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start free",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the product",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "metrics": [
+                {
+                  "label": "events every day",
+                  "value": "2.1B"
+                },
+                {
+                  "label": "metrics under governance",
+                  "value": "48K"
+                },
+                {
+                  "label": "trailing-year uptime",
+                  "value": "99.98%"
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "SOC 2 Type II"
+                },
+                {
+                  "label": "Warehouse-native"
+                },
+                {
+                  "label": "Free for 30 days"
+                }
+              ],
+              "title": "Answer every product question with numbers you can trust."
+            }
+          },
+          {
+            "component": "logo-cloud-marquee",
+            "content": {
+              "heading": "Trusted by product-led teams",
+              "logos": [
+                {
+                  "name": "Northwind"
+                },
+                {
+                  "name": "Globex"
+                },
+                {
+                  "name": "Initech"
+                },
+                {
+                  "name": "Vandelay"
+                },
+                {
+                  "name": "Soylent"
+                },
+                {
+                  "name": "Hooli"
+                },
+                {
+                  "name": "Umbra"
+                },
+                {
+                  "name": "Stark"
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-bento",
+            "content": {
+              "description": "Define a metric once and Relay keeps every chart, digest, and alert reading from the same definition.",
+              "eyebrow": "Platform",
+              "items": [
+                {
+                  "description": "Version-controlled definitions with owners, change review, and a full audit trail — the number everyone means when they say revenue.",
+                  "title": "Governed metrics"
+                },
+                {
+                  "description": "Warehouse-fresh charts that load fast and read the same for every team.",
+                  "title": "Live dashboards"
+                },
+                {
+                  "description": "Monday-morning summaries delivered to Slack and email before the questions start.",
+                  "title": "Scheduled digests"
+                },
+                {
+                  "description": "Relay watches the baseline and pages the metric owner the moment a number moves.",
+                  "title": "Anomaly alerts"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Explore the product",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "One metric layer, every surface."
+            }
+          },
+          {
+            "component": "stats-proof",
+            "content": {
+              "author": "Maya Lindgren",
+              "body": "Adoption compounds: once the first governed dashboard ships, the next team asks for theirs.",
+              "description": "Aggregate results across Relay workspaces in their first two quarters.",
+              "eyebrow": "Proof, not promises",
+              "logoLabel": "NORTHWIND",
+              "metrics": [
+                {
+                  "label": "faster time to a trusted answer",
+                  "value": "63%"
+                },
+                {
+                  "label": "events processed every day",
+                  "value": "2.1B"
+                },
+                {
+                  "label": "metric definitions under governance",
+                  "value": "48K"
+                },
+                {
+                  "label": "availability, trailing twelve months",
+                  "value": "99.98%"
+                }
+              ],
+              "quote": "Relay made the metric the meeting. We stopped debating whose export was right and started deciding.",
+              "role": "VP Product, Northwind",
+              "title": "Teams keep the numbers close to the claims."
+            }
+          },
+          {
+            "component": "integration-cluster",
+            "content": {
+              "heading": "Relay plugs into the stack you already run.",
+              "subtext": "Warehouse-native connections and event SDKs keep data flowing both ways — no nightly export jobs to babysit.",
+              "integrations": [
+                {
+                  "name": "Northwind"
+                },
+                {
+                  "name": "Globex"
+                },
+                {
+                  "name": "Initech"
+                },
+                {
+                  "name": "Vandelay"
+                },
+                {
+                  "name": "Soylent"
+                },
+                {
+                  "name": "Hooli"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See all integrations",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "testimonials-spotlight",
+            "content": {
+              "author": "Ingrid Halvorsen",
+              "quote": "Relay ended the Monday-morning number debate. Product, growth, and finance walk in with the same dashboard, and the meeting starts at the decision.",
+              "role": "COO, Tidepool Robotics"
+            }
+          },
+          {
+            "component": "pricing-cards-muted",
+            "content": {
+              "description": "Seats are never metered — bring the whole company to the same number and pay for the events you process.",
+              "eyebrow": "Pricing",
+              "plans": [
+                {
+                  "description": "For your first governed metric",
+                  "name": "Starter",
+                  "period": "/ mo",
+                  "price": "$0",
+                  "features": [
+                    {
+                      "feature": "Up to 3 seats"
+                    },
+                    {
+                      "feature": "1M events per month"
+                    },
+                    {
+                      "feature": "Two live dashboards"
+                    },
+                    {
+                      "feature": "Community support"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Start free",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "Per workspace, billed monthly",
+                  "featured": true,
+                  "name": "Growth",
+                  "period": "/ mo",
+                  "price": "$49",
+                  "features": [
+                    {
+                      "feature": "Unlimited seats"
+                    },
+                    {
+                      "feature": "25M events per month"
+                    },
+                    {
+                      "feature": "Unlimited dashboards"
+                    },
+                    {
+                      "feature": "Anomaly alerts"
+                    },
+                    {
+                      "feature": "Slack and email digests"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "default",
+                        "label": "Start 30-day trial",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "For governed data at scale",
+                  "name": "Enterprise",
+                  "price": "Custom",
+                  "features": [
+                    {
+                      "feature": "Custom event volume"
+                    },
+                    {
+                      "feature": "SSO and SCIM"
+                    },
+                    {
+                      "feature": "Audit log export"
+                    },
+                    {
+                      "feature": "Dedicated success engineer"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Talk to sales",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "title": "Start free. Scale when the team does."
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "description": "The questions teams ask before they point Relay at production data.",
+              "eyebrow": "Good questions",
+              "items": [
+                {
+                  "answer": "BI tools start at the chart; Relay starts at the definition. Every dashboard, digest, and alert reads from one governed metric layer, so two teams can never ship two versions of the same number.",
+                  "question": "How is Relay different from a BI tool?"
+                },
+                {
+                  "answer": "No. Relay queries your warehouse directly and streams events through an SDK you control — your data stays where it lives, and access follows the roles you already defined.",
+                  "question": "Do you copy our data somewhere else?"
+                },
+                {
+                  "answer": "Most teams connect a warehouse, define their first metric, and share a live dashboard the same afternoon. There is no infrastructure to provision.",
+                  "question": "How long does setup actually take?"
+                },
+                {
+                  "answer": "The trial runs 30 days with every Growth feature enabled. When it ends you choose a plan — nothing is deleted, and the free Starter tier keeps your definitions intact.",
+                  "question": "What happens when the trial ends?"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Talk to the team",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Asked before every rollout."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Connect your warehouse, define your first governed metric, and share a live dashboard before the end of the day.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start free",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Talk to sales",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Put every team on the same number."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Start free"
+          },
+          {
+            "section": "hero",
+            "label": "See the product"
+          },
+          {
+            "section": "features",
+            "label": "Explore the product"
+          },
+          {
+            "section": "integrations",
+            "label": "See all integrations"
+          },
+          {
+            "section": "pricing",
+            "label": "Start free"
+          },
+          {
+            "section": "pricing",
+            "label": "Start 30-day trial"
+          },
+          {
+            "section": "pricing",
+            "label": "Talk to sales"
+          },
+          {
+            "section": "faq",
+            "label": "Talk to the team"
+          },
+          {
+            "section": "cta",
+            "label": "Start free"
+          },
+          {
+            "section": "cta",
+            "label": "Talk to sales"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "logos",
+          "integrations"
+        ]
+      },
       "label": "Home",
       "path": "",
       "title": "Relay — Product analytics for teams that ship"
@@ -58,6 +479,261 @@
         "content-quote",
         "call-to-action-centered"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-product-tilt",
+            "content": {
+              "description": "Relay models events from your product and warehouse into governed metrics, then delivers them as dashboards, digests, and alerts — no nightly export jobs, no version-five spreadsheets.",
+              "eyebrow": "Product",
+              "imageCaption": "The metric registry on the left, every dashboard it feeds on the right.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start free",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "View pricing",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Warehouse-native"
+                },
+                {
+                  "label": "Metrics as code"
+                },
+                {
+                  "label": "Alerts in minutes"
+                }
+              ],
+              "title": "From raw events to answers everyone trusts.",
+              "productImage": null
+            }
+          },
+          {
+            "component": "feature-split",
+            "content": {
+              "description": "Every number in Relay traces back to a definition with an owner, a history, and a review trail — governance that works like the code review you already do.",
+              "eyebrow": "Metric governance",
+              "items": [
+                {
+                  "description": "A searchable registry of every metric: its SQL, its owner, and everywhere it appears.",
+                  "title": "Metric registry"
+                },
+                {
+                  "description": "Definition changes ship through review, with a diff of every dashboard the change touches.",
+                  "title": "Change review"
+                },
+                {
+                  "description": "Access maps to the roles in your identity provider, down to the row level.",
+                  "title": "Role-scoped access"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See the metric registry",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Define it once. Trust it everywhere."
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "description": "The daily surfaces stay simple because the definitions underneath them do the hard work.",
+              "eyebrow": "Daily work",
+              "items": [
+                {
+                  "description": "Drill from any chart to the cohort behind it without writing a query — the follow-up question is already answered.",
+                  "icon": "chart",
+                  "title": "Dashboards that answer the follow-up",
+                  "image": null
+                },
+                {
+                  "description": "When a metric breaks its baseline, the owner gets the segment, the timeframe, and the likely cause in one message.",
+                  "icon": "zap",
+                  "title": "Alerts that arrive with context",
+                  "image": null
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See every workflow",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Built for the questions you ask every day."
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "description": "Relay meets your data where it already lives, so the path from install to insight is measured in hours.",
+              "eyebrow": "Getting started",
+              "items": [
+                {
+                  "description": "Point Relay at Postgres, BigQuery, or Snowflake with read-only credentials — or stream events straight from the SDK.",
+                  "title": "Connect your warehouse"
+                },
+                {
+                  "description": "Write definitions in SQL or the visual builder; Relay versions them and assigns each an owner.",
+                  "title": "Model your metrics"
+                },
+                {
+                  "description": "Publish dashboards, schedule digests, and set alert baselines — every surface reads the same layer.",
+                  "title": "Share it everywhere"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start onboarding",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Live before the standup ends."
+            }
+          },
+          {
+            "component": "integration-grid",
+            "content": {
+              "heading": "Native to the stack you already run.",
+              "subtext": "Warehouses, event streams, identity, and messaging — connected with scoped credentials and sensible defaults.",
+              "integrations": [
+                {
+                  "name": "Northwind",
+                  "description": "Two-way sync keeps definitions, events, and alerts consistent — no glue code to babysit."
+                },
+                {
+                  "name": "Globex",
+                  "description": "Two-way sync keeps definitions, events, and alerts consistent — no glue code to babysit."
+                },
+                {
+                  "name": "Initech",
+                  "description": "Two-way sync keeps definitions, events, and alerts consistent — no glue code to babysit."
+                },
+                {
+                  "name": "Vandelay",
+                  "description": "Two-way sync keeps definitions, events, and alerts consistent — no glue code to babysit."
+                },
+                {
+                  "name": "Soylent",
+                  "description": "Two-way sync keeps definitions, events, and alerts consistent — no glue code to babysit."
+                },
+                {
+                  "name": "Hooli",
+                  "description": "Two-way sync keeps definitions, events, and alerts consistent — no glue code to babysit."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "citation": "Amara Diallo, Head of Data, Ferrowatt",
+              "eyebrow": "In their words",
+              "logoLabel": "FERROWATT",
+              "paragraphs": [
+                {
+                  "text": "Ferrowatt runs eleven product squads against one Relay workspace. Metric changes go through review like code, and nobody has opened a reconciliation spreadsheet since the rollout."
+                }
+              ],
+              "quote": "The registry is the part nobody advertises and everybody ends up loving. Our metrics finally have owners, and our arguments finally have endings.",
+              "title": "What changes when definitions have owners."
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "description": "Start a 30-day trial, or walk through the product with an engineer on your own data — whichever answers faster.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start free trial",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Book a walkthrough",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "See Relay on your own data."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Start free"
+          },
+          {
+            "section": "hero",
+            "label": "View pricing"
+          },
+          {
+            "section": "workflows",
+            "label": "See the metric registry"
+          },
+          {
+            "section": "capabilities",
+            "label": "See every workflow"
+          },
+          {
+            "section": "steps",
+            "label": "Start onboarding"
+          },
+          {
+            "section": "cta",
+            "label": "Start free trial"
+          },
+          {
+            "section": "cta",
+            "label": "Book a walkthrough"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "hero",
+          "capabilities",
+          "integrations"
+        ]
+      },
       "label": "Product",
       "path": "product",
       "title": "Relay — Product"
@@ -71,6 +747,453 @@
         "faq-grouped",
         "call-to-action-signup"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Every plan includes the governed metric layer, live dashboards, and alerts. Pay for the events you process — seats are always free.",
+              "eyebrow": "Pricing",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start free",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Talk to sales",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "No credit card to start"
+                },
+                {
+                  "label": "Usage alerts before any overage"
+                },
+                {
+                  "label": "Cancel anytime"
+                }
+              ],
+              "title": "Plans that scale with your data, not your headcount."
+            }
+          },
+          {
+            "component": "pricing-cards",
+            "content": {
+              "description": "The same three plans, from your first metric to your data platform. Upgrade when the events do.",
+              "eyebrow": "Plans",
+              "plans": [
+                {
+                  "description": "For your first governed metric",
+                  "name": "Starter",
+                  "period": "/ mo",
+                  "price": "$0",
+                  "features": [
+                    {
+                      "feature": "Up to 3 seats"
+                    },
+                    {
+                      "feature": "1M events per month"
+                    },
+                    {
+                      "feature": "Two live dashboards"
+                    },
+                    {
+                      "feature": "Community support"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Start free",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "Per workspace, billed monthly",
+                  "featured": true,
+                  "name": "Growth",
+                  "period": "/ mo",
+                  "price": "$49",
+                  "features": [
+                    {
+                      "feature": "Unlimited seats"
+                    },
+                    {
+                      "feature": "25M events per month"
+                    },
+                    {
+                      "feature": "Unlimited dashboards"
+                    },
+                    {
+                      "feature": "Anomaly alerts"
+                    },
+                    {
+                      "feature": "Slack and email digests"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "default",
+                        "label": "Start 30-day trial",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "description": "For governed data at scale",
+                  "name": "Enterprise",
+                  "price": "Custom",
+                  "features": [
+                    {
+                      "feature": "Custom event volume"
+                    },
+                    {
+                      "feature": "SSO and SCIM"
+                    },
+                    {
+                      "feature": "Audit log export"
+                    },
+                    {
+                      "feature": "Dedicated success engineer"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Talk to sales",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "title": "Three plans, one metric layer."
+            }
+          },
+          {
+            "component": "comparator-table",
+            "content": {
+              "description": "Every tier, feature by feature — the governed metric layer is never the upsell.",
+              "features": [
+                {
+                  "feature": "Seats",
+                  "groupLabel": "Usage",
+                  "values": [
+                    {
+                      "label": "3"
+                    },
+                    {
+                      "label": "Unlimited"
+                    },
+                    {
+                      "label": "Unlimited"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Events per month",
+                  "values": [
+                    {
+                      "label": "1M"
+                    },
+                    {
+                      "label": "25M"
+                    },
+                    {
+                      "label": "Custom"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Live dashboards",
+                  "values": [
+                    {
+                      "label": "2"
+                    },
+                    {
+                      "label": "Unlimited"
+                    },
+                    {
+                      "label": "Unlimited"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Governed metric layer",
+                  "groupLabel": "Capabilities",
+                  "values": [
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Anomaly alerts",
+                  "values": [
+                    {},
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Slack and email digests",
+                  "values": [
+                    {},
+                    {
+                      "included": true
+                    },
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "SSO and SCIM",
+                  "groupLabel": "Enterprise readiness",
+                  "values": [
+                    {},
+                    {},
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Audit log export",
+                  "values": [
+                    {},
+                    {},
+                    {
+                      "included": true
+                    }
+                  ]
+                },
+                {
+                  "feature": "Dedicated success engineer",
+                  "values": [
+                    {},
+                    {},
+                    {
+                      "included": true
+                    }
+                  ]
+                }
+              ],
+              "plans": [
+                {
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Start free",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ],
+                  "name": "Starter"
+                },
+                {
+                  "badge": "Most popular",
+                  "highlighted": true,
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "default",
+                        "label": "Start 30-day trial",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ],
+                  "name": "Growth"
+                },
+                {
+                  "links": [
+                    {
+                      "link": {
+                        "appearance": "outline",
+                        "label": "Talk to sales",
+                        "type": "custom",
+                        "newTab": false,
+                        "url": "#"
+                      }
+                    }
+                  ],
+                  "name": "Enterprise"
+                }
+              ],
+              "title": "Compare every plan"
+            }
+          },
+          {
+            "component": "testimonials-rating",
+            "content": {
+              "testimonials": [
+                {
+                  "author": "Priya Raghunathan",
+                  "quote": "We replaced a per-seat BI contract and cut the analytics bill roughly in half — then gave every engineer a login because seats stopped costing anything.",
+                  "rating": 5,
+                  "role": "Head of Data, Windrose Health"
+                },
+                {
+                  "author": "Dmitri Kowalczyk",
+                  "quote": "The usage alerts are honest. We got warned two weeks before we would have crossed our event tier, not after the invoice.",
+                  "rating": 5,
+                  "role": "Platform Lead, Cartveil"
+                },
+                {
+                  "author": "Sofia Beaumont",
+                  "quote": "Migrating definitions from our old stack took a weekend. I would have paid for the metric registry alone.",
+                  "rating": 4,
+                  "role": "Analytics Engineer, Loamworks"
+                }
+              ],
+              "title": "Rated by the teams paying the bill."
+            }
+          },
+          {
+            "component": "faq-grouped",
+            "content": {
+              "description": "Straight answers on plans, billing, and security — and a human at the end of every thread.",
+              "eyebrow": "Pricing FAQ",
+              "groups": [
+                {
+                  "icon": "package",
+                  "items": [
+                    {
+                      "answer": "No. Starter is free forever and the 30-day Growth trial starts without payment details — you add billing only when you pick a paid plan.",
+                      "question": "Do I need a credit card to start?"
+                    },
+                    {
+                      "answer": "Yes, at any time. Changes apply immediately and we prorate the difference on your next invoice.",
+                      "question": "Can I change plans later?"
+                    }
+                  ],
+                  "title": "Getting started"
+                },
+                {
+                  "icon": "credit-card",
+                  "items": [
+                    {
+                      "answer": "An event is one tracked action received by Relay. Warehouse queries against metrics you define are never metered.",
+                      "question": "How are events counted?"
+                    },
+                    {
+                      "answer": "Relay alerts you well before you reach your tier and keeps every dashboard running. We talk before anything changes on your bill.",
+                      "question": "What happens if I go over my event volume?"
+                    }
+                  ],
+                  "title": "Billing"
+                },
+                {
+                  "icon": "help-circle",
+                  "items": [
+                    {
+                      "answer": "In your warehouse. Relay queries it directly with read-only credentials and stores only definitions, metadata, and aggregates.",
+                      "question": "Where does our data live?"
+                    },
+                    {
+                      "answer": "Relay is SOC 2 Type II audited, encrypts data in transit and at rest, and supports SSO on the Enterprise plan.",
+                      "question": "What does your security posture look like?"
+                    }
+                  ],
+                  "title": "Security and compliance"
+                }
+              ],
+              "title": "Before you choose a plan"
+            }
+          },
+          {
+            "component": "call-to-action-signup",
+            "content": {
+              "action": "/newsletter",
+              "description": "Get the monthly Relay notes: pricing changes, new connectors, and what shipped — no drip sequence, unsubscribe anytime.",
+              "emailPlaceholder": "you@company.com",
+              "submitLabel": "Subscribe",
+              "title": "Not ready to decide? Follow along."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Start free"
+          },
+          {
+            "section": "hero",
+            "label": "Talk to sales"
+          },
+          {
+            "section": "plans",
+            "label": "Start free"
+          },
+          {
+            "section": "plans",
+            "label": "Start 30-day trial"
+          },
+          {
+            "section": "plans",
+            "label": "Talk to sales"
+          },
+          {
+            "section": "compare",
+            "label": "Start free"
+          },
+          {
+            "section": "compare",
+            "label": "Start 30-day trial"
+          },
+          {
+            "section": "compare",
+            "label": "Talk to sales"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "cta",
+            "label": "Subscribe",
+            "action": "/newsletter"
+          }
+        ],
+        "placeholderMedia": []
+      },
       "label": "Pricing",
       "path": "pricing",
       "title": "Relay — Pricing"
@@ -84,6 +1207,245 @@
         "content-community",
         "call-to-action-boxed"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Relay started as an internal tool for settling metric arguments. It became a company with one conviction: deciding together starts with counting together.",
+              "eyebrow": "About Relay",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See the product",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Get in touch",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Founded 2021"
+                },
+                {
+                  "label": "Remote across 11 countries"
+                },
+                {
+                  "label": "Customer-funded"
+                }
+              ],
+              "title": "We build the number teams agree on."
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Our mission",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See how Relay works",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Most analytics tools optimize for the chart. We optimize for the agreement — the moment a team stops auditing the number and starts acting on it. That means governance you can read, definitions with owners, and software calm enough to trust with the metrics that run your company."
+                }
+              ],
+              "title": "Numbers a whole company can stand on."
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "eyebrow": "Relay today",
+              "features": [
+                {
+                  "description": "We would rather ship a slower feature than a fuzzier number. Correctness is the roadmap.",
+                  "icon": "gauge",
+                  "title": "Accuracy over flash"
+                },
+                {
+                  "description": "Plain language, legible charts, no dark patterns. Software your finance team can love too.",
+                  "icon": "sparkles",
+                  "title": "Calm, legible software"
+                },
+                {
+                  "description": "Read-only credentials, scoped access, and an audit trail on by default — not as an add-on.",
+                  "icon": "shield",
+                  "title": "Security by default"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "A deliberately small team, funded by the customers we serve, shipping the layer their decisions stand on."
+                }
+              ],
+              "stats": [
+                {
+                  "label": "Teammates",
+                  "value": "38"
+                },
+                {
+                  "label": "Countries",
+                  "value": "11"
+                },
+                {
+                  "label": "Customer workspaces",
+                  "value": "700+"
+                },
+                {
+                  "label": "Events every day",
+                  "value": "2.1B"
+                }
+              ],
+              "title": "Small team, wide footprint."
+            }
+          },
+          {
+            "component": "team-grid",
+            "content": {
+              "description": "The people who answer your support threads are the people who shipped the feature.",
+              "eyebrow": "Team",
+              "members": [
+                {
+                  "name": "June Okafor",
+                  "role": "Co-Founder & CEO"
+                },
+                {
+                  "name": "Casper Lindqvist",
+                  "role": "Co-Founder & CTO"
+                },
+                {
+                  "name": "Priya Raghavan",
+                  "role": "Head of Product"
+                },
+                {
+                  "name": "Tomás Ibarra",
+                  "role": "Staff Engineer, Query"
+                },
+                {
+                  "name": "Maren Vogel",
+                  "role": "Design Lead"
+                },
+                {
+                  "name": "Sam Whitfield",
+                  "role": "Head of Customer Data"
+                }
+              ],
+              "title": "A team the size of the problem."
+            }
+          },
+          {
+            "component": "content-community",
+            "content": {
+              "avatars": [
+                {
+                  "name": "Ada Lovelace"
+                },
+                {
+                  "name": "Alan Turing"
+                },
+                {
+                  "name": "Grace Hopper"
+                },
+                {
+                  "name": "Katherine Johnson"
+                },
+                {
+                  "name": "Margaret Hamilton"
+                },
+                {
+                  "name": "Barbara Liskov"
+                },
+                {
+                  "name": "Dennis Ritchie"
+                },
+                {
+                  "name": "Tim Berners-Lee"
+                }
+              ],
+              "eyebrow": "Built with customers",
+              "paragraphs": [
+                {
+                  "text": "Every Relay release starts in a public changelog and a design-partner call. The metric spec is open, the roadmap takes issues, and the sharpest ideas in the registry came from the teams who run it in production."
+                }
+              ],
+              "title": "The roadmap is a conversation."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Start a trial, or talk to the people who built it — either way, you get a straight answer.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Start free",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Contact the team",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Bring your team to one number."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "See the product"
+          },
+          {
+            "section": "hero",
+            "label": "Get in touch"
+          },
+          {
+            "section": "mission",
+            "label": "See how Relay works"
+          },
+          {
+            "section": "cta",
+            "label": "Start free"
+          },
+          {
+            "section": "cta",
+            "label": "Contact the team"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "team",
+          "community"
+        ]
+      },
       "label": "About",
       "path": "about",
       "title": "Relay — About"
@@ -93,6 +1455,18 @@
         "hero-basic",
         "contact-routing-form",
         "faq-card"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        },
+        {
+          "section": "contact",
+          "component": "contact-routing-form",
+          "reason": "The custom contact form needs a handler and matching input fields."
+        }
       ],
       "label": "Contact",
       "path": "contact",

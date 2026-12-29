@@ -20,8 +20,9 @@ For a visual tour of the catalog, install commands, reviewable diff, and doctor 
 ## Requirements
 
 <Callout type="warn">
-  The installer verifies the target project shape **before** it mutates anything.
-  If a requirement is missing, it stops rather than leaving a half-wired repo.
+  Run `add` with `--dry-run` first. The installer prepares the exact Payload
+  wiring in memory before changing your project. Package downloads and custom
+  generator scripts can still fail during a real install.
 </Callout>
 
 Your project must run one of these pairs:
@@ -115,6 +116,45 @@ the component files, `RenderBlocks.tsx` renderer mapping, `Pages/index.ts` block
 registration, dependencies, and generation commands. It does not write files,
 install packages, run commands, or update `.payload-components/state.json`.
 
+Review the unified diff under **Wiring diff**. It shows the actual lines the CLI
+would add or replace in your host files. For example, an existing
+`blocks: [Content]` becomes `blocks: [Content, HeroBasic]`. Unchanged host files
+have no diff. The CLI checks the proposed TypeScript syntax and the presence of
+the generator scripts. Run your project's type check after installation as well.
+
+### Check the layout field
+
+The page installer needs a single `layout` field with an inline `blocks` array.
+It can find that field inside the starter's unnamed tabs. To reuse an existing
+array, spread it inside the field and keep the rest of the configuration intact.
+
+```ts
+{
+  name: 'layout',
+  type: 'blocks',
+  blocks: [...layoutBlocks],
+}
+```
+
+A variable such as `blocks: layoutBlocks`, a computed list, or a field with
+`blockReferences` stops the install before it creates component files or records
+an attempt. If you use global block references, keep that registration model and
+wire the source manually using the [direct registry instructions](#direct-registry-installs).
+Do not add inline blocks beside `blockReferences`.
+
+### Install several blocks
+
+Preview the whole set in one command. Remove `--dry-run` to install it.
+
+```bash
+npx payload-components add hero-basic feature-grid-basic faq-card --dry-run
+```
+
+The CLI checks every component before installing the first one. It combines
+shared files and dependencies, prepares one diff per host file, and runs each
+required generator once. Blocks that are already installed and wired need no
+further work. Template installs use the same checks.
+
 ## Optional draft demo
 
 Demo content is opt-in. Add `--demo` to a normal install to write a runnable
@@ -158,7 +198,7 @@ The wrapper CLI owns the Payload-specific work that direct registry installation
 
 <Steps>
   <Step>
-    **Validate the target project shape** — refuse to touch a repo that isn't a supported Payload + Next.js pair (Payload v3 on Next.js 15 or 16, or experimental Payload v4 on Next.js 16) with the expected layout.
+    **Validate the target project shape** and prepare the wiring. A real install records a partial attempt in `.payload-components/state.json` before copying files.
   </Step>
   <Step>**`registry-build`** builds the checked-in manifest, then **`registry-add`** adds the registry item and installs its source files.</Step>
   <Step>
@@ -166,12 +206,33 @@ The wrapper CLI owns the Payload-specific work that direct registry installation
   </Step>
   <Step>**`fragment-apply`** registers the block in `RenderBlocks` and the `Pages` layout field.</Step>
   <Step>
-    **`post-install`** runs (`generate:types`, `generate:importmap`) and **writes `.payload-components/state.json`**.
+    **`post-install`** runs `generate:types` and `generate:importmap`, then marks the install complete in `.payload-components/state.json`.
   </Step>
 </Steps>
 
 When `--demo` is present, writing the demo script is a final sixth action after
 the installed state above. A failed install never writes a demo script.
+
+## Recover a partial install
+
+If a real install fails after preflight, check the failed stage and the list of
+confirmed wiring edits. Files listed as potentially affected may still be
+unchanged. Review your working tree, including new files, package changes,
+lockfiles, and generated output. An interrupted install can leave those behind.
+Keep the state file so the CLI can resume the install.
+
+```bash
+git status --short
+git diff
+npx payload-components doctor
+npx payload-components add hero-basic --dry-run
+```
+
+Fix the reported error, then retry the original command and run `doctor` again.
+If a host file changed while packages were installing, the CLI refuses to
+overwrite it with the earlier plan. Inspect the new diff before retrying.
+A generator failure can leave the imports and registrations in place. The
+retry reuses them and runs the required generators again.
 
 ## Doctor
 
@@ -245,3 +306,52 @@ pnpm dlx shadcn@latest add https://www.payload-components.xyz/r/hero-basic.json
   `generate:importmap`. For a real Payload project, use `payload-components add` —
   it does all of that and records install state.
 </Callout>
+
+## Portable styles
+
+If an installed hero has square corners or its headline looks too loose, run
+`npx payload-components doctor`. A theme warning means the CLI could not verify
+the block tokens in your Tailwind entry and its Payload Components stylesheet.
+Check other imports if you already provide those utilities. The warning leaves
+the install status unchanged.
+
+For a project with unprefixed Tailwind v4 utilities and shadcn colors, preview
+and install the defaults once per project.
+
+```bash
+npx payload-components theme --dry-run
+npx payload-components theme
+```
+
+The command reads `tailwind.css` in `components.json`. It creates
+`payload-components.css` beside that file and adds one import after
+`@import 'tailwindcss';`. It supplies named corner sizes, letter spacing, brand
+shades and a success color. Named corners follow your `--radius` and fall back
+to `0.625rem`. Existing Tailwind theme declarations and host light and dark
+colors take precedence over the defaults. The project still supplies its own
+fonts, base shadcn palette and page layout.
+
+To carry a catalog setting into one area, pass an optional hue in degrees
+(0–360) and radius in rem (0–2). Zero is valid for either setting.
+
+```bash
+npx payload-components theme --hue 310 --radius 1.25
+```
+
+Wrap the part of the page that should use those settings.
+
+```tsx
+<div data-payload-theme>
+  <RenderBlocks blocks={page.layout} />
+</div>
+```
+
+The same CSS is available from the [component catalog](/components). If you
+manage imports yourself, save the exported CSS beside your Tailwind entry and
+add `@import './payload-components.css';` after the Tailwind import.
+
+Rerunning the command keeps any option you omit. It refuses to replace an
+unrelated or locally edited stylesheet. Keep local overrides in your own
+stylesheet, or merge future exports by hand. To remove the defaults, remove the
+import and the generated file together. To remove only the custom palette and
+radius from a section, remove its `data-payload-theme` attribute.

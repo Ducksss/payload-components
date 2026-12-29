@@ -163,6 +163,44 @@ pnpm exec payload run payload-components/seed-hero-basic.ts
 
 The standalone `seed` command checks the recorded install, component files, dependencies, `Pages` registration, renderer mapping, manifest, and registry dependencies before it writes anything. If those checks do not describe a complete current install, it exits non-zero and leaves the seed path unchanged. Repair the install with `npx payload-components add hero-basic`, then retry.
 
+## Start with one editable template page
+
+List page keys with `npx payload-components templates`. Use `home` for the root
+and the listed path for another page, such as `menu` or `private-dining`.
+An asterisk marks pages that support the preview's own copy. Leave the
+asterisk out of the command.
+
+```bash
+npx payload-components add-template restaurant-bistro --page home --dry-run
+npx payload-components add-template restaurant-bistro --page home --demo --curated
+```
+
+The first command shows the combined wiring diff. The second installs the
+blocks used on this page and writes a runner for review. Confirm that your
+project points at a development database, inspect the generated code, then
+run the command printed by the CLI. For pnpm, use
+
+```bash
+pnpm exec payload run payload-components/seed-template-restaurant-bistro--page-home--curated.ts
+```
+
+Open the draft with slug `payload-components-demo-restaurant-bistro-home`
+in **Pages**. The heading, menu rows, quotes and buttons are editable block
+fields. Replace the six `#` links listed by the CLI. For other pages, check
+any form handlers and placeholder uploads it identifies. A form action in a
+draft is a path you must implement. The commands leave the preview's site
+navigation, custom styling and artwork out of your project.
+
+Use `--demo` alone for generic samples. This works on every page. With
+`--curated`, the CLI stops before installation if a section needs fields
+or media it cannot represent. Run `npx payload-components templates --json`
+to inspect the per-page `curated` fields or `curatedIssues` reasons.
+
+**Use the printed runner to resume.** Both content modes share the same
+private page record. A rerun skips an existing verified draft, even after you
+switch modes. Running the separate individual script can reset its verified
+draft and discard edits. Keep the generated scripts and private state together.
+
 ## What the generated demo owns
 
 The generated script uses a narrow contract rather than a generic same-slug update.

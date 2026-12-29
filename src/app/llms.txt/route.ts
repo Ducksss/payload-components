@@ -16,7 +16,7 @@ import {
   templateInstallCommand,
   templateShowcases,
 } from '@/lib/templates/registry'
-import { TEMPLATE_CONCEPT_STATUS_LABEL } from '@/lib/templates/types'
+import { TEMPLATE_CONCEPT_DISCLOSURE, TEMPLATE_CONCEPT_STATUS_LABEL } from '@/lib/templates/types'
 
 /* Concise, AI-readable site index following the llmstxt.org convention:
    H1 + one-line summary, then linked sections. The FAQ is included verbatim
@@ -68,7 +68,7 @@ export function GET() {
     '',
     '## Full-site template concepts',
     'Browsable multi-page site concepts composed from the blocks above. Each is a',
-    `${TEMPLATE_CONCEPT_STATUS_LABEL.toLowerCase()}: one command installs and wires the whole block set, and the curated copy is not seeded.`,
+    `${TEMPLATE_CONCEPT_STATUS_LABEL.toLowerCase()}: ${TEMPLATE_CONCEPT_DISCLOSURE} Open the template Markdown for each page’s dry run and draft options.`,
     ...templateShowcases.map(
       (template) =>
         `- [${template.title}](${siteUrl}${templateDetailHref(template.slug)}): ${templateInstallCommand(template)} — ${template.summary}`,

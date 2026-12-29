@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { notFound } from 'next/navigation'
 
+import { TemplatePreviewSlot } from '@/components/site/templates/TemplatePreviewSlot'
 import { TemplatePageRenderer } from '@/components/site/templates/TemplateRenderer'
 import { TemplateVisualCanvas } from '@/components/site/templates/TemplateVisualCanvas'
 import { TemplatePreviewExit } from '@/components/site/templates/shared/TemplatePreviewExit'
@@ -70,6 +71,8 @@ export default async function TemplatePreviewPage({ params }: { params: PreviewP
           <TemplatePageRenderer page={page} />
         </TemplateVisualCanvas>
       </Shell>
+      {/* Empty on standalone routes. The detail inspector owns this slot. */}
+      <TemplatePreviewSlot path={page.path} />
       <TemplatePreviewExit slug={template.slug} title={template.title} />
     </>
   )

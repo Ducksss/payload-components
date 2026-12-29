@@ -1543,9 +1543,7 @@ describe('Fumadocs site shell', () => {
     expect(catalog).toContain("window.addEventListener('popstate'")
     expect(registry).not.toContain('sample content for docs and testing')
     expect(catalogTitle).toBe('99 Payload CMS components and typed blocks')
-    expect(catalogDescription).toMatch(
-      /heroes.*features.*pricing.*integrations.*stats.*FAQs.*content.*teams.*embeds.*footers/,
-    )
+    expect(catalogDescription).toContain('Compose file-only components in React')
     expect(catalogDescription).toContain('Browse all 99')
     expect(catalogDescription).toContain('Lexical post editor')
     expect(catalogDescription).toContain('file-only components')

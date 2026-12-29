@@ -65,16 +65,16 @@
   },
   "sampleContent": {
     "blockType": "heroBasic",
-    "eyebrow": "Payload Components POC",
-    "title": "Install a Payload-native hero block through a real registry flow.",
-    "description": "This golden component exists to prove that shadcn-compatible registry resources can be installed, registered in Payload, and regenerated cleanly in a live project.",
+    "eyebrow": "Acme Cloud · New",
+    "title": "Ship customer dashboards in days, not quarters.",
+    "description": "Acme gives product teams hosted dashboards, usage reports, and alerting on one platform — wired to your data in an afternoon.",
     "links": [
       {
         "link": {
           "type": "custom",
           "newTab": false,
-          "url": "/admin",
-          "label": "Open the CMS",
+          "url": "#",
+          "label": "Start free trial",
           "appearance": "default"
         }
       },
@@ -82,16 +82,16 @@
         "link": {
           "type": "custom",
           "newTab": false,
-          "url": "/",
-          "label": "Return home",
+          "url": "#",
+          "label": "Talk to sales",
           "appearance": "outline"
         }
       }
     ],
     "proofItems": [
-      { "label": "Registry-backed install" },
-      { "label": "Payload layout wiring" },
-      { "label": "Type-safe regeneration" }
+      { "label": "SOC 2 Type II" },
+      { "label": "99.99% uptime" },
+      { "label": "No credit card required" }
     ]
   }
 }

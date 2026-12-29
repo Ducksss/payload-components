@@ -36,6 +36,13 @@
         "pricing-cards",
         "call-to-action-centered"
       ],
+      "curatedIssues": [
+        {
+          "section": "shopfront",
+          "component": "hero-kinetic",
+          "reason": "The hero allows at most eight marquee items."
+        }
+      ],
       "label": "Home",
       "path": "",
       "title": "Fieldnote — Coffee roasted to order"
@@ -48,6 +55,13 @@
         "content-image-lead",
         "faq-card",
         "call-to-action-boxed"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-video",
+          "reason": "The required video cannot be supplied by a placeholder image."
+        }
       ],
       "label": "Collection",
       "path": "collection",
@@ -63,6 +77,247 @@
         "content-community",
         "call-to-action-boxed"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Fieldnote started in 2016 with twelve kilos a week and a market stall. The van is long gone. The bench, the roast day, and the habit of writing everything down are not.",
+              "eyebrow": "Our story",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Browse the coffees",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Visit the roastery",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "Est. 2016"
+                },
+                {
+                  "label": "Kestrel Street"
+                },
+                {
+                  "label": "Thirty-four farms"
+                }
+              ],
+              "title": "One rebuilt drum roaster and a borrowed van."
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "The mill",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Read the journal",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "The old mill on Kestrel Street still has the ribbon spools up in the rafters. We took the ground floor in 2018 for the ceiling height and the loading door, and we have not moved a wall since."
+                },
+                {
+                  "text": "The rule that shapes everything else: green coffee keeps for months, roasted coffee does not. So we hold the greens, roast to the week’s orders, and keep nothing roasted on a shelf."
+                }
+              ],
+              "title": "A ribbon mill, a drum roaster, and one rule about inventory."
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "citation": "Yeimy Restrepo — Finca La Golondrina, Huila",
+              "eyebrow": "From origin",
+              "paragraphs": [
+                {
+                  "text": "We buy from thirty-four farms and go back to the same ones. Six harvests in Huila, five in Guji, four in Nueva Segovia — long enough that the conversation is about the coffee rather than the price."
+                }
+              ],
+              "quote": "The first year, they asked what I wanted for it. Nobody had asked me that before. Now they ask what the rain did.",
+              "title": "We would rather be a small buyer for a long time."
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "eyebrow": "Sourcing",
+              "features": [
+                {
+                  "description": "A named farm or washing station, and the person who made the calls at harvest.",
+                  "title": "Who grew it"
+                },
+                {
+                  "description": "Washed, natural, or honey; the ferment, the drying bed, and how long it sat there.",
+                  "title": "How it was made"
+                },
+                {
+                  "description": "The day it left the drum, printed on the front of the bag rather than hidden underneath.",
+                  "title": "When it was roasted"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Not a story — a record. If we cannot tell you the farm, the elevation, the process, and the year, we do not buy the lot."
+                }
+              ],
+              "stats": [
+                {
+                  "label": "farms and stations, most of them repeat",
+                  "value": "34"
+                },
+                {
+                  "label": "growing regions across three continents",
+                  "value": "9"
+                },
+                {
+                  "label": "average elevation of what we buy",
+                  "value": "1,750 m"
+                },
+                {
+                  "label": "harvests running with our longest partner",
+                  "value": "6"
+                }
+              ],
+              "title": "What we know about every bag we sell."
+            }
+          },
+          {
+            "component": "team-grid",
+            "content": {
+              "description": "Three people, one bench, and a cupping table that settles most arguments before lunch.",
+              "eyebrow": "The bench",
+              "members": [
+                {
+                  "name": "Ines Okonjo",
+                  "role": "Head roaster"
+                },
+                {
+                  "name": "Tobias Kern",
+                  "role": "Green buyer"
+                },
+                {
+                  "name": "Marisol Ferrand",
+                  "role": "Cupping and quality"
+                }
+              ],
+              "title": "Who is at the drum."
+            }
+          },
+          {
+            "component": "content-community",
+            "content": {
+              "avatars": [
+                {
+                  "name": "Ines Okonjo"
+                },
+                {
+                  "name": "Tobias Kern"
+                },
+                {
+                  "name": "Marisol Ferrand"
+                },
+                {
+                  "name": "Sunniva Oyelowo"
+                },
+                {
+                  "name": "Aurelio Banda"
+                },
+                {
+                  "name": "Dervla Nunes"
+                },
+                {
+                  "name": "Kit Marlowe"
+                },
+                {
+                  "name": "Halldór Ness"
+                }
+              ],
+              "eyebrow": "Wednesdays",
+              "paragraphs": [
+                {
+                  "text": "Every Wednesday at eight we cup whatever landed that week — new lots, samples we are unsure about, and the occasional disaster. No booking, no charge, and no need to know anything. Come and say what you taste."
+                }
+              ],
+              "title": "The table is open, and there is always a spare cup."
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "description": "Wednesday, eight o’clock, the old mill on Kestrel Street. Or start with a bag and we will send the notes along with it.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Find the roastery",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Browse the coffees",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Come and taste before you buy."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Browse the coffees"
+          },
+          {
+            "section": "hero",
+            "label": "Visit the roastery"
+          },
+          {
+            "section": "mission",
+            "label": "Read the journal"
+          },
+          {
+            "section": "cta",
+            "label": "Find the roastery"
+          },
+          {
+            "section": "cta",
+            "label": "Browse the coffees"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "roasters",
+          "community"
+        ]
+      },
       "label": "Our Story",
       "path": "story",
       "title": "Fieldnote — Our Story"
@@ -75,6 +330,161 @@
         "content-image-frame",
         "call-to-action-centered"
       ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "description": "Roast logs, origin trips, and the small corrections that make a cup better. Written on Wednesdays, when the roaster is cold and the kettle is on.",
+              "eyebrow": "Journal",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Browse the coffees",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Ask us anything",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": [
+                {
+                  "label": "One post a week"
+                },
+                {
+                  "label": "Nothing sponsored"
+                }
+              ],
+              "title": "Notes from the bench, mostly about water."
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Recent",
+              "paragraphs": [
+                {
+                  "text": "One post a week, usually short. If a coffee changes how we brew, it ends up here first."
+                }
+              ],
+              "rows": [
+                {
+                  "description": "Ninety-eight percent of what you drink came out of a tap. We brewed the same Long Field on four different waters, and the gap between the best and the worst was wider than a twenty-second grind change.",
+                  "title": "Water is most of your cup"
+                },
+                {
+                  "description": "Three farms, two washing stations, and one very patient mule carrying eleven kilos of samples down a hillside no van will take. Notes, photographs, and what we bought.",
+                  "title": "A week in Huila, and the mule"
+                },
+                {
+                  "description": "Not by colour, and not really by time. What the drum sounds like in the last ninety seconds, what the tray smells like when it drops, and the three roasts we ruined learning the difference.",
+                  "title": "How we decide a roast is finished"
+                }
+              ],
+              "title": "The last few things we wrote down."
+            }
+          },
+          {
+            "component": "content-showcase",
+            "content": {
+              "eyebrow": "Brew guides",
+              "features": [
+                {
+                  "description": "Thirty grams to four-eighty, four pours, three minutes. Medium grind, ninety-four degrees.",
+                  "title": "Pour-over, 1:16"
+                },
+                {
+                  "description": "Coarse, stir at thirty seconds, skim the crust, plunge slowly. Far better than its reputation.",
+                  "title": "Plunger, four minutes"
+                },
+                {
+                  "description": "Fine but not espresso, warm water in the base, lowest flame. Take it off the heat the moment it gurgles.",
+                  "title": "Moka, low and slow"
+                },
+                {
+                  "description": "Coarse, one to eight, cupboard temperature overnight. Dilute to taste — Ironwood does this best.",
+                  "title": "Cold brew, sixteen hours"
+                }
+              ],
+              "paragraphs": [
+                {
+                  "text": "Start here, then change one thing at a time. Every bag ships with the setting we used, so you are never guessing from zero."
+                }
+              ],
+              "title": "Four recipes we would actually use at home."
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Long read",
+              "paragraphs": [
+                {
+                  "text": "A roast is twelve minutes long and decided in the last ninety seconds. This is what we listen for, why we stopped trusting colour, and the three batches we lost learning to tell the difference."
+                }
+              ],
+              "title": "Ten years at one bench, and the ninety seconds that matter."
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "description": "The cupping table is open at eight, and we answer every note that comes back through the post.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Find the roastery",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                },
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Browse the coffees",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "title": "Brew it with us on Wednesday."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "hero",
+            "label": "Browse the coffees"
+          },
+          {
+            "section": "hero",
+            "label": "Ask us anything"
+          },
+          {
+            "section": "cta",
+            "label": "Find the roastery"
+          },
+          {
+            "section": "cta",
+            "label": "Browse the coffees"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
       "label": "Journal",
       "path": "journal",
       "title": "Fieldnote — Journal"
@@ -84,6 +494,13 @@
         "hero-basic",
         "contact-routing-form",
         "faq-split"
+      ],
+      "curatedIssues": [
+        {
+          "section": "contact",
+          "component": "contact-routing-form",
+          "reason": "The custom contact form needs a handler and matching input fields."
+        }
       ],
       "label": "Contact",
       "path": "contact",

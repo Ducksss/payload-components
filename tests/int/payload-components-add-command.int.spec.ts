@@ -90,11 +90,12 @@ describe('payload-components add command orchestration', () => {
       isValid: true,
       missingFragments: [],
     })
-    const applyPayloadFragments = vi
+    const preparePayloadFragments = vi.fn().mockResolvedValue({ changes: [], touchedFiles: [] })
+    const applyPreparedPayloadFragments = vi
       .fn()
       .mockResolvedValue(['src/blocks/RenderBlocks.tsx', 'src/collections/Pages/index.ts'])
     const applyLocalizedFields = vi.fn().mockResolvedValue(['src/blocks/HeroBasic/config.ts'])
-    const checkDependencyRequirements = vi.fn()
+    const checkDependencyRequirements = vi.fn().mockResolvedValue({ installed: {}, missing: [] })
     const installManifestDependencies = vi.fn().mockResolvedValue(undefined)
     const getRuntimePatchedFiles = vi
       .fn()
@@ -138,7 +139,9 @@ describe('payload-components add command orchestration', () => {
       return {
         ...actual,
         applyLocalizedFields,
-        applyPayloadFragments,
+        applyPreparedPayloadFragments,
+        preparePayloadFragments,
+        assertPostInstallScripts: vi.fn().mockResolvedValue(undefined),
         assertManifestSupport,
         detectProject,
         resolveRecoveryPatchedFiles: ({
@@ -166,11 +169,13 @@ describe('payload-components add command orchestration', () => {
       prepareLocalizationHelper: vi.fn().mockResolvedValue([]),
     }))
     vi.doMock('../../tools/payload-components/dependencies', () => ({
+      assertSafePackageManagerTargets: vi.fn().mockResolvedValue(undefined),
       checkDependencyRequirements,
       getRuntimePatchedFiles,
       installManifestDependencies,
     }))
     vi.doMock('../../tools/payload-components/registry', () => ({
+      getShadcnWritablePaths: vi.fn().mockResolvedValue({}),
       buildRegistry,
       installRegistryDependencies,
       installRegistryItem,
@@ -204,7 +209,7 @@ describe('payload-components add command orchestration', () => {
       addCommand: addCommandModule.addCommand,
       mocks: {
         applyLocalizedFields,
-        applyPayloadFragments,
+        applyPreparedPayloadFragments,
         buildRegistry,
         checkDependencyRequirements,
         compareInstalledFiles,
@@ -215,6 +220,7 @@ describe('payload-components add command orchestration', () => {
         ensureLocalizationHelper,
         loadState,
         printHeader,
+        preparePayloadFragments,
         recordInstallAttempt,
         recordInstallFailure,
         recordInstalledState,
@@ -276,13 +282,13 @@ describe('payload-components add command orchestration', () => {
     expect(output).toContain('add HeroBasic in the Pages layout blocks')
     expect(output).toContain('pnpm generate:types (would run)')
     expect(output).toContain(
-      '.payload-components/state.json (would update only after a successful real install)',
+      '.payload-components/state.json (would record a partial attempt, then mark installed on success)',
     )
     expect(mocks.buildRegistry).not.toHaveBeenCalled()
     expect(mocks.installRegistryItem).not.toHaveBeenCalled()
     expect(mocks.installRegistryDependencies).not.toHaveBeenCalled()
     expect(mocks.installManifestDependencies).not.toHaveBeenCalled()
-    expect(mocks.applyPayloadFragments).not.toHaveBeenCalled()
+    expect(mocks.applyPreparedPayloadFragments).not.toHaveBeenCalled()
     expect(mocks.runCommand).not.toHaveBeenCalled()
     expect(mocks.recordInstallAttempt).not.toHaveBeenCalled()
     expect(mocks.recordInstallFailure).not.toHaveBeenCalled()
@@ -335,7 +341,7 @@ describe('payload-components add command orchestration', () => {
     )
     expect(mocks.printHeader).toHaveBeenCalledWith(
       expect.stringContaining(
-        'Patched host files: src/blocks/RenderBlocks.tsx, src/collections/Pages/index.ts.',
+        'Potentially affected project paths: src/blocks/RenderBlocks.tsx, src/collections/Pages/index.ts.',
       ),
     )
   })
@@ -354,7 +360,12 @@ describe('payload-components add command orchestration', () => {
       isValid: false,
       missingFragments: ['pagesLayout.block:HeroBasic'],
     })
-    mocks.applyPayloadFragments.mockRejectedValueOnce(new Error('Pages collection patch failed'))
+    mocks.preparePayloadFragments.mockResolvedValueOnce({
+      changes: [{ projectPath: 'src/collections/Pages/index.ts' }],
+    })
+    mocks.applyPreparedPayloadFragments.mockRejectedValueOnce(
+      new Error('Pages collection patch failed'),
+    )
 
     await expect(addCommand({ cwd: '/tmp/fixture', componentName: 'hero-basic' })).rejects.toThrow(
       'Pages collection patch failed',
@@ -366,6 +377,25 @@ describe('payload-components add command orchestration', () => {
         stage: 'fragment-apply',
       }),
     )
+  })
+
+  it('keeps the stage error visible when recording the failure also fails', async () => {
+    const { addCommand, mocks } = await setup()
+    mocks.preparePayloadFragments.mockResolvedValueOnce({
+      changes: [{ projectPath: 'src/collections/Pages/index.ts' }],
+    })
+    mocks.applyPreparedPayloadFragments.mockRejectedValueOnce(new Error('host file changed'))
+    mocks.recordInstallFailure.mockRejectedValueOnce(new Error('disk full'))
+
+    await expect(
+      addCommand({ cwd: '/tmp/fixture', componentName: 'hero-basic', demo: true }),
+    ).rejects.toThrow('host file changed')
+    const output = mocks.printHeader.mock.calls.flat().join('\n')
+    expect(output).toContain('Could not record failure details')
+    expect(output).toContain('disk full')
+    expect(output).toContain('payload-components add hero-basic --demo')
+    expect(output).toContain('Confirmed wiring edits this run: none recorded.')
+    expect(output).not.toContain('Partial state was saved')
   })
 
   it('records post-install failures and leaves the install partial', async () => {
@@ -382,6 +412,9 @@ describe('payload-components add command orchestration', () => {
       isValid: false,
       missingFragments: ['renderBlocks.block:heroBasic'],
     })
+    mocks.preparePayloadFragments.mockResolvedValueOnce({
+      changes: [{ projectPath: 'src/blocks/RenderBlocks.tsx' }],
+    })
     mocks.runCommand.mockRejectedValueOnce(new Error('generate:types failed'))
 
     await expect(
@@ -393,6 +426,9 @@ describe('payload-components add command orchestration', () => {
         message: 'generate:types failed',
         stage: 'post-install',
       }),
+    )
+    expect(mocks.printHeader).toHaveBeenCalledWith(
+      expect.stringContaining('Confirmed wiring edits this run: src/blocks/RenderBlocks.tsx.'),
     )
     expect(mocks.recordInstalledState).not.toHaveBeenCalled()
     expect(mocks.seedCommand).not.toHaveBeenCalled()
@@ -513,7 +549,7 @@ describe('payload-components add command orchestration', () => {
     expect(mocks.buildRegistry).not.toHaveBeenCalled()
     expect(mocks.installRegistryItem).not.toHaveBeenCalled()
     expect(mocks.installManifestDependencies).not.toHaveBeenCalled()
-    expect(mocks.applyPayloadFragments).not.toHaveBeenCalled()
+    expect(mocks.applyPreparedPayloadFragments).not.toHaveBeenCalled()
     expect(mocks.runCommand).toHaveBeenCalledOnce()
     expect(mocks.recordInstalledState).toHaveBeenCalledOnce()
   })
@@ -617,7 +653,11 @@ describe('payload-components add command orchestration', () => {
   it('warns when a fresh --localized install has no configured locales', async () => {
     const cwd = await mkdtemp(path.join(os.tmpdir(), 'payload-components-add-localized-'))
     fixtureDirs.push(cwd)
-    await mkdir(path.join(cwd, 'src'), { recursive: true })
+    await mkdir(path.join(cwd, 'src/blocks/HeroBasic'), { recursive: true })
+    await writeFile(
+      path.join(cwd, 'src/blocks/HeroBasic/config.ts'),
+      'export const HeroBasic: Block = { fields: [] }',
+    )
     await writeFile(
       path.join(cwd, 'src/payload.config.ts'),
       "import { buildConfig } from 'payload'\nexport default buildConfig({})\n",

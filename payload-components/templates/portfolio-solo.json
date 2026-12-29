@@ -30,6 +30,13 @@
         "content-quote",
         "call-to-action-centered"
       ],
+      "curatedIssues": [
+        {
+          "section": "opening",
+          "component": "hero-kinetic",
+          "reason": "The hero allows at most eight marquee items."
+        }
+      ],
       "label": "Home",
       "path": "",
       "title": "Ilse Renko — Designer and developer"
@@ -42,6 +49,13 @@
         "content-feature-split",
         "testimonials-wall",
         "call-to-action-centered"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        }
       ],
       "label": "Work",
       "path": "work",
@@ -56,6 +70,13 @@
         "content-community",
         "call-to-action-boxed"
       ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        }
+      ],
       "label": "About",
       "path": "about",
       "title": "Ilse Renko — About"
@@ -67,6 +88,13 @@
         "content-columns",
         "call-to-action-centered"
       ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        }
+      ],
       "label": "Writing",
       "path": "writing",
       "title": "Ilse Renko — Writing"
@@ -76,6 +104,18 @@
         "hero-basic",
         "contact-routing-form",
         "faq-split"
+      ],
+      "curatedIssues": [
+        {
+          "section": "hero",
+          "component": "hero-basic",
+          "reason": "The hero requires a link and this preview has none."
+        },
+        {
+          "section": "contact",
+          "component": "contact-routing-form",
+          "reason": "The custom contact form needs a handler and matching input fields."
+        }
       ],
       "label": "Contact",
       "path": "contact",

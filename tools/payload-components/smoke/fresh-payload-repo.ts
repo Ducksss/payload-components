@@ -1113,6 +1113,28 @@ const assertRouteRendersWithPlaywright = async ({
         timeout: Math.min(timeoutMs, 60_000),
       })
     }
+    // A mounted section can still be missing its Tailwind rules. Measure the
+    // installed block in the production app, independently of catalog styles.
+    if (manifests.some((manifest) => manifest.name === 'hero-basic')) {
+      const hero = page.locator('#block-smoke-hero-basic')
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 844 })
+        const metrics = await hero.evaluate((section) => {
+          const frame = section.querySelector<HTMLElement>('.rounded-frame')!
+          const title = getComputedStyle(section.querySelector('h2')!)
+          return {
+            brand: getComputedStyle(frame).getPropertyValue('--brand').trim(),
+            overflow: frame.scrollWidth - frame.clientWidth,
+            radius: parseFloat(getComputedStyle(frame).borderTopLeftRadius),
+            tracking: parseFloat(title.letterSpacing) / parseFloat(title.fontSize),
+          }
+        })
+        expect(metrics.brand).not.toBe('')
+        expect(metrics.overflow).toBeLessThanOrEqual(1)
+        expect(metrics.radius).toBeGreaterThan(0)
+        expect(metrics.tracking).toBeCloseTo(-0.06, 3)
+      }
+    }
     if (manifests.some((manifest) => manifest.name === 'poll')) {
       // Exercise the installed endpoint and database, not just server-rendered markup.
       const poll = page.locator('#block-smoke-poll')
@@ -1390,6 +1412,14 @@ const runFreshPayloadRepoSmoke = async ({
       timeoutMs,
     })
   }
+
+  await runCommand({
+    args: ['exec', 'payload-components', 'theme'],
+    command: 'pnpm',
+    cwd: targetPath,
+    stage: 'install portable Tailwind defaults in fresh project',
+    timeoutMs,
+  })
 
   const pageBlocks = manifests.filter((m) => m.installMode !== 'editor-block')
   const editorBlocks = manifests.filter((m) => m.installMode === 'editor-block')

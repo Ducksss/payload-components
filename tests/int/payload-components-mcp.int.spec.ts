@@ -1,8 +1,10 @@
-import { rm } from 'node:fs/promises'
+import { readdir, rm } from 'node:fs/promises'
 import { PassThrough } from 'node:stream'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { captureCommandOutput } from '../../tools/payload-components/command-output'
+import { addTemplateCommand } from '../../tools/payload-components/commands/add-template'
 import { mcpCommand } from '../../tools/payload-components/commands/mcp'
 import {
   createMcpServer,
@@ -228,6 +230,32 @@ describe('MCP tools', () => {
     expect(text).toContain('Payload wiring:')
   })
 
+  it('previews a whole page through the CLI without side effects or protocol noise', async () => {
+    const { fixtureDir: cwd } = await createInstallFixtureForComponents(['hero-basic'])
+    fixtureDirs.push(cwd)
+    const before = await readdir(cwd, { recursive: true })
+    const stdoutWrite = vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
+    const template = 'restaurant-bistro'
+    const page = 'home'
+    const result = await callTool({ name: 'plan_template', cwd, args: { template, page } })
+    expect(result.isError).toBe(false)
+    expect(result.text).toEqual(
+      await captureCommandOutput(() =>
+        addTemplateCommand({ cwd, templateSlug: template, page, dryRun: true }),
+      ),
+    )
+    expect(result.text).toContain('Blocks (7,')
+    expect(result.text).toContain('+++ b/src/blocks/RenderBlocks.tsx')
+    const refused = await callTool({
+      name: 'plan_template',
+      cwd,
+      args: { template, page, dryRun: false },
+    })
+    expect(refused.isError).toBe(true)
+    expect(await readdir(cwd, { recursive: true })).toEqual(before)
+    expect(stdoutWrite).not.toHaveBeenCalled()
+  })
+
   it('lists templates with their install command and block count', async () => {
     const { text } = await callTool({ cwd: process.cwd(), name: 'list_templates' })
     const { templates } = JSON.parse(text) as {
@@ -237,6 +265,23 @@ describe('MCP tools', () => {
     expect(templates).toHaveLength(15)
     expect(templates[0].installCommand).toMatch(/^npx payload-components add-template /)
     expect(templates[0].blocks).toBeGreaterThan(5)
+  })
+
+  it('includes page commands only for the available content modes', async () => {
+    const { text } = await callTool({
+      args: { template: 'restaurant-bistro' },
+      cwd: process.cwd(),
+      name: 'get_template',
+    })
+    const template = JSON.parse(text)
+    expect(template.pages[0].commands.curated).toBe(
+      'npx payload-components add-template restaurant-bistro --page home --demo --curated',
+    )
+    const visit = template.pages.find((page: { path: string }) => page.path === 'visit')
+    expect(visit.commands.curated).toBeUndefined()
+    expect(visit.commands.plan).toBe(
+      'npx payload-components add-template restaurant-bistro --page visit --dry-run',
+    )
   })
 
   it('returns the full block-and-page plan for one template', async () => {

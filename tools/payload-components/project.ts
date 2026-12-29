@@ -48,6 +48,9 @@ import {
 export { CANONICAL_HOST_FILES } from './project-paths'
 export {
   applyPayloadFragments,
+  applyPreparedPayloadFragments,
+  formatPayloadFragmentDiff,
+  preparePayloadFragments,
   preparePayloadFragmentRemoval,
   removePayloadFragments,
   verifyInstalledPayloadFragments,
@@ -114,6 +117,22 @@ const resolveHostFile = async ({
   }
 
   return undefined
+}
+
+export const assertPostInstallScripts = async (cwd: string, required: string[]) => {
+  if (!required.length) return
+  const { scripts } = JSON.parse(
+    await readSafeProjectFile({ cwd, filePath: path.join(cwd, 'package.json') }),
+  ) as { scripts?: Record<string, unknown> }
+  const missing = required.filter((name) => {
+    const script = scripts?.[name]
+    return typeof script !== 'string' || !script.trim()
+  })
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing required package.json scripts: ${missing.join(', ')}. Configure the Payload generators before retrying.`,
+    )
+  }
 }
 
 export const detectProject = async (cwd: string): Promise<DetectedProject> => {

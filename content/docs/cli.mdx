@@ -121,8 +121,11 @@ commands such as `diff`, `doctor`, and `--dry-run` do not write to the target pr
 
 ## Install blocks
 
-`add` accepts any number of component names and installs each through the full wrapper
-pipeline, so one command can stand up a whole page:
+`add` accepts multiple names. The CLI checks the combined Payload changes before
+writing to your project. First-party components share one registry build and one
+pass through the required generators. To see the proposed edits, run the same
+selection with `--dry-run` first. Add `--verbose` to a batch or template install to
+see per-component status and the full registry output.
 
 ```bash
 npx payload-components add hero-basic faq-card pricing-cards
@@ -141,6 +144,24 @@ you to `update`, which reviews local edits and breaking changes before it rewrit
 | `--dry-run`   | Print the plan — files, wiring, dependencies, post-install commands — and change nothing |
 | `--demo`      | After a successful install, write the reviewable demo seed script                        |
 | `--localized` | Apply the block's explicit semantic localization policies                              |
+
+### Carry your selection into another project
+
+In the [catalog](/components), select blocks and use **Save recipe** to download
+their exact versions and your color and corner settings. You can also use **Export CSS**
+without selecting any blocks. For a Tailwind v4 project, start with the theme dry run.
+
+```bash
+npx payload-components theme --hue 310 --radius 1.25 --dry-run
+npx payload-components recipe export client.json hero-basic faq-accordion
+npx payload-components recipe apply client.json --dry-run
+npx payload-components convert src/sections/ProductIntro.tsx --dry-run
+```
+
+[Portable styles](/docs/installation#portable-styles) explains the wrapper and host overrides.
+[Recipes](/docs/recipes) covers version checks, localization, scope and reuse.
+[Convert a React section](/docs/convert) shows how to review generated config and
+renderer files before wiring them yourself.
 
 ### Install Post editor blocks
 
@@ -215,6 +236,40 @@ npx payload-components templates
 npx payload-components add-template saas-launch
 ```
 
+### Try one editable page
+
+Open [Restaurant Bistro Home](/templates/restaurant-bistro?draft=home#inspector).
+Compare the concept with the editable draft. The Home layout uses seven blocks.
+Its six link labels keep their appearances and start with `#` destinations.
+Replace those destinations in Payload before publishing.
+
+```bash
+npx payload-components add-template restaurant-bistro --page home --dry-run
+npx payload-components add-template restaurant-bistro --page home --demo --curated
+```
+
+The first command previews the project-specific changes. The second installs the
+seven blocks and writes scripts. Review the generated runner, confirm that your
+project points to a **development database** with Page drafts enabled, then run it.
+
+```bash
+npx payload run payload-components/seed-template-restaurant-bistro--page-home--curated.ts
+```
+
+Open **Pages → Tansy → Content** in Payload Admin. Edit the first headline and
+one FAQ answer. Save as a draft, reload and preview it. Running the same
+`--page-home--curated` script again skips the verified draft, including your edits.
+The concept's navigation and site-wide design stay separate. [Portable styles](/docs/installation#portable-styles)
+can restore the block defaults in a Tailwind v4 project.
+
+Use `--page home` for the root or the path shown in the inspector for another page.
+Omit `--demo` to install just that page's blocks. Omit `--curated` for sample content.
+If an authored page cannot fit its fields, the curated command stops before installing.
+Review the page plan for the exact incompatible sections. A change of content mode
+does not overwrite an existing verified draft.
+
+### Prepare every page with sample copy
+
 For an editable starting point, add `--demo`. The CLI installs the blocks and writes a
 template runner plus individual page scripts. It leaves the database untouched.
 
@@ -232,8 +287,7 @@ npx payload run payload-components/seed-template-saas-launch.ts
 Open **Pages** in `/admin`. SaaS Launch creates five unpublished drafts for Home, Product,
 Pricing, About and Contact. Their slugs start with `payload-components-demo-saas-launch-`.
 Each layout keeps every section in order, including repeated blocks. The drafts use the
-blocks' sample copy and one placeholder upload per page that needs media. The preview's
-curated copy, theme and navigation stay on the site. Replace the examples and check links,
+blocks' sample copy and one placeholder upload per page that needs media. Use the single-page option above to choose curated copy on supported pages. Replace the examples and check links,
 form destinations and uploads before publishing.
 
 **To resume after a failure**, rerun the template runner. It checks every private record in
@@ -520,14 +574,14 @@ install would change — instead of guessing at component names.
 | --------------------------------------- | -------------------------------------------------------------- |
 | `list_components`, `search_components`  | Which block fits, and is it already installed here             |
 | `get_component`                         | Files, Payload wiring, supported majors, status in this project |
-| `plan_install`                          | Exactly what an install would change                           |
+| `plan_install`, `plan_template`         | Project changes for a block, one page or an entire template     |
 | `diff`, `doctor`                        | What has drifted, and whether this project can accept installs  |
 | `list_templates`, `get_template`        | The block set and page plan behind a template concept           |
 
 <Callout type="info">
-  Every tool is read-only. The server answers *which block, and what will it change*;
-  installing stays an explicit `payload-components add` run in your shell, where the change
-  is visible and approvable.
+  Every tool is read-only. Pass `template` and an optional `page` to `plan_template`
+  for the same project diff as the CLI dry run. Install from the shell after review.
+  Seed scripts remain a separate operator step.
 </Callout>
 
 ## Contribute a component

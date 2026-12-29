@@ -1,6 +1,7 @@
 import type { TemplatePage, TemplateShowcase } from './types'
 
 import { agencyStudioTemplate } from './agency-studio'
+import { templateBlockSetCommand } from './commands'
 import { civicCouncilTemplate } from './civic-council'
 import { commerceBrandTemplate } from './commerce-brand'
 import { educationCourseTemplate } from './education-course'
@@ -94,7 +95,7 @@ export function templateStarterInstallCommand(template: TemplateShowcase) {
 /* Installs every block the concept composes, wired, in one command. It does not
  * seed the curated content — see TEMPLATE_CONCEPT_DISCLOSURE. */
 export function templateInstallCommand(template: Pick<TemplateShowcase, 'slug'>) {
-  return `npx payload-components add-template ${template.slug}`
+  return templateBlockSetCommand(template.slug)
 }
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/

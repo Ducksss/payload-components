@@ -99,30 +99,44 @@ export default async function TemplatesPage() {
       <TranslationNotice pathname="/templates" />
       <TemplateGalleryView />
 
-      <main {...publicationContentAttributes(publication)} id="main" className="flex-1">
-        <section className="relative overflow-hidden border-b border-border">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-dots [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
-          />
-          <div className="container relative flex flex-col gap-5 py-12 sm:py-16">
+      <main
+        {...publicationContentAttributes(publication)}
+        data-brand="datasheet"
+        id="main"
+        className="flex-1"
+      >
+        <section className="border-b border-border bg-muted/25">
+          <div className="container grid gap-2.5 py-3.5 sm:py-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-8 lg:py-6">
             <div className="max-w-3xl">
               <Eyebrow>{t('eyebrow')}</Eyebrow>
-              <h1 className="mt-4 text-balance text-4xl font-medium tracking-display text-foreground sm:text-5xl">
+              <h1 className="mt-1.5 text-balance font-sans text-[1.5rem] font-semibold leading-[1.12] tracking-heading text-foreground sm:text-3xl lg:text-[2.125rem]">
                 {t('title')}
               </h1>
             </div>
 
-            <div className="flex max-w-2xl flex-col gap-3 rounded-card border border-border bg-background/85 p-4 backdrop-blur-sm sm:flex-row sm:items-start sm:gap-4">
-              <span className="w-fit shrink-0 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand">
+            <p className="rounded-lg border border-border bg-background px-2.5 py-2 text-xs leading-[1.45] text-muted-foreground sm:px-3 sm:text-[13px] sm:leading-5">
+              <span className="me-2 inline-flex align-baseline whitespace-nowrap rounded-full border border-brand-200 bg-brand-50 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-eyebrow text-brand">
                 {t('status')}
               </span>
-              <p className="text-sm leading-6 text-muted-foreground">{t('disclosure')}</p>
-            </div>
+              {t('disclosure')}
+            </p>
           </div>
         </section>
 
-        <section aria-label={t('startingPoint')} className="border-b border-border">
+        <section aria-label={t('showcases')}>
+          <div className="container py-4 sm:py-6 lg:py-8">
+            <TemplateGalleryFilter
+              categories={localizedCategories}
+              items={templateShowcases.map((template, index) => ({
+                card: <TemplateCard priority={index < 3} template={template} />,
+                category: template.category,
+                slug: template.slug,
+              }))}
+            />
+          </div>
+        </section>
+
+        <section aria-label={t('startingPoint')} className="border-t border-border">
           <div className="container grid gap-5 py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
             <p className="max-w-3xl text-pretty text-sm leading-6 text-muted-foreground">
               {t('description')}
@@ -149,19 +163,6 @@ export default async function TemplatesPage() {
                 {t('official')}
               </a>
             </div>
-          </div>
-        </section>
-
-        <section aria-label={t('showcases')}>
-          <div className="container py-12 lg:py-16">
-            <TemplateGalleryFilter
-              categories={localizedCategories}
-              items={templateShowcases.map((template, index) => ({
-                card: <TemplateCard priority={index === 0} template={template} />,
-                category: template.category,
-                slug: template.slug,
-              }))}
-            />
           </div>
         </section>
 
