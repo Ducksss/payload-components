@@ -804,7 +804,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
       title: 'Northline — Contact',
     },
   ],
-  revision: 5,
+  revision: 6,
   schemaVersion: 1,
   slug: 'agency-studio',
   status: 'concept',

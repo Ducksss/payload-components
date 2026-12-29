@@ -13,8 +13,7 @@ import { sampleContentNeedsDemoMedia } from '../../tools/payload-components/seed
 
 /* The site and CLI never execute consumer source. In this test alone resolve
  * actual configs, including their shared field factories and the starter link
- * group. Verify the fields an editor would save, even for individual sections
- * on a page with another section we currently can't represent. */
+ * group. Verify the fields an editor would save for each individual section. */
 type Field = {
   name: string
   type: string
@@ -107,16 +106,16 @@ function strings(value: unknown): string[] {
 }
 
 describe('curated template content', () => {
-  it('keeps authored values and fits actual Payload fields across the catalog', async () => {
-    const configs = new Map<string, Field[]>()
-    let placements = 0
-    for (const template of templateShowcases) {
+  const configs = new Map<string, Field[]>()
+  it.each(templateShowcases)(
+    '$slug keeps authored values and fits actual Payload fields',
+    async (template) => {
       for (const page of template.pages) {
         for (const section of page.sections) {
           const adapted = getCuratedPage(template, { ...page, sections: [section] })
           assert.isDefined(adapted, template.slug + '/' + page.path + '/' + section.id)
-          placements++
           const { component, content } = adapted.sections[0]
+          expect(component).toBe(section.componentSlug)
           const label = `${template.slug}/${page.path || 'home'}:${component}`
           if (!configs.has(component)) configs.set(component, await loadConfig(component))
           checkFields(configs.get(component)!, JSON.parse(JSON.stringify(content)), label)
@@ -138,12 +137,11 @@ describe('curated template content', () => {
             .toHaveLength(adapted.unresolvedLinks.length)
         }
       }
-    }
-    expect(configs.size).toBe(41)
-    expect(placements).toBe(443)
-  })
+    },
+  )
 
   it('covers every authored page individually and as a complete template', async () => {
+    const placements: string[] = []
     let eligible = 0
     for (const template of templateShowcases) {
       const manifest = await loadTemplateManifest(template.slug)
@@ -157,6 +155,9 @@ describe('curated template content', () => {
         ])
         expect(getCuratedIssues(page)).toEqual([])
         assert.isDefined(curated)
+        const components = curated.sections.map(({ component }) => component)
+        expect(components).toEqual(page.sections.map(({ componentSlug }) => componentSlug))
+        placements.push(...components)
         const [install] = selectTemplatePages(manifest, key, true).pages
         expect(install.curated).toEqual(JSON.parse(JSON.stringify(curated)))
         expect(install.curatedIssues).toBeUndefined()
@@ -165,6 +166,8 @@ describe('curated template content', () => {
       expect(selectTemplatePages(manifest, undefined, true)).toBe(manifest)
     }
     expect(eligible).toBe(75)
+    expect(new Set(placements).size).toBe(41)
+    expect(placements).toHaveLength(443)
   })
 
   it('rejects a future incomplete projection for both a single page and a full template', async () => {

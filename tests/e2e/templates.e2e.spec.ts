@@ -458,6 +458,28 @@ test.describe('Template full previews (/templates/<slug>/preview/<page>)', () =>
     expect(Math.abs(desktopBox.x + desktopBox.width / 2 - desktop.width / 2)).toBeLessThanOrEqual(2)
   })
 
+  test('the preview exit leaves all four conference numbers visible on arrival', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    for (const viewport of [
+      { width: 375, height: 812 },
+      { width: 390, height: 844 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto(`${baseURL}${templatePreviewHref('event-conference')}`)
+      await page.evaluate(() => document.fonts.ready)
+      const metrics = page.locator('[data-aurora-root] dl')
+      const exit = page.locator('[data-template-preview-exit] a')
+      await expect(metrics.locator('dd')).toHaveCount(4)
+      await expect(exit).toBeVisible()
+      const bottom = await metrics.evaluate((el) => el.getBoundingClientRect().bottom)
+      const top = await exit.evaluate((el) => el.getBoundingClientRect().top)
+      expect(bottom, `conference metrics at ${viewport.width}px`).toBeLessThanOrEqual(top)
+    }
+  })
+
   test('every concept reserves a strip so the exit pill never covers its footer', async ({
     page,
   }) => {

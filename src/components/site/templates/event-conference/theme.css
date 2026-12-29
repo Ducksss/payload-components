@@ -310,7 +310,17 @@
   [data-template-section='hero']:has([data-aurora-root])
   > [aria-hidden='true']
   > div {
-  padding-block: clamp(4.5rem, 9vw, 8rem);
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(4.5rem, 9vw, 8rem);
+}
+
+/* Keep the ticket and schedule actions together when they fit. Leave room
+   below the four numbers for the standalone preview's floating back link. */
+[data-template-theme='event-conference'] [data-aurora-root] [data-aurora-reveal]:has(+ dl) {
+  flex-flow: row wrap;
+}
+
+[data-template-theme='event-conference'] [data-aurora-root] dl {
+  margin-block-end: 4.5rem;
 }
 
 /* Legibility veil. The component already pools --background behind the

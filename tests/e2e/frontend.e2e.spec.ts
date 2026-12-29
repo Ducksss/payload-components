@@ -2042,32 +2042,28 @@ test.describe('Light shadcn frontend', () => {
 test.describe('Reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
-  test('landing page keeps its desktop and mobile visual contract', async ({ page }) => {
-    test.skip(process.platform !== 'linux', 'Visual baselines use the Linux CI renderer.')
-    await page.goto(baseURL)
-    await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
-    await page.evaluate(() => document.fonts.ready)
-    await settleDeferredImages(page)
+  test.describe('landing page keeps its desktop and mobile visual contract', () => {
+    // Keep separate results so a desktop regression never hides the mobile diff.
+    for (const { name, width, height } of [
+      { name: 'desktop', width: 1280, height: 720 },
+      { name: 'mobile', width: 390, height: 900 },
+    ]) {
+      test(name, async ({ page }) => {
+        test.skip(process.platform !== 'linux', 'Visual baselines use the Linux CI renderer.')
+        await page.setViewportSize({ height, width })
+        await page.goto(baseURL)
+        await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
+        await page.evaluate(() => document.fonts.ready)
+        await settleDeferredImages(page)
 
-    await expect(page).toHaveScreenshot('landing-home-desktop.png', {
-      animations: 'disabled',
-      fullPage: true,
-      maxDiffPixelRatio: 0.015,
-      timeout: 15_000,
-    })
-
-    await page.setViewportSize({ height: 900, width: 390 })
-    await page.goto(baseURL)
-    await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
-    await page.evaluate(() => document.fonts.ready)
-    await settleDeferredImages(page)
-
-    await expect(page).toHaveScreenshot('landing-home-mobile.png', {
-      animations: 'disabled',
-      fullPage: true,
-      maxDiffPixelRatio: 0.015,
-      timeout: 15_000,
-    })
+        await expect(page).toHaveScreenshot(`landing-home-${name}.png`, {
+          animations: 'disabled',
+          fullPage: true,
+          maxDiffPixelRatio: 0.015,
+          timeout: 15_000,
+        })
+      })
+    }
   })
 
   test('landing steps never play themselves', async ({ page }) => {
