@@ -1,13 +1,25 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { relative } from 'node:path'
+
 import { defineCollections, defineConfig, defineDocs } from 'fumadocs-mdx/config'
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema'
 import { z } from 'zod'
 
+// Only CI uploads this file. Ordinary checkouts use Fumadocs' Git reader.
+const datesFile = 'src/generated/doc-dates.json'
+const uploadedDates: Record<string, string> | undefined = existsSync(datesFile)
+  ? JSON.parse(readFileSync(datesFile, 'utf8'))
+  : undefined
+
 export const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    // Fumadocs exports the latest Git author date for each tracked source file.
-    // Unknown dates stay undefined, so the sitemap can omit them safely.
-    lastModified: true,
+    lastModified: uploadedDates
+      ? async (file) => {
+          const stamp = uploadedDates[relative(process.cwd(), file).replaceAll('\\', '/')]
+          return stamp ? new Date(stamp) : undefined
+        }
+      : true,
     schema: pageSchema.extend({
       seoTitle: z.string().optional(),
       // Opt-in essay layout (e.g. /docs/design): EditorialDocHeader replaces the
