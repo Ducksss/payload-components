@@ -1,12 +1,15 @@
 import type { ChildProcess } from 'node:child_process'
-import { readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
+import { promisify } from 'node:util'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { runCommand, terminateProcessTree } from '../../tools/payload-components/utils'
 
+// Poll the real OS even while the command's deadline is paused.
+const delay = promisify(setTimeout)
 const spawnedPids = new Set<number>()
 
 const isProcessAlive = (pid: number) => {
@@ -18,15 +21,18 @@ const isProcessAlive = (pid: number) => {
   }
 }
 
-const waitForFile = async (filePath: string, timeoutMs: number) => {
+const waitForChildPid = async (filePath: string, timeoutMs: number) => {
   const deadline = Date.now() + timeoutMs
 
   while (Date.now() < deadline) {
     try {
-      return await readFile(filePath, 'utf8')
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 20))
+      const pid = Number(await readFile(filePath, 'utf8'))
+      // An empty file is visible between create and write. Never signal PID 0.
+      if (Number.isSafeInteger(pid) && pid > 0) return pid
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
     }
+    await delay(20)
   }
 
   throw new Error(`Timed out waiting for ${filePath}`)
@@ -36,7 +42,7 @@ const waitForProcessExit = async (pid: number, timeoutMs: number) => {
   const deadline = Date.now() + timeoutMs
 
   while (Date.now() < deadline && isProcessAlive(pid)) {
-    await new Promise((resolve) => setTimeout(resolve, 20))
+    await delay(20)
   }
 
   return !isProcessAlive(pid)
@@ -78,65 +84,60 @@ describe('CLI subprocess cleanup', () => {
     },
   )
 
-  it('times out and terminates the command process tree', async () => {
-    const pidFile = path.join(os.tmpdir(), `payload-components-child-${process.pid}-${Date.now()}`)
-    const childScript = [
-      "const { spawn } = require('node:child_process')",
-      "const { writeFileSync } = require('node:fs')",
-      "const child = spawn(process.execPath, ['--eval', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' })",
-      `writeFileSync(${JSON.stringify(pidFile)}, String(child.pid))`,
-      'setTimeout(() => process.exit(0), 1200)',
-    ].join(';')
-    const commandPromise = runCommand({
-      args: ['--eval', childScript],
-      command: process.execPath,
-      cwd: process.cwd(),
-      timeoutMs: 250,
-    })
+  it.each(['timeout', 'abort'] as const)(
+    'terminates the command process tree on %s',
+    async (reason) => {
+      const dir = await mkdtemp(path.join(os.tmpdir(), 'payload-components-child-'))
+      const pidFile = path.join(dir, 'pid')
+      // The grandchild reports its own PID and holds the parent open. Bound its
+      // lifetime in case the test runner itself is interrupted.
+      const childScript = [
+        "require('node:fs').writeFileSync(process.argv[1], String(process.pid))",
+        'setTimeout(() => {}, 30_000)',
+      ].join(';')
+      const parentScript = [
+        "const { spawn } = require('node:child_process')",
+        "spawn(process.execPath, ['--eval', process.argv[1], process.argv[2]], { stdio: 'ignore' })",
+      ].join(';')
+      const controller = new AbortController()
+      // A cold Windows runner can take longer than 250ms just to start Node.
+      // Pause the deadline until we have a live descendant to actually stop.
+      if (reason === 'timeout') vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      const outcome = runCommand({
+        args: ['--eval', parentScript, childScript, pidFile],
+        command: process.execPath,
+        cwd: process.cwd(),
+        signal: controller.signal,
+        timeoutMs: reason === 'timeout' ? 250 : 15_000,
+      }).catch((error: unknown) => error)
 
-    const childPid = Number(await waitForFile(pidFile, 1_000))
-    spawnedPids.add(childPid)
+      try {
+        const childPid = await waitForChildPid(pidFile, 10_000)
+        spawnedPids.add(childPid)
+        expect(isProcessAlive(childPid)).toBe(true)
 
-    try {
-      await expect(commandPromise).rejects.toThrow(/timed out after 250ms/)
-      await expect(waitForProcessExit(childPid, 2_000)).resolves.toBe(true)
-    } finally {
-      await rm(pidFile, { force: true })
-    }
-  }, 5_000)
-
-  it('propagates an abort signal and terminates the command process tree', async () => {
-    const pidFile = path.join(
-      os.tmpdir(),
-      `payload-components-abort-child-${process.pid}-${Date.now()}`,
-    )
-    const childScript = [
-      "const { spawn } = require('node:child_process')",
-      "const { writeFileSync } = require('node:fs')",
-      "const child = spawn(process.execPath, ['--eval', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' })",
-      `writeFileSync(${JSON.stringify(pidFile)}, String(child.pid))`,
-      'setTimeout(() => process.exit(0), 1200)',
-    ].join(';')
-    const controller = new AbortController()
-    const commandPromise = runCommand({
-      args: ['--eval', childScript],
-      command: process.execPath,
-      cwd: process.cwd(),
-      signal: controller.signal,
-      timeoutMs: 3_000,
-    })
-
-    const childPid = Number(await waitForFile(pidFile, 1_000))
-    spawnedPids.add(childPid)
-    controller.abort()
-
-    try {
-      await expect(commandPromise).rejects.toMatchObject({ name: 'AbortError' })
-      await expect(waitForProcessExit(childPid, 2_000)).resolves.toBe(true)
-    } finally {
-      await rm(pidFile, { force: true })
-    }
-  }, 5_000)
+        if (reason === 'timeout') {
+          // Let cleanup timers run while the OS reaps the real processes.
+          vi.setTimerTickMode('interval')
+          vi.advanceTimersByTime(250)
+          expect(await outcome).toMatchObject({
+            message: expect.stringContaining('timed out after 250ms'),
+          })
+        } else {
+          controller.abort()
+          expect(await outcome).toMatchObject({ name: 'AbortError' })
+        }
+        await expect(waitForProcessExit(childPid, 2_000)).resolves.toBe(true)
+        spawnedPids.delete(childPid)
+      } finally {
+        vi.useRealTimers()
+        controller.abort()
+        await outcome
+        await rm(dir, { force: true, recursive: true })
+      }
+    },
+    20_000,
+  )
 
   it('captures stdout and stderr for integration CLI assertions', async () => {
     const result = await runCommand({
