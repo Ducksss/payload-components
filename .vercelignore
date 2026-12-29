@@ -1,0 +1,2 @@
+# Playwright baselines account for over 100 MB and are only used in CI.
+tests/e2e/*-snapshots/

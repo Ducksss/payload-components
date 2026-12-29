@@ -80,6 +80,34 @@ Local API.
 - Open pull requests into `main`. They are squash-merged after the `pr-gate`
   check passes and a maintainer approves.
 
+## Production site
+
+The `deploy-production` job in [Registry Verification](.github/workflows/registry-verification.yml)
+deploys the checked commit to [www.payload-components.xyz](https://www.payload-components.xyz)
+after `pr-gate` succeeds on a push to `main`. Pull requests, schedules and manual
+verification runs cannot publish the site. The CLI package has its own release workflow.
+
+Vercel builds the source and generates the registry with the project's production
+settings. Before upload the workflow saves the Git author dates for tracked docs
+in `src/generated/doc-dates.json` so the sitemap stays accurate without Git history
+on Vercel. Keep the native Git integration disconnected to avoid duplicate builds.
+The GitHub environment `payload-components-production` allows only the `main`
+branch and supplies `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as variables.
+[OIDC](https://vercel.com/docs/cli/oidc) supplies a short-lived token for the
+`vercel deploy` command on this project. The Vercel policy `payload-components-main`
+checks the GitHub audience, repository ID, environment subject, workflow path,
+branch and push event. Update that policy before renaming the workflow or environment.
+
+For a failed deployment, inspect the push run and the Vercel build log. For a
+temporary failure, rerun failed jobs on the latest `main` push. Older commits
+are skipped once `main` advances. For a bad release, use Instant Rollback in
+Vercel and revert the change through a pull request. Run the public checks
+independently without credentials or a deployment:
+
+```bash
+node --input-type=module -e "import { checkRoutes } from './tools/ci/deploy-production.mjs'; await checkRoutes()"
+```
+
 ## Verification
 
 Run the focused checks that match your change, then run the broader suite before

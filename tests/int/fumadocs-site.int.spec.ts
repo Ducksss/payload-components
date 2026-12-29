@@ -1280,12 +1280,35 @@ describe('Fumadocs site shell', () => {
     expect(sitemapSource).toContain("blogSource.getPages('en')")
   })
 
+  it('reads real doc dates from the CI archive when Git history is unavailable', async () => {
+    const manifest = 'src/generated/doc-dates.json'
+    const stamp = '2026-10-01T12:18:11.000Z'
+    vi.doMock('node:fs', async (original) => {
+      const fs = await original<typeof import('node:fs')>()
+      return {
+        ...fs,
+        existsSync: (file: string) => file === manifest || fs.existsSync(file),
+        readFileSync: (file: string, encoding: BufferEncoding) =>
+          file === manifest
+            ? JSON.stringify({ 'content/docs/index.mdx': stamp })
+            : fs.readFileSync(file, encoding),
+      }
+    })
+    try {
+      const { docs } = await import('../../source.config')
+      const resolve = docs.docs.lastModified
+      if (typeof resolve !== 'function') throw new Error('Missing uploaded date resolver')
+      expect(await resolve(path.join(repoRoot, 'content/docs/index.mdx'))).toEqual(new Date(stamp))
+      expect(await resolve('content/docs/unknown.mdx')).toBeUndefined()
+    } finally {
+      vi.doUnmock('node:fs')
+    }
+  })
+
   it('publishes truthful sitemap freshness and a canonical RSS feed', async () => {
-    const [sitemapSource, sourceConfig] = await Promise.all([
-      readFile(path.join(repoRoot, 'src/app/sitemap.ts'), 'utf8'),
-      readFile(path.join(repoRoot, 'source.config.ts'), 'utf8'),
-    ])
-    expect(sourceConfig).toContain('lastModified: true')
+    const sitemapSource = await readFile(path.join(repoRoot, 'src/app/sitemap.ts'), 'utf8')
+    const { docs: collection } = await import('../../source.config')
+    expect(collection.docs.lastModified).toBe(true)
     expect(sitemapSource).not.toContain('releaseDates')
     expect(sitemapSource).not.toContain('new Date()')
 
