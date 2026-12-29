@@ -93,20 +93,54 @@ in `src/generated/doc-dates.json` so the sitemap stays accurate without Git hist
 on Vercel. Keep the native Git integration disconnected to avoid duplicate builds.
 The GitHub environment `payload-components-production` allows only the `main`
 branch and supplies `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as variables.
-[OIDC](https://vercel.com/docs/cli/oidc) supplies a short-lived token for the
-`vercel deploy` command on this project. The Vercel policy `payload-components-main`
+[OIDC](https://vercel.com/docs/cli/oidc) supplies a short-lived token scoped to
+this project for staging and promotion. The Vercel policy `payload-components-main`
 checks the GitHub audience, repository ID, environment subject, workflow path,
 branch and push event. Update that policy before renaming the workflow or environment.
 
-For a failed deployment, inspect the push run and the Vercel build log. For a
-temporary failure, rerun failed jobs on the latest `main` push. Older commits
-are skipped once `main` advances. For a bad release, use Instant Rollback in
-Vercel and revert the change through a pull request. Run the public checks
-independently without credentials or a deployment:
+The job checks the tip of `main` before requesting credentials and again just
+before promotion. If the commit is stale at either check, the job skips publishing.
+It [stages the production build](https://vercel.com/docs/deployments/promoting-a-deployment)
+with `--prod --skip-domain` so a build that finishes after the runner stops cannot
+take over the custom domains. Only the separate `vercel promote` step can do that.
+A push after the final check does not cancel a promotion already in flight.
+
+### Checking a release
+
+The job logs the staged deployment ID and a public release identifier
+(`<commit>.<run-id>.<attempt>`). It verifies that
+`www.payload-components.xyz/site-release.txt` matches this attempt both before
+and after checking the public routes.
+Run the same checks without credentials using the identifier from the job log:
+
+```bash
+node --input-type=module -e "import { verifyRelease } from './tools/ci/deploy-production.mjs'; await verifyRelease(process.argv[1])" '<commit>.<run-id>.<attempt>'
+```
+
+For an older deployment without a release identifier, check routing alone:
 
 ```bash
 node --input-type=module -e "import { checkRoutes } from './tools/ci/deploy-production.mjs'; await checkRoutes()"
 ```
+
+### Recovery
+
+- **Interrupted or failed job.** Check the push run and Vercel's deployment log.
+  A promotion may finish after a runner timeout. Wait for any pending promotion
+  or rollback to settle and check the live release before retrying. For a transient
+  failure, rerun failed jobs on the latest `main` push.
+- **Bad release.** Use [Instant Rollback](https://vercel.com/docs/instant-rollback#undo-a-rollback)
+  to restore a known good deployment. This disables automatic production-domain
+  assignment. Merge a revert or fix through a pull request. The job builds it,
+  logs its ID and intentionally fails before promotion while the hold is active.
+  Verify the staged deployment's commit against current `main` and test its unique
+  deployment URL. On this project's production tile in Vercel, choose **Manage**,
+  select the verified fix (a different deployment from the one serving traffic)
+  and click **Confirm** to promote it. Check that automatic assignment is enabled
+  again and run `verifyRelease` above with the fix's identifier. Merging the
+  revert alone leaves the rollback live.
+- **Manual hold.** If someone disabled automatic assignment separately, confirm
+  the hold can be lifted before enabling it and rerunning the latest push.
 
 ## Verification
 

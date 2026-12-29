@@ -19,6 +19,7 @@ tsconfig.tsbuildinfo
 .payload-components/
 public/media/
 public/r/
+public/site-release.txt
 src/generated/doc-dates.json
 public/robots.txt
 public/sitemap*.xml

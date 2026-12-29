@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import { unlinkSync, writeFileSync } from 'node:fs'
 import { setTimeout as wait } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
@@ -69,6 +70,58 @@ export async function checkRoutes() {
   )
 }
 
+async function checkMarker(expected) {
+  const marker = await request(host + '/site-release.txt', { cache: 'no-store' })
+  assert.ok(
+    (await marker.text()).trim() === expected,
+    'The production domain serves a different release',
+  )
+}
+
+// A healthy previous build can still serve traffic while the domains move.
+// Check this run's artifact on the public host on both sides of the smoke test.
+export async function verifyRelease(expected) {
+  assert.match(expected, /^[a-f0-9]{40}\.\d+\.\d+$/)
+  await checkMarker(expected)
+  await checkRoutes()
+  await checkMarker(expected)
+}
+
+async function currentMain(env) {
+  const ref = await request(`https://api.github.com/repos/${repository}/git/ref/heads/main`, {
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}` },
+    cache: 'no-store',
+  })
+  const { object } = await ref.json()
+  assert.match(object.sha, /^[a-f0-9]{40}$/)
+  return object.sha === env.GITHUB_SHA
+}
+
+async function checkPromotionAllowed(env, token, id) {
+  const url = new URL(`https://api.vercel.com/v9/projects/${env.VERCEL_PROJECT_ID}`)
+  url.searchParams.set('teamId', env.VERCEL_ORG_ID)
+  url.searchParams.set('rollbackInfo', 'true')
+  const response = await request(url, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  })
+  const project = await response.json()
+  assert.equal(project.id, env.VERCEL_PROJECT_ID)
+  assert.equal(project.accountId, env.VERCEL_ORG_ID)
+  const last = project.lastAliasRequest
+  if (last && ['pending', 'in-progress'].includes(last.jobStatus)) {
+    throw new Error(`Vercel is still processing a ${last.type}. Leaving ${id} staged.`)
+  }
+  if (
+    project.autoAssignCustomDomains === false ||
+    (last?.type === 'rollback' && last.jobStatus === 'succeeded')
+  ) {
+    throw new Error(
+      `Production is on hold. Leaving ${id} staged. Follow the recovery steps in CONTRIBUTING.md.`,
+    )
+  }
+}
+
 export async function deploy(env = process.env) {
   assert.equal(env.GITHUB_EVENT_NAME, 'push')
   assert.equal(env.GITHUB_REPOSITORY, repository)
@@ -80,40 +133,67 @@ export async function deploy(env = process.env) {
   assert.match(env.VERCEL_ORG_ID, /^team_[a-zA-Z0-9]+$/)
   assert.match(env.VERCEL_PROJECT_ID, /^prj_[a-zA-Z0-9]+$/)
 
-  // Rerunning an old green workflow must not roll production back.
-  const ref = await request(`https://api.github.com/repos/${repository}/git/ref/heads/main`, {
-    headers: { Authorization: `Bearer ${env.GH_TOKEN}` },
-  })
-  const { object } = await ref.json()
-  assert.match(object.sha, /^[a-f0-9]{40}$/)
-  if (object.sha !== env.GITHUB_SHA) {
+  assert.match(env.GITHUB_RUN_ID, /^\d+$/)
+  assert.match(env.GITHUB_RUN_ATTEMPT, /^\d+$/)
+  if (!(await currentMain(env))) {
     console.log('Skipping deployment because main has advanced.')
     return
   }
 
   const token = await deploymentToken(env)
-  execFileSync(
-    'vercel',
-    ['deploy', '--prod', '--archive=tgz', '--meta', `sourceCommit=${env.GITHUB_SHA}`],
-    {
-      stdio: 'inherit',
-      env: {
-        PATH: env.PATH,
-        HOME: env.HOME,
-        CI: 'true',
-        VERCEL_TELEMETRY_DISABLED: '1',
-        VERCEL_ORG_ID: env.VERCEL_ORG_ID,
-        VERCEL_PROJECT_ID: env.VERCEL_PROJECT_ID,
-        VERCEL_TOKEN: token,
-      },
-    },
-  )
+  const cliEnv = {
+    PATH: env.PATH,
+    HOME: env.HOME,
+    CI: 'true',
+    VERCEL_TELEMETRY_DISABLED: '1',
+    VERCEL_ORG_ID: env.VERCEL_ORG_ID,
+    VERCEL_PROJECT_ID: env.VERCEL_PROJECT_ID,
+    VERCEL_TOKEN: token,
+  }
+  const release = `${env.GITHUB_SHA}.${env.GITHUB_RUN_ID}.${env.GITHUB_RUN_ATTEMPT}`
+  const file = 'public/site-release.txt'
+  // A remote build can outlive a canceled runner. Only a separate promotion may
+  // move the production domains, and it must name this exact staged deployment.
+  writeFileSync(file, release + '\n', { flag: 'wx' })
+  let staged
+  try {
+    staged = JSON.parse(
+      execFileSync(
+        'vercel',
+        [
+          'deploy',
+          '--prod',
+          '--skip-domain',
+          '--archive=tgz',
+          '--json',
+          '--meta',
+          `sourceCommit=${env.GITHUB_SHA}`,
+        ],
+        { env: cliEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] },
+      ),
+    )
+  } finally {
+    unlinkSync(file)
+  }
+  assert.match(staged.id, /^dpl_[a-zA-Z0-9]+$/)
+  assert.equal(staged.target, 'production')
+  assert.equal(staged.readyState, 'READY')
+  console.log(`Staged ${staged.id} for release ${release}`)
+  await checkPromotionAllowed(env, token, staged.id)
+  if (!(await currentMain(env))) {
+    console.log(`Leaving ${staged.id} staged because main advanced during the build.`)
+    return
+  }
+  execFileSync('vercel', ['promote', staged.id, '--scope', env.VERCEL_ORG_ID], {
+    env: cliEnv,
+    stdio: 'inherit',
+  })
 
-  // Allow the production aliases to propagate without creating another deployment.
+  // Retry only read-only checks during propagation. Never repeat the promotion.
   for (let attempt = 1; ; attempt++) {
     try {
-      await checkRoutes()
-      console.log(`Verified ${host} for ${env.GITHUB_SHA}`)
+      await verifyRelease(release)
+      console.log(`Verified ${host} for ${release} (${staged.id})`)
       return
     } catch (error) {
       if (attempt === 4) throw error

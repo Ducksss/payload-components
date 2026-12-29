@@ -3,9 +3,19 @@ import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { parse } from 'yaml'
 
-import { checkRoutes, deploy } from '../../tools/ci/deploy-production.mjs'
+import { checkRoutes, deploy, verifyRelease } from '../../tools/ci/deploy-production.mjs'
 
-const exec = vi.hoisted(() => vi.fn())
+const { exec, write, remove } = vi.hoisted(() => ({
+  exec: vi.fn(),
+  write: vi.fn(),
+  remove: vi.fn(),
+}))
+vi.mock('node:fs', async (original) => ({
+  ...(await original<typeof import('node:fs')>()),
+  writeFileSync: write,
+  unlinkSync: remove,
+}))
+vi.mock('node:timers/promises', () => ({ setTimeout: vi.fn() }))
 vi.mock('node:child_process', () => ({ execFileSync: exec }))
 
 const sha = 'b'.repeat(40)
@@ -18,12 +28,24 @@ const env = {
   GITHUB_REF: 'refs/heads/main',
   GITHUB_REPOSITORY: 'Ducksss/payload-components',
   GITHUB_SHA: sha,
+  GITHUB_RUN_ID: '321',
+  GITHUB_RUN_ATTEMPT: '2',
   VERCEL_ORG_ID: 'team_test',
   VERCEL_PROJECT_ID: 'prj_test',
 }
 const host = 'https://www.payload-components.xyz'
 
+const release = `${sha}.321.2`
+const staged = { id: 'dpl_ready1', target: 'production', readyState: 'READY' }
+const mainRef = 'https://api.github.com/repos/Ducksss/payload-components/git/ref/heads/main'
+const projectUrl = 'https://api.vercel.com/v9/projects/prj_test?teamId=team_test&rollbackInfo=true'
+const marker = host + '/site-release.txt'
+const project = vi.fn<() => Record<string, unknown>>()
+const tip = vi.fn<() => string>()
+const artifact = vi.fn<() => Response>()
+
 function publicResponse(url: string) {
+  if (url === marker) return artifact()
   if (url === 'https://payload-components.xyz/docs') return Response.redirect(host + '/docs', 308)
   if (url === host + '/sitemap.xml') return new Response(`<loc>${host}/docs</loc>`)
   if (url === host + '/r/hero-basic.json')
@@ -34,8 +56,14 @@ function publicResponse(url: string) {
 }
 
 const http = vi.fn(async (url: string | URL, options?: RequestInit) => {
-  if (url === 'https://api.github.com/repos/Ducksss/payload-components/git/ref/heads/main')
-    return Response.json({ object: { sha } })
+  if (url === mainRef) {
+    expect(options?.headers).toEqual({ Authorization: 'Bearer github-read' })
+    return Response.json({ object: { sha: tip() } })
+  }
+  if (String(url) === projectUrl) {
+    expect(options?.headers).toEqual({ Authorization: 'Bearer temporarydeploymentcredential' })
+    return Response.json(project())
+  }
   if (url instanceof URL && url.origin === 'https://actions.example.org') {
     expect(url.searchParams.get('audience')).toBe('https://github.com/Ducksss')
     return Response.json({ value: 'job-id-token' })
@@ -44,7 +72,7 @@ const http = vi.fn(async (url: string | URL, options?: RequestInit) => {
     const body = options?.body as URLSearchParams
     expect(body.get('team_id_or_slug')).toBe(env.VERCEL_ORG_ID)
     expect(body.get('subject_token')).toBe('job-id-token')
-    return Response.json({ access_token: 'temporary-deployment-credential' })
+    return Response.json({ access_token: 'temporarydeploymentcredential' })
   }
   return publicResponse(String(url))
 })
@@ -53,13 +81,16 @@ describe('production deployment', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', http)
     vi.spyOn(console, 'log').mockImplementation(() => {})
-    exec.mockReturnValue(sha)
+    exec.mockImplementation((command) => (command === 'git' ? sha : JSON.stringify(staged)))
+    tip.mockReturnValue(sha)
+    project.mockReturnValue({ id: env.VERCEL_PROJECT_ID, accountId: env.VERCEL_ORG_ID })
+    artifact.mockImplementation(() => new Response(release + '\n'))
   })
 
   afterEach(() => {
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
-    vi.clearAllMocks()
+    vi.resetAllMocks()
   })
 
   it('reserves OIDC access for the gated push to main in the production environment', () => {
@@ -73,6 +104,9 @@ describe('production deployment', () => {
     expect(job.permissions).toEqual({ contents: 'read', 'id-token': 'write' })
     expect(workflow.permissions).toEqual({ contents: 'read' })
     expect(workflow.concurrency.group).toContain('github.event_name')
+    expect(workflow.concurrency['cancel-in-progress']).toBe(
+      "${{ github.event_name == 'pull_request' }}",
+    )
     expect(job.steps[0].with['fetch-depth']).toBe(0)
     expect(job.steps.map((step: { run?: string }) => step.run)).toContain(
       'node tools/ci/record-doc-dates.mjs',
@@ -88,6 +122,8 @@ describe('production deployment', () => {
     { GITHUB_REF: 'refs/heads/other' },
     { GITHUB_REPOSITORY: 'other/payload-components' },
     { GITHUB_SHA: 'a'.repeat(40) },
+    { GITHUB_RUN_ID: '' },
+    { GITHUB_RUN_ATTEMPT: '2/3' },
     { VERCEL_PROJECT_ID: '' },
     { VERCEL_ORG_ID: '' },
   ])('rejects an ineligible deployment before requesting a credential (%o)', async (override) => {
@@ -110,20 +146,143 @@ describe('production deployment', () => {
     expect(exec).toHaveBeenCalledTimes(1)
   })
 
-  it('passes only the scoped Vercel token to the CLI, then verifies the public site', async () => {
+  it('stages first, checks main again and promotes only the exact ready deployment', async () => {
+    project.mockReturnValue({
+      id: env.VERCEL_PROJECT_ID,
+      accountId: env.VERCEL_ORG_ID,
+      autoAssignCustomDomains: true,
+      lastAliasRequest: { type: 'promote', jobStatus: 'succeeded' },
+    })
+    await deploy(env)
+    expect(write).toHaveBeenCalledWith('public/site-release.txt', release + '\n', { flag: 'wx' })
+    expect(remove).toHaveBeenCalledWith('public/site-release.txt')
+    expect(exec).toHaveBeenCalledTimes(3)
+    const [, build, promote] = exec.mock.calls
+    expect(build[1]).toEqual([
+      'deploy',
+      '--prod',
+      '--skip-domain',
+      '--archive=tgz',
+      '--json',
+      '--meta',
+      `sourceCommit=${sha}`,
+    ])
+    expect(promote[1]).toEqual(['promote', staged.id, '--scope', env.VERCEL_ORG_ID])
+    for (const [command, , options] of [build, promote]) {
+      expect(command).toBe('vercel')
+      expect(options.env).toMatchObject({
+        VERCEL_TOKEN: 'temporarydeploymentcredential',
+        VERCEL_ORG_ID: env.VERCEL_ORG_ID,
+        VERCEL_PROJECT_ID: env.VERCEL_PROJECT_ID,
+      })
+      expect(options.env).not.toHaveProperty('GH_TOKEN')
+      expect(options.env).not.toHaveProperty('ACTIONS_ID_TOKEN_REQUEST_TOKEN')
+    }
+    expect(tip).toHaveBeenCalledTimes(2)
+    expect(project).toHaveBeenCalledTimes(1)
+    expect(write.mock.invocationCallOrder[0]).toBeLessThan(exec.mock.invocationCallOrder[1])
+    expect(exec.mock.invocationCallOrder[1]).toBeLessThan(tip.mock.invocationCallOrder[1])
+    expect(tip.mock.invocationCallOrder[1]).toBeLessThan(exec.mock.invocationCallOrder[2])
+    expect(http).toHaveBeenLastCalledWith(marker, expect.objectContaining({ cache: 'no-store' }))
+    expect(console.log).toHaveBeenCalledWith(`Verified ${host} for ${release} (${staged.id})`)
+  })
+
+  it('cannot publish a remote build that outlives its runner', async () => {
+    exec.mockReturnValueOnce(sha).mockImplementationOnce(() => {
+      throw new Error('runner interrupted')
+    })
+    await expect(deploy(env)).rejects.toThrow('runner interrupted')
+    expect(exec.mock.calls[1][1]).toContain('--skip-domain')
+    expect(exec).toHaveBeenCalledTimes(2)
+    expect(remove).toHaveBeenCalledWith('public/site-release.txt')
+    expect(project).not.toHaveBeenCalled()
+  })
+
+  it('leaves a finished build staged when main advanced during the build', async () => {
+    tip.mockReturnValueOnce(sha).mockReturnValueOnce('a'.repeat(40))
     await deploy(env)
     expect(exec).toHaveBeenCalledTimes(2)
-    const [command, args, options] = exec.mock.calls[1]
-    expect(command).toBe('vercel')
-    expect(args).toEqual(['deploy', '--prod', '--archive=tgz', '--meta', `sourceCommit=${sha}`])
-    expect(options.env).toMatchObject({
-      VERCEL_TOKEN: 'temporary-deployment-credential',
-      VERCEL_ORG_ID: env.VERCEL_ORG_ID,
-      VERCEL_PROJECT_ID: env.VERCEL_PROJECT_ID,
+    expect(artifact).not.toHaveBeenCalled()
+    expect(console.log).toHaveBeenLastCalledWith(expect.stringContaining('main advanced'))
+  })
+
+  it.each([{ readyState: 'BUILDING' }, { target: 'preview' }, { id: '--invalid-id' }])(
+    'rejects an unsafe build result (%o)',
+    async (override) => {
+      exec.mockReturnValueOnce(sha).mockReturnValueOnce(JSON.stringify({ ...staged, ...override }))
+      await expect(deploy(env)).rejects.toThrow()
+      expect(exec).toHaveBeenCalledTimes(2)
+      expect(project).not.toHaveBeenCalled()
+    },
+  )
+
+  it.each([
+    { autoAssignCustomDomains: false },
+    { lastAliasRequest: { type: 'rollback', jobStatus: 'succeeded' } },
+    { lastAliasRequest: { type: 'rollback', jobStatus: 'pending' } },
+    { lastAliasRequest: { type: 'promote', jobStatus: 'in-progress' } },
+    { id: 'prj_other' },
+    { accountId: 'team_other' },
+  ])('does not override a hold or promote to the wrong project (%o)', async (override) => {
+    project.mockReturnValue({
+      id: env.VERCEL_PROJECT_ID,
+      accountId: env.VERCEL_ORG_ID,
+      ...override,
     })
-    expect(options.env).not.toHaveProperty('GH_TOKEN')
-    expect(options.env).not.toHaveProperty('ACTIONS_ID_TOKEN_REQUEST_TOKEN')
-    expect(http.mock.calls.at(-1)?.[0]).toBe(host + '/r/hero-basic.json')
+    await expect(deploy(env)).rejects.toThrow()
+    expect(exec).toHaveBeenCalledTimes(2)
+    expect(artifact).not.toHaveBeenCalled()
+  })
+
+  it('does not submit a second promotion after a timeout', async () => {
+    exec
+      .mockReturnValueOnce(sha)
+      .mockReturnValueOnce(JSON.stringify(staged))
+      .mockImplementationOnce(() => {
+        throw new Error('promotion timed out')
+      })
+    await expect(deploy(env)).rejects.toThrow('promotion timed out')
+    expect(exec).toHaveBeenCalledTimes(3)
+    expect(artifact).not.toHaveBeenCalled()
+  })
+
+  it('cannot verify a healthy old release even if it was built from the same commit', async () => {
+    artifact.mockImplementation(() => new Response(`${sha}.321.1`))
+    await expect(deploy(env)).rejects.toThrow('production domain serves a different release')
+    expect(artifact).toHaveBeenCalledTimes(4)
+    expect(exec).toHaveBeenCalledTimes(3)
+    expect(console.log).not.toHaveBeenCalledWith(expect.stringContaining('Verified'))
+  })
+
+  it('retries public verification during propagation without repeating promotion', async () => {
+    artifact.mockReturnValueOnce(new Response(null, { status: 404 }))
+    await deploy(env)
+    expect(artifact).toHaveBeenCalledTimes(3)
+    expect(exec).toHaveBeenCalledTimes(3)
+    expect(console.log).toHaveBeenLastCalledWith(expect.stringContaining(`Verified ${host}`))
+  })
+
+  it('rejects a change of release while the public routes are being checked', async () => {
+    artifact
+      .mockReturnValueOnce(new Response(release))
+      .mockReturnValueOnce(new Response(`${sha}.321.1`))
+    await expect(verifyRelease(release)).rejects.toThrow(
+      'production domain serves a different release',
+    )
+    expect(http.mock.calls.map(([url]) => url)).toEqual([
+      marker,
+      'https://payload-components.xyz/docs',
+      host + '/',
+      host + '/docs',
+      host + '/sitemap.xml',
+      host + '/r/hero-basic.json',
+      marker,
+    ])
+  })
+
+  it('requires the marker even on a site with working routes', async () => {
+    artifact.mockReturnValueOnce(new Response(null, { status: 404 }))
+    await expect(verifyRelease(release)).rejects.toThrow('www.payload-components.xyz returned 404')
   })
 
   it('rejects a redirect that loses the docs path and a registry without source', async () => {
