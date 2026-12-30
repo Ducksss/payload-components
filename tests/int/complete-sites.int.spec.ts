@@ -176,6 +176,21 @@ describe('create-site', () => {
           if (['call-to-action-signup', 'contact-routing-form'].includes(section.componentSlug)) {
             expect(row.action).toBe('/submit')
           }
+          if (section.componentSlug === 'contact-routing-form') {
+            const required = row.customFields
+              .filter((field: { isRequired: boolean }) => field.isRequired)
+              .map((field: { fieldName: string }) => field.fieldName)
+            const route = template.slug + '/' + seeded.slug
+            const exceptions: Record<string, string[]> = {
+              'civic-council/contact': ['field2', 'message'],
+              'civic-council/report': ['field1', 'field2', 'email'],
+              'healthcare-clinic/book': ['name', 'phone'],
+              'restaurant-bistro/visit': ['name', 'phone', 'field3', 'date'],
+            }
+            if (exceptions[route]) expect(required).toEqual(exceptions[route])
+            else expect(required).toEqual([expect.stringMatching(/^(email|phone)$/), 'message'])
+            expect(files.get('src/blocks/ContactRoutingForm/Component.tsx')).toContain('(required)')
+          }
           JSON.stringify(row, (key, value) => {
             if (key === 'url') {
               links++

@@ -157,6 +157,7 @@ function withInbox(source: string, slug: string) {
     .replace('</form>', '</Form>')
     .replace('<fieldset ', '<fieldset data-site-frame ')
     .replace('<label ', '<label data-site-frame ')
+    .replace(/\{label\}(?=\s*<\/label>)/, "{label}{isRequired && ' (required)'}")
     .replace('<input\n', '<input data-site-frame maxLength={320}\n')
     .replace('<Button type="submit">', '<Button type="submit" className="h-9">')
   if (!result.includes('<Form ') || !result.includes('pageSlug: string')) {

@@ -188,6 +188,11 @@ Each generates a separate Next.js app with Payload v3, SQLite, an admin panel,
 the template’s navigation, fonts, artwork and styles. Use Node.js 24.22.3 or
 a newer 24.x and pnpm 10. Start in the directory where you keep your projects.
 
+**Download project ZIP** on a template page, extract it and start at the `cd`
+step below. The first local seed creates a private `.env`. To use the CLI instead,
+check that `npx payload-components --help` lists `create-site` before running
+the full sequence.
+
 ```sh
 npx payload-components create-site restaurant-bistro --dry-run
 npx payload-components create-site restaurant-bistro
@@ -202,9 +207,7 @@ sample pages** to the app’s local database. Open [Admin](http://localhost:3000
 on your machine and create the first user before sharing the server. In **Pages**,
 edit a dish on the Menu page, publish, then refresh [the menu](http://localhost:3000/menu).
 
-You can also download a project ZIP from the template page. Extract it and start at the `cd` step. The first local seed creates a private `.env`.
-
-If your npm release lacks `create-site`, use the [local checkout](#run-this-repo-locally)
+If your npm release lacks `create-site`, you can also use the [local checkout](#run-this-repo-locally)
 with dependencies installed. From its root, run
 `pnpm payload-components create-site restaurant-bistro ../restaurant-bistro`
 and continue from `cd ../restaurant-bistro`.

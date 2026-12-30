@@ -39,7 +39,8 @@ when moving an existing database. Keep `.env`, `site.db` and `media/` out of Git
   to restore the bundled image. Saving settings takes effect immediately.
   Media uploads are public.
 - **Submissions** stores messages from contact and signup forms that post
-  to `/submit`. Test with sample data and check the record in Admin. Email
+  to `/submit`. Change required contact fields in **Pages**. Test with sample
+  data and check the record in Admin. Email
   delivery, subscriptions, bookings and payments need your own integration.
 
 For design changes, start with
@@ -66,6 +67,10 @@ links and artwork when you move or remove sections.
   secret separately and create the first admin on the target database privately.
 - Review who can access submissions, how long to keep them and how to limit
   spam before collecting real messages.
+- If a proxy changes the hostname or terminates HTTPS, set `SITE_ORIGIN`
+  on the server to the public origin, for example `https://www.example.com`.
+  Include the port if nonstandard. Restart and test a submission from that
+  address. The inbox rejects submissions from other origins.
 - Stop the development server, run `pnpm typecheck` and `pnpm build`, then
   use `pnpm start` to test the production build. Check the five routes on
   mobile and desktop and confirm a draft stays private.

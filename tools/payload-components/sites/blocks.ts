@@ -6,6 +6,28 @@ import { templatePageKey } from '../templates'
 import { templateLinks } from './blocks/destinations'
 import type { SiteContext } from './types'
 
+// Live inboxes need a way to reply. Leave "anything else" prompts optional
+// when the request itself is captured by other fields on the form.
+const requestFields: Record<string, string[]> = {
+  'civic-council/report': ['field1', 'field2', 'email'],
+  'civic-council/contact': ['field2', 'message'], // How to reach you
+  'healthcare-clinic/book': ['name', 'phone'],
+  'restaurant-bistro/visit': ['name', 'phone', 'field3', 'date'],
+}
+
+function contactFields(route: string, fields: unknown) {
+  if (!Array.isArray(fields) || !fields.length) throw new Error(`Missing form fields in ${route}.`)
+  const names = new Set(fields.map((field) => field.fieldName))
+  const required = requestFields[route] ?? [names.has('email') ? 'email' : 'phone', 'message']
+  if (required.some((name) => !names.has(name))) {
+    throw new Error(`Check the required contact fields in ${route}.`)
+  }
+  return fields.map((field) => ({
+    ...field,
+    isRequired: field.isRequired || required.includes(field.fieldName),
+  }))
+}
+
 // Use the same field definitions, drawer thumbnails, and validation as add.
 // Adapt uploads at registration time so the shipped source stays untouched.
 function blockRegistry(names: string[]) {
@@ -56,6 +78,9 @@ function siteData({ template, manifest }: SiteContext, blockTypes: Map<string, s
       return {
         ...content,
         ...(form && { action: '/submit' }),
+        ...(component === 'contact-routing-form' && {
+          customFields: contactFields(`${template.slug}/${slug}`, content.customFields),
+        }),
         blockName: id.replaceAll('-', ' '),
         blockType,
         templateSectionKey: id,

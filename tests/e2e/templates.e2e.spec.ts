@@ -552,11 +552,14 @@ test.describe('Template detail pages (/templates/<slug>)', () => {
       await expect(zip).toBeVisible()
       await expect(zip).toHaveAttribute('href', `/sites/${template.slug}.zip`)
       await expect(zip).toHaveAttribute('download')
+      await expect(zip).toHaveAttribute('data-cta-level', 'primary')
       const createCommand = `npx payload-components create-site ${template.slug}`
+      await page.getByText('Create with the CLI instead', { exact: true }).click()
+      await expect(page.getByText(/If create-site is missing/)).toBeVisible()
       const createButton = page.getByRole('button', {
         name: `Copy the command to create a new ${template.title} site`,
       })
-      await expect(createButton).toHaveAttribute('data-cta-level', 'primary')
+      await expect(createButton).toHaveAttribute('data-cta-level', 'secondary')
       await expect(createButton).toHaveAttribute('data-copy-command', createCommand)
       await createButton.click()
       await expect

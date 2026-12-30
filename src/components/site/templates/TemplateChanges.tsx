@@ -12,6 +12,7 @@ export function SiteChanges({ slug }: { slug: string }) {
   return (
     <div className="grid min-w-0 justify-items-start gap-3 text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">
       <p>{t('sitePlan', { slug })}</p>
+      <p>{t('siteCliCheck')}</p>
       <CommandCopyButton
         command={templateSiteCommands(slug).plan}
         ariaLabel={t('copyPlan')}

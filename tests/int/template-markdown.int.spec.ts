@@ -1,11 +1,27 @@
 import { describe, expect, it } from 'vitest'
 
+import { GET } from '../../src/app/llms.txt/route'
+import { siteUrl } from '../../src/lib/site'
 import { templateCommands } from '../../src/lib/templates/commands'
 import { getCuratedPage } from '../../src/lib/templates/curated'
 import { getTemplateLLMText } from '../../src/lib/template-markdown'
 import { templateShowcases } from '../../src/lib/templates/registry'
 
 describe('template markdown', () => {
+  it('links directly to each project and checks CLI compatibility before suggesting commands', async () => {
+    const index = await GET().text()
+    for (const template of templateShowcases) {
+      const zip = `[Download project ZIP](${siteUrl}/sites/${template.slug}.zip)`
+      expect(index).toContain(zip)
+      const text = getTemplateLLMText(template)
+      expect(text).toContain('npx payload-components --help')
+      expect(text.indexOf('npx payload-components --help')).toBeLessThan(
+        text.indexOf(`npx payload-components create-site ${template.slug}`),
+      )
+      expect(text).toContain('npx payload-components templates')
+    }
+  })
+
   it('includes every page and ordered section without losing the install boundary', () => {
     for (const template of templateShowcases) {
       const text = getTemplateLLMText(template)

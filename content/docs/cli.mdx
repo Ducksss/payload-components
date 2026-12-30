@@ -238,7 +238,9 @@ Use Node.js 24.22.3 or a newer 24.x and pnpm 10 for this example.
 
 - **Download project ZIP** on the template page, extract the folder, and start
   at `cd restaurant-bistro` below. The first local seed creates a private `.env`.
-- **CLI** users can run the full sequence from their projects directory.
+- **CLI** users can run the full sequence from their projects directory if
+  `npx payload-components --help` lists `create-site`. With CLI 3.2.0 or earlier,
+  use the ZIP.
 
 ```bash
 npx payload-components templates
@@ -272,6 +274,9 @@ first user at [localhost:3000/admin](http://localhost:3000/admin).
    immediately. Routes, fonts, layout styles and custom interactions live in the source.
 3. Check the links in **Pages** and test the form on [Find us](http://localhost:3000/visit) with sample
    data. The bundled `/submit` handler saves entries in **Submissions**.
+   Edit required contact fields in **Pages**. If a reverse proxy changes the
+   host or terminates HTTPS, set `SITE_ORIGIN` to the public origin, such as
+   `https://www.example.com`, and restart the app before testing the form.
    Connect your own provider for email delivery, bookings or payments.
 
 The generated README maps files to features and lists the checks to run before
@@ -283,6 +288,9 @@ manage recorded installs in an existing project.
 In an existing Payload app, `add-template` wires each distinct block once and
 prints the page plan. Your app supplies the navigation, artwork and theme.
 For the gallery's design in a standalone app, [create a site](#create-a-site-from-a-template).
+
+Check that `npx payload-components templates` lists your design before installing.
+CLI 3.2.0 and earlier have a smaller catalog and lack `--page` and `--curated`.
 
 ```bash
 npx payload-components templates

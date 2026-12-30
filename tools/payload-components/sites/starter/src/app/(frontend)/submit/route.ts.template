@@ -69,10 +69,26 @@ async function readForm(request: Request) {
 const invalid = () =>
   Response.json({ error: 'Please check the form and try again.' }, { status: 400 })
 
-export async function POST(request: Request) {
+// A reverse proxy may change both the host and the protocol before Next.js
+// receives a request. Pin the public origin in that case. Never let a client
+// select the trusted origin with X-Forwarded-Host.
+function formOrigin(request: Request) {
+  const configured = process.env.SITE_ORIGIN?.trim()
+  if (configured) {
+    try {
+      const url = new URL(configured)
+      if (/^https?:$/.test(url.protocol) && url.href === url.origin + '/') return url.origin
+    } catch {
+      // Reject invalid deployment settings instead of falling back to the request.
+    }
+    return undefined
+  }
   const url = new URL(request.url)
-  const host = request.headers.get('host') ?? url.host
-  if (request.headers.get('origin') !== url.protocol + '//' + host) {
+  return url.protocol + '//' + (request.headers.get('host') ?? url.host)
+}
+
+export async function POST(request: Request) {
+  if (request.headers.get('origin') !== formOrigin(request)) {
     return new Response(null, { status: 403 })
   }
   const data = await readForm(request).catch(() => null)

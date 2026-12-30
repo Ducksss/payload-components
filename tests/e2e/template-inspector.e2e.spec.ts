@@ -25,7 +25,7 @@ for (const template of templateShowcases) {
     await page.goto(`${base}${templateDetailHref(template.slug)}`)
     const inspector = page.locator('#inspector')
     const scope = inspector.getByLabel('Install scope')
-    const action = inspector.locator('button[data-cta-level="primary"]')
+    const action = inspector.locator('[data-cta-level="primary"]')
     const frame = page.frameLocator('iframe')
     await expect(frame.locator('[data-template-embedded]')).toHaveCount(1)
     await expect(frame.locator('[data-template-preview-exit]')).toBeHidden()
@@ -44,10 +44,7 @@ for (const template of templateShowcases) {
       `/docs/components/${block}`,
     )
     const commands = templateCommands(template.slug, example.path, block)
-    await expect(action).toHaveAttribute(
-      'data-copy-command',
-      `npx payload-components create-site ${template.slug}`,
-    )
+    await expect(action).toHaveAttribute('href', `/sites/${template.slug}.zip`)
     await inspector.getByRole('button', { name: 'Existing project', exact: true }).click()
     await expect(scope.locator('option[value="curated"]')).toHaveCount(curated ? 1 : 0)
     for (const key of [
@@ -77,6 +74,22 @@ for (const template of templateShowcases) {
   })
 }
 
+test('expanded setup instructions leave the recipe usable on a short laptop screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1140, height: 720 })
+  await page.goto(restaurant)
+  const panel = page.locator('#inspector aside')
+  await panel.getByText('Run the site locally', { exact: true }).click()
+  await panel.getByText('Create with the CLI instead', { exact: true }).click()
+  await panel.getByRole('button', { name: /Copy the command to create/ }).click({ trial: true })
+  const second = panel.getByRole('button', { name: /^02 / })
+  await second.click()
+  await expect(second).toHaveAttribute('aria-pressed', 'true')
+  await expect(second).toBeInViewport({ ratio: 1 })
+  expect(await panel.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1)
+})
+
 test('new site setup and dry run stay separate from existing projects on a phone', async ({
   page,
 }) => {
@@ -87,7 +100,12 @@ test('new site setup and dry run stay separate from existing projects on a phone
   const action = inspector.locator('[data-cta-level="primary"]')
   const command = 'npx payload-components create-site restaurant-bistro'
   await expect(site).toHaveAttribute('aria-pressed', 'true')
-  await expect(action).toHaveAttribute('data-copy-command', command)
+  await expect(action).toHaveAttribute('href', '/sites/restaurant-bistro.zip')
+  const cli = inspector.locator(`button[data-copy-command="${command}"]`)
+  await expect(cli).toBeHidden()
+  await inspector.getByText('Create with the CLI instead', { exact: true }).click()
+  await expect(inspector.getByText(/If create-site is missing/)).toBeVisible()
+  await expect(cli).toBeVisible()
   await expect(inspector.getByLabel('Install scope')).toHaveCount(0)
   await expect(inspector.getByRole('link', { name: 'Download project ZIP' })).toHaveAttribute(
     'href',
@@ -115,12 +133,14 @@ test('new site setup and dry run stay separate from existing projects on a phone
   await expect(inspector).toContainText('Your project supplies the theme, media and navigation.')
   await expect(dryRun).toHaveAttribute('data-copy-command', / add .+ --dry-run$/)
   await inspector.getByLabel('Install scope').selectOption('all')
+  await expect(inspector.getByText(/CLI 3.2.0 and earlier/)).toBeVisible()
   await expect(action).toHaveAttribute(
     'data-copy-command',
     'npx payload-components add-template restaurant-bistro',
   )
   await site.click()
-  await expect(action).toHaveAttribute('data-copy-command', command)
+  await expect(action).toHaveAttribute('href', '/sites/restaurant-bistro.zip')
+  await expect(cli).toBeHidden()
   await expect(inspector).not.toContainText(
     'Your project supplies the theme, media and navigation.',
   )

@@ -47,13 +47,40 @@ async function submit(page, block) {
   const body = new FormData()
   body.set('_page', page.slug)
   body.set('_block', block.id)
-  if (block.blockType === 'contactRoutingForm') body.set('message', 'Test message')
-  else body.set('email', 'hello@example.com')
-  const post = (origin) => POST(new Request('http://localhost/submit', {
-    body, method: 'POST', headers: { origin, accept: 'application/json' },
+  const post = (origin, headers = {}) => POST(new Request('http://localhost/submit', {
+    body, method: 'POST', headers: { origin, accept: 'application/json', ...headers },
   }))
-  assert.equal((await post('http://other.example')).status, 403)
+  const local = 'http://localhost'
+  if (block.blockType === 'contactRoutingForm') {
+    body.set('message', 'Test message')
+    assert.equal((await post(local)).status, 400, 'Accepted a message without a reply address')
+    body.delete('message')
+    const values = { email: 'hello@example.com', tel: '+1 202 555 0166', date: '2030-07-02' }
+    const required = block.customFields.filter(field => field.isRequired)
+    for (const field of required) {
+      body.set(field.fieldName, values[field.inputType] || 'Sample answer')
+    }
+    for (const field of required) {
+      const value = body.get(field.fieldName)
+      body.set(field.fieldName, '  ')
+      assert.equal((await post(local)).status, 400, 'Missing validation for ' + field.label)
+      body.set(field.fieldName, value)
+    }
+  } else body.set('email', 'hello@example.com')
+  const publicOrigin = 'https://www.example.com'
+  const proxy = { host: 'backend:3000', 'x-forwarded-host': 'www.example.com' }
+  assert.equal((await post(publicOrigin, proxy)).status, 403)
   assert.equal((await post('http://localhost')).status, 201)
+  try {
+    process.env.SITE_ORIGIN = publicOrigin + '/'
+    assert.equal((await post('http://www.example.com', proxy)).status, 403)
+    assert.equal((await post(local)).status, 403)
+    assert.equal((await post(publicOrigin, proxy)).status, 201)
+    process.env.SITE_ORIGIN = 'invalid'
+    assert.equal((await post(local)).status, 403)
+  } finally {
+    delete process.env.SITE_ORIGIN
+  }
 }
 
 const payload = await getPayload({ config })
@@ -82,7 +109,7 @@ try {
       if (expected.action === '/submit') {
         assert(html.includes('action="/submit"'))
         await submit(page, block)
-        submissions++
+        submissions += 2 // Direct and behind a reverse proxy
       }
     }
   }
@@ -168,6 +195,7 @@ async function checkSite(cwd: string, template: TemplateShowcase) {
     PAYLOAD_SECRET: randomUUID(),
     PAYLOAD_CONFIG_PATH: path.join(cwd, 'src/payload.config.ts'),
     SITE_SLUG: template.slug,
+    SITE_ORIGIN: '',
   }
   assert(!(await readdir(cwd)).includes('site.db'), 'CLI created the database before seed')
   // Check the seed independently of the generator, including repeated block types.

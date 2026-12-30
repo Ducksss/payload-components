@@ -16,7 +16,7 @@ import {
   templateInstallCommand,
   templateShowcases,
 } from '@/lib/templates/registry'
-import { templateSiteCommands } from '@/lib/templates/commands'
+import { templateSiteArchiveHref } from '@/lib/templates/commands'
 import { TEMPLATE_CONCEPT_DISCLOSURE } from '@/lib/templates/types'
 
 /* Concise, AI-readable site index following the llmstxt.org convention:
@@ -69,10 +69,10 @@ export function GET() {
     '',
     '## Payload CMS templates',
     TEMPLATE_CONCEPT_DISCLOSURE,
-    'Open the template Markdown for site setup, dry runs and draft options.',
+    'Download a ZIP for a new site. For existing projects, check `npx payload-components templates` for the design first. Open the template Markdown for setup and draft options.',
     ...templateShowcases.map(
       (template) =>
-        `- [${template.title}](${siteUrl}${templateDetailHref(template.slug)}) — ${template.summary} For a new site, run \`${templateSiteCommands(template.slug).create}\`. For an existing project, run \`${templateInstallCommand(template)}\`.`,
+        `- [${template.title}](${siteUrl}${templateDetailHref(template.slug)}) — ${template.summary} [Download project ZIP](${siteUrl}${templateSiteArchiveHref(template.slug)}). For an existing project, run \`${templateInstallCommand(template)}\`.`,
     ),
     '',
     '## FAQ',

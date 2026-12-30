@@ -25,7 +25,7 @@ export function TemplateInstall({
 }) {
   const t = useTranslations('TemplateInspector')
   return (
-    <div className="grid min-w-0 gap-2 border-b border-border bg-muted/30 p-3 sm:p-4">
+    <div className="grid min-w-0 gap-2 border-b border-border bg-muted/30 p-3 sm:p-4 lg:max-h-[60%] lg:overflow-y-auto">
       <div
         role="group"
         aria-label={t('destination')}
@@ -53,21 +53,17 @@ function NewSite({ data }: Pick<InstallerProps, 'data'>) {
   const site = templateSiteCommands(data.slug)
   return (
     <>
-      <CommandRow
-        command={site.create}
-        label={t('copySite', { title: data.title })}
-        templateSlug={data.slug}
-      />
+      <a
+        href={templateSiteArchiveHref(data.slug)}
+        download
+        data-cta-level="primary"
+        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <Download className="size-4" aria-hidden="true" />
+        {t('siteZip')}
+      </a>
       <p className="text-xs leading-5 text-muted-foreground">
-        {t('siteNote', { count: data.pages.length })}{' '}
-        <a
-          href={templateSiteArchiveHref(data.slug)}
-          download
-          className="inline-flex min-h-7 items-center gap-1.5 rounded-sm align-middle font-medium text-brand-600 underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          <Download className="size-3.5" aria-hidden="true" />
-          {t('siteZip')}
-        </a>
+        {t('siteNote', { count: data.pages.length })}
       </p>
       <details className="text-xs leading-5 text-muted-foreground">
         <summary className="cursor-pointer rounded-md py-1 font-medium text-foreground focus-visible:outline-ring">
@@ -78,6 +74,18 @@ function NewSite({ data }: Pick<InstallerProps, 'data'>) {
           <CommandRow command={site.start} label={t('copyStart')} />
           <p>{t('siteAdmin')}</p>
         </div>
+      </details>
+      <details className="text-xs leading-5 text-muted-foreground">
+        <summary className="cursor-pointer rounded-md py-1 font-medium text-foreground focus-visible:outline-ring">
+          {t('siteCli')}
+        </summary>
+        <p className="mb-2">{t('siteCliCheck')}</p>
+        <CommandRow
+          command={site.create}
+          label={t('copySite', { title: data.title })}
+          templateSlug={data.slug}
+          secondary
+        />
       </details>
     </>
   )
@@ -130,6 +138,9 @@ function ExistingProject({ block, command, data, onScope, page, scope }: Install
           ),
         )}
       </select>
+      {scope !== 'one' && (
+        <p className="text-xs leading-5 text-muted-foreground">{t('templateCliCheck')}</p>
+      )}
       <CommandRow
         command={command}
         label={
@@ -175,10 +186,12 @@ function CommandRow({
   command,
   label,
   templateSlug,
+  secondary = false,
 }: {
   command: string
   label: string
   templateSlug?: string
+  secondary?: boolean
 }) {
   const common = useTranslations('Common')
   return (
@@ -198,7 +211,7 @@ function CommandRow({
         key={command}
         command={command}
         ariaLabel={label}
-        emphasis={templateSlug ? 'solid' : 'default'}
+        emphasis={templateSlug && !secondary ? 'solid' : 'default'}
         label={common('copy')}
         trackInstall={Boolean(templateSlug)}
         templateSlug={templateSlug}
