@@ -38,7 +38,7 @@ export function TemplatePagesGrid({ template }: { template: TemplateShowcase }) 
               height={TEMPLATE_POSTER_HEIGHT}
               loading="lazy"
               sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 50vw, 100vw"
-              src={templatePagePosterSrc(template.slug, page.path)}
+              src={`${templatePagePosterSrc(template.slug, page.path)}?v=${template.revision}`}
               width={TEMPLATE_POSTER_WIDTH}
             />
           </span>

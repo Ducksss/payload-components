@@ -21,6 +21,7 @@ import {
 import { loadState } from '../state'
 import { readSafeProjectFile, safeProjectFileExists } from '../safe-path'
 import { getPayloadMajorSupport } from '../support-matrix'
+import { getThemeWarning } from '../theme'
 import { repoRoot } from '../utils'
 
 import { getPayloadConfigFile } from './seed'
@@ -626,6 +627,8 @@ const inspectProject = async ({
     }
 
     await checkPostInstallScripts(cwd, manifests, log)
+    const themeWarning = await getThemeWarning(cwd)
+    if (themeWarning) log('warn', themeWarning, 'theme')
 
     const state = await loadState(cwd).catch((error) => {
       log('error', `state: ${error instanceof Error ? error.message : 'Unknown error'}`, 'state')

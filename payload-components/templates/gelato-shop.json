@@ -1,0 +1,472 @@
+{
+  "category": "gelato",
+  "components": [
+    "content-columns",
+    "content-feature-split",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "content-stats",
+    "faq-split",
+    "feature-steps",
+    "hero-basic"
+  ],
+  "description": "Doppio is a fictional Brighton gelateria with a fondness for double scoops. Try a pairing, see what goes into each batch and plan a day at the parlour.",
+  "pages": [
+    {
+      "components": [
+        "hero-basic",
+        "content-image-lead",
+        "content-columns",
+        "content-feature-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Brighton • Gelateria",
+              "title": "Twice as nice.",
+              "description": "Fresh gelato by the sea. Pick two flavours and see how they stack up.",
+              "proofItems": [],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Out front",
+              "title": "Room for one more.",
+              "paragraphs": [
+                {
+                  "text": "Four flavours have a permanent spot in the cabinet. The fifth pan belongs to whatever caught our eye at the market. Last week it was a crate of gooseberries, cooked until they popped."
+                },
+                {
+                  "text": "Ask for a taste before you decide which one goes on top."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "A little Italian",
+              "title": "Doppio means double.",
+              "paragraphs": [
+                {
+                  "text": "The first scoop is the one you came for. The second is the one your friend made you try while you were waiting in the queue."
+                },
+                {
+                  "text": "Mine was lemon on chocolate. I’ve been ordering it that way every Sunday for six summers."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "By the promenade",
+              "title": "Follow the glow.",
+              "paragraphs": [
+                {
+                  "text": "The little blue cone above the window lights up when we roll the shutters back. Look for it on the corner of Ripple Lane."
+                }
+              ],
+              "features": [
+                {
+                  "title": "The parlour",
+                  "description": "6 Ripple Lane, Brighton. A minute’s walk from the pebbles."
+                },
+                {
+                  "title": "Summer hours",
+                  "description": "Tuesday to Sunday from noon until eight in the evening."
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Home",
+      "path": "",
+      "title": "Doppio — Seaside gelato in Brighton"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-rows",
+        "content-rows",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "The flavour board",
+              "title": "Meet the regulars.",
+              "description": "Four favourites, from dark cocoa to sharp lemon. We’ll pass you a little spoon if you can’t decide.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Fruit first",
+              "title": "The juicy two.",
+              "paragraphs": [
+                {
+                  "text": "Start with the brightest scoop and see where it takes you. Both of these begin with a box of fruit on the kitchen bench."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Strawberry",
+                  "description": "We crush the berries with a fork and save a few pieces to fold through at the end. Put it on top of pistachio for a taste of strawberry tart."
+                },
+                {
+                  "title": "Lemon",
+                  "description": "A sharp sorbet made with the juice and finely peeled zest. Try it over chocolate, where the last spoonful tastes like a strip of candied peel."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Roasted and toasted",
+              "title": "The deep end.",
+              "paragraphs": [
+                {
+                  "text": "A warm spoonful of nut paste or melted chocolate is the starting point for these two slow-churned scoops."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Pistachio",
+                  "description": "The colour of a split pistachio, with a handful of chopped nuts over the top. Double it up if the crunch is what you came for."
+                },
+                {
+                  "title": "Chocolate",
+                  "description": "Dark chocolate gives the scoop its depth. A pinch of salt brings out the cocoa. Add strawberry for something close to a chocolate-dipped berry."
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "At the counter.",
+              "items": [
+                {
+                  "question": "Can I have two of the same?",
+                  "answer": "Always. Tell us the flavour once and say doppio. We’ll know what to do."
+                },
+                {
+                  "question": "What goes into a tasting cup?",
+                  "answer": "Two small scoops sit side by side, so you can try them separately before you get to the middle."
+                },
+                {
+                  "question": "Where can I check ingredients?",
+                  "answer": "Ask to see the batch book before choosing. It lists the ingredients for each pan, including any changes to the market special."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Flavours",
+      "path": "flavours",
+      "title": "Doppio — The flavour board"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-rows",
+        "feature-steps",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Behind the counter",
+              "title": "Made this morning.",
+              "description": "Before the first beach towels hit the pebbles, we’re in the back room filling the cabinet.",
+              "proofItems": [],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "The back room",
+              "title": "From pod to pan.",
+              "paragraphs": [
+                {
+                  "text": "On vanilla days, the whole lane smells like custard. Here’s how our favourite guest flavour gets to the window."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Split and scrape",
+                  "description": "Ada runs a knife down each vanilla pod. The seeds go into a pan of milk with the empty pods, which still have plenty of flavour left to give."
+                },
+                {
+                  "title": "Catch the folds",
+                  "description": "The chilled base turns in the churn until it falls in thick ribbons. We draw it into a shallow pan and smooth the top with the back of a spade."
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "eyebrow": "A morning at Doppio",
+              "title": "Before the shutters go up.",
+              "items": [
+                {
+                  "title": "Eight o’clock",
+                  "description": "Count the fruit, weigh the chocolate and take the first tray of pistachios out of the oven."
+                },
+                {
+                  "title": "Ten o’clock",
+                  "description": "Churn one flavour at a time. Write the ingredients and batch time next to the name of each pan."
+                },
+                {
+                  "title": "Just before noon",
+                  "description": "Taste the first spoonfuls together, chalk up the special and switch the blue cone on."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "From the batch book",
+              "title": "The spoon test.",
+              "paragraphs": [
+                {
+                  "text": "We keep two little spoons beside the churn. One is for a taste straight from the machine. The other gets a few minutes to soften."
+                },
+                {
+                  "text": "That second spoonful tells us what the last bite will taste like after the walk down to the beach."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Kitchen",
+      "path": "kitchen",
+      "title": "Doppio — Inside the kitchen"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-feature-split",
+        "content-stats",
+        "content-quote"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Private mornings",
+              "title": "Throw a scoop party.",
+              "description": "The long table, a cabinet full of gelato and the whole parlour to yourselves for an hour.",
+              "proofItems": [],
+              "links": []
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "At the long table",
+              "title": "Pass the sprinkles.",
+              "paragraphs": [
+                {
+                  "text": "We set out spoons, bowls and a line of little dishes to pass round the table. The guest of honour gets first pick of the toppings."
+                }
+              ],
+              "features": [
+                {
+                  "title": "The tasting",
+                  "description": "Try the four house flavours together. Everyone chooses two for their sundae."
+                },
+                {
+                  "title": "The finishing touch",
+                  "description": "Add berry sauce, chocolate curls or a generous shake of rainbow sprinkles."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "eyebrow": "How it works",
+              "title": "An hour before opening.",
+              "paragraphs": [
+                {
+                  "text": "We host one group on a Saturday or Sunday morning. Arrive a few minutes early to put up a banner or lay out name cards."
+                }
+              ],
+              "features": [
+                {
+                  "title": "First half",
+                  "description": "Meet the maker, taste the gelato and choose your combination."
+                },
+                {
+                  "title": "Second half",
+                  "description": "Build your sundae and sit down together. We’ll take care of the washing up."
+                }
+              ],
+              "stats": [
+                {
+                  "label": "guests at the table",
+                  "value": "6–12"
+                },
+                {
+                  "label": "start time",
+                  "value": "10.30"
+                },
+                {
+                  "label": "finish time",
+                  "value": "11.30"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "Making plans",
+              "title": "Tell us your date.",
+              "paragraphs": [
+                {
+                  "text": "Write to parties@doppio.example with two possible weekends and a headcount. Tell us about any ingredient questions or access needs so we can talk them through before you decide."
+                }
+              ],
+              "quote": "“One group invented a toast where everyone tapped their empty cones together. We’ve kept it ever since.”",
+              "citation": "Ada, co-founder of Doppio"
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Parties",
+      "path": "parties",
+      "title": "Doppio — Parties at the parlour"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-columns",
+        "content-feature-split",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "6 Ripple Lane • Brighton",
+              "title": "See you by the sea.",
+              "description": "Find the striped awning just off the promenade. Come in for a seat or order through the little window.",
+              "proofItems": [],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Summer hours",
+              "title": "Noon till eight.",
+              "paragraphs": [
+                {
+                  "text": "The parlour and takeaway window open Tuesday to Sunday, from 12.00 to 20.00. We close on Mondays for the market run."
+                },
+                {
+                  "text": "For a question before you set off, write to hello@doppio.example. For private mornings, write to parties@doppio.example."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "The short walk",
+              "title": "A cone for the road.",
+              "paragraphs": [
+                {
+                  "text": "Turn left at the blue sign and follow the lane towards the sea. You’ll reach the promenade before the second scoop starts to drip."
+                }
+              ],
+              "features": [
+                {
+                  "title": "For a view",
+                  "description": "Find a bench facing the water. Our favourite is beside the telescope."
+                },
+                {
+                  "title": "For shelter",
+                  "description": "Turn back under the arches if the wind picks up. There’s a covered stretch beside the shop."
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "Before you visit.",
+              "items": [
+                {
+                  "question": "Is there a step at the door?",
+                  "answer": "The side entrance on Ripple Lane is level and opens straight into the seating area. The counter window faces the pavement."
+                },
+                {
+                  "question": "Can I bring a dog?",
+                  "answer": "Dogs are welcome at the outside benches. There’s a water bowl beneath the window."
+                },
+                {
+                  "question": "Do I need a table booking?",
+                  "answer": "Walk in during opening hours. We keep the long table and window stools for whoever gets there first."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Visit",
+      "path": "visit",
+      "title": "Doppio — Visit the Brighton parlour"
+    }
+  ],
+  "revision": 1,
+  "slug": "gelato-shop",
+  "summary": "A seaside gelateria with an illustrated two-scoop mixer, a flavour board, private parties and a guide to the parlour.",
+  "title": "Gelato Shop",
+  "version": 1
+}

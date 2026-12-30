@@ -1,0 +1,18 @@
+import { notFound } from 'next/navigation'
+import { pageMetadata, SiteRoute, type RouteProps } from '../SiteRoute'
+
+type Props = RouteProps & { params: Promise<{ slug: string }> }
+
+export const dynamic = 'force-dynamic'
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params
+  if (slug === 'home') notFound()
+  return pageMetadata(slug)
+}
+
+export default async function Page({ params, searchParams }: Props) {
+  const { slug } = await params
+  if (slug === 'home') notFound()
+  return <SiteRoute slug={slug} searchParams={searchParams} />
+}

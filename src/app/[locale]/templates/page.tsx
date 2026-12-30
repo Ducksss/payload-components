@@ -3,7 +3,7 @@ import Link from '@/i18n/Link'
 import { getTranslations } from 'next-intl/server'
 
 import { JsonLd } from '@/components/seo/JsonLd'
-import { Eyebrow, Section, SectionHeading } from '@/components/site/section'
+import { Section, SectionHeading } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { TranslationNotice } from '@/components/site/TranslationNotice'
@@ -26,20 +26,10 @@ import { breadcrumbNode, graph, websiteId } from '@/lib/structured-data'
  * capture. Category filtering stays client-side and URL-synced, while every
  * rendered card still ships in the initial server HTML. */
 
-/* Category chips in first-appearance (curated registry) order. */
-const galleryCategories = (() => {
-  const order: string[] = []
-  const counts = new Map<string, number>()
-  for (const template of templateShowcases) {
-    if (!counts.has(template.category)) order.push(template.category)
-    counts.set(template.category, (counts.get(template.category) ?? 0) + 1)
-  }
-  return order.map((value) => ({
-    count: counts.get(value) ?? 0,
-    label: value,
-    value,
-  }))
-})()
+const categoryCounts = new Map<string, number>()
+for (const { category } of templateShowcases) {
+  categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1)
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getSiteLocale()
@@ -72,10 +62,12 @@ export default async function TemplatesPage() {
   const publication = getPublication('/templates', locale)
   const t = await getTranslations({ locale, namespace: 'Templates' })
   const commonT = await getTranslations({ locale, namespace: 'Common' })
-  const localizedCategories = galleryCategories.map((category) => ({
-    ...category,
-    label: t(`categories.${category.value}`),
-  }))
+  // Keep the industry picker alphabetical as the curated gallery order changes.
+  const localizedCategories = Array.from(categoryCounts, ([value, count]) => ({
+    count,
+    label: t(`categories.${value}`),
+    value,
+  })).sort((a, b) => a.label.localeCompare(b.label, locale))
   const templatesStructuredData = graph(
     breadcrumbNode([
       { name: commonT('home'), path: localizeHref('/', locale) },
@@ -99,30 +91,44 @@ export default async function TemplatesPage() {
       <TranslationNotice pathname="/templates" />
       <TemplateGalleryView />
 
-      <main {...publicationContentAttributes(publication)} id="main" className="flex-1">
-        <section className="relative overflow-hidden border-b border-border">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-dots [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
-          />
-          <div className="container relative flex flex-col gap-5 py-12 sm:py-16">
-            <div className="max-w-3xl">
-              <Eyebrow>{t('eyebrow')}</Eyebrow>
-              <h1 className="mt-4 text-balance text-4xl font-medium tracking-display text-foreground sm:text-5xl">
-                {t('title')}
-              </h1>
-            </div>
+      <main
+        {...publicationContentAttributes(publication)}
+        data-brand="datasheet"
+        id="main"
+        className="flex-1"
+      >
+        <header className="container pt-6 sm:pt-10 lg:pt-12">
+          <h1 className="text-balance text-[clamp(1.5rem,7.7vw,1.875rem)] font-semibold leading-[1.1] tracking-heading text-foreground sm:text-4xl lg:text-[2.75rem]">
+            {t('title')}
+          </h1>
+          <p className="mt-2 max-w-3xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <span className="sr-only">{t('status')}. </span>
+            {t('disclosure')}
+          </p>
+        </header>
 
-            <div className="flex max-w-2xl flex-col gap-3 rounded-card border border-border bg-background/85 p-4 backdrop-blur-sm sm:flex-row sm:items-start sm:gap-4">
-              <span className="w-fit shrink-0 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand">
-                {t('status')}
-              </span>
-              <p className="text-sm leading-6 text-muted-foreground">{t('disclosure')}</p>
-            </div>
+        <section aria-label={t('showcases')}>
+          <div className="container pb-10 pt-5 sm:pb-14 sm:pt-7">
+            <TemplateGalleryFilter
+              categories={localizedCategories}
+              items={templateShowcases.map((template, index) => ({
+                card: <TemplateCard priority={index < 3} template={template} />,
+                category: template.category,
+                keywords: [
+                  template.title,
+                  t(`categories.${template.category}`),
+                  ...template.pages.map(({ title }) => title),
+                  template.summary,
+                  ...template.navigation.map(({ label }) => label),
+                  ...template.visualTone,
+                ].join(' '),
+                slug: template.slug,
+              }))}
+            />
           </div>
         </section>
 
-        <section aria-label={t('startingPoint')} className="border-b border-border">
+        <section aria-label={t('startingPoint')} className="border-t border-border">
           <div className="container grid gap-5 py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
             <p className="max-w-3xl text-pretty text-sm leading-6 text-muted-foreground">
               {t('description')}
@@ -149,19 +155,6 @@ export default async function TemplatesPage() {
                 {t('official')}
               </a>
             </div>
-          </div>
-        </section>
-
-        <section aria-label={t('showcases')}>
-          <div className="container py-12 lg:py-16">
-            <TemplateGalleryFilter
-              categories={localizedCategories}
-              items={templateShowcases.map((template, index) => ({
-                card: <TemplateCard priority={index === 0} template={template} />,
-                category: template.category,
-                slug: template.slug,
-              }))}
-            />
           </div>
         </section>
 

@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+/site.db*
+/media/

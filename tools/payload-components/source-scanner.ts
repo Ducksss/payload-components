@@ -1,6 +1,6 @@
 /* The masking scanner behind the CLI's text-anchored patches and checks.
  *
- * Consumer files are read as text, never parsed into an AST. maskIgnoredSource
+ * This scanner preserves offsets for text edits and the Pages field parser. maskIgnoredSource
  * blanks comments and literal contents without moving any offset, and the
  * helpers below balance delimiters on that masked copy to find top-level
  * objects, imports, anchors and direct properties. Everything here is a pure

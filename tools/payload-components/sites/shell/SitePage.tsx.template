@@ -1,0 +1,38 @@
+import { __SHELL__ as Shell } from '@/components/site/templates/__SLUG__/Shell'
+import type { TemplateShowcase } from '@/lib/templates/types'
+
+import { getSections, Sections } from './Sections'
+import { withSiteSettings } from './settings'
+import design from './template.json'
+
+type Page = {
+  slug: string
+  title: string
+  layout: unknown[]
+}
+
+export async function SitePage({ page }: { page: Page }) {
+  const activePath = page.slug === 'home' ? '' : page.slug
+  // The shell's interactive controls and the rendered blocks use the same
+  // published content. Never fall back to the original seed after an edit.
+  const designData = design as TemplateShowcase
+  const { template, art } = await withSiteSettings({
+    ...designData,
+    pages: designData.pages.map((item) =>
+      item.path === activePath
+        ? { ...item, title: page.title, sections: getSections(page.layout) }
+        : item,
+    ),
+  })
+
+  return (
+    <div data-site-art style={art}>
+      <Shell activePath={activePath} template={template}>
+        <h1 className="sr-only">{page.title}</h1>
+        <div data-template-canvas>
+          <Sections layout={page.layout} pageSlug={page.slug} />
+        </div>
+      </Shell>
+    </div>
+  )
+}

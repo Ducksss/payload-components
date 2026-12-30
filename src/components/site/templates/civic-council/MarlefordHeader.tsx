@@ -11,14 +11,8 @@ import { cn } from '@/utilities/ui'
 
 /* Marleford District Council's masthead.
  *
- * Three strips of chrome, all of them still: the crownbar (the fiction
- * disclosure and the phone line on slate — the most-read line on the site is
- * the first one), the masthead (crest, name, nav) closing on the site's
- * thickest task rule, and the mobile sheet (plain full-width paper rows, no
- * floating card, no animation). The crest is a teal shield with the river
- * Marle crossing it, drawn in scoped CSS — no SVG, no image, no real
- * heraldry. Active states ride the aria-current attribute so the visual mark
- * and the accessible state can never disagree.
+ * A short practical bar carries the fiction disclosure and contact hours.
+ * The council's mark shows the same sun and river as the town illustration.
  *
  * The interaction contract is final: the mobile disclosure is a real <button>
  * carrying aria-expanded + aria-controls, Escape closes it and returns focus
@@ -67,8 +61,10 @@ export function MarlefordHeader({
   return (
     <header data-marleford-menu className="mdc-header sticky top-0 z-40">
       <div className="mdc-crownbar">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2 text-sm sm:px-8">
-          <span className="leading-6">A fictional district council · Concept preview</span>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-5 py-1.5 text-xs sm:px-8 sm:text-sm">
+          <span className="leading-6">
+            Fictional council<span className="hidden sm:inline"> · Concept preview</span>
+          </span>
           <span className="mdc-crownline ms-auto leading-6">01632 960 700 · 8:30–5</span>
         </div>
       </div>
@@ -84,10 +80,8 @@ export function MarlefordHeader({
           >
             <span aria-hidden="true" className="mdc-crest" />
             <span className="flex flex-col">
-              <span className="mdc-wordmark-name">Marleford District Council</span>
-              <span className="mdc-wordmark-sub">
-                Marleford · Netherfield · Combe Ash · Priors Halt · Whitmoor
-              </span>
+              <span className="mdc-wordmark-name">Marleford</span>
+              <span className="mdc-wordmark-sub">District Council</span>
             </span>
           </Link>
 

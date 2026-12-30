@@ -1,66 +1,97 @@
 'use client'
 
-import Link from '@/i18n/Link'
+import { ChevronUp } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
+import { useLayoutEffect, useRef, useState } from 'react'
 
+import Link from '@/i18n/Link'
 import { isChromeFreePreviewPath, localizeHref, normalizeSiteLocale } from '@/i18n/config'
 import { setConsent } from '@/lib/consent'
 
 import { useConsent } from './useConsent'
 
-/* Shown only while consent is undecided. Fixed to the viewport rather than
- * placed in flow, so appearing and dismissing it costs zero layout shift on the
- * landing page's LCP content. A browser privacy signal resolves to 'denied'
- * before this renders, so GPC/DNT visitors are never prompted at all. */
 export function ConsentBanner() {
   const pathname = usePathname()
-  const locale = normalizeSiteLocale(useLocale())
-  const t = useTranslations('Consent')
   const consent = useConsent()
 
-  // Chrome-free iframe targets never carry site chrome; a banner inside an
-  // embedded preview would be both wrong and unreachable.
-  if (isChromeFreePreviewPath(pathname)) return null
-  // `undefined` is the pre-hydration state — render nothing so server and first
-  // client render agree; the effect in useConsent supplies the real value.
-  if (consent !== null) return null
+  // Preview frames never carry site chrome. Waiting for an explicit null
+  // also keeps server markup, GPC/DNT and previously saved choices prompt-free.
+  if (isChromeFreePreviewPath(pathname) || consent !== null) return null
+  return <ConsentChoices />
+}
+
+const choiceStyle =
+  'inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-background px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring sm:px-4'
+
+function ConsentChoices() {
+  const locale = normalizeSiteLocale(useLocale())
+  const t = useTranslations('Consent')
+  const [expanded, setExpanded] = useState(false)
+  const banner = useRef<HTMLDivElement>(null)
+
+  // The last sticky child reserves its own space after the footer, without
+  // moving the hero. Share the actual height with other docked controls and
+  // focus scrolling, including after wrapping, zoom or a disclosure change.
+  useLayoutEffect(() => {
+    const panel = banner.current!
+    const root = document.documentElement
+    const measure = () => root.style.setProperty('--consent-height', `${panel.offsetHeight}px`)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(panel)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--consent-height')
+    }
+  }, [])
 
   return (
     <div
-      aria-labelledby="consent-banner-title"
-      className="fixed inset-x-0 bottom-0 z-50 p-4 sm:p-6"
+      ref={banner}
+      aria-label={t('title')}
+      aria-describedby="consent-description"
+      className="sticky bottom-0 z-50 shrink-0 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]"
       data-consent-banner=""
       role="region"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-card border border-border bg-card p-4 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div className="space-y-1">
-          <p className="text-sm font-medium text-foreground" id="consent-banner-title">
-            {t('title')}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t('description')}{' '}
-            <Link
-              className="font-medium text-brand underline underline-offset-4 transition-colors hover:text-brand/80"
-              href={localizeHref('/privacy', locale)}
-            >
-              {t('privacy')}
-            </Link>
-          </p>
-        </div>
-        <div className="flex shrink-0 gap-2">
+      <div className="container flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 md:gap-x-6">
+        <p
+          className={`order-first max-h-[30dvh] w-full overflow-y-auto pb-1 text-sm leading-5 text-muted-foreground md:hidden ${expanded ? '' : 'hidden'}`}
+          id="consent-mobile-description"
+        >
+          {t('description')}
+        </p>
+        <div className="min-w-0 flex-1 basis-28 text-sm leading-5 text-muted-foreground md:basis-80">
           <button
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            onClick={() => setConsent('denied')}
             type="button"
+            aria-expanded={expanded}
+            aria-controls="consent-mobile-description"
+            className="flex min-h-6 items-center gap-1 text-start font-medium text-foreground md:hidden"
+            onClick={() => setExpanded(!expanded)}
           >
+            {t('title')}
+            <ChevronUp
+              aria-hidden="true"
+              className={`size-3.5 shrink-0 ${expanded ? 'rotate-180' : ''}`}
+            />
+          </button>
+          <span className="hidden md:inline">
+            <strong className="font-medium text-foreground">{t('title')}</strong>{' '}
+            <span id="consent-description">{t('description')}</span>{' '}
+          </span>
+          <Link
+            className="inline-flex min-h-6 items-center font-medium text-brand underline underline-offset-2 hover:text-foreground md:inline"
+            href={localizeHref('/privacy', locale)}
+          >
+            {t('privacy')}
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button className={choiceStyle} onClick={() => setConsent('denied')} type="button">
             {t('decline')}
           </button>
-          <button
-            className="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            onClick={() => setConsent('granted')}
-            type="button"
-          >
+          <button className={choiceStyle} onClick={() => setConsent('granted')} type="button">
             {t('accept')}
           </button>
         </div>

@@ -1,0 +1,705 @@
+{
+  "category": "hotel",
+  "components": [
+    "call-to-action-boxed",
+    "call-to-action-centered",
+    "contact-routing-form",
+    "content-columns",
+    "content-feature-split",
+    "content-image-frame",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "content-showcase",
+    "content-stats",
+    "faq-accordion",
+    "faq-split",
+    "feature-steps",
+    "hero-basic",
+    "hero-video",
+    "testimonials-quote"
+  ],
+  "description": "Casa Nòria is a fictional twelve-room hotel above Port de Sóller. Guests can compare rooms, see what the kitchen serves, choose a day out and ask the desk about dates.",
+  "pages": [
+    {
+      "components": [
+        "hero-video",
+        "content-feature-split",
+        "content-showcase",
+        "content-image-lead",
+        "testimonials-quote",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "title": "Casa Nòria",
+              "eyebrow": "Port de Sóller, Mallorca",
+              "description": "Twelve rooms between the orange groves and the sea.",
+              "links": [],
+              "proofItems": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "The house",
+              "title": "Come in through the courtyard.",
+              "paragraphs": [
+                {
+                  "text": "Before this was a hotel, the family packed oranges here. The old waterwheel gave the house its name. We kept the striped tiles, the deep windows and the long table under the vines."
+                },
+                {
+                  "text": "A short lane leads down to the port. Come back by the same gate, where we hang the brass keys and a basket of clean beach towels."
+                }
+              ],
+              "features": [
+                {
+                  "title": "The season",
+                  "description": "We open at the end of March and close with the last boats in October."
+                },
+                {
+                  "title": "The location",
+                  "description": "Seven minutes on foot from the harbour, up a lane with two flights of steps."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-showcase",
+            "content": {
+              "eyebrow": "A day at Nòria",
+              "title": "Follow the shade.",
+              "paragraphs": [
+                {
+                  "text": "Start with coffee on the eastern terrace. By noon the trees cast a patch of shade across the pool, and by evening everyone has drifted round to the other side of the house."
+                }
+              ],
+              "features": [
+                {
+                  "title": "08.00",
+                  "description": "Hot bread, coffee and the first jug of juice."
+                },
+                {
+                  "title": "10.00",
+                  "description": "The pool opens. Help yourself to a striped towel."
+                },
+                {
+                  "title": "14.00",
+                  "description": "Lunch under the awning at the beach."
+                },
+                {
+                  "title": "19.30",
+                  "description": "Aperitifs on the west terrace as the boats come in."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Upstairs",
+              "title": "A different window in every room.",
+              "paragraphs": [
+                {
+                  "text": "Six rooms face the courtyard, four look over the gardens and two have their own terrace. In the morning we bring a pot of coffee to whichever side of the house you wake up on."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Compare the rooms",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "testimonials-quote",
+            "content": {
+              "author": "Iris Vidal",
+              "role": "Guest in June",
+              "quote": "By the third morning the little blue pot was on our table before we got downstairs. I drew the view on a postcard and sent it home to myself."
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "When can you come?",
+              "description": "Send your dates and tell us who is travelling. Clara will write back with the rooms that suit you.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Plan a stay",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "windows",
+            "label": "Compare the rooms"
+          },
+          {
+            "section": "dates",
+            "label": "Plan a stay"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "bay"
+        ]
+      },
+      "label": "The house",
+      "path": "",
+      "title": "Casa Nòria — A small hotel above the bay in Port de Sóller"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-rows",
+        "content-columns",
+        "faq-accordion",
+        "call-to-action-boxed"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "Windows open to the garden.",
+              "eyebrow": "Rooms & terraces",
+              "description": "Choose the quiet of the courtyard, a seat among the orange trees or a terrace with a view across the valley.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "The room book",
+              "title": "Six, four and two.",
+              "paragraphs": [
+                {
+                  "text": "All twelve rooms include breakfast, daily housekeeping and the use of the pool. Tell us if you need two beds or space for a cot when you write."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "The Courtyard",
+                  "description": "Six doubles, 20 m² each. The coolest rooms in the house open onto a planted courtyard. Two have a level route from the side gate."
+                },
+                {
+                  "title": "The Garden",
+                  "description": "Four rooms, 28 m² each. A window seat, a reading lamp and the scent of orange blossom in spring. We can make these up as doubles or twins."
+                },
+                {
+                  "title": "The Terrace",
+                  "description": "Two suites, 42 m² each, at the top of the original stair. Each has a sitting room and space outside for breakfast, a drying line and a pair of sun beds."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "In the wardrobe",
+              "title": "Leave the beach bag at home.",
+              "paragraphs": [
+                {
+                  "text": "We keep a woven basket, two towels and a sun umbrella in each room. The little fridge holds cold water and an orange from the garden."
+                },
+                {
+                  "text": "Every room has air conditioning, shutters, a safe and a hairdryer. Borrow a book from the landing and leave it by the bed when you go."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "eyebrow": "Before you choose",
+              "title": "A few room notes.",
+              "items": [
+                {
+                  "question": "Can I ask for a particular room?",
+                  "answer": "Please do. We confirm your room type when you book and try to match requests for a favourite window or floor."
+                },
+                {
+                  "question": "Are there steps?",
+                  "answer": "The original staircase is steep. Two Courtyard rooms have level access from the side gate. Ask the desk for door widths and photographs of the route."
+                },
+                {
+                  "question": "Is there space for a cot?",
+                  "answer": "We can fit one in a Garden room or Terrace suite. Let us know when you send your dates so we can set it up before you arrive."
+                },
+                {
+                  "question": "What time can I arrive?",
+                  "answer": "Rooms are ready at three. We can keep your bags from eight in the morning and lend you a towel while you wait."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "title": "A room for your dates.",
+              "description": "Tell us which view you prefer and whether your dates can move by a night or two.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Ask the desk",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "room-enquiry",
+            "label": "Ask the desk"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Rooms",
+      "path": "rooms",
+      "title": "Casa Nòria — Rooms and terraces"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-quote",
+        "content-stats",
+        "content-image-frame",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "The table",
+              "title": "A long lunch by the water.",
+              "description": "Breakfast is upstairs in the house. Lunch is seven minutes away, under a canvas roof at the edge of the sand.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "08.00 – 11.00",
+              "title": "Coffee in the courtyard.",
+              "paragraphs": [
+                {
+                  "text": "A baker brings the bread along the lane at half past seven. We set out tomatoes, a bowl of sea salt and olive oil from the next valley. Eggs come from the kitchen as you order them."
+                }
+              ],
+              "quote": "The first person down gets to choose the record. We have been listening to the same side of a very good jazz album all summer.",
+              "citation": "Inés, breakfast host"
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "eyebrow": "Friday at the house",
+              "title": "One table, three courses.",
+              "paragraphs": [
+                {
+                  "text": "On Friday Inés puts two tables end to end under the vines. She writes the menu after the morning market. Here is what we ate last week."
+                }
+              ],
+              "features": [
+                {
+                  "title": "First",
+                  "description": "Chilled almond soup, grapes and toasted bread."
+                },
+                {
+                  "title": "Then",
+                  "description": "Grilled cuttlefish, warm potatoes and parsley oil."
+                },
+                {
+                  "title": "To finish",
+                  "description": "Orange sorbet with a spoonful of thick cream."
+                }
+              ],
+              "stats": [
+                {
+                  "value": "18",
+                  "label": "places under the vines"
+                },
+                {
+                  "value": "19.30",
+                  "label": "drinks in the courtyard"
+                },
+                {
+                  "value": "20.00",
+                  "label": "supper at the long table"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "The beach kitchen",
+              "title": "From the boats that morning.",
+              "paragraphs": [
+                {
+                  "text": "The grill is hot from one until four, Wednesday to Sunday. Choose a fish at the counter and a table by the rail. A plate of tomatoes and a basket of bread will follow."
+                }
+              ]
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "A seat at the long table.",
+              "description": "Write to the kitchen by Thursday with your room number, party size and any dietary requirements.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Contact the kitchen",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "a-seat",
+            "label": "Contact the kitchen"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "The table",
+      "path": "table",
+      "title": "Casa Nòria — The table"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-rows",
+        "content-image-lead",
+        "feature-steps",
+        "call-to-action-boxed"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "The island guide",
+              "title": "A morning in the west.",
+              "description": "A few places we return to every summer, all within a day of the house.",
+              "links": [],
+              "proofItems": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Two ways to the water.",
+              "eyebrow": "From the gate",
+              "paragraphs": [
+                {
+                  "text": "Pack the basket from your room and take the footpath towards the port. The beach is straight ahead. Turn left at the promenade for the boats."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "The early dip",
+                  "description": "Walk the curve of the bay before the parasols go up. On the way back, stop for coffee and an ensaïmada at the little bakery behind the seafront."
+                },
+                {
+                  "title": "A cove by boat",
+                  "description": "Ask Clara about a boat from the harbour to the rocky coves beyond the point. Our local skipper picks the route each morning according to the wind."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Up the valley",
+              "title": "The road into the hills.",
+              "paragraphs": [
+                {
+                  "text": "On a cloudy day we take the old lane above the orchards. Through the gaps in the olive trees you can see the roofs of the stone houses and the tram winding back towards the port."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "eyebrow": "Clara’s half-day out",
+              "title": "Take the wooden tram.",
+              "items": [
+                {
+                  "title": "Start at the port",
+                  "description": "Pick up a timetable at the desk. Walk down to the seafront and take the tram towards Sóller."
+                },
+                {
+                  "title": "Get lost in town",
+                  "description": "Walk past the church and follow the side streets, stopping at the fruit stalls for a paper bag of apricots."
+                },
+                {
+                  "title": "Back for lunch",
+                  "description": "Catch the tram down through the orange groves. If you have time, take the long way back along the beach."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the lunch menu",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "title": "Borrow our map.",
+              "description": "Clara keeps a paper map at the desk. Tell her what you have in mind and she will mark a route.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Ask about a day out",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "morning-tram",
+            "label": "See the lunch menu"
+          },
+          {
+            "section": "island-help",
+            "label": "Ask about a day out"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "island-cover"
+        ]
+      },
+      "label": "Island guide",
+      "path": "island",
+      "title": "Casa Nòria — An island guide"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "contact-routing-form",
+        "content-columns",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Reservations",
+              "title": "A note to the house.",
+              "description": "The shutters are open from late March through October. Send us the dates you have in mind, even if they are still in pencil.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "label": "Rooms and arrivals",
+                  "value": "stay@casanoria.example",
+                  "description": "Clara handles availability, room requests and late arrivals.",
+                  "type": "email"
+                },
+                {
+                  "label": "At the table",
+                  "value": "table@casanoria.example",
+                  "description": "Write to Inés about Friday supper and dietary requests.",
+                  "type": "email"
+                },
+                {
+                  "label": "The front desk",
+                  "value": "Every day, 08.00 – 21.00",
+                  "description": "Local time in Mallorca, during the season.",
+                  "type": "text"
+                }
+              ],
+              "formDescription": "We will reply with availability and a written offer. Your dates are only confirmed once you accept it.",
+              "customFields": [
+                {
+                  "label": "Your name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Arrival and departure",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "Number of guests",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "Room preference and any questions",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Room enquiry",
+              "submitLabel": "Send enquiry",
+              "title": "Tell us about your stay."
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "Look for the green gate.",
+              "eyebrow": "Port de Sóller",
+              "paragraphs": [
+                {
+                  "text": "On foot, follow the lane behind the tram stop. At the first bend, take the steps on your right. The green gate opens into the courtyard."
+                },
+                {
+                  "text": "Taxis can reach the side entrance above the house. We send the driver’s directions with your confirmation. Use this gate for level access to the two ground-floor Courtyard rooms."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Explore the island",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "eyebrow": "Your arrival",
+              "title": "Before you set out.",
+              "items": [
+                {
+                  "question": "When is the house open?",
+                  "answer": "We welcome guests from the end of March until the last day of October. During winter we still read room enquiries every week."
+                },
+                {
+                  "question": "Can I leave my bags?",
+                  "answer": "Yes. Check-in is from three and check-out is by eleven. We can store your bags from eight in the morning until the desk closes at nine in the evening."
+                },
+                {
+                  "question": "Can you arrange a transfer?",
+                  "answer": "Send your arrival details once your stay is confirmed. We will check with a local driver and write back with the arrangements."
+                },
+                {
+                  "question": "What if my plans change?",
+                  "answer": "Reply to your confirmation email. Your written offer lists the change and cancellation terms for your dates."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Compare the rooms",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "arriving",
+            "label": "Explore the island"
+          },
+          {
+            "section": "arrival-notes",
+            "label": "Compare the rooms"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "enquire",
+            "label": "Room enquiry"
+          }
+        ],
+        "placeholderMedia": []
+      },
+      "label": "Plan a stay",
+      "path": "stay",
+      "title": "Casa Nòria — Plan a stay"
+    }
+  ],
+  "revision": 1,
+  "slug": "hotel-retreat",
+  "summary": "A small hotel in Mallorca with a room guide, seasonal menus, local excursions and a stay enquiry.",
+  "title": "Hotel Retreat",
+  "version": 1
+}

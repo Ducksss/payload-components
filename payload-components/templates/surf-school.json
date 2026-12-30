@@ -1,0 +1,389 @@
+{
+  "category": "surf",
+  "components": [
+    "content-columns",
+    "content-image-frame",
+    "content-image-lead",
+    "content-quote",
+    "content-rows"
+  ],
+  "description": "Sunfish is a small surf school at Pelican Point. A three-way lesson finder leads to first lessons, coaching and weekend sessions. Each has its own class plan, meeting time and notes from the beach crew.",
+  "pages": [
+    {
+      "components": [
+        "content-image-lead",
+        "content-rows",
+        "content-quote",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Pelican Point Surf School",
+              "title": "Come surf with us.",
+              "paragraphs": [
+                {
+                  "text": "Small groups, friendly coaches and a board with your name on it. Join us down at the south end of the beach."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "On the water",
+              "title": "Three ways to surf.",
+              "paragraphs": [
+                {
+                  "text": "We meet at the blue door under the palms. Every session starts with a board and a chat about your last swim."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "First wave",
+                  "description": "Try a soft board with three other new surfers. Spend a morning getting to know the shallows."
+                },
+                {
+                  "title": "Next set",
+                  "description": "Bring a friend or meet a partner here. Work on one part of your ride with the same coach all morning."
+                },
+                {
+                  "title": "Dawn club",
+                  "description": "Spend two early mornings with the regulars. Stay for sandy toast and a look through the photos."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "Meet Sunfish",
+              "title": "Two boards and a borrowed shed.",
+              "paragraphs": [
+                {
+                  "text": "Kit and Lu started teaching their neighbours to surf in 2008. There are forty boards in the shed these days, including the two old yellow ones that started it all."
+                }
+              ],
+              "quote": "We still take them out on our birthdays. They’re heavy, they squeak and they catch absolutely everything.",
+              "citation": "Lu Reed, co-founder"
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Meet at the hut",
+              "title": "Look for the yellow flags.",
+              "paragraphs": [
+                {
+                  "text": "Take the boardwalk past the pie shop and turn left at the last bench. The hut opens at 7 each morning from Tuesday to Sunday."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Home",
+      "path": "",
+      "title": "Sunfish — Surf school at Pelican Point"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-columns",
+        "content-image-frame",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "First wave · Beginner lessons",
+              "title": "Your first wave.",
+              "paragraphs": [
+                {
+                  "text": "Never picked up a board? You’re in good company. Four new surfers and one coach share an easy morning at the point."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Tuesday to Friday · 9–11 am",
+              "title": "A little room to wobble.",
+              "paragraphs": [
+                {
+                  "text": "Meet at 8.45 so there’s time to find a suit that fits. Everybody gets a board of their own, so you can go at your own pace."
+                },
+                {
+                  "text": "We start on the sand with a few practice runs. The rest of the session is for trying things out with your coach in the white water."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Included in your lesson",
+              "title": "Pick a colour.",
+              "paragraphs": [
+                {
+                  "text": "Your soft board, suit and a spot in the changing room are all included. Bring swimwear, a towel and dry clothes for the walk home."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Getting here together",
+              "title": "Save a spot for a friend.",
+              "paragraphs": [
+                {
+                  "text": "Tell the desk who you’re travelling with when you stop by. We’ll check the paper roster together and find a morning that works for the whole group."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Lessons",
+      "path": "lessons",
+      "title": "Sunfish — First wave lessons"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-columns",
+        "content-quote",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Next set · Paired coaching",
+              "title": "Make the turn.",
+              "paragraphs": [
+                {
+                  "text": "You can stand up and ride straight. Now you’re wondering where to go next. Spend a morning chasing a longer ride with a coach and one other surfer."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Wednesday & Friday · 7–9 am",
+              "title": "One thing at a time.",
+              "paragraphs": [
+                {
+                  "text": "Meet on the deck at 6.50. Pick a single thing to look at together, from timing a start to finding room for a turn. We match partners by the kind of ride they’re after."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "Back on the deck",
+              "title": "Run that one back.",
+              "paragraphs": [
+                {
+                  "text": "If you both want a film review, a second coach will take short clips from the beach. We watch them together over tea and erase them at the end of the session."
+                }
+              ],
+              "quote": "My favourite bit is when someone sees that tiny turn on the screen and realises they did it twice.",
+              "citation": "Ivy Bell, coach"
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Your board or ours",
+              "title": "Bring an old favourite.",
+              "paragraphs": [
+                {
+                  "text": "Most people bring the board they know best. If yours won’t fit on the bus, let the desk know when you arrange your session and we’ll put one aside."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Coaching",
+      "path": "coaching",
+      "title": "Sunfish — Next set coaching"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-columns",
+        "content-image-frame",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Dawn club · Weekends",
+              "title": "Up with the sun.",
+              "paragraphs": [
+                {
+                  "text": "A weekend for independent surfers who’d like some company. Six regulars, two mornings and first dibs on the warm loaves from the bakery."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Saturday · 7–10 am",
+              "title": "First pot at seven.",
+              "paragraphs": [
+                {
+                  "text": "Meet on the deck with your board. Kit puts the coffee on, introduces the group and hands out coloured ties for the board rack."
+                },
+                {
+                  "text": "After the morning surf we head back for toast and apricot jam. Leave your board in the rack overnight if you’re coming back by bike."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Sunday · 7–10 am",
+              "title": "The Sunday swap.",
+              "paragraphs": [
+                {
+                  "text": "The second morning ends with a small swap on the deck. Bring along an old fin, a beach photograph or a magazine to trade with the other surfers."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Joining the crew",
+              "title": "Is this your group?",
+              "paragraphs": [
+                {
+                  "text": "Dawn club is for people who already surf on their own. If you’d like a coach alongside you in the water, ask about our paired Next set sessions."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Weekends",
+      "path": "weekends",
+      "title": "Sunfish — Dawn club weekends"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-columns",
+        "content-image-frame",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "South boardwalk · Pelican Point",
+              "title": "Find the hut.",
+              "paragraphs": [
+                {
+                  "text": "We’re the little place with the yellow flags, just past the pie shop. Follow the boardwalk all the way to the last bench and look left."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Tuesday to Sunday · 7 am–4 pm",
+              "title": "Come by for a chat.",
+              "paragraphs": [
+                {
+                  "text": "A coach is at the desk all day to talk through classes and write your name in the paper diary. We close on Mondays to mend boards and wash suits."
+                },
+                {
+                  "text": "The step-free entrance faces the boardwalk. There’s a wide changing room by the desk and a bike rack on the shady side of the hut."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Getting to the beach",
+              "title": "Take the slow bus.",
+              "paragraphs": [
+                {
+                  "text": "Get off at South Parade, cross the little footbridge and follow the timber path to the beach. Allow ten minutes from the stop to the hut."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "A change of plans",
+              "title": "When the flags stay down.",
+              "paragraphs": [
+                {
+                  "text": "If the crew calls off a session, we’ll put a note on the board by the door. Come inside and choose another morning with the desk team."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Visit",
+      "path": "visit",
+      "title": "Sunfish — Visit the beach hut"
+    }
+  ],
+  "revision": 1,
+  "slug": "surf-school",
+  "summary": "A coastal surf school with a lesson finder, coaching sessions and a weekend surf club.",
+  "title": "Surf School",
+  "version": 1
+}

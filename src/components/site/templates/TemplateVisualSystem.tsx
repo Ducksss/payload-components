@@ -17,7 +17,11 @@ import './template-surface-motion.css'
 
 const SWATCH_SPRING = { damping: 20, mass: 0.6, stiffness: 320, type: 'spring' } as const
 
-export function TemplateVisualSystem({ template }: { template: TemplateShowcase }) {
+export function TemplateVisualSystem({
+  template,
+}: {
+  template: Pick<TemplateShowcase, 'theme' | 'title' | 'visualTone'>
+}) {
   const reduceMotion = useReducedMotion() ?? false
 
   return (

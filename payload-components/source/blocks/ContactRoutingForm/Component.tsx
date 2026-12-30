@@ -22,6 +22,7 @@ export const ContactRoutingFormBlock: React.FC<Props> = ({
   action,
   channels,
   className,
+  customFields,
   description,
   disableInnerContainer,
   eyebrow,
@@ -34,61 +35,48 @@ export const ContactRoutingFormBlock: React.FC<Props> = ({
 }) => {
   const fieldPrefix = React.useId()
   const formAction = getSafeFormAction(action)
-  const labels = {
-    email: formLabels?.email || 'Email',
-    message: formLabels?.message || 'Message',
-    name: formLabels?.name || 'Name',
-    organization: formLabels?.organization || 'Organization',
-    phone: formLabels?.phone || 'Phone',
-  }
+  // Existing inquiries keep the same POST keys and required fields.
+  const fields = customFields?.length ? customFields : [
+    { fieldName: 'name', label: formLabels?.name || 'Name', inputType: 'text', isRequired: true },
+    { fieldName: 'email', label: formLabels?.email || 'Email', inputType: 'email', isRequired: true },
+    { fieldName: 'organization', label: formLabels?.organization || 'Organization', inputType: 'text', isRequired: false },
+    { fieldName: 'phone', label: formLabels?.phone || 'Phone', inputType: 'tel', isRequired: false },
+    { fieldName: 'message', label: formLabels?.message || 'Message', inputType: 'textarea', isRequired: true },
+  ]
 
   const formFields = (
-    <>
+    <fieldset className="contents" disabled={!formAction} aria-label={formTitle}>
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-foreground" htmlFor={`${fieldPrefix}-name`}>
-            {labels.name}
-          </label>
-          <Input autoComplete="name" id={`${fieldPrefix}-name`} name="name" required type="text" />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-foreground" htmlFor={`${fieldPrefix}-email`}>
-            {labels.email}
-          </label>
-          <Input autoComplete="email" id={`${fieldPrefix}-email`} name="email" required type="email" />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-sm font-medium text-foreground"
-            htmlFor={`${fieldPrefix}-organization`}
-          >
-            {labels.organization}
-          </label>
-          <Input
-            autoComplete="organization"
-            id={`${fieldPrefix}-organization`}
-            name="organization"
-            type="text"
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-foreground" htmlFor={`${fieldPrefix}-phone`}>
-            {labels.phone}
-          </label>
-          <Input
-            autoComplete="tel"
-            id={`${fieldPrefix}-phone`}
-            inputMode="tel"
-            name="phone"
-            type="tel"
-          />
-        </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium text-foreground" htmlFor={`${fieldPrefix}-message`}>
-          {labels.message}
-        </label>
-        <Textarea id={`${fieldPrefix}-message`} name="message" required rows={6} />
+        {fields.map(({ fieldName, inputType, isRequired, label }, index) => {
+          const multiline = inputType === 'textarea'
+          const controlId = `${fieldPrefix}-${index}`
+          const autoComplete =
+            inputType === 'email' || inputType === 'tel' ? inputType
+              : fieldName === 'name' || fieldName === 'organization' ? fieldName
+              : undefined
+          return (
+            <div
+              className={multiline ? 'flex flex-col gap-2 sm:col-span-2' : 'flex flex-col gap-2'}
+              key={fieldName}
+            >
+              <label className="text-sm font-medium text-foreground" htmlFor={controlId}>
+                {label}
+              </label>
+              {multiline ? (
+                <Textarea id={controlId} name={fieldName} required={Boolean(isRequired)} rows={6} />
+              ) : (
+                <Input
+                  autoComplete={autoComplete}
+                  id={controlId}
+                  inputMode={inputType === 'tel' ? 'tel' : undefined}
+                  name={fieldName}
+                  required={Boolean(isRequired)}
+                  type={inputType}
+                />
+              )}
+            </div>
+          )
+        })}
       </div>
       <Input
         aria-hidden="true"
@@ -98,13 +86,10 @@ export const ContactRoutingFormBlock: React.FC<Props> = ({
         tabIndex={-1}
         type="text"
       />
-      {/* Disabled through the fieldset: shadcn's Button has no shared prop for it. */}
-      <fieldset className="contents" disabled={!formAction}>
-        <Button className="w-full sm:w-fit" type="submit">
-          {submitLabel || 'Send inquiry'}
-        </Button>
-      </fieldset>
-    </>
+      <Button className="w-full sm:w-fit" type="submit">
+        {submitLabel || 'Send inquiry'}
+      </Button>
+    </fieldset>
   )
 
   return (

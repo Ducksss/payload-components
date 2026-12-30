@@ -24,6 +24,11 @@ declare global {
 const managedPostHogApiKey = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? ''
 const managedPostHogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://us.i.posthog.com'
 const installCommandPattern = /\bpayload-components\s+add\s+([a-z0-9-]+)\b/i
+// Only parse the fixed grammar emitted by templateCommands. Never capture
+// field contents, local paths, arbitrary options or URLs as a template action.
+const templateCommandPattern =
+  /^npx payload-components add-template ([a-z0-9-]+)(?: --page ([a-z0-9-]+))?(?: (--dry-run|--demo)( --curated)?)?$/
+const siteCommandPattern = /^npx payload-components create-site ([a-z0-9-]+)$/
 const siteHostnames = new Set(['payload-components.xyz', 'www.payload-components.xyz'])
 const organicSearchReferrerHostnames = new Set([
   'baidu.com',
@@ -291,15 +296,33 @@ export function getComponentSlugFromCommand(command: string) {
   return command.match(installCommandPattern)?.[1] ?? null
 }
 
-export function trackInstallCommandCopy(command: string) {
+function templateCopyScope([, , page, mode, curated]: RegExpMatchArray) {
+  if (mode === '--dry-run') return 'preview'
+  if (curated) return page ? 'curated-page' : 'curated-template'
+  if (page) return 'page'
+  return mode === '--demo' ? 'drafts' : 'blocks'
+}
+
+export function trackInstallCommandCopy(command: string, templateSlug?: string) {
   const component = getComponentSlugFromCommand(command)
+  const template = command.match(templateCommandPattern)
+  const site = command.match(siteCommandPattern)
+  if (command.includes('add-template') && !template) return
+  if (command.includes('create-site') && !site) return
+  const slug =
+    site?.[1] ??
+    template?.[1] ??
+    (component && templateSlug && /^[a-z0-9-]+$/.test(templateSlug) ? templateSlug : undefined)
+  const scope = site ? 'site' : template ? templateCopyScope(template) : 'block'
   const entryPage = getOrganicEntryPage()
 
   trackEvent(
     'copy_install_command',
     {
       command,
-      component: component ?? 'unknown',
+      component: component ?? (site || template ? 'template' : 'unknown'),
+      ...(slug ? { template: slug } : {}),
+      ...(slug ? { scope: scope } : {}),
       source_path: getSourcePath(),
       ...(entryPage ? { entry_page: entryPage } : {}),
     },

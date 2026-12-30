@@ -16,6 +16,8 @@ import {
   HALLORAN_COVERAGE,
   HALLORAN_EMERGENCY,
   HALLORAN_NO_FEE,
+  HALLORAN_OUT_OF_HOURS,
+  HALLORAN_OUT_OF_HOURS_TEL,
   HALLORAN_PHONE,
   HALLORAN_PHONE_TEL,
   HALLORAN_SATURDAY,
@@ -27,7 +29,7 @@ import {
  *
  * A steel facts strip (no callout fee, the patch, the hours, the out-of-hours
  * promise) sits above the wordmark, the page index, and the one thing this whole
- * concept exists to deliver: a safety-orange block with the phone number in it,
+ * concept exists to deliver: a safety-yellow block with the phone number in it,
  * present at every width. It is sticky so the number never leaves the screen,
  * which is the only genuinely useful piece of interaction design on a trade site.
  *
@@ -40,18 +42,17 @@ import {
  *
  * Choreography, all reduced-motion safe and TRANSFORM ONLY: the header drops in
  * from behind the top edge and the facts step in from above. An opacity fade
- * here would alpha-composite the filled orange call block toward the paper
+ * here would alpha-composite the filled yellow call block toward the paper
  * mid-animation and transiently drop its label below AA, which axe catches. The
  * scroll state is an opacity-only veil over an already-opaque surface — nothing
  * is blurred, because nothing on a plumber's site should be. */
 
 const EASE_OUT: Transition['ease'] = [0.16, 1, 0.3, 1]
 
-const factItems: { emphasis?: boolean; hideOnMobile?: boolean; label: string }[] = [
-  { emphasis: true, label: HALLORAN_NO_FEE },
-  { label: HALLORAN_COVERAGE },
-  { label: `${HALLORAN_WEEKDAYS} · ${HALLORAN_SATURDAY}` },
-  { hideOnMobile: true, label: HALLORAN_EMERGENCY },
+const factItems = [
+  HALLORAN_NO_FEE,
+  HALLORAN_COVERAGE,
+  `${HALLORAN_WEEKDAYS} · ${HALLORAN_SATURDAY}`,
 ]
 
 export function HalloranHeader({
@@ -109,29 +110,28 @@ export function HalloranHeader({
           {factItems.map((item, index) => (
             <motion.span
               animate={{ y: 0 }}
-              className={cn(
-                'hs-fact',
-                item.emphasis && 'hs-fact-lead',
-                item.hideOnMobile && 'hidden sm:inline-flex',
-              )}
+              className={cn('hs-fact', index === 0 && 'hs-fact-lead')}
               data-hs-reveal
               initial={{ y: -5 }}
-              key={item.label}
+              key={item}
               transition={
                 reduceMotion
                   ? { duration: 0 }
                   : { delay: 0.04 * index, duration: 0.45, ease: EASE_OUT }
               }
             >
-              {item.label}
+              {item}
             </motion.span>
           ))}
+          <a className="hs-emergency" href={HALLORAN_OUT_OF_HOURS_TEL}>
+            24h emergency <strong>{HALLORAN_OUT_OF_HOURS}</strong>
+          </a>
         </div>
       </div>
 
       <div className="hs-header-bar relative">
         {/* Solid state once the page moves. Opacity-only over an opaque paper
-            surface, so the orange call block never composites. */}
+            surface, so the yellow call block never composites. */}
         <div
           aria-hidden="true"
           className={cn(

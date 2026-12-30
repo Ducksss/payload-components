@@ -1,0 +1,695 @@
+{
+  "category": "fashion",
+  "components": [
+    "call-to-action-centered",
+    "contact-routing-form",
+    "content-columns",
+    "content-feature-split",
+    "content-image-frame",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "content-showcase",
+    "faq-accordion",
+    "faq-split",
+    "feature-cards-media",
+    "hero-basic"
+  ],
+  "description": "Orsenne presents one autumn collection across five pages. A campaign cover leads into an illustrated collection, a close study of the trench, a visit to the cutting room and a guide to fittings and repairs. The preview includes a three-view coat gallery.",
+  "pages": [
+    {
+      "components": [
+        "hero-basic",
+        "feature-cards-media",
+        "content-image-lead",
+        "content-feature-split",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "Orsenne",
+              "eyebrow": "Paris  /  Collection 08",
+              "description": "Autumn — Winter 2026",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "View collection",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "eyebrow": "01 — 03",
+              "title": "Between appointments",
+              "items": [
+                {
+                  "title": "01 / The Arcade trench",
+                  "description": "Cotton gabardine, sand",
+                  "image": null
+                },
+                {
+                  "title": "02 / The Rue jacket",
+                  "description": "Brushed wool, lichen",
+                  "image": null
+                },
+                {
+                  "title": "03 / The Passage coat",
+                  "description": "Double-faced wool, camel",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Look 04",
+              "title": "The last sitting",
+              "paragraphs": [
+                {
+                  "text": "At five, the shutters cast stripes across the fitting room. We button the black jacket, undo the cuffs and leave the rest of the suit on its hanger."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Explore the evening pieces",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "Studio notes",
+              "title": "The first cut",
+              "paragraphs": [
+                {
+                  "text": "A paper pattern for a raincoat has hung beside our cutting table for eight years. This season we moved the pockets up a thumb’s width and set the sleeves a little further forward."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Atelier",
+                  "description": "Cour de la Bise, Paris"
+                },
+                {
+                  "title": "Fittings",
+                  "description": "By appointment"
+                }
+              ]
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "A fitting at the studio",
+              "description": "Bring the layer you wear most. We’ll pin the coat over it.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Request a fitting",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "campaign",
+            "label": "View collection"
+          },
+          {
+            "section": "after-five",
+            "label": "Explore the evening pieces"
+          },
+          {
+            "section": "salon",
+            "label": "Request a fitting"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "editorial"
+        ]
+      },
+      "label": "Home",
+      "path": "",
+      "title": "Orsenne — Autumn / Winter 2026"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "feature-cards-media",
+        "content-rows",
+        "content-image-frame",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Autumn — Winter 2026",
+              "title": "Collection 08",
+              "description": "Six pieces for the walk from the studio to the river and the long way back.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "title": "Daylight",
+              "eyebrow": "Outerwear and tailoring",
+              "items": [
+                {
+                  "title": "01 / Arcade",
+                  "description": "Belted trench in sand cotton gabardine.",
+                  "image": null
+                },
+                {
+                  "title": "02 / Rue",
+                  "description": "Long jacket in brushed lichen wool.",
+                  "image": null
+                },
+                {
+                  "title": "03 / Passage",
+                  "description": "An unlined wrap coat in double-faced camel wool.",
+                  "image": null
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Study the Arcade trench",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "After hours",
+              "eyebrow": "Looks 04 — 06",
+              "paragraphs": [
+                {
+                  "text": "Flat black, a sliver of silk, and the pale suit from the opening portrait."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "04 / Ligne",
+                  "description": "A single button sits low on the black wool jacket. A pair of darts runs from the pocket to the lapel."
+                },
+                {
+                  "title": "05 / Écho",
+                  "description": "A square of printed silk, cut large enough to knot under a collar or loop through a belt."
+                },
+                {
+                  "title": "06 / Hôtel",
+                  "description": "Fine sand-coloured twill. The shoulder falls just past the seam of a shirt, and the trousers break once at the shoe."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "On location",
+              "title": "The walk home",
+              "paragraphs": [
+                {
+                  "text": "The last photograph of the day. A line of plane trees, the back of the trench and just enough light to catch the pleat opening."
+                }
+              ]
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "See a piece in person",
+              "description": "Send the look numbers and the dates you’ll be in Paris. We’ll set aside the samples for your visit.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Write to client care",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "rail",
+            "label": "Study the Arcade trench"
+          },
+          {
+            "section": "reserve",
+            "label": "Write to client care"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "rail"
+        ]
+      },
+      "label": "Collection",
+      "path": "collection",
+      "title": "Orsenne — Collection 08"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "feature-cards-media",
+        "content-columns",
+        "faq-accordion",
+        "content-image-lead"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "01 / 06     Outerwear",
+              "title": "The Arcade trench",
+              "description": "A calf-length coat in tightly woven cotton gabardine. Deep welt pockets sit just above the hip. A loose belt slips through a pair of narrow loops at the back.",
+              "proofItems": [
+                {
+                  "label": "Sand"
+                },
+                {
+                  "label": "FR 34 – 44"
+                },
+                {
+                  "label": "Cotton gabardine"
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Enquire about this piece",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "title": "Details",
+              "eyebrow": "Arcade / Sand",
+              "items": [
+                {
+                  "title": "The collar",
+                  "description": "A small throat tab keeps the collar standing in a crosswind. Fold it back under the left lapel on a clear day.",
+                  "image": null
+                },
+                {
+                  "title": "The cuff",
+                  "description": "The tab slips through a wrapped buckle. Draw it close at the wrist and the sleeve gathers just above the hand.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "Choosing a size",
+              "eyebrow": "Garment measurements",
+              "paragraphs": [
+                {
+                  "text": "In a French 38 the coat measures 112 cm around the chest, 116 cm down the centre back and 76 cm from the neck to the cuff."
+                },
+                {
+                  "text": "Lay a coat you like flat, button it and measure from underarm to underarm. Double that number to compare it with ours. We can send the full measurements for any size from 34 to 44."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Ask for measurements",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "title": "Wearing the Arcade",
+              "items": [
+                {
+                  "question": "Will it fit over a jacket?",
+                  "answer": "The raglan sleeve leaves space for a blazer. For a thicker layer, compare the chest measurements with a coat you already wear over it."
+                },
+                {
+                  "question": "Can the hem be raised?",
+                  "answer": "Yes. Bring the shoes you intend to wear to your fitting. We mark the hem with the belt loose and again with the waist tied."
+                },
+                {
+                  "question": "How should I look after the cloth?",
+                  "answer": "Hang the coat on a broad hanger and let it air dry. Brush away surface dust with a soft clothes brush. Follow the sewn-in care label for cleaning."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "title": "In motion",
+              "eyebrow": "Autumn / Paris",
+              "paragraphs": [
+                {
+                  "text": "The long vent opens on a full stride. At rest a small button inside the back panel holds the fold in place."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Return to the collection",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "trench",
+            "label": "Enquire about this piece"
+          },
+          {
+            "section": "size",
+            "label": "Ask for measurements"
+          },
+          {
+            "section": "street",
+            "label": "Return to the collection"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "details"
+        ]
+      },
+      "label": "The trench",
+      "path": "trench",
+      "title": "Orsenne — The Arcade trench"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-quote",
+        "content-rows",
+        "content-showcase",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "title": "The cutting room",
+              "eyebrow": "Cour de la Bise / Paris",
+              "paragraphs": [
+                {
+                  "text": "Above a bookbinder’s shop, two trestle tables meet beneath a row of north-facing windows. Orsenne began in this room in 2018 with one roll of gabardine."
+                },
+                {
+                  "text": "Our first six coats were cut here. Their patterns still hang on a hook by the door."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "title": "A sleeve, twice",
+              "eyebrow": "From the pattern book",
+              "paragraphs": [
+                {
+                  "text": "Before we cut a new jacket, one sleeve is made in plain cotton. We pin it to the body and take it out for a walk."
+                }
+              ],
+              "quote": "One arm carries a bag. The other has to reach up to the bus rail. I want to see the sleeve do both.",
+              "citation": "Ana Velle, pattern cutter"
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "From paper to cloth",
+              "paragraphs": [
+                {
+                  "text": "Each pattern carries the date, the fabric and a short note about the last fitting."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "The pattern",
+                  "description": "A pencil line under the arm marks the seam. A second line, in blue, shows where the last sample pulled when we reached forward."
+                },
+                {
+                  "title": "The cloth",
+                  "description": "We open the roll on the long table and leave it there overnight. In the morning the weave has settled and we can place the pattern."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-showcase",
+            "content": {
+              "title": "A pair of coats",
+              "eyebrow": "Fitting notes / 08",
+              "paragraphs": [
+                {
+                  "text": "The same bolt of cotton behaves differently when the shoulder shifts. We take both samples outside to see how the fabric falls."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Cut A",
+                  "description": "Lower armhole and wider cuff."
+                },
+                {
+                  "title": "Cut B",
+                  "description": "Higher shoulder and narrow belt."
+                }
+              ]
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "Visiting Orsenne",
+              "description": "We hold fittings on Wednesdays and Fridays. The studio is a short walk from the river.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Arrange a visit",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "appointment",
+            "label": "Arrange a visit"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Studio",
+      "path": "studio",
+      "title": "Orsenne — The cutting room"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "contact-routing-form",
+        "faq-split",
+        "content-feature-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "Client care",
+              "eyebrow": "Paris / Monday to Friday",
+              "description": "For a quiet hour with the collection, a replacement buckle or a question about fit, write to the studio.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "label": "Appointments and sizing",
+                  "value": "salon@orsenne.example",
+                  "description": "For a visit, include your preferred dates.",
+                  "type": "email"
+                },
+                {
+                  "label": "Repairs and alterations",
+                  "value": "repairs@orsenne.example",
+                  "description": "Include the style name on the inside label.",
+                  "type": "email"
+                }
+              ],
+              "description": "The studio replies within two working days.",
+              "formDescription": "For a piece from the current collection, add its look number.",
+              "customFields": [
+                {
+                  "label": "Name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Piece or look number",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "How can we help?",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Your enquiry",
+              "submitLabel": "Send enquiry",
+              "title": "Write to us"
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "Before your visit",
+              "eyebrow": "Fittings",
+              "items": [
+                {
+                  "question": "When can I come in?",
+                  "answer": "We set aside Wednesdays and Fridays for private fittings, from ten in the morning until six in the evening. We send the address with your appointment."
+                },
+                {
+                  "question": "What should I bring?",
+                  "answer": "For outerwear, bring the jacket or knit you plan to wear underneath. For trousers, bring your usual shoes."
+                },
+                {
+                  "question": "Can we meet by video?",
+                  "answer": "Yes. We can show the fabric in daylight, take you through the measurements and compare two sizes on a call."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "title": "The repair table",
+              "eyebrow": "Aftercare",
+              "paragraphs": [
+                {
+                  "text": "We keep a drawer of buckles, buttons and fabric remnants from each collection. Write before sending a piece so we can check what remains."
+                }
+              ],
+              "features": [
+                {
+                  "title": "First",
+                  "description": "Send a photograph of the damaged area and the care label."
+                },
+                {
+                  "title": "Then",
+                  "description": "We’ll confirm the repair, cost and return date before work begins."
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [
+          {
+            "section": "enquiry",
+            "label": "Your enquiry"
+          }
+        ],
+        "placeholderMedia": []
+      },
+      "label": "Client care",
+      "path": "care",
+      "title": "Orsenne — Client care"
+    }
+  ],
+  "revision": 1,
+  "slug": "fashion-label",
+  "summary": "An independent Paris label presents six looks, a three-view trench coat study and a visit to the atelier.",
+  "title": "Fashion Label",
+  "version": 1
+}

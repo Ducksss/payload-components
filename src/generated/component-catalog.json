@@ -2,7 +2,7 @@
   "components": [
     {
       "slug": "hero-basic",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "hero-split",
@@ -10,7 +10,7 @@
     },
     {
       "slug": "hero-video",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "hero-product-tilt",
@@ -18,11 +18,11 @@
     },
     {
       "slug": "hero-aurora",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "hero-kinetic",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "feature-grid-basic",
@@ -46,7 +46,7 @@
     },
     {
       "slug": "feature-cards-media",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "feature-icon-grid",
@@ -142,7 +142,7 @@
     },
     {
       "slug": "content-rows",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "content-image-frame",
@@ -182,7 +182,7 @@
     },
     {
       "slug": "contact-routing-form",
-      "version": "0.4.1"
+      "version": "0.5.0"
     },
     {
       "slug": "contact-channels",
@@ -190,7 +190,7 @@
     },
     {
       "slug": "team-roster",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "team-grid",
@@ -226,7 +226,7 @@
     },
     {
       "slug": "comparator-table",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "slug": "comparator-grid",

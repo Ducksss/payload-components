@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460">
+  <title>The cart span from 46 to 684 ms, including the wait and query</title>
+  <rect width="640" height="460" fill="#15181b"/>
+  <g fill="none" stroke="#3a4046" stroke-width="1.5">
+    <path d="M48 75v303m544-303v303"/><path stroke-dasharray="5 7" d="M56.5 154v188m467.3-188v188m49.5-188v188"/>
+  </g>
+  <g font-family="monospace" font-size="23" fill="#eff1ef">
+    <text x="48" y="58">cart.load</text><text x="592" y="58" text-anchor="end">638 ms</text>
+    <text x="56" y="206">pool.acquire</text><text x="524" y="206" text-anchor="end">548 ms</text>
+    <text x="571" y="309" text-anchor="end">SELECT cart · 58 ms</text>
+    <text x="48" y="411" fill="#aab3b8">46 ms</text><text x="592" y="411" fill="#aab3b8" text-anchor="end">684 ms</text>
+  </g>
+  <rect x="48" y="84" width="544" height="55" rx="3" fill="#98bcff"/>
+  <rect x="56.5" y="227" width="467.3" height="34" rx="3" fill="#ff845b"/>
+  <rect x="523.8" y="328" width="49.5" height="34" rx="3" fill="#89dfc7"/>
+</svg>

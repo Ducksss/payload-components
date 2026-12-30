@@ -14,6 +14,8 @@ export const TEMPLATE_DEMO_RECOVERY_URL =
   'https://www.payload-components.xyz/docs/payload-cms-seed#recover-a-deleted-template-page'
 
 export type SeedOwnershipIdentity = {
+  /* Only for verified older versions of the exact same template page layout. */
+  compatibleVersions?: readonly string[]
   /* What the private ownership record is keyed to. Defaults to the first
    * manifest's name, which is right for a single-component seed. A template page
    * must pass its own identity: several pages of one template legitimately start
@@ -25,6 +27,8 @@ export type SeedOwnershipIdentity = {
 }
 
 export type SeedTarget = {
+  /* The other generated mode's title is valid only for an explicit reset by ID. */
+  alternateTitle?: string
   configFileRelPath: string
   marker: string
   ownership?: SeedOwnershipIdentity
@@ -148,9 +152,11 @@ const seedPageData = ({ manifests, ownershipState, target }: PreparedSeedPage) =
     demoMediaMarkerPrefix: `${target.marker}:media`,
     ownershipToken: ownershipState.token,
     demoTitle: target.title,
+    alternateDemoTitle: target.alternateTitle ?? target.title,
     demoBlockType: getBlockType(manifests[0]),
     expectedComponent: ownership.id,
-    expectedManifestVersion: ownership.version,
+    // The generated script accepts only the exact record we just verified.
+    expectedManifestVersion: ownershipState.manifestVersion,
     stateRelativePath: getOwnershipStateImportPath(target),
     rawLayout: manifests.map((manifest) => manifest.sampleContent),
     rawLayoutBlockNames: manifests.map((manifest) => manifest.name),
@@ -477,7 +483,8 @@ const isOwnedDemoPage = (page: DemoDocument) => {
 
   return (
     page.slug === demoSlug &&
-    page.title === demoTitle &&
+    (page.title === demoTitle ||
+      (ownershipState.pageId !== null && page.id === ownershipState.pageId && page.title === alternateDemoTitle)) &&
     isRecord(firstBlock) &&
     firstBlock.id === demoMarker &&
     firstBlock.blockType === demoBlockType
@@ -879,7 +886,8 @@ const readOrCreateOwnershipState = async ({
     if (
       state.version !== 1 ||
       state.component !== ownership.id ||
-      state.manifestVersion !== ownership.version ||
+      (state.manifestVersion !== ownership.version &&
+        !ownership.compatibleVersions?.includes(state.manifestVersion)) ||
       typeof state.token !== 'string' ||
       !/^[0-9a-f-]{36}$/.test(state.token) ||
       (state.pageOperationToken !== null &&
@@ -902,7 +910,7 @@ const readOrCreateOwnershipState = async ({
       (state.mediaId !== null && state.mediaOperationToken === null)
     ) {
       throw new Error(
-        `Refusing mismatched demo ownership state for "${ownership.id}" at ${statePath}. Remove the demo content and state explicitly before regenerating.`,
+        `Refusing mismatched demo ownership state for "${ownership.id}" at ${statePath}. Keep the existing content and restore the matching private record or use the CLI version that generated it.`,
       )
     }
 

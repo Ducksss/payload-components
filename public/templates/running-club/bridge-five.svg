@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <title>Bridge Five. A loop between two river crossings.</title>
+  <rect width="560" height="420" fill="#172820"/>
+  <g fill="none" stroke="#496153" stroke-width="2" stroke-linecap="round" transform="rotate(-19 280 210)">
+    <path d="M-60 23H650M-60 96H650M-60 137H650M-60 274H650M-60 334H650M-60 395H650M63-90V150M205-90V150M366-90V150M504-90V150M272 23V96M36 262V510M195 262V510M382 262V510M518 262V510"/>
+    <path stroke="#3060ff" stroke-width="45" d="M-60 211Q45 194 96 204T286 207T483 213L630 211"/>
+    <path stroke-width="10" d="M119 96V334M461 23V334M306 137V274"/>
+    <path stroke="#d2ff32" stroke-width="10" stroke-linejoin="round" d="M119 274V96H366V137H461V334H195V274Z"/>
+    <circle cx="119" cy="274" r="12" fill="#172820" stroke="white" stroke-width="6"/>
+    <path fill="white" stroke="none" d="M235 83L262 96L235 109ZM345 321L318 334L345 347Z"/>
+  </g>
+</svg>

@@ -1,0 +1,468 @@
+{
+  "category": "florist",
+  "components": [
+    "content-columns",
+    "content-feature-split",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "faq-accordion",
+    "faq-split",
+    "hero-basic"
+  ],
+  "description": "A Paris flower studio with a seasonal album of cut stems, bouquets for the house, dinner installations, notes from the workroom and a guide to commissioning an arrangement.",
+  "pages": [
+    {
+      "components": [
+        "hero-basic",
+        "content-quote",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Atelier floral",
+              "title": "Velours",
+              "description": "Flowers for private houses and gatherings in Paris.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "In the workroom",
+              "title": "A loose gathering",
+              "paragraphs": [
+                {
+                  "text": "On the table this morning, three peonies have opened far enough to hide the vase. We take one out and let it rest on the marble."
+                }
+              ],
+              "quote": "I like the moment a flower begins to lean. It tells me where to put the next stem.",
+              "citation": "Maëlle, founder of Velours"
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "An evening at home",
+              "title": "Double the roses",
+              "paragraphs": [
+                {
+                  "text": "A mirror ran the length of the dining room. We set one large bowl at the end of the table and watched the reflection fill the space behind the guests."
+                },
+                {
+                  "text": "At dusk we moved the candles closer to the glass. The last roses opened over dessert."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "An invitation",
+              "paragraphs": [
+                {
+                  "text": "Tell us about the room and the hour you would like it to come alive. A photograph of the mantelpiece or a swatch of linen makes a good beginning."
+                },
+                {
+                  "text": "For a hand tie, a dinner or a weekly vase, write to bonjour@velours.example with a date and a Paris address."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Album",
+      "path": "",
+      "title": "Velours — Floral compositions in Paris"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-rows",
+        "content-feature-split",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Bouquets",
+              "title": "Flowers to carry",
+              "paragraphs": [
+                {
+                  "text": "The smallest bouquet fits in one hand. We bind it just below the leaves and wrap the stems in damp linen for the walk home."
+                },
+                {
+                  "text": "Let us know if you already have a vase. Its opening tells us how wide to make the bunch."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "The cutting year",
+              "title": "Four hand ties",
+              "paragraphs": [
+                {
+                  "text": "The first flower sets the colour. Two companions give each bunch its line and scent. The market decides the exact week."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Double tulip",
+                  "description": "Spring · Spirea and sweet narcissus."
+                },
+                {
+                  "title": "Garden rose",
+                  "description": "Summer · Sweet pea and scented geranium."
+                },
+                {
+                  "title": "Apricot dahlia",
+                  "description": "Autumn · Copper beech and rose hips."
+                },
+                {
+                  "title": "White hellebore",
+                  "description": "Winter · Star jasmine and flowering quince."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "At home",
+              "title": "When the paper comes off",
+              "paragraphs": [
+                {
+                  "text": "Set out a clean vase before you unwrap the flowers. Leave the tie in place for a compact shape or cut it to let the stems fall wide."
+                }
+              ],
+              "features": [
+                {
+                  "title": "First cut",
+                  "description": "Trim each stem at an angle and remove leaves below the water line."
+                },
+                {
+                  "title": "Each morning",
+                  "description": "Refresh the water and turn the vase away from direct sun."
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "Sending flowers",
+              "items": [
+                {
+                  "question": "May I choose a colour?",
+                  "answer": "Send a photograph or name a shade you love. We will suggest flowers in that range when we see the market list."
+                },
+                {
+                  "question": "Can you include a note?",
+                  "answer": "Write your message exactly as you would like it to appear. We copy it by hand on a small folded card."
+                },
+                {
+                  "question": "What about a weekly vase?",
+                  "answer": "Choose a regular day with the studio. We take back the empty vase when the next arrangement arrives."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Bouquets",
+      "path": "bouquets",
+      "title": "Velours — Bouquets for the house"
+    },
+    {
+      "components": [
+        "content-feature-split",
+        "content-image-lead",
+        "content-quote",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "Private events",
+              "title": "After the lamps come on",
+              "paragraphs": [
+                {
+                  "text": "We visited this dining room twice. At noon it called for white flowers. By six, in the light of the brass lamps, the same petals had turned gold."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Occasion",
+                  "description": "A wedding supper for twelve."
+                },
+                {
+                  "title": "Flowers",
+                  "description": "Tea roses, clematis and fine trailing jasmine."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "The long table",
+              "title": "Below the candle line",
+              "paragraphs": [
+                {
+                  "text": "We sat down opposite each other before cutting a single stem. Everything between us had to fit below the line of sight."
+                },
+                {
+                  "text": "Small bowls carried the flowers down the table, leaving room for bread and a bottle at each end."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "Flowers to wear",
+              "title": "At the door",
+              "paragraphs": [
+                {
+                  "text": "We tied each sprig with washed blue silk, wrote the guest’s name on the tail and pinned them in rows beside the door."
+                }
+              ],
+              "quote": "My father carried his buttonhole home on the train and kept it in an eggcup for a week.",
+              "citation": "Inès, a June bride"
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "A first meeting",
+              "items": [
+                {
+                  "question": "What should we bring?",
+                  "answer": "A floor plan, the date, a guest count and the time you expect to sit down. A photograph of the tableware is particularly useful."
+                },
+                {
+                  "question": "Who looks after the room?",
+                  "answer": "Our team takes care of the vases, installation and collection. We agree the access times with your venue before the day."
+                },
+                {
+                  "question": "Can the flowers go home with guests?",
+                  "answer": "Yes. We can make small tied bunches that lift out of the table vessels after the meal."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Events",
+      "path": "events",
+      "title": "Velours — Dinners and celebrations"
+    },
+    {
+      "components": [
+        "content-quote",
+        "content-rows",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "The atelier",
+              "title": "Four hands, one table",
+              "paragraphs": [
+                {
+                  "text": "Maëlle opened Velours in a former framing shop. Her sister Camille joined her a year later. They still work from opposite ends of the same oak table."
+                }
+              ],
+              "quote": "We turn the vase between us. My sister always catches the gap I missed.",
+              "citation": "Maëlle, Paris XI"
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "A Thursday in June",
+              "title": "From market to mantel",
+              "paragraphs": [
+                {
+                  "text": "Three moments from the day we filled a house on rue de Charonne."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "The first buckets",
+                  "description": "At six we find coral peonies in three stages of opening. Camille takes two bunches of each."
+                },
+                {
+                  "title": "A short pause",
+                  "description": "The flowers drink in the cool workroom. We set the stems side by side and choose a few long branches for the hall."
+                },
+                {
+                  "title": "The last vase",
+                  "description": "At five we carry the smallest vase upstairs. Two roses lean into the last strip of light beside the window."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "House flowers",
+              "title": "The same room each Friday",
+              "paragraphs": [
+                {
+                  "text": "A standing arrangement gives us time to learn a room. We know when the sun reaches this table, which chair the cat prefers and where the post gets put down."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "A shelf of vessels",
+              "paragraphs": [
+                {
+                  "text": "We lend our bowls and vases for the life of an arrangement. A little pencil number under the foot tells us which shelf they belong on."
+                },
+                {
+                  "text": "Bring an empty vessel back to the workroom during collection hours or leave it with us at the next delivery."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Atelier",
+      "path": "atelier",
+      "title": "Velours — Inside the atelier"
+    },
+    {
+      "components": [
+        "content-feature-split",
+        "content-columns",
+        "content-quote",
+        "faq-accordion"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "Paris XI",
+              "title": "Through the courtyard",
+              "paragraphs": [
+                {
+                  "text": "At 8 passage du Ruban, walk past the bicycle racks to the green double doors. The studio looks onto a small courtyard."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Collections",
+                  "description": "Thursday to Saturday, 11am to 6pm."
+                },
+                {
+                  "title": "Appointments",
+                  "description": "Wednesday afternoons by arrangement."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "Write to Velours",
+              "paragraphs": [
+                {
+                  "text": "Reach both florists at bonjour@velours.example. Include your name, the occasion, a date and whether you would like collection or delivery."
+                },
+                {
+                  "text": "For a dinner, send the table measurements and a photograph taken near the hour your guests will arrive."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "Before a visit",
+              "title": "A fragment of colour",
+              "paragraphs": [
+                {
+                  "text": "Bring a ribbon, a napkin or a sketch. You are welcome to bring the vase itself. We can try a stem or two while you are here."
+                }
+              ],
+              "quote": "A guest once brought the lining of her grandfather’s jacket. We found the exact shade of plum in a peony.",
+              "citation": "Camille, florist at Velours"
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "title": "At the studio",
+              "items": [
+                {
+                  "question": "Can I visit without an appointment?",
+                  "answer": "Drop in during collection hours to return a vase or pick up a confirmed bouquet. For design work, arrange a time with us first."
+                },
+                {
+                  "question": "Is there step-free access?",
+                  "answer": "The right-hand courtyard gate opens onto a level route to the worktable. Tell us when you expect to arrive and we will open both doors."
+                },
+                {
+                  "question": "Can a friend collect my flowers?",
+                  "answer": "Send their name before they come. We will keep the bouquet in water until they reach the studio."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Visit",
+      "path": "visit",
+      "title": "Velours — Visit and commissions"
+    }
+  ],
+  "revision": 1,
+  "slug": "floral-studio",
+  "summary": "A Paris florist’s seasonal flower album, hand-tied bouquets, evening installations and courtyard workroom.",
+  "title": "Floral Studio",
+  "version": 1
+}

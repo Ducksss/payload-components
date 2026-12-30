@@ -1,32 +1,41 @@
 import { rm } from 'node:fs/promises'
 import path from 'node:path'
 
-import {
-  checkDependencyRequirements,
-  getRuntimePatchedFiles,
-  installManifestDependencies,
-} from '../dependencies'
-import { resolveInstallPlan } from '../install-plan'
+import { assertSafePackageManagerTargets, installManifestDependencies } from '../dependencies'
+import { prepareComponentInstall } from '../install-preflight'
 import { loadManifest } from '../manifest'
 import { editorHosts } from '../constants'
 import {
   applyLocalizedFields,
-  applyPayloadFragments,
-  assertManifestProjectRequirements,
-  assertManifestSupport,
+  applyPreparedPayloadFragments,
+  assertSeedLayout,
+  formatPayloadFragmentDiff,
   detectProject,
   isBlockConfigFile,
   LOCALIZE_HELPER_FILE,
+  localizeBlockConfigSource,
   readPayloadLocalization,
-  resolveRecoveryPatchedFiles,
   verifyInstalledManifestFiles,
-  verifyInstalledPayloadFragments,
 } from '../project'
-import { compareInstalledFiles, resolveRecordedFileHashes } from '../component-files'
+import {
+  compareInstalledFiles,
+  resolveCanonicalFileHashes,
+  resolveRecordedFileHashes,
+} from '../component-files'
 import { ensureLocalizationHelper, prepareLocalizationHelper } from '../localization-helper'
-import { installNamespacedItem, isNamespacedItem } from '../namespaced'
+import {
+  installNamespacedItem,
+  isNamespacedItem,
+  parseNamespacedItem,
+  resolveNamespacedRegistry,
+} from '../namespaced'
 import { runPostInstallScript } from '../post-install'
-import { buildRegistry, installRegistryDependencies, installRegistryItem } from '../registry'
+import {
+  buildRegistry,
+  getShadcnWritablePaths,
+  installRegistryDependencies,
+  installRegistryItem,
+} from '../registry'
 import { readSafeProjectFile } from '../safe-path'
 import {
   loadState,
@@ -34,6 +43,7 @@ import {
   recordInstallAttempt,
   recordInstallFailure,
 } from '../state'
+import { getThemeWarning } from '../theme'
 import { getRunScriptCommand, IncompleteCleanupError, printHeader } from '../utils'
 
 import { getPayloadConfigFile } from './seed'
@@ -67,25 +77,35 @@ const formatFileSummary = (files: string[]) => {
 const formatRetryGuidance = ({
   componentName,
   cwd,
+  demo,
   message,
   ownedFiles,
   patchedFiles,
   stage,
+  stateFailure,
+  wiredFiles,
 }: {
   componentName: string
   cwd: string
+  demo: boolean
   message: string
   ownedFiles: string[]
   patchedFiles: string[]
   stage: InstallStage
+  stateFailure?: string
+  wiredFiles: string[]
 }) =>
   [
     `payload-components: "${componentName}" failed during ${stage}.`,
     `Last error: ${message}`,
-    'Partial state was saved to .payload-components/state.json.',
-    `Safest retry: fix the error, then run "payload-components add ${componentName}" from ${cwd}.`,
-    `Owned component files: ${formatFileSummary(ownedFiles)}.`,
-    `Patched host files: ${formatFileSummary(patchedFiles)}.`,
+    stateFailure
+      ? `Could not record failure details in .payload-components/state.json: ${stateFailure}. Check the saved attempt before retrying.`
+      : 'Partial state was saved to .payload-components/state.json.',
+    `Safest retry: fix the error, then run "payload-components add ${componentName}${demo ? ' --demo' : ''}" from ${cwd}.`,
+    `Component paths to inspect: ${formatFileSummary(ownedFiles)}.`,
+    `Potentially affected project paths: ${formatFileSummary(patchedFiles)}.`,
+    `Confirmed wiring edits this run: ${formatFileSummary(wiredFiles)}.`,
+    'Check your working tree. Package-manager changes and generator output may remain.',
     'Run "payload-components doctor" to check the install before and after retrying.',
   ].join('\n')
 
@@ -124,11 +144,13 @@ const formatDryRunFragment = ({
   }
 
   if (fragment.kind !== 'pagesLayout') {
-    const needsChange = missingFragments.some(key => key.startsWith(fragment.kind + '.'))
-    const detail = fragment.kind === 'richText'
-      ? `JSX converter and NodeTypes for ${fragment.blockSlug}`
-      : fragment.kind === 'postsContent' ? `${fragment.blockName} in Posts.content BlocksFeature`
-        : `${fragment.blockName} in buildConfig.collections`
+    const needsChange = missingFragments.some((key) => key.startsWith(fragment.kind + '.'))
+    const detail =
+      fragment.kind === 'richText'
+        ? `JSX converter and NodeTypes for ${fragment.blockSlug}`
+        : fragment.kind === 'postsContent'
+          ? `${fragment.blockName} in Posts.content BlocksFeature`
+          : `${fragment.blockName} in buildConfig.collections`
     return [
       `  ${editorHosts[fragment.kind]} (${needsChange ? 'would patch' : 'already wired'})`,
       `    import { ${fragment.importName} } from '${fragment.importPath}'`,
@@ -146,7 +168,10 @@ const formatDryRunFragment = ({
 }
 
 const formatDryRunPlan = ({
+  alreadyInstalled,
   cwd,
+  diff,
+  recordOnly,
   dependencyCheck,
   fileCheck,
   fragmentCheck,
@@ -155,7 +180,10 @@ const formatDryRunPlan = ({
   plan,
   project,
 }: {
+  alreadyInstalled: boolean
   cwd: string
+  diff: string
+  recordOnly: boolean
   dependencyCheck: { missing: string[] }
   fileCheck: {
     missingFiles: string[]
@@ -194,6 +222,7 @@ const formatDryRunPlan = ({
       }),
     ),
     '',
+    ...(diff ? ['Wiring diff:', diff, ''] : []),
     'Package dependencies:',
   ]
 
@@ -207,7 +236,7 @@ const formatDryRunPlan = ({
     }
   }
 
-  if (localized) {
+  if (localized && !alreadyInstalled) {
     lines.push('', 'Localization:')
     lines.push(`  ${LOCALIZE_HELPER_FILE} (would create if absent)`)
 
@@ -225,7 +254,7 @@ const formatDryRunPlan = ({
 
   lines.push('', 'Post-install commands:')
 
-  if (plan.postInstall.length === 0) {
+  if (alreadyInstalled || recordOnly || plan.postInstall.length === 0) {
     lines.push('  none')
   } else {
     for (const script of plan.postInstall) {
@@ -237,7 +266,11 @@ const formatDryRunPlan = ({
   lines.push(
     '',
     'Install state:',
-    `  .payload-components/state.json (would update only after a successful real install)`,
+    alreadyInstalled
+      ? '  Already installed. No state changes.'
+      : recordOnly
+        ? '  Would record existing installation in .payload-components/state.json.'
+        : '  .payload-components/state.json (would record a partial attempt, then mark installed on success)',
   )
 
   return lines.join('\n')
@@ -303,62 +336,25 @@ export const warnWhenNoLocalesDeclared = async (options: {
   )
 }
 
-const installComponent = async ({
-  acceptLocalizationPolicyChange,
+/* The same read-only checks run for a single add, a batch, and each member
+   of a template. A dry run must fail wherever the real preflight would. */
+export const preflightAdd = async ({
+  acceptLocalizationPolicyChange = false,
   cwd,
   componentName,
-  deferLocaleNotice,
-  dryRun,
   localized,
-  prewrittenFiles,
+  prewrittenFiles = [],
+  project: detected,
 }: {
-  acceptLocalizationPolicyChange: boolean
+  acceptLocalizationPolicyChange?: boolean
   cwd: string
   componentName: string
-  /* Set by a caller installing several blocks at once, which reports the locale
-     situation itself rather than repeating it per block. */
-  deferLocaleNotice: boolean
-  dryRun: boolean
   localized: boolean
-  prewrittenFiles: string[]
+  prewrittenFiles?: string[]
+  project?: DetectedProject
 }) => {
-  const manifest = await loadManifest(componentName)
-  const project = await detectProject(cwd)
-  const plan = await resolveInstallPlan({ cwd, manifest })
-
-  assertManifestSupport(project, manifest)
-  await assertManifestProjectRequirements({ cwd, manifest })
-
-  await checkDependencyRequirements({
-    allowMissing: false,
-    cwd,
-    dependencies: plan.peerDependencies,
-    label: 'peerDependencies',
-  })
-
-  const dependencyCheck = await checkDependencyRequirements({
-    allowMissing: true,
-    cwd,
-    dependencies: plan.dependencies,
-    label: 'dependencies',
-  })
-  const fileCheck = await verifyInstalledManifestFiles({
-    cwd,
-    manifest: plan,
-  })
-  const fragmentCheck = await verifyInstalledPayloadFragments({
-    cwd,
-    hostFiles: project.hostFiles,
-    manifest: plan,
-  })
-  const patchedFiles = getRuntimePatchedFiles({
-    dependencies: plan.dependencies,
-    lockfilePath: project.lockfilePath,
-    recoveryPatchedFiles: resolveRecoveryPatchedFiles({
-      hostFiles: project.hostFiles,
-      recoveryPatchedFiles: plan.recovery.patchedFiles,
-    }),
-  })
+  const prepared = await prepareComponentInstall({ cwd, componentName, project: detected })
+  const { manifest, project, plan, dependencyCheck, fileCheck, fragmentCheck } = prepared
   const existingState = await loadState(cwd)
   const installedEntry = existingState.components[manifest.name]
   if (
@@ -383,9 +379,11 @@ const installComponent = async ({
     )
   }
 
-  const missingRegistryDependencies = fileCheck.missingRegistryDependencies ?? []
   const onDiskInstallValid =
-    fileCheck.isValid && fragmentCheck.isValid && dependencyCheck.missing.length === 0
+    fileCheck.isValid &&
+    fragmentCheck.isValid &&
+    prepared.preparedFragments.changes.length === 0 &&
+    dependencyCheck.missing.length === 0
 
   /* Converting an existing install must not bless a consumer-edited config as
    * the new clean baseline. `localize --force` is the explicit path for that. */
@@ -416,10 +414,126 @@ const installComponent = async ({
     }
   }
 
+  // Migration consent here only finalizes update's handoff. Update has already
+  // committed canonical field metadata and the shared helper together. Never
+  // forward that consent to this helper-only check: add may retain existing
+  // config files, so migrating just the helper could change their storage shape.
+  const helperChanges = effectiveLocalized ? await prepareLocalizationHelper({ cwd }) : []
+
+  const alreadyInstalled =
+    prewrittenFiles.length === 0 &&
+    helperChanges.length === 0 &&
+    !acceptLocalizationPolicyChange &&
+    installedEntry?.manifestVersion === manifest.version &&
+    installedEntry.registryItemName === manifest.registryItemName &&
+    installedEntry.status === 'installed' &&
+    installedEntry.targetId === project.target.id &&
+    onDiskInstallValid &&
+    (!localized || installedEntry.localized === true)
+  if (effectiveLocalized && !alreadyInstalled) {
+    for (const config of plan.files.filter(isBlockConfigFile)) {
+      if (fileCheck.missingFiles.includes(config)) continue
+      const source = await readSafeProjectFile({ cwd, filePath: path.join(cwd, config) })
+      try {
+        localizeBlockConfigSource(source)
+      } catch (error) {
+        throw new Error(`Cannot localize ${config}: ${formatStageError(error)}`)
+      }
+    }
+  }
+  const canonicalRetryFiles: string[] = []
+  let retryBaseline: Record<string, string> | undefined
+  if (installedEntry?.status === 'partial') {
+    /* An update may have committed canonical source before a later dependency,
+     * fragment, or generator stage failed. On a plain retry there is no in-memory
+     * prewrittenFiles hand-off, so recover it from exact canonical bytes instead
+     * of retaining the old release's hashes under the new manifest version. */
+    const canonicalReport = await compareInstalledFiles({
+      cwd,
+      localized: effectiveLocalized,
+      manifest: plan,
+    })
+
+    // Preserve consumer changes made between a failed first install and retry.
+    // Earlier owners' recorded hashes still win for shared files.
+    if (canonicalReport.modified.length && !installedEntry.installedAt) {
+      retryBaseline = await resolveCanonicalFileHashes({
+        localized: effectiveLocalized,
+        manifest: plan,
+      })
+    }
+
+    for (const comparison of canonicalReport.comparisons) {
+      if (comparison.status === 'unchanged') {
+        canonicalRetryFiles.push(comparison.projectPath)
+      }
+    }
+  }
+  return {
+    ...prepared,
+    canonicalRetryFiles,
+    retryBaseline,
+    alreadyInstalled,
+    effectiveLocalized,
+    installedEntry,
+    onDiskInstallValid,
+    recordOnly: !installedEntry && onDiskInstallValid && !effectiveLocalized,
+    styleWarning: await getThemeWarning(cwd),
+  }
+}
+
+const installComponent = async ({
+  acceptLocalizationPolicyChange,
+  cwd,
+  componentName,
+  deferLocaleNotice,
+  demo,
+  dryRun,
+  localized,
+  prewrittenFiles,
+}: {
+  acceptLocalizationPolicyChange: boolean
+  cwd: string
+  componentName: string
+  deferLocaleNotice: boolean
+  demo: boolean
+  dryRun: boolean
+  localized: boolean
+  prewrittenFiles: string[]
+}) => {
+  const {
+    alreadyInstalled,
+    canonicalRetryFiles,
+    retryBaseline,
+    manifest,
+    project,
+    plan,
+    dependencyCheck,
+    fileCheck,
+    fragmentCheck,
+    patchedFiles,
+    installedEntry,
+    effectiveLocalized,
+    preparedFragments,
+    recordOnly,
+    styleWarning,
+  } = await preflightAdd({
+    acceptLocalizationPolicyChange,
+    cwd,
+    componentName,
+    localized,
+    prewrittenFiles,
+  })
+  if (demo) await assertSeedLayout(project)
+  const missingRegistryDependencies = fileCheck.missingRegistryDependencies ?? []
+  if (styleWarning) printHeader(styleWarning)
   if (dryRun) {
     printHeader(
       formatDryRunPlan({
+        alreadyInstalled,
         cwd,
+        diff: formatPayloadFragmentDiff(preparedFragments.changes),
+        recordOnly,
         dependencyCheck,
         fileCheck,
         fragmentCheck,
@@ -432,27 +546,12 @@ const installComponent = async ({
     return
   }
 
-  // Migration consent here only finalizes update's handoff. Update has already
-  // committed canonical field metadata and the shared helper together. Never
-  // forward that consent to this helper-only check: add may retain existing
-  // config files, so migrating just the helper could change their storage shape.
-  if (effectiveLocalized) await prepareLocalizationHelper({ cwd })
-
-  if (
-    prewrittenFiles.length === 0 &&
-    !acceptLocalizationPolicyChange &&
-    installedEntry?.manifestVersion === manifest.version &&
-    installedEntry.registryItemName === manifest.registryItemName &&
-    installedEntry.status === 'installed' &&
-    installedEntry.targetId === project.target.id &&
-    onDiskInstallValid &&
-    (!localized || installedEntry.localized === true)
-  ) {
+  if (alreadyInstalled) {
     printHeader(`payload-components: "${manifest.name}" is already installed.`)
     return
   }
 
-  if (!installedEntry && onDiskInstallValid && !effectiveLocalized) {
+  if (recordOnly) {
     await recordInstalledState({
       cwd,
       manifest,
@@ -468,25 +567,13 @@ const installComponent = async ({
   }
 
   printHeader(`payload-components: installing "${manifest.name}" into ${cwd}`)
-  const rewrittenFiles = new Set([...fileCheck.missingFiles, ...prewrittenFiles])
+  const rewrittenFiles = new Set([
+    ...fileCheck.missingFiles,
+    ...prewrittenFiles,
+    ...canonicalRetryFiles,
+  ])
 
   if (installedEntry?.status === 'partial') {
-    /* An update may have committed canonical source before a later dependency,
-     * fragment, or generator stage failed. On a plain retry there is no in-memory
-     * prewrittenFiles hand-off, so recover it from exact canonical bytes instead
-     * of retaining the old release's hashes under the new manifest version. */
-    const canonicalReport = await compareInstalledFiles({
-      cwd,
-      localized: effectiveLocalized,
-      manifest: plan,
-    })
-
-    for (const comparison of canonicalReport.comparisons) {
-      if (comparison.status === 'unchanged') {
-        rewrittenFiles.add(comparison.projectPath)
-      }
-    }
-
     printHeader(
       formatPartialRetryNotice({
         componentName: manifest.name,
@@ -503,6 +590,7 @@ const installComponent = async ({
     targetId: project.target.id,
   })
 
+  const wiredFiles: string[] = []
   const executeStage = async <T>(stage: InstallStage, action: () => Promise<T>) => {
     try {
       return await action()
@@ -511,25 +599,38 @@ const installComponent = async ({
       // or hide the cleanup error from update behind a second write failure.
       if (error instanceof IncompleteCleanupError) throw error
       const message = formatStageError(error)
+      const { stdout, stderr } = (error ?? {}) as { stdout?: string; stderr?: string }
+      if (stdout || stderr) printHeader([stdout, stderr].filter(Boolean).join('\n').trim())
 
-      await recordInstallFailure({
-        cwd,
-        localized: effectiveLocalized,
-        manifest,
-        patchedFiles,
-        stage,
-        targetId: project.target.id,
-        message,
-      })
+      // Update will restore its own backup and print the resulting recovery
+      // instructions. A partial add retry would be wrong after a rollback.
+      if (prewrittenFiles.length > 0 || acceptLocalizationPolicyChange) throw error
+      let stateFailure: string | undefined
+      try {
+        await recordInstallFailure({
+          cwd,
+          localized: effectiveLocalized,
+          manifest,
+          patchedFiles,
+          stage,
+          targetId: project.target.id,
+          message,
+        })
+      } catch (stateError) {
+        stateFailure = formatStageError(stateError)
+      }
 
       printHeader(
         formatRetryGuidance({
           componentName: manifest.name,
           cwd,
+          demo,
           message,
           ownedFiles: plan.files,
           patchedFiles,
           stage,
+          stateFailure,
+          wiredFiles,
         }),
       )
 
@@ -543,6 +644,7 @@ const installComponent = async ({
     )
     const registryItemPath = path.join(registryOutputDir, `${manifest.registryItemName}.json`)
 
+    let cleanup = true
     try {
       await executeStage('registry-add', () =>
         installRegistryItem({
@@ -551,8 +653,12 @@ const installComponent = async ({
           targetDir: cwd,
         }),
       )
+    } catch (error) {
+      // A subprocess that survived cancellation may still be reading this item.
+      if (error instanceof IncompleteCleanupError) cleanup = false
+      throw error
     } finally {
-      await rm(registryOutputDir, { force: true, recursive: true })
+      if (cleanup) await rm(registryOutputDir, { force: true, recursive: true })
     }
   }
 
@@ -598,10 +704,11 @@ const installComponent = async ({
     )
   }
 
-  if (!fragmentCheck.isValid) {
+  if (preparedFragments.changes.length > 0) {
     await executeStage('fragment-apply', () =>
-      applyPayloadFragments(cwd, plan.payloadFragments, project.hostFiles),
+      applyPreparedPayloadFragments(cwd, preparedFragments),
     )
+    wiredFiles.push(...preparedFragments.changes.map((change) => change.projectPath))
   }
 
   if (effectiveLocalized) {
@@ -635,21 +742,25 @@ const installComponent = async ({
     await executeStage('post-install', () =>
       runPostInstallScript({
         cwd,
+        fragments: plan.payloadFragments,
         packageManager: project.packageManager,
         script,
       }),
     )
   }
 
-  await recordInstalledState({
-    cwd,
-    installedAt: installedEntry?.installedAt ?? undefined,
-    localized: effectiveLocalized,
-    manifest,
-    patchedFiles,
-    rewrittenFiles: [...rewrittenFiles],
-    targetId: project.target.id,
-  })
+  await executeStage('post-install', () =>
+    recordInstalledState({
+      cwd,
+      installedAt: installedEntry?.installedAt ?? undefined,
+      localized: effectiveLocalized,
+      manifest,
+      patchedFiles,
+      rewrittenFiles: [...rewrittenFiles],
+      retryBaseline,
+      targetId: project.target.id,
+    }),
+  )
 
   printHeader(`payload-components: installed "${manifest.name}" successfully.`)
 
@@ -677,6 +788,30 @@ const installComponent = async ({
       `  Walkthrough: https://www.payload-components.xyz/docs/first-block`,
     ].join('\n'),
   )
+}
+
+export const assertAddFlags = async ({
+  componentName,
+  demo,
+  localized,
+}: {
+  componentName: string
+  demo: boolean
+  localized: boolean
+}) => {
+  if (demo || localized) {
+    const manifest = await loadManifest(componentName)
+    if (demo && manifest.installMode === 'editor-block') {
+      throw new Error(
+        `"${componentName}" is a Post editor block. --demo only seeds Pages; insert it in Posts.content instead.`,
+      )
+    }
+    if (manifest.installMode === 'file-only') {
+      throw new Error(
+        `"${componentName}" is a file-only article component. Pass localized content in your template; --demo and --localized apply only to editor-managed blocks.`,
+      )
+    }
+  }
 }
 
 export const addCommand = async ({
@@ -714,6 +849,10 @@ export const addCommand = async ({
     }
 
     const project = await detectProject(cwd)
+    const { scope } = parseNamespacedItem(componentName)
+    await resolveNamespacedRegistry({ cwd, scope })
+    await assertSafePackageManagerTargets({ cwd, packageManager: project.packageManager })
+    await getShadcnWritablePaths(cwd)
 
     if (dryRun) {
       printHeader(
@@ -734,23 +873,14 @@ export const addCommand = async ({
     return
   }
 
-  if (demo || localized) {
-    const manifest = await loadManifest(componentName)
-    if (demo && manifest.installMode === 'editor-block') {
-      throw new Error(`"${componentName}" is a Post editor block. --demo only seeds Pages; insert it in Posts.content instead.`)
-    }
-    if (manifest.installMode === 'file-only') {
-      throw new Error(
-        `"${componentName}" is a file-only article component. Pass localized content in your template; --demo and --localized apply only to editor-managed blocks.`,
-      )
-    }
-  }
+  await assertAddFlags({ componentName, demo, localized })
 
   await installComponent({
     acceptLocalizationPolicyChange,
     cwd,
     componentName,
     deferLocaleNotice,
+    demo,
     dryRun,
     localized,
     prewrittenFiles,

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+  <title>Checkout request duration before and after a shorter wait</title>
+  <defs><pattern id="queue" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(28)"><rect width="9" height="9" fill="#ff845b"/><path d="M0 0v9" stroke="#101214" stroke-opacity=".33" stroke-width="3"/></pattern></defs>
+  <rect width="820" height="360" fill="#15181b"/>
+  <g stroke="#393e41" stroke-width="1"><path d="M47 43v245m242-245v245m242-245v245m242-245v245"/></g>
+  <g font-family="monospace" font-size="23" fill="#eff1ef">
+    <text x="47" y="70">Before</text><text x="726" y="70" text-anchor="end">842 ms</text>
+    <text x="47" y="205">After</text><text x="290" y="205" text-anchor="end">302 ms</text>
+    <g fill="#abb4bc" font-size="20"><text x="47" y="321">0 ms</text><text x="289" y="321" text-anchor="middle">300</text><text x="531" y="321" text-anchor="middle">600</text><text x="773" y="321" text-anchor="end">900</text></g>
+  </g>
+  <g fill="#89dfc7">
+    <path d="M47 90h679.21v46H47zm0 135h243.61v46H47z"/>
+    <path fill="url(#queue)" d="M92.17 90h442.05v46H92.17zm0 135h6.45v46h-6.45z"/>
+  </g>
+  <text x="313" y="120" font-family="monospace" font-weight="bold" font-size="20" text-anchor="middle" fill="#101214">548 ms pool wait</text>
+</svg>

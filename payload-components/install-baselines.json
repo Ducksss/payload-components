@@ -551,6 +551,21 @@
         "src/blocks/ComparatorTable/Component.tsx": {
           "default": "825b894d7313736b11baf5f74e8111a28385dac4dbc4e7fe04580910fdef0501"
         }
+      },
+      "0.4.0": {
+        "src/blocks/shared/comparatorFields.ts": {
+          "default": "096f28e1665c36a9345223db6b0dc33d47e5b806d28057cc9daeefbc76d184fd"
+        },
+        "src/blocks/ComparatorTable/config.ts": {
+          "default": "7e4eae76b43b1761b5b2b981b40a8dc58c9d3e0fe2adda7fc182de846006e8b4",
+          "localized": "7fe424d45fb38ad55fe32aeddcbfdbfc0f762b38b77c798848f86813d9c96115"
+        },
+        "src/blocks/ComparatorTable/thumbnail.ts": {
+          "default": "d1ad59305a604b084b8a67c92f865246005a95f86f69914239fae99cd46e19bc"
+        },
+        "src/blocks/ComparatorTable/Component.tsx": {
+          "default": "aa5ab9b9dbd4c1601cf74c3664b579d8c5710dbf959b0e5756ada0f88b6004af"
+        }
       }
     },
     "contact-channels": {
@@ -725,6 +740,27 @@
         },
         "src/blocks/ContactRoutingForm/Component.tsx": {
           "default": "c576d03e832c0c188934a2dac4eb8355d522564093fae093f5b3dac24152955b"
+        }
+      },
+      "0.5.0": {
+        "src/blocks/shared/safeUrls.ts": {
+          "default": "71f887ac1a7f5aaf09ecef00cbd96ef7119e399da6af81ed0939ee2ac0d002c8"
+        },
+        "src/blocks/shared/contactUrls.ts": {
+          "default": "cda60620a4728ccbc98d2ecd73303dda503df5e1504e84edea2a37c288cba4c5"
+        },
+        "src/blocks/shared/contactFields.ts": {
+          "default": "ee7606c6813207420c6a259ba26803c49a4c1a6c8ff38ae5dde9f2d53206182b"
+        },
+        "src/blocks/ContactRoutingForm/config.ts": {
+          "default": "5557f5ac9514900382e07da42be09a5cfdc19b658e758ba31af5b840bde72227",
+          "localized": "3ad0346d9e620fe365f07cb2240400411883b9977319d2eac7363bb5dfe4666e"
+        },
+        "src/blocks/ContactRoutingForm/thumbnail.ts": {
+          "default": "5fdff6ebbb7c1a0c11b0f9f14d2bc3c91ed9f01dd9c1083c28fae3dc7340376e"
+        },
+        "src/blocks/ContactRoutingForm/Component.tsx": {
+          "default": "05db031120886f70998c7381fa2781897ca8fcc3c99c3477189fec66a9d55eb4"
         }
       }
     },
@@ -1249,6 +1285,21 @@
         "src/blocks/ContentRows/config.ts": {
           "default": "5cb4b1e6fc940665a4a9143b8461363dcb2a0de557c60385f32698d4a18a3c69",
           "localized": "35d5324090ca43d8e2bb86b47402c180f69a29ce854965c5734e2fe32d6614de"
+        },
+        "src/blocks/ContentRows/thumbnail.ts": {
+          "default": "8b7e02f2816d04a0529d0009fc791eaed04808c2ca104336bfbe4f705c80bb6e"
+        },
+        "src/blocks/ContentRows/Component.tsx": {
+          "default": "c3a65c1c4ce15edd8b7f6a821413bf24970f0e17c8e51361cdf31e7bf69d25f7"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/contentFields.ts": {
+          "default": "3fc35d9634aefdc709aa80e2b058ffbe91cf088b9cee526ccccdde53a7bbcedb"
+        },
+        "src/blocks/ContentRows/config.ts": {
+          "default": "57d9400fa827815bd60a065db17f877eaac547251007442d48726107d0dfadeb",
+          "localized": "1e767685c72fbc0ca3d675feecc653b84778471914eff57601ed0a850dece847"
         },
         "src/blocks/ContentRows/thumbnail.ts": {
           "default": "8b7e02f2816d04a0529d0009fc791eaed04808c2ca104336bfbe4f705c80bb6e"
@@ -2176,6 +2227,24 @@
         "src/blocks/FeatureCardsMedia/Component.tsx": {
           "default": "f40b5980684ca6f4bfc8296cacd88cf9d00cfa5861017bd7fb007e0f05611428"
         }
+      },
+      "0.4.0": {
+        "src/blocks/shared/featureFields.ts": {
+          "default": "ff4dd2e95bb3b03f61ef08c7d461f23e3d5b0710adfb85e28a3fca9a11392fc6"
+        },
+        "src/blocks/shared/featureIcons.ts": {
+          "default": "ee9005056145fbf7b8adfc6f4a46dd28d8af368613aebf2de8ec947d8ebac809"
+        },
+        "src/blocks/FeatureCardsMedia/config.ts": {
+          "default": "e19309ca78c168b0c29c839cf71dc8c13d7b48b24d8cdf10a2098f77ca74a2e6",
+          "localized": "8e4df6b998e5ec78553b46262e285baa626756ad1bb84292efd4e156e537a659"
+        },
+        "src/blocks/FeatureCardsMedia/thumbnail.ts": {
+          "default": "a6ed4ad56d4fe0b3d5e8776d1ef96e2f49ebea78c9a80597ec7f097e14bc32af"
+        },
+        "src/blocks/FeatureCardsMedia/Component.tsx": {
+          "default": "f40b5980684ca6f4bfc8296cacd88cf9d00cfa5861017bd7fb007e0f05611428"
+        }
       }
     },
     "feature-grid-basic": {
@@ -2684,6 +2753,21 @@
         "src/blocks/HeroAurora/Component.tsx": {
           "default": "af439b2057e45e5f87ffe8bad78a36e58f96e4438aec9e5080187c26fb3bc5f2"
         }
+      },
+      "0.4.0": {
+        "src/blocks/shared/heroFields.ts": {
+          "default": "3138aa00f34fe09b48ef449e18357c701ba5611ab9c5687955fd63cfd7057065"
+        },
+        "src/blocks/HeroAurora/config.ts": {
+          "default": "48629b7b383a29fdb0ce7f165c400740823438a84c5a36245635e9a971cd21b0",
+          "localized": "c942137afe4b338899530a9e3b1c2dcb542e128a9fd72f67f77d9130d05a46b9"
+        },
+        "src/blocks/HeroAurora/thumbnail.ts": {
+          "default": "ea22d932a1f788945105fd809f7131b5d4c48451c320d1cef67c56ff86f866c6"
+        },
+        "src/blocks/HeroAurora/Component.tsx": {
+          "default": "31472e541771064352ae9de6be731007f3beb2f6c8a0df85c6d5b60b830aaadb"
+        }
       }
     },
     "hero-basic": {
@@ -2730,6 +2814,21 @@
         "src/blocks/HeroBasic/config.ts": {
           "default": "36a9cd29b5438b5a18c4d4d8685595e135e2376505ffefd5ef8cf40629e8725c",
           "localized": "9da0c541a1abbbe76c6c847db730802da7f10ffa65393aea966cff8fe24490bc"
+        },
+        "src/blocks/HeroBasic/thumbnail.ts": {
+          "default": "1c831c962fbdb1767c73d9da560abb7b5e7b91edecac00bf3b80ac5bd73a9d27"
+        },
+        "src/blocks/HeroBasic/Component.tsx": {
+          "default": "e95720ff9dcdb06c159fca2eab669f3141993928b22959b62d9c3388444ec910"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/heroFields.ts": {
+          "default": "3138aa00f34fe09b48ef449e18357c701ba5611ab9c5687955fd63cfd7057065"
+        },
+        "src/blocks/HeroBasic/config.ts": {
+          "default": "1b53fdfa596f1817d981fe70d6a833b2e4c2979a7e0bce4031e8073ce126b72e",
+          "localized": "0d0fb6a5a78db5d848c0ed017f671379646aacc4d09d787431e54ef193c2aa9a"
         },
         "src/blocks/HeroBasic/thumbnail.ts": {
           "default": "1c831c962fbdb1767c73d9da560abb7b5e7b91edecac00bf3b80ac5bd73a9d27"
@@ -2789,6 +2888,21 @@
         },
         "src/blocks/HeroKinetic/Component.tsx": {
           "default": "cf48f4e96cd9406d55aa7e08049978834a36b096a6211abf0d9cb08f96e38873"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/heroFields.ts": {
+          "default": "3138aa00f34fe09b48ef449e18357c701ba5611ab9c5687955fd63cfd7057065"
+        },
+        "src/blocks/HeroKinetic/config.ts": {
+          "default": "e7de5231ed872962d226f789bab6ec63ca005ac7db08f4cb30faa50299ac539f",
+          "localized": "6cf54a5ed0112372445f0be30490bbcb5a64eaab3b94762043620da1cc3da1fa"
+        },
+        "src/blocks/HeroKinetic/thumbnail.ts": {
+          "default": "00665f7aa2f0cb68979b46ff70f61e93cbae782d3b22cab5f46cc40433ff4046"
+        },
+        "src/blocks/HeroKinetic/Component.tsx": {
+          "default": "0acc737003407285e26f82a2aad1452eb5626ff9067bd6785869117d9c879f6e"
         }
       }
     },
@@ -2954,6 +3068,24 @@
         "src/blocks/HeroVideo/config.ts": {
           "default": "44285d551987bb64c3ff218dd5d81e895b64e7de66ef8c484e53172811544071",
           "localized": "e55261302dcc5978d455e920e6c1445af7495754683aba5c4f61c50aaed5d842"
+        },
+        "src/blocks/HeroVideo/thumbnail.ts": {
+          "default": "8fe02eaa8e288f2ced58df3b997cd90cf9a6b9e297e2b9e589c3e455c8667959"
+        },
+        "src/blocks/HeroVideo/Component.tsx": {
+          "default": "e8e0c6db74784beb344ed3054049a23d4298b2afae9e3d1cd2c612b23675e054"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/heroFields.ts": {
+          "default": "3138aa00f34fe09b48ef449e18357c701ba5611ab9c5687955fd63cfd7057065"
+        },
+        "src/blocks/HeroVideo/Video.tsx": {
+          "default": "3bec65a859b454fe89f7aa0d7aafee1037d99ab31adc53799091bf0c32a37fc2"
+        },
+        "src/blocks/HeroVideo/config.ts": {
+          "default": "8a6c0a0edc375a9f22d9b1a31fdb1ac80a86224d760493223b9da0c6a03b26e0",
+          "localized": "527ae6636eb09edf7c473a15300cc12db32d8c14ce52fb77f2a7d8f6d2666703"
         },
         "src/blocks/HeroVideo/thumbnail.ts": {
           "default": "8fe02eaa8e288f2ced58df3b997cd90cf9a6b9e297e2b9e589c3e455c8667959"
@@ -4268,6 +4400,21 @@
         },
         "src/blocks/TeamRoster/Component.tsx": {
           "default": "395daa2c2ca38e4d6ba72b5ab630efded6b152a7d0bbba3a5573b4dac5ecc32d"
+        }
+      },
+      "0.4.0": {
+        "src/blocks/shared/teamFields.ts": {
+          "default": "fca2956c93e6b2db69d52decd954a663616a5fe66391e92d8fc89f1ffc5085f6"
+        },
+        "src/blocks/TeamRoster/config.ts": {
+          "default": "e9c28cde523c3b430c8c9fd5813428f646239bd10936c6ff924bf5f92344964c",
+          "localized": "d32996dc0948fca77def7fff40eb53454086df7db93b2d9c00df32a576424b4b"
+        },
+        "src/blocks/TeamRoster/thumbnail.ts": {
+          "default": "5c8231c58dc59abf3cec4eae75e073d9bc3d9d0f6230a833a546cad9441b03cd"
+        },
+        "src/blocks/TeamRoster/Component.tsx": {
+          "default": "9b3f6be9c080346d0348b252ec807511ce43d91fe394a5dbba9e20fecf50b383"
         }
       }
     },

@@ -3,6 +3,7 @@
 
 # Build output and generated artifacts.
 .next
+dist/
 .source
 public/r
 test-results

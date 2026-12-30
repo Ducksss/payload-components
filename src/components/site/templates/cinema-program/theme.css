@@ -1,0 +1,853 @@
+[data-template-theme='cinema-program'] {
+  --kc-ink: #481728;
+  --kc-paper: #fff9eb;
+  --kc-pink: #fed5db;
+  --kc-flare: #f96944;
+  --kc-surface: var(--kc-paper);
+  --kc-display: var(--font-instrument-serif), Georgia, serif;
+  --kc-gutter: clamp(1rem, 4vw, 4rem);
+  --background: var(--kc-paper);
+  --foreground: var(--kc-ink);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --muted: #f1e7d4;
+  --muted-foreground: #643843;
+  --border: #cea39e;
+  --brand: var(--foreground);
+  --ring: var(--foreground);
+  --radius: 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+[data-template-theme='cinema-program'] {
+  --kc-salt: url('/templates/cinema-program/salt.webp');
+  --kc-moth: url('/templates/cinema-program/moth.svg');
+  --kc-cab: url('/templates/cinema-program/cab.webp');
+  --kc-orange: url('/templates/cinema-program/orange.webp');
+  .kc-wrap {
+    width: min(100% - 2 * var(--kc-gutter), 86rem);
+    margin-inline: auto;
+  }
+  :is(a, button):focus-visible,
+  .kc-days input:focus-visible + span {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+  .kc-header {
+    border-bottom: 1px solid var(--kc-ink);
+  }
+  .kc-nav,
+  .kc-footer nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3.2vw, 3.5rem);
+  }
+  .kc-nav {
+    min-height: 5rem;
+  }
+  .kc-nav a,
+  .kc-footer a {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+  }
+  .kc-home,
+  .kc-nav .kc-link:nth-last-child(2) {
+    margin-right: auto;
+  }
+  .kc-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    font: 400 2.9rem/0.95 var(--kc-display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .kc-wordmark svg {
+    width: 1.45em;
+    color: #cd3219;
+  }
+  .kc-nav .kc-club {
+    gap: 1rem;
+    border-radius: 4rem;
+    padding: 0 1.35rem;
+    background: var(--kc-ink);
+    color: var(--kc-paper);
+  }
+  .kc-nav .kc-club:is(:hover, [aria-current]) {
+    color: var(--kc-ink);
+    background: var(--kc-pink);
+  }
+  .kc-nav .kc-link:is([aria-current], :hover),
+  .kc-footer a:is([aria-current], :hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 2px;
+  }
+  .kc-footer {
+    --kc-surface: var(--kc-ink);
+    background: var(--kc-ink);
+    color: var(--kc-paper);
+    border-top: 1px solid #946374;
+    padding-block: 4rem 2rem;
+  }
+  .kc-footer .kc-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+  }
+  .kc-footer .kc-wordmark {
+    grid-column: 1/-1;
+    color: var(--kc-pink);
+    font-size: clamp(3rem, 11vw, 11rem);
+    svg {
+      color: var(--kc-flare);
+    }
+  }
+  .kc-footer nav {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .kc-footer address {
+    font-style: normal;
+    line-height: 1.6;
+  }
+  .kc-footer p {
+    grid-column: 1/-1;
+    border-top: 1px solid #946374;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 780px) {
+    .kc-nav {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding-block: 0.5rem 0;
+    }
+    .kc-home {
+      grid-column: 1/3;
+    }
+    .kc-nav .kc-wordmark {
+      font-size: clamp(2rem, 7vw, 2.4rem);
+    }
+    .kc-nav a {
+      font-size: 0.9rem;
+    }
+    .kc-nav .kc-club {
+      grid-column: 3/5;
+      grid-row: 1;
+      justify-self: end;
+      gap: 0.6rem;
+      padding-inline: 1rem;
+    }
+    .kc-footer .kc-wrap {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+    .kc-footer nav {
+      gap: 0.2rem 1rem;
+    }
+  }
+}
+
+/* Date stubs and the four poster cases use the same baseline. */
+[data-template-theme='cinema-program'] {
+  .kc-board {
+    padding-block: clamp(1.5rem, 3.2vw, 3.5rem) clamp(3rem, 6vw, 6rem);
+  }
+  .kc-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.25rem, 2.5vw, 3rem);
+  }
+  .kc-switch h2,
+  .kc-detail h3 {
+    font: 400 clamp(3rem, 7vw, 7.5rem)/0.98 var(--kc-display);
+    letter-spacing: -0.045em;
+  }
+  .kc-switch h2 em {
+    color: #c73719;
+  }
+  .kc-switch fieldset {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .kc-switch legend {
+    float: left;
+    max-width: 5.6rem;
+    text-align: right;
+    font:
+      500 0.85rem/1.25 var(--font-geist-mono),
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .kc-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    min-width: min(34vw, 32rem);
+    border: 1px solid var(--kc-ink);
+    border-radius: 0.35rem;
+  }
+  .kc-days label {
+    cursor: pointer;
+    min-width: 0;
+    position: relative;
+  }
+  .kc-days label + label {
+    border-inline-start: 1px dashed #906b6c;
+  }
+  .kc-days span {
+    text-align: center;
+    display: grid;
+    padding: 0.6rem 0;
+    gap: 0.3rem;
+    font:
+      500 0.73rem/1 var(--font-geist-mono),
+      monospace;
+    text-transform: uppercase;
+  }
+  .kc-days b {
+    font:
+      600 1.35rem/1 var(--font-geist-sans),
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+  .kc-days label:hover span {
+    background: var(--kc-pink);
+  }
+  .kc-days input:checked + span {
+    background: var(--kc-ink);
+    color: var(--kc-paper);
+    border-radius: 0.2rem;
+  }
+  .kc-days input:focus-visible + span,
+  .kc-nav .kc-club:focus-visible,
+  .kc-poster:focus-visible {
+    outline-color: #bb3618;
+  }
+  .kc-films {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem clamp(1rem, 1.8vw, 2rem);
+  }
+  .kc-films h3 {
+    margin-top: 0.85rem;
+    font:
+      650 clamp(1.2rem, 1.95vw, 2.1rem)/1.08 var(--font-archivo),
+      sans-serif;
+    letter-spacing: -0.045em;
+  }
+  .kc-films p {
+    font-size: 0.92rem;
+    color: var(--muted-foreground);
+    margin-top: 0.3rem;
+  }
+  .kc-times {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+  }
+  .kc-times button,
+  .kc-detail button {
+    min-height: 2.75rem;
+    border: 1px solid var(--kc-ink);
+    border-radius: 0.25rem;
+    padding-inline: 1.2rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .kc-times button:hover,
+  .kc-detail button:hover {
+    background: var(--kc-pink);
+  }
+  .kc-detail {
+    max-width: min(32rem, 92vw);
+    max-height: 88dvh;
+    margin: auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--kc-paper);
+    color: var(--kc-ink);
+    border: 1px solid var(--kc-ink);
+    border-radius: 0.5rem;
+  }
+  .kc-detail::backdrop {
+    background: #26061bba;
+  }
+  .kc-detail button {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 1.4rem;
+  }
+  .kc-detail h3 {
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    margin-top: 0.35rem;
+  }
+  .kc-detail p {
+    margin-top: 1rem;
+    line-height: 1.5;
+  }
+  .kc-date {
+    font-family: var(--font-geist-mono), monospace;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .kc-special {
+    background: var(--kc-pink);
+    padding: 0.85rem;
+  }
+  @media (max-width: 980px) {
+    .kc-switch fieldset {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .kc-switch legend {
+      max-width: none;
+      text-align: center;
+    }
+    .kc-days {
+      min-width: 40vw;
+    }
+    .kc-times button {
+      padding-inline: 0.85rem;
+    }
+  }
+  @media (max-width: 760px) {
+    .kc-switch {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      position: relative;
+    }
+    .kc-switch h2 {
+      font-size: clamp(2.7rem, 12.3vw, 4rem);
+    }
+    .kc-switch fieldset {
+      display: block;
+      min-width: 0;
+    }
+    .kc-switch legend {
+      position: absolute;
+      top: 0.55rem;
+      right: 0;
+      max-width: 5rem;
+      font-size: 0.75rem;
+      text-align: right;
+    }
+    .kc-days {
+      min-width: 100%;
+    }
+    .kc-films {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 0.75rem;
+    }
+    .kc-films h3 {
+      font-size: clamp(1.05rem, 4.8vw, 1.55rem);
+    }
+    .kc-films p {
+      font-size: 0.8rem;
+    }
+    .kc-times {
+      gap: 0.34rem;
+      margin-top: 0.7rem;
+    }
+    .kc-times button {
+      padding-inline: clamp(0.45rem, 2.5vw, 1rem);
+      font-size: 0.92rem;
+    }
+  }
+}
+
+/* Poster typography scales with the artwork, even at thumbnail sizes. */
+[data-template-theme='cinema-program'] {
+  .kc-poster {
+    width: 100%;
+    aspect-ratio: 720/1020;
+    position: relative;
+    display: block;
+    container-type: inline-size;
+    overflow: hidden;
+    background: var(--kc-ink) center / cover;
+    color: var(--kc-paper);
+    border-radius: 0.2rem;
+  }
+  .kc-poster:hover {
+    box-shadow:
+      0 0 0 2px var(--kc-paper),
+      0 0 0 4px var(--kc-ink);
+  }
+  .kc-title,
+  .kc-credit {
+    display: block;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    text-align: center;
+  }
+  .kc-credit {
+    bottom: 6%;
+    font:
+      500 clamp(0.625rem, 4cqi, 1rem) / 1.1 var(--font-geist-mono),
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  @container (max-width: 11.5rem) {
+    .kc-credit span {
+      display: none;
+    }
+  }
+  [data-film='salt'] {
+    background-image:
+      linear-gradient(
+        #002c4280,
+        #002c425c 10%,
+        transparent 32%,
+        transparent 44%,
+        #002c426e 60%,
+        #002c4299
+      ),
+      var(--kc-salt);
+    color: #fffbb3;
+    .kc-title {
+      bottom: 6%;
+      font: 400 30cqi/0.83 var(--kc-display);
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+    }
+    .kc-credit {
+      top: 7%;
+      bottom: auto;
+    }
+  }
+  [data-film='moth'] {
+    background-image: var(--kc-moth);
+    .kc-title {
+      top: 5%;
+      font: italic 400 22.5cqi/1 var(--kc-display);
+      letter-spacing: -0.06em;
+      color: #fff0a4;
+    }
+  }
+  [data-film='cab'] {
+    background-image: linear-gradient(180deg, #030511aa, transparent 43%), var(--kc-cab);
+    .kc-title {
+      bottom: 11%;
+      font:
+        400 23cqi/0.94 var(--font-anton),
+        sans-serif;
+      letter-spacing: -0.03em;
+      color: #ff5929;
+      text-transform: uppercase;
+      transform: skew(-10deg) rotate(-7deg);
+      text-shadow: 0.05em 0.05em #360c04;
+    }
+    .kc-credit {
+      bottom: 3.5%;
+    }
+  }
+  [data-film='orange'] {
+    background-image: var(--kc-orange);
+    box-shadow: inset 0 0 0 1rem var(--kc-pink);
+    .kc-title {
+      color: #ba250f;
+      background: var(--kc-pink);
+      font:
+        italic 700 20cqi/0.85 Georgia,
+        serif;
+      letter-spacing: -0.095em;
+      padding: 6% 6% 5% 2%;
+      bottom: 0;
+    }
+    .kc-credit {
+      top: 0;
+      padding-block: 4%;
+      bottom: auto;
+      background: var(--kc-pink);
+      color: var(--kc-ink);
+    }
+  }
+}
+
+[data-template-theme='cinema-program'] .kc-days input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* The programme's inside pages follow the same paper and ink as the masthead. */
+[data-template-theme='cinema-program'] :where([data-template-canvas]) {
+  [data-template-section] {
+    background: var(--background);
+    color: var(--foreground);
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --brand: var(--foreground);
+  }
+  [data-template-section] > [aria-hidden] > div {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: clamp(3.2rem, 6.8vw, 7rem) var(--kc-gutter);
+  }
+  [data-tone='muted'] {
+    --background: var(--kc-pink);
+  }
+  [data-tone='contrast'],
+  [data-template-section='club-cover'] {
+    --background: var(--kc-ink);
+    --foreground: var(--kc-paper);
+    --muted-foreground: #f9dbd9;
+    --border: #b28090;
+    --muted: #682638;
+  }
+  .tracking-display {
+    font: 400 clamp(2.9rem, 5.4vw, 6rem)/0.98 var(--kc-display);
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  .rounded-full.tracking-eyebrow {
+    background: none;
+    border: 0;
+    color: var(--foreground);
+    padding: 0;
+    gap: 0.6rem;
+    font:
+      500 0.77rem/1.4 var(--font-geist-mono),
+      monospace;
+    letter-spacing: 0.05em;
+    border-radius: 0;
+    white-space: normal;
+  }
+  .tracking-eyebrow::before {
+    content: '';
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--kc-flare);
+  }
+  .rounded-panel,
+  .rounded-card {
+    border: 0;
+    border-radius: 0.15rem;
+  }
+  .rounded-panel > .bg-muted,
+  .aspect-video,
+  .rounded-card > .bg-muted {
+    background: var(--kc-image) center / cover;
+  }
+  .max-w-5xl,
+  .max-w-6xl {
+    max-width: 76rem;
+  }
+  [data-slot='card'] {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    gap: 0;
+  }
+  [data-slot='card-header'],
+  [data-slot='card-content'] {
+    padding: 1rem 0 0;
+  }
+  [data-slot='card-title'],
+  .tracking-heading {
+    font-size: clamp(1.3rem, 1.8vw, 2rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  [data-slot='card-description'] {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .text-start.tracking-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  span.h-10.rounded-md {
+    border-radius: 3rem;
+    font-weight: 550;
+    height: 2.8rem;
+    padding-inline: 1.25rem;
+  }
+  [data-template-section='salt'],
+  [data-template-section='week-sheet'] .grid:first-child,
+  [data-template-section='matinees'] [data-slot='card']:last-child {
+    --kc-image: var(--kc-salt);
+  }
+  [data-template-section='moth'],
+  [data-template-section='week-sheet'] .grid:nth-child(2),
+  [data-template-section='matinees'] [data-slot='card']:first-child {
+    --kc-image: var(--kc-moth);
+  }
+  [data-template-section='cab'],
+  [data-template-section='week-sheet'] .grid:nth-child(3) {
+    --kc-image: var(--kc-cab);
+  }
+  [data-template-section='orange'],
+  [data-template-section='week-sheet'] .grid:last-child,
+  [data-template-section='encore'],
+  [data-template-section='club-pick'] {
+    --kc-image: var(--kc-orange);
+  }
+  [data-template-section='pick'],
+  [data-template-section='events-cover'] {
+    --kc-image: url('/templates/cinema-program/rain.webp');
+  }
+  [data-template-section='seating'] {
+    --kc-image: url('/templates/cinema-program/aisle.webp');
+  }
+  [data-template-section='matinees'] .aspect-video > div {
+    display: none;
+  }
+  [data-template-section='matinees'] [data-slot='card']:first-child .aspect-video,
+  [data-template-section='moth'] .bg-muted {
+    background-position: center 57%;
+  }
+  [data-template-section='salt'],
+  [data-template-section='cab'] {
+    .rounded-panel {
+      @media (min-width: 1024px) {
+        order: 2;
+      }
+    }
+  }
+  [data-template-section='moth'] .bg-muted {
+    aspect-ratio: 5/4;
+  }
+  blockquote {
+    margin-top: 0.5rem;
+    color: var(--foreground);
+    border: 0;
+    border-top: 1px dashed;
+    padding: 1.5rem 0 0;
+  }
+  blockquote p {
+    font: 400 clamp(1.8rem, 2.5vw, 2.6rem)/1.1 var(--kc-display);
+    letter-spacing: -0.015em;
+  }
+  [data-template-section='specials'] [data-slot='card'] {
+    border-top: 1px dashed var(--kc-ink);
+  }
+  :is([data-template-section='arrival'], [data-template-section='vote']) [data-slot='card-header'] {
+    border-top: 1px dashed var(--kc-ink);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  :is([data-template-section='arrival'], [data-template-section='vote']) .size-9 {
+    border-radius: 0.15rem;
+    background: var(--kc-ink);
+    color: var(--kc-paper);
+  }
+}
+
+/* The week sheet is set in tabular columns and can be printed independently. */
+[data-template-theme='cinema-program'] [data-template-section='week-sheet'] {
+  .max-w-5xl {
+    max-width: 86rem;
+  }
+  .max-w-5xl > .gap-4 p {
+    max-width: 42rem;
+  }
+  .max-w-5xl > .gap-12 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 3.6vw;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 1.3fr);
+    border-top: 1px dashed var(--kc-ink);
+    padding-top: 1.8rem;
+    gap: 1.8rem;
+    align-items: center;
+  }
+  .rounded-card > .bg-muted {
+    aspect-ratio: 1;
+  }
+  .tracking-heading {
+    font-size: clamp(1.12rem, 1.5vw, 1.65rem);
+  }
+  .grid p {
+    font:
+      400 clamp(0.86rem, 1.12vw, 1rem)/1.72 var(--font-geist-mono),
+      monospace;
+    white-space: pre;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .rounded-card > .bg-muted {
+      aspect-ratio: 2;
+    }
+    .max-w-5xl > .gap-12 {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 2.5rem 1.5rem;
+    }
+  }
+}
+@media print {
+  [data-template-theme='cinema-program']:has(.kc-board) {
+    background: #fff;
+    color: #111;
+    .kc-board,
+    .kc-footer,
+    .kc-header .kc-link,
+    .kc-header .kc-club,
+    [data-template-section]:not([data-template-section='week-sheet']),
+    .rounded-card {
+      display: none;
+    }
+    [data-template-section='week-sheet'] {
+      > [aria-hidden] > div {
+        padding: 1rem 0;
+      }
+      .max-w-5xl > .gap-12 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+      .max-w-5xl {
+        gap: 1.2rem;
+      }
+      .grid {
+        display: block;
+        padding-top: 1rem;
+        break-inside: avoid;
+      }
+    }
+  }
+}
+
+/* Cover treatments for the film notes, the late show, the venue and the club. */
+[data-template-theme='cinema-program'] :where([data-template-canvas]) {
+  :is(
+    [data-template-section='notes-cover'],
+    [data-template-section='club-cover'],
+    [data-template-section='visit-cover']
+  ) {
+    .max-w-4xl,
+    .max-w-3xl {
+      max-width: none;
+      align-items: center;
+    }
+    .max-w-4xl > .gap-4 {
+      align-items: center;
+      text-align: center;
+    }
+    .tracking-display {
+      font-size: clamp(4rem, 10.5vw, 10rem);
+    }
+    .max-w-3xl p {
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      text-wrap: balance;
+    }
+  }
+  [data-template-section='notes-cover'] {
+    .max-w-4xl {
+      position: relative;
+    }
+    .tracking-display::after,
+    .tracking-display::before {
+      content: '✦';
+      margin-inline: 0.35em;
+      color: #c73719;
+      font-size: 0.6em;
+      vertical-align: 0.12em;
+    }
+  }
+  [data-template-section='visit-cover'] {
+    > [aria-hidden] > div {
+      padding-inline: 0;
+      padding-bottom: 0;
+    }
+    .max-w-4xl {
+      padding-inline: var(--kc-gutter);
+    }
+    > [aria-hidden] > div::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: clamp(16rem, 35vw, 36rem);
+      background: url('/templates/cinema-program/screen.webp') center 50% / cover;
+      margin-top: 3rem;
+    }
+  }
+  [data-template-section='club-cover'] {
+    background:
+      linear-gradient(#2b061580, #21010ac2),
+      url('/templates/cinema-program/curtain.webp') center / cover;
+    > [aria-hidden] > div {
+      padding-block: clamp(6rem, 13vw, 15rem);
+    }
+    .tracking-display {
+      color: #fff5d7;
+    }
+    p {
+      color: var(--foreground);
+    }
+  }
+  [data-template-section='events-cover'] {
+    > [aria-hidden] > div {
+      padding: 0;
+    }
+    .max-w-5xl {
+      max-width: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+    }
+    .max-w-5xl > .grid {
+      grid-template-columns: 1fr;
+      padding: clamp(3rem, 6vw, 6rem) var(--kc-gutter);
+      gap: 1.6rem;
+    }
+    .rounded-panel,
+    .rounded-panel .bg-muted {
+      height: 100%;
+    }
+    .rounded-panel .bg-muted {
+      aspect-ratio: auto;
+    }
+    .tracking-display {
+      font-size: clamp(4rem, 8.6vw, 10.5rem);
+    }
+    @media (max-width: 760px) {
+      .max-w-5xl {
+        display: block;
+      }
+      .rounded-panel .bg-muted {
+        aspect-ratio: 1.65;
+      }
+    }
+  }
+}

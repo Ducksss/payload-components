@@ -77,7 +77,7 @@ export function CommandCopyController() {
       button.dataset.copied = 'true'
       button.querySelector('[data-copy-label]')?.replaceChildren(copiedLabel)
       if (button.dataset.trackInstall === 'true') {
-        trackInstallCommandCopy(command)
+        trackInstallCommandCopy(command, button.dataset.templateSlug)
       }
 
       window.clearTimeout(copiedTimers.get(button))
@@ -119,7 +119,7 @@ export function CommandCopyController() {
   return (
     <Alert
       key={alertKey}
-      className="pointer-events-none fixed right-4 bottom-4 z-50 w-[calc(100vw-2rem)] max-w-sm shadow-card sm:right-6 sm:bottom-6"
+      className="pointer-events-none fixed right-4 bottom-[calc(var(--consent-height,0px)+1rem)] z-50 w-[calc(100vw-2rem)] max-w-sm shadow-card sm:right-6 sm:bottom-[calc(var(--consent-height,0px)+1.5rem)]"
     >
       <CheckCircle2 aria-hidden="true" />
       <AlertTitle>{copiedLabel}</AlertTitle>

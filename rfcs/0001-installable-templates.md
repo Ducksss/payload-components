@@ -1,10 +1,34 @@
 # RFC 0001 — Installable templates: seeding the curated concept content
 
-- **Status:** Discussion — comment via [GitHub issues](https://github.com/Ducksss/payload-components/issues)
+- **Status:** Phase 1 implemented for all 175 pages across 35 concepts. Further discussion — comment via [GitHub issues](https://github.com/Ducksss/payload-components/issues)
 - **Audience:** anyone who has browsed [/templates](https://www.payload-components.xyz/templates) and wondered how much of what they saw they can actually have
 - **Decides:** whether the curated copy on the template previews becomes installable, and through which mechanism
 
-## Summary
+## Implementation status
+
+Use `add-template <slug> --demo --curated` for all five pages with authored fields.
+Add `--page <key>` for a single page.
+The default `--demo` behavior still produces samples. Page selection works for
+all templates and preserves every placement in the layout while installing
+each block once. The page runner and full-template runner share one
+revision-bound ownership record per page. Both skip verified existing drafts.
+
+The adapters in `src/lib/templates/curated.ts` produce either complete
+`pages[].curated` data or `pages[].curatedIssues`. The CLI rejects a request
+for unavailable copy before changing the project. Its plan identifies each
+unresolved link, form action and section that needs placeholder Media.
+Custom contact forms remain disabled until configured. Video heroes accept a poster alone.
+Internal references remain an open question. The original proposal below
+describes the alternatives considered.
+
+See the [seed guide](../content/docs/payload-cms-seed.mdx#start-with-one-editable-template-page)
+for the operator workflow. Run `pnpm templates:build` after changing an
+adapter. The [adapter checks](../tests/int/template-curated-content.int.spec.ts)
+exercise the shipped block fields. The [runtime checks](../tests/int/payload-components-seed-runtime.int.spec.ts)
+run the generated scripts against a test double and preserve editor changes
+across both modes.
+
+## Original proposal
 
 The fifteen template concepts on `/templates` exist to answer one question with
 the community: **should full-site templates become installable?** More of the
@@ -22,7 +46,7 @@ No new verbs, no database access from the CLI, no change to the seed safety
 contract, and a deliberately short list of things that will **never** install
 (scoped themes, shells, likenesses, media).
 
-## Background — what exists today
+## Background when proposed
 
 Three layers already do most of the work. File pointers are to this repository.
 

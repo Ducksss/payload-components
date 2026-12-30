@@ -7,8 +7,8 @@ icon: SquareTerminal
 
 Payload CMS projects use two command-line tools with similar names. The official Payload
 CLI creates projects, generates types and import maps, and manages database migrations.
-The community-built Payload Components CLI installs blocks and wires them into a Payload
-v3 project. It complements the Payload CLI; it does not replace it.
+The community-built Payload Components CLI creates sites from the template gallery
+and wires blocks into existing Payload projects.
 
 This guide maps each job to the right command, then documents every Payload Components
 command. Start with the table below if you arrived here looking for the Payload CMS CLI.
@@ -18,6 +18,7 @@ command. Start with the table below if you arrived here looking for the Payload 
 | Job | Command | Provided by |
 | --- | --- | --- |
 | Create a Payload app | `npx create-payload-app@latest` | Payload |
+| [Start with a designed site](#create-a-site-from-a-template) | `npx payload-components create-site restaurant-bistro` | Payload Components CLI |
 | Generate TypeScript types | `pnpm payload generate:types` | Payload CLI |
 | Generate the admin import map | `pnpm payload generate:importmap` | Payload CLI |
 | Create a database migration | `pnpm payload migrate:create` | Payload CLI |
@@ -115,14 +116,17 @@ Run the package help command to see the available commands and flags:
 npx payload-components --help
 ```
 
-Payload Components commands accept `--cwd <path>` when the target project is not the
-working directory. Commands that change files validate the project shape first. Planning
-commands such as `diff`, `doctor`, and `--dry-run` do not write to the target project.
+Use `--cwd <path>` to change the working directory. Block installs validate the
+target project first. Planning commands such as `diff`, `doctor`, and `--dry-run`
+leave the target project untouched.
 
 ## Install blocks
 
-`add` accepts any number of component names and installs each through the full wrapper
-pipeline, so one command can stand up a whole page:
+`add` accepts multiple names. The CLI checks the combined Payload changes before
+writing to your project. First-party components share one registry build and one
+pass through the required generators. To see the proposed edits, run the same
+selection with `--dry-run` first. Add `--verbose` to a batch or template install to
+see per-component status and the full registry output.
 
 ```bash
 npx payload-components add hero-basic faq-card pricing-cards
@@ -141,6 +145,24 @@ you to `update`, which reviews local edits and breaking changes before it rewrit
 | `--dry-run`   | Print the plan — files, wiring, dependencies, post-install commands — and change nothing |
 | `--demo`      | After a successful install, write the reviewable demo seed script                        |
 | `--localized` | Apply the block's explicit semantic localization policies                              |
+
+### Carry your selection into another project
+
+In the [catalog](/components), select blocks and use **Save recipe** to download
+their exact versions and your color and corner settings. You can also use **Export CSS**
+without selecting any blocks. For a Tailwind v4 project, start with the theme dry run.
+
+```bash
+npx payload-components theme --hue 310 --radius 1.25 --dry-run
+npx payload-components recipe export client.json hero-basic faq-accordion
+npx payload-components recipe apply client.json --dry-run
+npx payload-components convert src/sections/ProductIntro.tsx --dry-run
+```
+
+[Portable styles](/docs/installation#portable-styles) explains the wrapper and host overrides.
+[Recipes](/docs/recipes) covers version checks, localization, scope and reuse.
+[Convert a React section](/docs/convert) shows how to review generated config and
+renderer files before wiring them yourself.
 
 ### Install Post editor blocks
 
@@ -205,15 +227,136 @@ The scope must be configured in your `components.json` (or `package.json`) first
   registries are accepted.
 </Callout>
 
+## Create a site from a template
+
+Choose **New site** on any [template](/templates) to get a standalone Payload v3
+and Next.js project with SQLite, Admin, the template design and all five pages.
+If you already have an app, choose **Existing project** and
+[install the blocks](#install-a-template) into it.
+
+Use Node.js 24.22.3 or a newer 24.x and pnpm 10 for this example.
+
+- **Download project ZIP** on the template page, extract the folder, and start
+  at `cd restaurant-bistro` below. The first local seed creates a private `.env`.
+- **CLI** users can run the full sequence from their projects directory if
+  `npx payload-components --help` lists `create-site`. With CLI 3.2.0 or earlier,
+  use the ZIP.
+
+```bash
+npx payload-components templates
+npx payload-components create-site restaurant-bistro --dry-run
+npx payload-components create-site restaurant-bistro
+cd restaurant-bistro
+pnpm install
+pnpm seed
+pnpm dev
+```
+
+`create-site <slug> [directory]` writes source files and a local `.env` with a
+random `PAYLOAD_SECRET`. Keep that file private. The destination defaults to
+`./<slug>`. To change it, run `npx payload-components create-site restaurant-bistro my-restaurant`
+and then `cd my-restaurant`. The parent must exist and the destination must be new.
+Add `--dry-run` to inspect the plan without writing anything.
+
+**Only `pnpm seed` writes the sample pages.** It publishes them in the app's
+local SQLite database and skips existing page slugs on a repeat run. Run it on
+your development machine. Keep the server private until you have created the
+first user at [localhost:3000/admin](http://localhost:3000/admin).
+
+### Make the site yours
+
+1. In **Pages**, open **Tansy — The menu**. Rename **Potted mackerel**
+   in the **To start** section and save a draft.
+   Refresh [the public menu](http://localhost:3000/menu) to see the previously
+   published version. Publish your change and refresh again.
+2. In **Site settings**, change a navigation label or replace a photograph
+   with an upload from **Media**. Saving settings updates the public site
+   immediately. Routes, fonts, layout styles and custom interactions live in the source.
+3. Check the links in **Pages** and test the form on [Find us](http://localhost:3000/visit) with sample
+   data. The bundled `/submit` handler saves entries in **Submissions**.
+   Edit required contact fields in **Pages**. If a reverse proxy changes the
+   host or terminates HTTPS, set `SITE_ORIGIN` to the public origin, such as
+   `https://www.example.com`, and restart the app before testing the form.
+   Connect your own provider for email delivery, bookings or payments.
+
+The generated README maps files to features and lists the checks to run before
+launch. You own the generated code. The [block update commands](#maintain-an-install)
+manage recorded installs in an existing project.
+
 ## Install a template
 
-A [template concept](/templates) is a block set plus a page plan. `add-template` installs
-and wires every block it composes, then prints which blocks each page uses:
+In an existing Payload app, `add-template` wires each distinct block once and
+prints the page plan. Your app supplies the navigation, artwork and theme.
+For the gallery's design in a standalone app, [create a site](#create-a-site-from-a-template).
+
+Check that `npx payload-components templates` lists your design before installing.
+CLI 3.2.0 and earlier have a smaller catalog and lack `--page` and `--curated`.
 
 ```bash
 npx payload-components templates
 npx payload-components add-template saas-launch
 ```
+
+### Try one editable page
+
+Open [Restaurant Bistro Home](/templates/restaurant-bistro?draft=home#inspector)
+and use **Existing project**.
+Compare the concept with the editable draft. The Home layout uses seven blocks.
+Its six link labels keep their appearances and start with `#` destinations.
+Replace those destinations in Payload before publishing.
+
+```bash
+npx payload-components add-template restaurant-bistro --page home --dry-run
+npx payload-components add-template restaurant-bistro --page home --demo --curated
+```
+
+The first command previews the project-specific changes. The second installs the
+seven blocks and writes scripts. Review the generated runner, confirm that your
+project points to a **development database** with Page drafts enabled, then run it.
+
+```bash
+npx payload run payload-components/seed-template-restaurant-bistro--page-home--curated.ts
+```
+
+Open **Pages → Tansy → Content** in Payload Admin. Edit the first headline and
+one FAQ answer. Save as a draft, reload and preview it. Running the same
+`--page-home--curated` script again skips the verified draft, including your edits.
+The concept's navigation and site-wide design stay separate. [Portable styles](/docs/installation#portable-styles)
+can restore the block defaults in a Tailwind v4 project.
+
+Use `--page home` for the root or the path shown in the inspector for another page.
+Omit `--demo` to install just that page's blocks. Omit `--curated` for sample content.
+Changing the content mode preserves any existing verified draft.
+
+### Prepare every page with authored copy
+
+All 35 templates support editable copy on all five pages. Omit `--page` to install
+the combined block set once. The dry run shows the project diff and the checklist
+for each page.
+
+```bash
+npx payload-components add-template restaurant-bistro --dry-run
+npx payload-components add-template restaurant-bistro --demo --curated
+```
+
+Review the generated runner and confirm that you are using a development
+database with drafts enabled. Then run it to create the missing drafts.
+
+```bash
+npx payload run payload-components/seed-template-restaurant-bistro--curated.ts
+```
+
+If you already edited Home, the runner keeps it and adds the four missing pages.
+Open **Find us** to edit the reservation fields. The form stays disabled until
+you provide a same-origin endpoint. Check POST keys, field types, required fields
+and server validation. Replace placeholder links and media. Video heroes display
+a poster until you upload a video.
+
+For an existing install, review `npx payload-components update --dry-run` first.
+The new form fields, plan prices and roster introduction change the Payload schema.
+Review and apply your project's database migration before running the scripts.
+
+### Prepare every page with sample copy
 
 For an editable starting point, add `--demo`. The CLI installs the blocks and writes a
 template runner plus individual page scripts. It leaves the database untouched.
@@ -232,8 +375,7 @@ npx payload run payload-components/seed-template-saas-launch.ts
 Open **Pages** in `/admin`. SaaS Launch creates five unpublished drafts for Home, Product,
 Pricing, About and Contact. Their slugs start with `payload-components-demo-saas-launch-`.
 Each layout keeps every section in order, including repeated blocks. The drafts use the
-blocks' sample copy and one placeholder upload per page that needs media. The preview's
-curated copy, theme and navigation stay on the site. Replace the examples and check links,
+blocks' sample copy and one placeholder upload per page that needs media. Replace the examples and check links,
 form destinations and uploads before publishing.
 
 **To resume after a failure**, rerun the template runner. It checks every private record in
@@ -252,7 +394,9 @@ Keep the records and scripts together and run one script at a time.
 <Callout type="warn">
   Only run a separate page script, such as `seed-template-saas-launch-pricing.ts`, if you
   intend to create or reset that page. It can overwrite edits on its own verified draft.
-  The template runner skips that draft instead.
+  The template runner skips that draft. To [reset between sample and curated copy](/docs/payload-cms-seed),
+  back up your edits and regenerate the individual script for the desired mode.
+  The Page must still have a generated title, its original slug and its first marked block.
 </Callout>
 
 To inspect the plan without writing files, use `add-template saas-launch --dry-run` on its
@@ -520,14 +664,14 @@ install would change — instead of guessing at component names.
 | --------------------------------------- | -------------------------------------------------------------- |
 | `list_components`, `search_components`  | Which block fits, and is it already installed here             |
 | `get_component`                         | Files, Payload wiring, supported majors, status in this project |
-| `plan_install`                          | Exactly what an install would change                           |
+| `plan_install`, `plan_template`         | Project changes for a block, one page or an entire template     |
 | `diff`, `doctor`                        | What has drifted, and whether this project can accept installs  |
 | `list_templates`, `get_template`        | The block set and page plan behind a template concept           |
 
 <Callout type="info">
-  Every tool is read-only. The server answers *which block, and what will it change*;
-  installing stays an explicit `payload-components add` run in your shell, where the change
-  is visible and approvable.
+  Every tool is read-only. Pass `template` and an optional `page` to `plan_template`
+  for the same project diff as the CLI dry run. Install from the shell after review.
+  Seed scripts remain a separate operator step.
 </Callout>
 
 ## Contribute a component

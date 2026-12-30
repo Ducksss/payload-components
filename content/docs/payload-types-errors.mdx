@@ -55,6 +55,15 @@ For a manual block, make sure its config is in the layout's `blocks` array first
 
 ## 3. Regenerate and verify
 
+When you install page blocks with the starter's `generate:types` script and
+standard `@/*` alias, the CLI checks that Payload exported each new block type.
+If the script succeeds but a type is missing, the CLI retries it once. If the
+type is still missing, the install stays partial. Check the configuration below,
+regenerate the types, then repeat the original install command.
+
+Custom generation scripts, lifecycle hooks and custom output paths need manual
+verification. A failed command stops the install immediately.
+
 Run the project script from the repository root:
 
 <RunnableCommand command="pnpm payload generate:types" label="Copy the generate types command" />

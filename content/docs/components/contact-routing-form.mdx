@@ -1,6 +1,6 @@
 ---
 title: Contact Routing Form
-description: A contact section with validated channels and a fixed accessible form that posts to a same-origin endpoint.
+description: A contact section with editable channels and an accessible inquiry form that posts to a same-origin endpoint.
 icon: ContactRound
 ---
 
@@ -20,8 +20,13 @@ icon: ContactRound
 
 ## Content model
 
-The block combines validated contact channels with a fixed semantic form payload. The form posts
-`name`, `email`, `organization`, `phone`, and `message` to the required same-origin `action` path.
+Use the standard inquiry form or supply ordered fields for a particular workflow. The shared
+Contact fields provide the heading and introduction. This variant also supports plain text
+channels for addresses and instructions.
+
+Template drafts start with the form disabled. Review the contact details, confirm which fields
+your handler accepts and set `action` to its same-origin path. A missing or invalid path leaves
+all controls disabled and omits the form element. The block does not create a server endpoint.
 
 <TypeTable
   type={{
@@ -31,30 +36,45 @@ The block combines validated contact channels with a fixed semantic form payload
     channels: { type: 'array', required: true, description: 'One to four contact routes.' },
     formTitle: { type: 'text', required: true, description: 'Heading above the inquiry form.' },
     formDescription: { type: 'textarea', description: 'Optional form guidance.' },
-    formLabels: { type: 'group', description: 'Editor-controlled visible labels for every field.' },
+    customFields: { type: 'array', description: 'Up to 12 fields in display order. An empty list uses the standard form.' },
+    formLabels: { type: 'group', description: 'Labels for the standard inquiry form.' },
     submitLabel: { type: 'text', required: true, description: 'Submit button label.' },
     action: {
       type: 'text',
-      required: true,
-      description: 'Validated same-origin POST path, such as /api/contact.',
+      description: 'Validated same-origin POST path, such as /api/contact. Leave blank to disable submission.',
     },
   }}
 />
 
-Each item in `channels` carries:
+Each item in `channels` has the following fields.
 
 <TypeTable
   type={{
     label: { type: 'text', required: true, description: 'Human-readable route name.' },
-    type: { type: 'select', required: true, description: 'Email, phone, or URL.' },
-    value: { type: 'text', required: true, description: 'Value validated for the selected type.' },
+    type: { type: 'select', required: true, description: 'Email, phone, URL or plain text.' },
+    value: { type: 'text', required: true, description: 'Validated link value or non-interactive text.' },
     description: { type: 'text', description: 'Optional availability or routing guidance.' },
   }}
 />
 
-`formLabels` contains required labels for `name`, `email`, `organization`, `phone`, and `message`,
-each with a clear English default. Name, email, and message are required inputs; organization and
-phone are optional. The form also includes an off-screen `website` honeypot.
+Each `customFields` row describes one control.
+
+<TypeTable
+  type={{
+    label: { type: 'text', required: true, description: 'Visible label for this input.' },
+    fieldName: { type: 'text', required: true, description: 'Unique key sent to the POST handler. Start with a letter and use at most 40 letters, digits or underscores.' },
+    inputType: { type: 'select', required: true, description: 'Short text, email, phone, date or long text.' },
+    isRequired: { type: 'checkbox', description: 'Require a response in the browser. Verify it again in the handler.' },
+  }}
+/>
+
+Custom fields start optional. Changing a label keeps its POST key intact. The keys `website`,
+`constructor` and `prototype` are reserved. Both forms include an off-screen `website` honeypot.
+
+The standard form keeps the existing `formLabels` defaults and POST keys. It requires `name`,
+`email` and `message`, with optional `organization` and `phone` inputs. When upgrading an existing
+site, review your database migration for the new field array and channel option, then regenerate
+Payload types before using curated forms.
 
 ## What it installs
 

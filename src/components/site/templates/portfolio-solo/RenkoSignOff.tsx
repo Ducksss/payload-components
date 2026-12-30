@@ -4,7 +4,7 @@ import type { Variants } from 'motion/react'
 
 import { motion, useReducedMotion } from 'motion/react'
 
-/* The only moving part in Ilse Renko's shell: a slate rule draws across, then
+/* The only moving part in Ilse Renko's shell: a pencil rule draws across, then
  * the sign-off rises out of a mask, once, when the footer comes into view.
  *
  * Transform-only on purpose. An opacity entrance on chrome type can dip below

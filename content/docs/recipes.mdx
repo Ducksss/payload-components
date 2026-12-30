@@ -1,0 +1,111 @@
+---
+title: Reuse an install recipe
+description: Share a set of Payload blocks, exact component versions, localization choices and theme settings across projects with a reviewable JSON file.
+icon: Files
+---
+
+A recipe saves the blocks you want to install in another Payload project. For example,
+an agency can keep the same hero and feature grid across client sites, then choose a
+different accent color for each client. Store the JSON in version control alongside the
+project's package lockfile.
+
+## Create a recipe
+
+Choose blocks in the [component catalog](/components) and download a recipe, or export
+one from the CLI. With no component names, the CLI includes all recorded first-party
+installs, their field localization choices and any linked, unedited theme settings that
+the CLI recognizes.
+
+```bash
+npx payload-components recipe export recipes/starter.json --dry-run
+npx payload-components recipe export recipes/starter.json
+```
+
+To build a smaller selection, list the component names in order. You can include blocks
+you have yet to install. Here the brand hue is 210 degrees and the base radius is 0.75 rem.
+
+```bash
+npx payload-components recipe export recipes/client.json hero-basic feature-grid-basic --hue 210 --radius 0.75
+```
+
+Explicit theme flags replace the exported theme selection. Omit both flags to reuse the
+managed settings. Export creates missing directories and refuses to overwrite a file.
+Use a new filename to compare revisions.
+
+## Start from a template page
+
+Open [Restaurant Bistro with its Home draft selected](/templates/restaurant-bistro?draft=home#inspector).
+Use **New site** to [generate a Payload project](/docs/cli#create-a-site-from-a-template)
+with the design, artwork and navigation. To export a block recipe, choose
+**Existing project**. The **Concept** view shows the design. **Editable draft**
+shows the blocks in page order so you can see what your own theme will style.
+
+1. Choose **Editor fields**, expand `proofItems` and change `proofItems[0].label`.
+   The first badge updates in the preview. Switch blocks to inspect other fields, or
+   use **Reset block** to discard an edit. Experiments live only in this browser tab.
+2. Check the install scope. The curated Home draft preserves the authored copy.
+   **Before publishing** lists destinations and media that need your attention.
+   Choose **Prepare all 5 curated drafts** to include the other pages. The checklist
+   groups links, media and inactive forms by page. Choose a sample draft
+   instead if you prefer generic block examples.
+3. Choose **Changes** to see expected source files, Payload registration and generated
+   files. Copy the dry run to check your actual project. The dry run skips draft scripts.
+4. Choose **Copy block recipe** and save the JSON as `recipes/client.json` to reuse the
+   selected block versions. Repeated sections share one component entry. To keep the
+   page layout and copy, follow the [draft script instructions](/docs/payload-cms-seed)
+   using the page command shown above the inspector. Review the script before running
+   it in a development project.
+
+## Apply it in another project
+
+Copy the JSON into a [supported project](/docs/installation). Run these commands from
+its root, or use `--cwd` to point to that project. File paths resolve inside that root.
+
+```bash
+npx payload-components recipe apply recipes/client.json --dry-run
+npx payload-components recipe apply recipes/client.json
+npx payload-components doctor
+git status --short
+git diff
+```
+
+The preview checks the versions and project, then shows the batch install plan,
+including Payload wiring, package dependencies, generation commands and stylesheet
+changes. Review it before applying. The installer can run the destination project's
+generation scripts. Use a project you trust.
+
+For a recipe with a theme, use Tailwind v4 and wrap the blocks you want to style
+in `<div data-payload-theme>`. The CLI checks the stylesheet before installing any
+blocks and writes the theme after the batch succeeds. A failed theme write can leave
+the blocks installed. Resolve the file conflict and retry the same command. For an
+interrupted batch, check `npx payload-components doctor` first.
+
+## Review the file
+
+```json
+{
+  "schemaVersion": 1,
+  "components": [
+    { "slug": "hero-basic", "version": "0.4.0", "localized": true },
+    { "slug": "feature-grid-basic", "version": "0.3.0" }
+  ],
+  "theme": { "hue": 210, "radiusRem": 0.75 }
+}
+```
+
+- Each slug must be unique and match a first-party registry component. The exact
+  manifest version must match the one shipped with the CLI. If a pin differs, use
+  a CLI release that carries the matching component or review the upgrade and export
+  a new recipe. The component version and the CLI package version are separate.
+- `localized: true` enables editorial field localization for that block. Configure
+  the destination project's [locales](/docs/localization) separately. Omitting the
+  flag preserves any existing localization.
+- The optional `theme` accepts a numeric `hue` from 0 to 360, a numeric `radiusRem`
+  from 0 to 2, or both. An omitted setting keeps the destination's existing value.
+- Recipes are JSON files up to 256 KiB. The CLI rejects unknown fields, external
+  registry references, custom install hooks and file paths in the recipe.
+
+Recipes share installation choices. Local source edits, custom CSS, page layouts,
+content, media, credentials and database records stay in the original project. Use
+[templates](/templates) for curated page layouts and the [CLI reference](/docs/cli)
+for individual block updates.

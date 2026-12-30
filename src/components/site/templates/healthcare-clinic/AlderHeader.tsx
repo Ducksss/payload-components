@@ -9,49 +9,18 @@ import type { TemplateShowcase } from '@/lib/templates/types'
 import { templatePreviewHref } from '@/lib/templates/registry'
 import { cn } from '@/utilities/ui'
 
-/* Alder Practice's masthead. Two decks: a practical strip carrying the address,
- * the hours and the telephone number — the three things a worried person
- * actually came for — and the masthead itself.
- *
- * Deliberately motionless. There is no entrance animation, no scroll veil, no
- * transform anywhere: a clinic's chrome should already be there when the page
- * arrives, and a still header can never be captured half-arrived. The only
- * transitions in this file are hover/focus colour changes, and theme.css zeroes
- * even those under prefers-reduced-motion.
- *
- * Interactive semantics live here, never inside the visual canvas. The mobile
- * disclosure follows the house pattern from src/components/site/SiteHeader.tsx:
- * a real <button> carrying aria-expanded + aria-controls, Escape closes it and
- * returns focus to the trigger, pointerdown outside closes, route changes close.
- * The panel is a plain full-width sheet with 56px rows — big, obvious targets
- * for someone using one thumb. The inline navigation only appears at lg: five
- * page labels plus a booking action cannot sit comfortably in a 768px header,
- * and a cramped nav is worse than a sheet. */
-
-/* The address and the telephone number are the two lines that must survive at
-   390px, so the hours only appear once there is room for all three on one line —
-   a wrapped practical strip reads as clutter, which is the opposite of the job. */
+/* The booking link stays outside the desktop navigation so it remains
+   visible when the five page links collapse into the disclosure. */
 const utilityLines = [
   { hideBelow: false, text: '18 Alder Road, Fern Hollow' },
   { hideBelow: true, text: 'Weekdays 8:00 – 18:00 · Saturday mornings 9:00 – 12:00' },
 ] as const
 
-function ArchMark() {
+function AlderMark() {
   return (
-    <svg
-      aria-hidden="true"
-      className="alder-mark size-7 shrink-0"
-      fill="none"
-      viewBox="0 0 24 26"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M3.1 25V11.6a8.9 8.9 0 0 1 17.8 0V25"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="1.7"
-      />
-      <path d="M12 25V13.4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
+    <svg aria-hidden="true" className="alder-mark shrink-0" viewBox="0 0 44 44" fill="currentColor">
+      <path d="M22 25Q6 13 22 0Q38 13 22 25M20 38Q-1 38 1 17Q20 17 20 38M24 38Q45 38 43 17Q24 17 24 38" />
+      <path d="M22 27v16" fill="none" stroke="currentColor" strokeWidth="2.5" />
     </svg>
   )
 }
@@ -98,7 +67,7 @@ export function AlderHeader({
   return (
     <header data-alder-menu className="alder-header sticky top-0 z-40">
       <div className="alder-utility">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-5 py-2.5 text-sm sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-5 py-1 text-sm lg:gap-x-7 sm:px-8">
           {utilityLines.map((line) => (
             <span key={line.text} className={cn('leading-6', line.hideBelow && 'hidden lg:inline')}>
               {line.text}
@@ -111,45 +80,47 @@ export function AlderHeader({
       <div className="alder-masthead">
         <nav
           aria-label="Alder Practice site navigation"
-          className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3.5 sm:px-8"
+          className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-4 sm:px-8"
         >
           <Link
             href={templatePreviewHref(template.slug)}
-            className="alder-focus flex items-center gap-3 rounded-md py-1 text-foreground"
+            className="alder-focus flex items-center gap-2 rounded-md py-1 text-foreground"
           >
-            <ArchMark />
-            <span className="flex flex-col">
-              <span className="text-lg font-semibold tracking-heading">Alder Practice</span>
-              <span className="text-sm text-muted-foreground">Family clinic · Fern Hollow</span>
-            </span>
+            <AlderMark />
+            <span className="alder-name">Alder Practice</span>
           </Link>
 
           <div className="ms-auto hidden items-center gap-1 lg:flex">
-            {template.navigation.map((item) => {
-              const active = activePath === item.path
+            {template.navigation
+              .filter((item) => item.path !== bookingPath)
+              .map((item) => {
+                const active = activePath === item.path
 
-              return (
-                <Link
-                  key={item.path}
-                  href={templatePreviewHref(template.slug, item.path)}
-                  aria-current={active ? 'page' : undefined}
-                  data-alder-active={active ? '' : undefined}
-                  className={cn(
-                    'alder-focus alder-nav-link inline-flex min-h-11 items-center rounded-md px-3.5 text-base',
-                    active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
+                return (
+                  <Link
+                    key={item.path}
+                    href={templatePreviewHref(template.slug, item.path)}
+                    aria-current={active ? 'page' : undefined}
+                    data-alder-active={active ? '' : undefined}
+                    className={cn(
+                      'alder-focus alder-nav-link inline-flex min-h-11 items-center rounded-md px-3.5 text-base',
+                      active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
           </div>
 
           <Link
             href={templatePreviewHref(template.slug, bookingPath)}
-            className="alder-action alder-focus ms-2 hidden min-h-12 items-center rounded-md px-6 text-base font-medium lg:inline-flex"
+            aria-current={activePath === bookingPath ? 'page' : undefined}
+            className="alder-action alder-focus ms-auto inline-flex min-h-12 items-center rounded-full px-4 text-sm font-medium lg:ms-3 lg:px-6"
           >
-            Book an appointment
+            <span>
+              Book<span className="hidden sm:inline"> an appointment</span>
+            </span>
           </Link>
 
           <button
@@ -159,13 +130,13 @@ export function AlderHeader({
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((value) => !value)}
-            className="alder-focus alder-trigger ms-auto inline-flex min-h-12 items-center gap-2.5 rounded-md px-4 text-base font-medium lg:hidden"
+            className="alder-focus alder-trigger inline-flex min-h-12 min-w-12 items-center justify-center gap-2.5 rounded-full text-base font-medium lg:hidden"
           >
             <span aria-hidden="true" className="flex flex-col gap-1">
               <span className="alder-trigger-bar" />
               <span className="alder-trigger-bar" />
             </span>
-            {open ? 'Close' : 'Menu'}
+            <span className="sr-only">{open ? 'Close' : 'Menu'}</span>
           </button>
         </nav>
       </div>

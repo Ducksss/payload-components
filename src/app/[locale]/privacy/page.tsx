@@ -67,7 +67,7 @@ const events = [
     name: '$pageview',
   },
   {
-    fields: 'command, component, source_path, entry_page',
+    fields: 'command, component, source_path, template, scope, entry_page',
     id: 'copyInstallCommand',
     name: 'copy_install_command',
   },

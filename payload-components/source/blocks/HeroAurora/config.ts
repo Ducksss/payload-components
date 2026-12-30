@@ -40,7 +40,7 @@ export const HeroAurora: Block = {
           required: true,
         },
       ],
-      maxRows: 3,
+      maxRows: 4,
     },
     {
       name: 'productImage',

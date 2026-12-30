@@ -111,7 +111,7 @@ const KineticMarquee: React.FC<{
         {items.map((item, index) => (
           <li
             key={`${item.label}-${index}`}
-            className="text-sm uppercase tracking-eyebrow text-muted-foreground"
+            className="max-w-full text-sm uppercase tracking-eyebrow text-muted-foreground wrap-anywhere"
           >
             {item.label}
           </li>
@@ -280,7 +280,7 @@ export function HeroKineticDemo({
             <div className="flex items-center gap-4 sm:gap-6">
               {eyebrow ? (
                 <motion.p
-                  className="flex shrink-0 items-center gap-2.5 text-sm font-medium uppercase tracking-eyebrow motion-reduce:opacity-100! motion-reduce:transform-none!"
+                  className="flex min-w-0 items-center gap-2.5 text-sm font-medium uppercase tracking-eyebrow motion-reduce:opacity-100! motion-reduce:transform-none!"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={enter(0.05)}
@@ -307,7 +307,7 @@ export function HeroKineticDemo({
                       lineIndex === lines.length - 1 && wordIndex === line.length - 1
                     return (
                       <React.Fragment key={`${word}-${order}`}>
-                        <span className="inline-block overflow-hidden px-2 -mx-2 py-2.5 -my-2.5">
+                        <span className="inline-block max-w-[calc(100%+1rem)] overflow-hidden px-2 -mx-2 py-2.5 -my-2.5 wrap-anywhere">
                           <motion.span
                             className={cn(
                               'inline-block will-change-transform motion-reduce:transform-none!',
@@ -339,7 +339,7 @@ export function HeroKineticDemo({
               {description}
             </motion.p>
 
-            <div className="flex shrink-0 flex-col gap-5 lg:items-end">
+            <div className="flex max-w-full shrink-0 flex-col gap-5 lg:items-end">
               {links.length > 0 ? (
                 <motion.div
                   className="flex flex-col gap-3 sm:flex-row motion-reduce:opacity-100! motion-reduce:transform-none!"

@@ -56,6 +56,7 @@
     <li>
       <a href="#getting-started">Getting Started</a>
       <ul>
+        <li><a href="#create-a-site-from-a-template">Create A Site From A Template</a></li>
         <li><a href="#use-a-component">Use A Component</a></li>
         <li><a href="#run-this-repo-locally">Run This Repo Locally</a></li>
       </ul>
@@ -85,8 +86,9 @@
 
 ## About The Project
 
-Payload Components installs Payload CMS blocks into supported Payload v3 +
-Next.js projects.
+Payload Components can [create a new Payload site](#create-a-site-from-a-template)
+from a five-page template or [install blocks](#use-a-component) in an existing
+Next.js project.
 
 | Payload | Next.js         | Support                                      |
 | ------- | --------------- | -------------------------------------------- |
@@ -109,8 +111,8 @@ This repository has two jobs:
 - the Fumadocs-powered Next.js site for the landing page, docs, blog, component
   catalog, template showcases, search, Open Graph images, and AI-readable text
   surfaces;
-- the `payload-components` registry and CLI that install blocks into consumer
-  Payload projects.
+- the `payload-components` registry and CLI that generate independent Payload
+  sites and install blocks into existing projects.
 
 This repository is not a Payload CMS runtime app. The docs site does not need
 Payload admin routes, collections, globals, a database adapter, or
@@ -167,7 +169,8 @@ open source, no pricing tiers, no license keys, no gated component access.
 | `payload-components/source`        | Payload target source files shipped into consumer repos                   |
 | `payload-components/manifests`     | Install metadata, fragments, post-install tasks, recovery                 |
 | `payload-components/templates`     | Generated install contracts for the full-site templates                   |
-| `tools/payload-components`         | CLI implementation for `payload-components add`                           |
+| `tools/payload-components`         | CLI commands and project wiring                                           |
+| `tools/payload-components/sites`   | Standalone site generator and Payload starter                             |
 | `bin/payload-components.mjs`       | CLI entrypoint for working in this repo                                   |
 | `tests`                            | Playwright E2E and Vitest integration coverage                            |
 | `rfcs`, `docs`                     | Design proposals and dated maintainer records                             |
@@ -178,8 +181,41 @@ open source, no pricing tiers, no license keys, no gated component access.
 
 ## Getting Started
 
-There are two workflows: installing components into a Payload project, and
-working on this repository.
+### Create A Site From A Template
+
+Choose any of the [35 templates](https://www.payload-components.xyz/templates).
+Each generates a separate Next.js app with Payload v3, SQLite, an admin panel,
+the template’s navigation, fonts, artwork and styles. Use Node.js 24.22.3 or
+a newer 24.x and pnpm 10. Start in the directory where you keep your projects.
+
+**Download project ZIP** on a template page, extract it and start at the `cd`
+step below. The first local seed creates a private `.env`. To use the CLI instead,
+check that `npx payload-components --help` lists `create-site` before running
+the full sequence.
+
+```sh
+npx payload-components create-site restaurant-bistro --dry-run
+npx payload-components create-site restaurant-bistro
+cd restaurant-bistro
+pnpm install
+pnpm seed
+pnpm dev
+```
+
+`create-site` writes files into a new directory. **`pnpm seed` publishes five
+sample pages** to the app’s local database. Open [Admin](http://localhost:3000/admin)
+on your machine and create the first user before sharing the server. In **Pages**,
+edit a dish on the Menu page, publish, then refresh [the menu](http://localhost:3000/menu).
+
+If your npm release lacks `create-site`, you can also use the [local checkout](#run-this-repo-locally)
+with dependencies installed. From its root, run
+`pnpm payload-components create-site restaurant-bistro ../restaurant-bistro`
+and continue from `cd ../restaurant-bistro`.
+
+Read the [site setup guide](content/docs/cli.mdx#create-a-site-from-a-template)
+for custom directories, editable content and form handling. If you already run
+Payload, [`add-template`](#install-several-blocks-or-a-template) installs blocks
+and optional drafts while keeping your own frontend.
 
 ### Use A Component
 
@@ -284,7 +320,7 @@ its focused checks; `pnpm test:release` runs the full local release gate.
 
 ## Usage
 
-Run every command from the root of the target Payload project. The
+Run these block commands from the root of the target Payload project. The
 [CLI reference][cli-reference-url] documents each command and flag.
 
 ### Install Several Blocks Or A Template
@@ -296,8 +332,8 @@ catalog's composer builds the command for you as you tick components:
 npx payload-components add hero-basic faq-card pricing-cards
 ```
 
-Install every block a full-site template concept composes, then assemble its
-pages in the admin:
+To reuse a template in your existing project, install its blocks and
+assemble the pages in Admin.
 
 ```sh
 npx payload-components templates
@@ -314,9 +350,66 @@ npx payload run payload-components/seed-template-saas-launch.ts
 ```
 
 The script creates five unpublished Pages in layout order, using each block's
-sample content. The preview's copy and theme stay on the site. Rerun the same
-script after an interruption to resume without replacing verified Pages.
-[Read how template demos work](https://www.payload-components.xyz/docs/cli#install-a-template).
+sample content and your project's styling. Rerun the same script after an
+interruption to resume without replacing verified Pages.
+[Read how template demos work](content/docs/cli.mdx).
+
+To install one page with the concept’s writing, check the plan first. This example
+installs seven blocks. Review the generated script and the six placeholder links,
+and verify the development database before running the last command.
+
+```sh
+npx payload-components add-template restaurant-bistro --page home --dry-run
+npx payload-components add-template restaurant-bistro --page home --demo --curated
+npx payload run payload-components/seed-template-restaurant-bistro--page-home--curated.ts
+```
+
+Edit the headline and FAQ in Payload. Repeat the same runner to keep verified edits.
+All 175 pages across 35 templates support authored copy and generic samples.
+
+Omit `--page home` to prepare all five drafts with the template’s writing.
+
+```sh
+npx payload-components add-template restaurant-bistro --demo --curated
+# After reviewing the script and checking the development database
+npx payload run payload-components/seed-template-restaurant-bistro--curated.ts
+```
+
+In **Find us**, the contact form has editable fields and no submission endpoint.
+Connect a same-origin action before taking bookings. Video heroes start with a
+poster and accept a real video later. Review link targets and uploads before publishing.
+Maintainers can run `pnpm test:curated` for the edit-and-retry check or
+`pnpm test:curated:all` for the complete catalog in a fresh SQLite website.
+
+Explore the [template gallery](https://www.payload-components.xyz/templates)
+or try one of these five-page recipes in your project.
+
+| Template             | Preview                                                                                         | Inspect the block plan                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Coastal hotel        | [Visit the hotel](https://www.payload-components.xyz/templates/hotel-retreat/preview)           | `npx payload-components add-template hotel-retreat --dry-run`       |
+| Architecture office  | [Browse the projects](https://www.payload-components.xyz/templates/architecture-office/preview) | `npx payload-components add-template architecture-office --dry-run` |
+| Running club         | [Explore the club](https://www.payload-components.xyz/templates/running-club/preview)           | `npx payload-components add-template running-club --dry-run`        |
+| Fashion label        | [View the collection](https://www.payload-components.xyz/templates/fashion-label/preview)       | `npx payload-components add-template fashion-label --dry-run`       |
+| Independent magazine | [Read the magazine](https://www.payload-components.xyz/templates/editorial-magazine/preview)    | `npx payload-components add-template editorial-magazine --dry-run`  |
+| Adventure travel     | [Explore the trips](https://www.payload-components.xyz/templates/outdoor-adventure/preview)     | `npx payload-components add-template outdoor-adventure --dry-run`   |
+| Ceramics shop        | [Browse the ceramics](https://www.payload-components.xyz/templates/ceramics-shop/preview)       | `npx payload-components add-template ceramics-shop --dry-run`       |
+| Cinema               | [See the programme](https://www.payload-components.xyz/templates/cinema-program/preview)        | `npx payload-components add-template cinema-program --dry-run`      |
+| Pet care             | [Explore the services](https://www.payload-components.xyz/templates/pet-care/preview)           | `npx payload-components add-template pet-care --dry-run`            |
+| Developer tools      | [Inspect a trace](https://www.payload-components.xyz/templates/developer-tools/preview)         | `npx payload-components add-template developer-tools --dry-run`     |
+| Classic cars         | [Explore the garage](https://www.payload-components.xyz/templates/classic-garage/preview)       | `npx payload-components add-template classic-garage --dry-run`      |
+| Flower studio        | [Browse the flowers](https://www.payload-components.xyz/templates/floral-studio/preview)        | `npx payload-components add-template floral-studio --dry-run`       |
+| Type foundry         | [Try the type tester](https://www.payload-components.xyz/templates/type-foundry/preview)        | `npx payload-components add-template type-foundry --dry-run`        |
+| Recipe journal       | [Cook a recipe](https://www.payload-components.xyz/templates/recipe-journal/preview)            | `npx payload-components add-template recipe-journal --dry-run`      |
+| Surf school          | [Find a lesson](https://www.payload-components.xyz/templates/surf-school/preview)               | `npx payload-components add-template surf-school --dry-run`         |
+| Planetarium          | [Choose a world](https://www.payload-components.xyz/templates/planetarium-show/preview)         | `npx payload-components add-template planetarium-show --dry-run`    |
+| Gelato shop          | [Build a cone](https://www.payload-components.xyz/templates/gelato-shop/preview)                | `npx payload-components add-template gelato-shop --dry-run`         |
+| Watch atelier        | [Pair a dial and strap](https://www.payload-components.xyz/templates/watch-atelier/preview)     | `npx payload-components add-template watch-atelier --dry-run`       |
+| Dance studio         | [Find a class](https://www.payload-components.xyz/templates/dance-studio/preview)               | `npx payload-components add-template dance-studio --dry-run`        |
+| Scenic railway       | [Explore the stations](https://www.payload-components.xyz/templates/rail-journey/preview)       | `npx payload-components add-template rail-journey --dry-run`        |
+
+- [Export themes and reuse recipes](content/docs/recipes.mdx). Download CSS or a versioned JSON selection from the catalog.
+- [Review a React section conversion](content/docs/convert.mdx). Generate a local block config and renderer from supported TSX props.
+- [Check Tailwind v4 styles](content/docs/installation.mdx#portable-styles). Preview default tokens and scoped theme changes with `npx payload-components theme --dry-run`.
 
 ### Localize A Project
 

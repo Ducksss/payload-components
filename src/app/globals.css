@@ -1403,6 +1403,7 @@
   html {
     overflow-x: clip;
     scroll-behavior: smooth;
+    scroll-padding-bottom: var(--consent-height, 0px);
   }
 
   body {

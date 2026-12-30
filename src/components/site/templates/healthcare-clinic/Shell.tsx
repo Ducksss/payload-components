@@ -9,31 +9,8 @@ import { templatePreviewHref } from '@/lib/templates/registry'
 import { AlderHeader } from './AlderHeader'
 import './theme.css'
 
-/* Alder Practice (healthcare-clinic) template shell — the calm clinic direction.
- *
- * Contract preserved from the frozen foundation: everything renders under
- * data-template-theme='healthcare-clinic', internal navigation goes through
- * templatePreviewHref, the active page carries aria-current, and every
- * interactive semantic lives in the shell (never inside the visual canvas).
- *
- * Art direction: soft alder green and sky over warm white, and — uniquely in
- * this gallery — no inverted band anywhere on the site. The whole thing is one
- * room of daylight: warm-white paper, a breath of alder for one band per page, a
- * breath of sky for another, separated by hairlines rather than cards. Section
- * rhythm comes from theme.css through the [data-template-section] / [data-tone]
- * wrappers the renderer emits, and below-hero sections already scroll-reveal via
- * the shared choreography, so nothing here duplicates it.
- *
- * Nothing in this shell moves. That is the design decision, not an omission: the
- * calmest site in the gallery should feel still, and a static header and footer
- * are always complete in a capture. See theme.css for the reduced-motion net
- * that also zeroes the hover/focus transitions.
- *
- * The footer is where a clinic's practical information belongs, so it carries
- * the address, the hours, the pages, and how to reach someone — plus the two
- * disclosures this concept must never be without: the practice is fictional, and
- * nothing on the site is medical advice. */
-
+/* Booking, navigation and the fictional-practice notice live outside the
+   visual canvas. The route also selects the appropriate editorial photo. */
 const findUsLines = [
   '18 Alder Road, Fern Hollow',
   'Step-free entrance from the street',
@@ -63,6 +40,7 @@ export function HealthcareClinicShell({ activePath, children, template }: Templa
   return (
     <div
       data-template-theme="healthcare-clinic"
+      data-practice-page={activePath || 'home'}
       className="flex min-h-screen flex-col bg-background text-foreground antialiased"
     >
       <AlderHeader activePath={activePath} template={template} />

@@ -1,0 +1,143 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { getPublishedPage } from '@/getPublishedPage'
+
+type Input = {
+  fieldName: string
+  inputType?: string | null
+  isRequired?: boolean | null
+  label: string
+}
+
+// A site's generated block union can include either, both, or neither form.
+type Block = {
+  blockType: string
+  action?: string | null
+  title?: string | null
+  formTitle?: string | null
+  formLabels?: Record<'name' | 'email' | 'organization' | 'phone' | 'message', string> | null
+  customFields?: Input[] | null
+}
+
+function fieldsFor(block: Block): Input[] {
+  const labels = block.formLabels
+  const email = {
+    fieldName: 'email',
+    inputType: 'email',
+    label: labels?.email || 'Email',
+    isRequired: true,
+  }
+  if (block.blockType === 'callToActionSignup') return [email]
+  if (block.blockType !== 'contactRoutingForm') return []
+  if (block.customFields?.length) return block.customFields
+  return [
+    { fieldName: 'name', label: labels?.name || 'Name', isRequired: true },
+    email,
+    { fieldName: 'organization', label: labels?.organization || 'Organization' },
+    { fieldName: 'phone', label: labels?.phone || 'Phone' },
+    {
+      fieldName: 'message',
+      inputType: 'textarea',
+      label: labels?.message || 'Message',
+      isRequired: true,
+    },
+  ]
+}
+
+// Limit bytes before parsing even if a client omits Content-Length.
+async function readForm(request: Request) {
+  const contentType = request.headers.get('content-type') ?? ''
+  if (
+    !request.body ||
+    !/^(multipart\/form-data|application\/x-www-form-urlencoded)\b/i.test(contentType)
+  ) {
+    return null
+  }
+  let bytes = 0
+  const body = request.body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        bytes += chunk.byteLength
+        if (bytes > 65536) controller.error(new Error('Form too large'))
+        else controller.enqueue(chunk)
+      },
+    }),
+  )
+  return new Response(body, { headers: { 'content-type': contentType } }).formData()
+}
+
+const invalid = () =>
+  Response.json({ error: 'Please check the form and try again.' }, { status: 400 })
+
+// A reverse proxy may change both the host and the protocol before Next.js
+// receives a request. Pin the public origin in that case. Never let a client
+// select the trusted origin with X-Forwarded-Host.
+function formOrigin(request: Request) {
+  const configured = process.env.SITE_ORIGIN?.trim()
+  if (configured) {
+    try {
+      const url = new URL(configured)
+      if (/^https?:$/.test(url.protocol) && url.href === url.origin + '/') return url.origin
+    } catch {
+      // Reject invalid deployment settings instead of falling back to the request.
+    }
+    return undefined
+  }
+  const url = new URL(request.url)
+  return url.protocol + '//' + (request.headers.get('host') ?? url.host)
+}
+
+export async function POST(request: Request) {
+  if (request.headers.get('origin') !== formOrigin(request)) {
+    return new Response(null, { status: 403 })
+  }
+  const data = await readForm(request).catch(() => null)
+  if (!data || data.get('website')) return invalid()
+
+  const slug = data.get('_page')
+  const id = data.get('_block')
+  if (typeof slug !== 'string' || typeof id !== 'string' || !id) return invalid()
+
+  // Resolve the published block server-side. Clients cannot supply form labels,
+  // submit unpublished fields, or write arbitrary data to the collection.
+  const page = await getPublishedPage(slug)
+  const block: Block | undefined = page?.layout.find((item) => item.id === id)
+  if (!block || block.action !== '/submit') return invalid()
+  const inputs = fieldsFor(block)
+  const allowed = new Set(['website', '_page', '_block', ...inputs.map((input) => input.fieldName)])
+  for (const [key, value] of data) {
+    if (!allowed.delete(key) || typeof value !== 'string') return invalid()
+  }
+
+  const answers: { label: string; value: string }[] = []
+  for (const input of inputs) {
+    const value = String(data.get(input.fieldName) ?? '').trim()
+    if (!value && input.isRequired) return invalid()
+    if (!value) continue
+    if (value.length > (input.inputType === 'textarea' ? 5000 : 320)) return invalid()
+    if (input.inputType === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return invalid()
+    if (input.inputType === 'date') {
+      const date = new Date(value)
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+        !Number.isFinite(date.valueOf()) ||
+        date.toISOString().slice(0, 10) !== value
+      )
+        return invalid()
+    }
+    answers.push({ label: input.label, value })
+  }
+  if (!answers.length) return invalid()
+
+  const payload = await getPayload({ config })
+  await payload.create({
+    collection: 'submissions',
+    overrideAccess: true,
+    data: { form: block.formTitle || block.title || 'Inquiry', page: slug, answers },
+  })
+  if (request.headers.get('accept')?.includes('application/json')) {
+    return Response.json({ ok: true }, { status: 201 })
+  }
+  const path = slug === 'home' ? '/' : '/' + slug
+  return new Response(null, { status: 303, headers: { Location: path + '?submitted=1' } })
+}

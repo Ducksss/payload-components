@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <title>Locks Ten. The outer towpath loop and a shorter return via the footbridge.</title>
+  <rect width="560" height="420" fill="#d2ff32"/>
+  <g transform="rotate(-19 280 210)" stroke="#91b42b" stroke-width="2" fill="none">
+    <path d="M-60 45H650M-60 96H650M-60 148H650M-60 261H650M-60 332H650M-60 402H650M52-90V150M160-90V150M283-90V150M446-90V150M499-90V150M32 262V520M145 262V520M243 262V520M390 262V520M496 262V520"/>
+    <path stroke="#5774ff" stroke-width="42" d="M-60 210H300L370 183H650"/>
+    <path stroke="#172820" stroke-width="9" stroke-dasharray="12 9" d="M283 118V301"/>
+    <path stroke="#172820" stroke-width="10" stroke-linejoin="round" d="M77 263V148H160V92H283V118H449Q499 118 499 169V262H390V301H243V332H145V263Z"/>
+    <circle cx="77" cy="263" r="12" fill="#172820" stroke="white" stroke-width="6"/>
+    <path fill="#234bdf" stroke="none" d="M189 79L216 92L189 105ZM335 288L308 301L335 314Z"/>
+  </g>
+</svg>

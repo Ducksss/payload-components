@@ -19,6 +19,7 @@ import {
   defaultRadiusRem,
   swatchColor,
 } from '@/components/site/CatalogThemeControl'
+import { CatalogExport } from '@/components/site/CatalogExport'
 import { CommandCopyButton } from '@/components/site/CommandCopyButton'
 import { ComponentCard } from '@/components/site/ComponentCard'
 import { UpcomingComponentCard } from '@/components/site/ComponentGrid'
@@ -89,8 +90,7 @@ export function ComponentCatalogBrowser({
   const [localQuery, setLocalQuery] = useState(query)
   const [localType, setLocalType] = useState<FamilyKey | 'all'>(typeFromUrl)
   const [localCategory, setLocalCategory] = useState(categoryFromUrl)
-  /* Preview-only theming. Deliberately not URL-synced: it's a try-it-on
-     affordance, not a filter, so it shouldn't leak into shared catalog links. */
+  /* Keep theme choices local until the user exports CSS or a recipe. */
   const [brandHue, setBrandHue] = useState<number>(defaultBrandHue)
   const [radiusRem, setRadiusRem] = useState<number>(defaultRadiusRem)
   const [themeOpen, setThemeOpen] = useState(false)
@@ -270,8 +270,8 @@ export function ComponentCatalogBrowser({
   ]
 
   return (
-    <section>
-      <div className="container grid gap-x-8 pb-10 pt-3 sm:pt-4 lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-x-10 lg:py-8 xl:gap-x-12">
+    <>
+      <section className="container grid gap-x-8 pb-10 pt-3 sm:pt-4 lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-x-10 lg:py-8 xl:gap-x-12">
         {/* Desktop rail: categories only, scrolls within itself so 100+ rows
             never run past the viewport. Hidden below lg — mobile filters live
             in the toolbar chip strip instead of stacking above the wall. */}
@@ -384,12 +384,15 @@ export function ComponentCatalogBrowser({
                   'lg:block lg:w-auto lg:basis-auto lg:border-t-0 lg:pt-0',
                 )}
               >
-                <CatalogThemeControl
-                  hue={brandHue}
-                  onHueChange={setBrandHue}
-                  onRadiusChange={setRadiusRem}
-                  radiusRem={radiusRem}
-                />
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <CatalogThemeControl
+                    hue={brandHue}
+                    onHueChange={setBrandHue}
+                    onRadiusChange={setRadiusRem}
+                    radiusRem={radiusRem}
+                  />
+                  <CatalogExport hue={brandHue} radiusRem={radiusRem} />
+                </div>
               </div>
             </div>
 
@@ -521,10 +524,21 @@ export function ComponentCatalogBrowser({
             </div>
           )}
         </div>
-      </div>
+      </section>
 
-      <ComposerTray onClear={() => writeSelection([])} selected={selected} />
-    </section>
+      {/* Keep the tray directly in main. The results section starts too far
+          down a short phone screen to contain both it and the consent bar. */}
+      <ComposerTray onClear={() => writeSelection([])} selected={selected}>
+        <CatalogExport
+          hue={brandHue}
+          radiusRem={radiusRem}
+          components={selected.map((slug) => {
+            const component = pages.find((entry) => entry.slug === slug)!
+            return { slug, version: component.version }
+          })}
+        />
+      </ComposerTray>
+    </>
   )
 }
 
@@ -542,7 +556,15 @@ function parseSelection(raw: null | string, knownSlugs: ReadonlySet<string>) {
    it. `payload-components add` accepts any number of names, so this is a real
    single command, not a list to run one by one. Rendered only when something is
    selected: an always-present bar would cover the last row of the wall. */
-function ComposerTray({ onClear, selected }: { onClear: () => void; selected: string[] }) {
+function ComposerTray({
+  children,
+  onClear,
+  selected,
+}: {
+  children: ReactNode
+  onClear: () => void
+  selected: string[]
+}) {
   const t = useTranslations('CatalogBrowser')
 
   if (selected.length === 0) return null
@@ -553,7 +575,7 @@ function ComposerTray({ onClear, selected }: { onClear: () => void; selected: st
     <div
       aria-label={t('tray')}
       role="region"
-      className="sticky bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur"
+      className="sticky bottom-[var(--consent-height,0px)] z-40 border-t border-border bg-background/95 backdrop-blur"
     >
       <div className="container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2.5 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-4 sm:py-3">
         <p
@@ -570,9 +592,10 @@ function ComposerTray({ onClear, selected }: { onClear: () => void; selected: st
         >
           {command}
         </code>
-        <span className="col-span-full sm:col-auto max-sm:[&>button]:h-10 max-sm:[&>button]:w-full">
+        <div className="col-span-full flex flex-wrap items-center gap-2 sm:col-auto max-sm:[&>button]:h-10 max-sm:[&>button]:grow">
           <CommandCopyButton ariaLabel={t('copy')} command={command} label={t('copy')} />
-        </span>
+          {children}
+        </div>
         <button
           type="button"
           onClick={onClear}

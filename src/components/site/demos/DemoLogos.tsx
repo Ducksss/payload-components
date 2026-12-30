@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 
 import { Aperture, Boxes, Cpu, Gem, Globe, Hexagon, Leaf, Waves } from 'lucide-react'
 
+import { demoLogoNames } from '@/lib/demo-logo-names'
 import { cn } from '@/utilities/ui'
 
 /* Fake company logos for the Logo Cloud demo twins. In production each logo is
@@ -12,16 +13,11 @@ import { cn } from '@/utilities/ui'
 
 export type DemoLogo = { Icon: LucideIcon; name: string }
 
-export const demoLogos: DemoLogo[] = [
-  { Icon: Waves, name: 'Northwind' },
-  { Icon: Globe, name: 'Globex' },
-  { Icon: Cpu, name: 'Initech' },
-  { Icon: Hexagon, name: 'Vandelay' },
-  { Icon: Leaf, name: 'Soylent' },
-  { Icon: Aperture, name: 'Hooli' },
-  { Icon: Gem, name: 'Umbra' },
-  { Icon: Boxes, name: 'Stark' },
-]
+const marks = [Waves, Globe, Cpu, Hexagon, Leaf, Aperture, Gem, Boxes]
+export const demoLogos: DemoLogo[] = demoLogoNames.map((name, index) => ({
+  Icon: marks[index],
+  name,
+}))
 
 export function DemoLogoMark({ Icon, className, name }: DemoLogo & { className?: string }) {
   return (

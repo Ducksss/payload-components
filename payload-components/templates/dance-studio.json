@@ -1,0 +1,636 @@
+{
+  "category": "dance",
+  "components": [
+    "call-to-action-centered",
+    "content-columns",
+    "content-feature-split",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "faq-accordion",
+    "faq-card",
+    "faq-split",
+    "feature-cards-media",
+    "feature-split",
+    "feature-steps",
+    "hero-basic"
+  ],
+  "description": "Floor Shift is a fictional adult dance studio in an old tram shed. A live timetable connects each day and level to a class guide, with teaching notes, a printable week sheet and directions for a first visit.",
+  "pages": [
+    {
+      "components": [
+        "content-image-lead",
+        "feature-steps",
+        "content-quote",
+        "faq-split",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "title": "Across the floor",
+              "eyebrow": "Eastbank / The old tram shed",
+              "paragraphs": [
+                {
+                  "text": "On Tuesday evenings we open the doors to two long rooms above a former tram depot. By Saturday lunchtime six different groups have crossed the same floor."
+                },
+                {
+                  "text": "Some people come for their first hour of dance. Others bring a movement they have spent years trying to change."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "title": "Find your level",
+              "eyebrow": "Three ways in",
+              "items": [
+                {
+                  "title": "Beginner",
+                  "description": "Start here if you’re new to dance. We teach each part from the beginning and practise it together."
+                },
+                {
+                  "title": "Open",
+                  "description": "Different versions of the same movement let first-timers and regulars share the room."
+                },
+                {
+                  "title": "Intermediate",
+                  "description": "For dancers who can learn a short sequence by watching and repeat it without counting aloud."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "title": "Weight Shift",
+              "eyebrow": "Tuesday / Open class",
+              "paragraphs": [
+                {
+                  "text": "Pass your weight from one foot to the other, then carry the same swing across the room. Ira offers a standing and a seated version of the opening sequence."
+                }
+              ],
+              "quote": "I start with a walk because everyone in the room already has a different one.",
+              "citation": "Ira Vale, open class teacher"
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "New to dance?",
+              "items": [
+                {
+                  "question": "Can I come alone?",
+                  "answer": "Yes. The teacher introduces everyone and organises the pairs for any shared exercises."
+                },
+                {
+                  "question": "Do I need a full term?",
+                  "answer": "Each class has a beginning and an ending of its own. You can attend a single session."
+                },
+                {
+                  "question": "Who can join?",
+                  "answer": "The weekly programme is for adults aged 18 and over. Our two beginner classes assume no dance experience."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "Meet at the depot",
+              "description": "Our desk is up one level at 6 Foundry Yard, Eastbank. The lift is just inside the red doors.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Plan a visit",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "home-visit",
+            "label": "Plan a visit"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Home",
+      "path": "",
+      "title": "Floor Shift — Contemporary dance for adults"
+    },
+    {
+      "components": [
+        "content-rows",
+        "content-feature-split",
+        "content-columns",
+        "faq-card",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "The full week",
+              "eyebrow": "Tuesday / Thursday / Saturday",
+              "paragraphs": [
+                {
+                  "text": "All times are local to Eastbank. The studio desk opens twenty minutes before the first class each day."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Weight Shift",
+                  "description": "Tuesday · 18:00–19:00 · Open · Room A · Ira Vale"
+                },
+                {
+                  "title": "Crossing Lines",
+                  "description": "Tuesday · 19:30–21:00 · Intermediate · Room A · Len Park"
+                },
+                {
+                  "title": "First Steps",
+                  "description": "Thursday · 18:00–19:00 · Beginner · Room B · Mika Roy"
+                },
+                {
+                  "title": "Floor Patterns",
+                  "description": "Thursday · 19:30–20:45 · Open · Room A · Ira Vale"
+                },
+                {
+                  "title": "Turning Point",
+                  "description": "Saturday · 10:00–11:00 · Beginner · Room A · Mika Roy"
+                },
+                {
+                  "title": "Phrase Lab",
+                  "description": "Saturday · 11:30–13:00 · Intermediate · Room B · Len Park"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "title": "Between classes",
+              "eyebrow": "Thirty minutes",
+              "paragraphs": [
+                {
+                  "text": "We leave half an hour between groups. Use the long bench outside Room A to change shoes and meet your teacher."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Room A",
+                  "description": "The long floor on the yard side of the building."
+                },
+                {
+                  "title": "Room B",
+                  "description": "The smaller space across from the lift."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "At the desk",
+              "eyebrow": "Opening times",
+              "paragraphs": [
+                {
+                  "text": "Tuesday and Thursday from 17:40. Arrive ten minutes before your class to check in and find the room."
+                },
+                {
+                  "text": "Saturday from 09:40. The desk closes when Phrase Lab starts at 11:30."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-card",
+            "content": {
+              "title": "Changing plans",
+              "items": [
+                {
+                  "question": "Can I switch between evenings?",
+                  "answer": "Yes. Tell the desk which class you have in mind so they can check space and suggest the right level."
+                },
+                {
+                  "question": "What if I arrive late?",
+                  "answer": "Stop at reception. The desk will check whether there is a suitable break to join the class."
+                },
+                {
+                  "question": "Does the schedule repeat?",
+                  "answer": "The six sessions repeat weekly. Check the notice on the red doors for changes around public holidays."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "Pack for class",
+              "description": "Every class has its own notes on footwear, clothing and what to expect in the room.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Read class notes",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "time-next",
+            "label": "Read class notes"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Timetable",
+      "path": "timetable",
+      "title": "Floor Shift — Weekly timetable"
+    },
+    {
+      "components": [
+        "content-rows",
+        "content-rows",
+        "content-rows",
+        "feature-split",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Beginner",
+              "eyebrow": "Level 01",
+              "paragraphs": [
+                {
+                  "text": "Start here if you’re new to dance. We teach each part from the beginning and practise it together."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "First Steps",
+                  "description": "Start with a walk, add a pause and turn it into your first eight counts. Mika breaks down every change of direction before the group tries it together. Wear clothes you can move in and clean indoor trainers. No previous training needed."
+                },
+                {
+                  "title": "Turning Point",
+                  "description": "Walk a square, turn a corner and find the same point on the wall each time. Build up from quarter turns to a short group dance. Bring clean indoor trainers. You can join without taking First Steps."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Open",
+              "eyebrow": "Level 02",
+              "paragraphs": [
+                {
+                  "text": "Different versions of the same movement let first-timers and regulars share the room."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Weight Shift",
+                  "description": "Pass your weight from one foot to the other, then carry the same swing across the room. Ira offers a standing and a seated version of the opening sequence. Bring a soft layer for the floor and wear socks or bare feet."
+                },
+                {
+                  "title": "Floor Patterns",
+                  "description": "Draw a circle with one hand and follow it with the rest of your body. Work in pairs to link the circles into a continuous path along the floor. Bring long trousers and a top that covers your shoulders. Socks are useful here."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Intermediate",
+              "eyebrow": "Level 03",
+              "paragraphs": [
+                {
+                  "text": "For dancers who can learn a short sequence by watching and repeat it without counting aloud."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Crossing Lines",
+                  "description": "Learn a travelling phrase in three directions. Partners cross at different speeds and take turns changing the timing of the last eight counts. Come ready to pick up a short phrase by watching. Wear clean indoor trainers."
+                },
+                {
+                  "title": "Phrase Lab",
+                  "description": "Take a phrase apart and put it back together in a different order. The last twenty minutes are for making and sharing a variation in small groups. Bring socks and a notebook. Familiarity with contemporary floorwork is useful."
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-split",
+            "content": {
+              "title": "Sharing the room",
+              "eyebrow": "Working together",
+              "items": [
+                {
+                  "title": "Before a duet",
+                  "description": "The teacher shows the exercise first. Ask for a solo version whenever you prefer to work on your own."
+                },
+                {
+                  "title": "Watching a phrase",
+                  "description": "Describe the movement you saw. A useful observation might be the moment a hand slowed down or the direction a dancer turned."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "Choose a day",
+              "description": "Two classes run each Tuesday, Thursday and Saturday. The weekly sheet includes both start and finish times.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Weekly timetable",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "classes-next",
+            "label": "Weekly timetable"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Classes",
+      "path": "classes",
+      "title": "Floor Shift — Class guide"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "feature-cards-media",
+        "feature-steps",
+        "content-quote",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "title": "The tram shed",
+              "eyebrow": "Eastbank / Foundry Yard",
+              "paragraphs": [
+                {
+                  "text": "The old depot has two traces of its first life. Steel rails run through the yard and a clock above the stairs still marks the end of each shift."
+                },
+                {
+                  "text": "The upstairs stores became dance rooms when the last tram left. We kept the wide windows and the long shared landing."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "title": "Two floors",
+              "eyebrow": "One landing",
+              "items": [
+                {
+                  "title": "Room A",
+                  "description": "The full length of the old store, with mirrors on the long wall and room for a group to travel in two directions.",
+                  "image": null
+                },
+                {
+                  "title": "Room B",
+                  "description": "A quieter room facing the internal courtyard. We use it for small groups and the Saturday composition lab.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "title": "Who teaches",
+              "eyebrow": "The weekly team",
+              "items": [
+                {
+                  "title": "Mika Roy",
+                  "description": "Mika teaches First Steps and Turning Point, using familiar gestures to introduce timing and direction."
+                },
+                {
+                  "title": "Ira Vale",
+                  "description": "Ira leads Weight Shift and Floor Patterns. A single swing of the arm often becomes the starting point for a class."
+                },
+                {
+                  "title": "Len Park",
+                  "description": "Len brings material from ensemble rehearsals into Crossing Lines and Phrase Lab, then invites the class to change the ending."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "title": "One more pass",
+              "eyebrow": "An hour in Room B",
+              "paragraphs": [
+                {
+                  "text": "The first exercise in Phrase Lab is a minute of watching. Each dancer notices one small detail to carry into the next run."
+                }
+              ],
+              "quote": "If one person finds another way into a turn, the whole phrase can change.",
+              "citation": "Len Park, Saturday teacher"
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "Find the red doors",
+              "description": "The public entrance is at the far end of Foundry Yard. A lift and stairs connect both rooms with the street.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Visit the studio",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "studio-next",
+            "label": "Visit the studio"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "rooms"
+        ]
+      },
+      "label": "Studio",
+      "path": "studio",
+      "title": "Floor Shift — The studio and teachers"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "feature-split",
+        "content-feature-split",
+        "faq-accordion",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "First visit",
+              "eyebrow": "6 Foundry Yard / Eastbank",
+              "description": "Walk to the end of the yard and look for the red double doors. The studio desk is upstairs on level one.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "feature-split",
+            "content": {
+              "title": "Getting here",
+              "eyebrow": "On the way",
+              "items": [
+                {
+                  "title": "By tram",
+                  "description": "Leave at Eastbank Market. Cross the square and follow the old rails into Foundry Yard."
+                },
+                {
+                  "title": "By bike",
+                  "description": "The covered racks are beside the clock tower. Leave space around the red entrance doors."
+                },
+                {
+                  "title": "Step-free access",
+                  "description": "Use the level entrance from the yard. The lift opens opposite Room B and the accessible changing room."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "title": "First ten minutes",
+              "eyebrow": "Arriving for class",
+              "paragraphs": [
+                {
+                  "text": "Tell the desk your name and which class you have come for. The team will confirm space in the room and introduce you to the teacher."
+                }
+              ],
+              "features": [
+                {
+                  "title": "On the landing",
+                  "description": "Hang coats on the numbered hooks. There is a water refill point beside the bench."
+                },
+                {
+                  "title": "In the room",
+                  "description": "Change out of outdoor shoes and put bags in the cubbies by the door."
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "title": "Before you leave",
+              "items": [
+                {
+                  "question": "Do I need special shoes?",
+                  "answer": "Check your class notes. Some sessions use socks or bare feet and others use clean indoor trainers."
+                },
+                {
+                  "question": "Is there a changing room?",
+                  "answer": "Yes. The private changing room is on the landing between the lift and the water point."
+                },
+                {
+                  "question": "Can I ask about access before I arrive?",
+                  "answer": "Contact the desk with the class name and the arrangements you would find useful. You can also visit before class to look around."
+                },
+                {
+                  "question": "Can I film the class?",
+                  "answer": "Keep phones in the cubbies while the group works. The teacher leaves a few minutes at the end for written notes."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "Ask the desk",
+              "eyebrow": "Studio contact",
+              "paragraphs": [
+                {
+                  "text": "Write to desk@floorshift.example with the class name and day. The team reads messages on teaching days."
+                },
+                {
+                  "text": "For in-person questions, come by from 17:40 on Tuesday and Thursday or 09:40 on Saturday."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Visit",
+      "path": "visit",
+      "title": "Floor Shift — First visit and access"
+    }
+  ],
+  "revision": 1,
+  "slug": "dance-studio",
+  "summary": "An adult dance studio with an illustrated timetable, class filters, individual movement notes and a first-visit guide.",
+  "title": "Dance Studio",
+  "version": 1
+}

@@ -1,62 +1,21 @@
-/* Moorhouse & Kent (real-estate-listing) scoped theme — the listing register.
- *
- * Convention (frozen contract): every rule in this file lives beneath the
- * [data-template-theme='real-estate-listing'] root the shell renders. It
- * overrides the semantic variables the demo twins consume and adds named
- * Moorhouse tokens; it never touches :root, .dark, another template's scope,
- * or src/app/globals.css. The site stays forced-light — the slate record band,
- * the utility strip, and the footer rail are intentional dark surfaces built
- * from the tokens below, not a theme.
- *
- * Art direction: warm stone paper, slate ink, ONE brick-red accent, and
- * hairline rules doing all the structural work — the assured, surveyed calm of
- * a firm that puts every guide in writing. Every decision is a stationer's
- * decision:
- *   · Instrument Serif italic (the face the root layout already loads; italic
- *     is its only style, declared explicitly) is the letterhead voice —
- *     display headlines and the ledger figures. Body and UI stay Geist.
- *   · zero radius on frames, panels, cards, and buttons — printed particulars
- *     have corners — but avatars KEEP their circles and become monogram
- *     medallions with a serif initial, the wax-seal detail.
- *   · eyebrows drop the catalog pill for a brick DASH-RULE small-caps label,
- *     the way a schedule heading is set; hero proof chips become hairline
- *     stamps.
- *   · every image surface is token-derived and drawn as a surveyor's
- *     artefact: floor-plan hatching in the property cards, house elevations
- *     with a brick "agreed" sash, the ruled pages of the buyers' book, the
- *     six sash windows of the office, and the card display in the Sheep
- *     Street window. No raster assets, no likenesses.
- *
- * Contrast, measured rather than guessed:
- *   · brick (--mk-brick, L 45.5%) reads AS TYPE on the paper: ≈5.5:1, over
- *     the 4.5:1 floor — unlike trade-service's safety orange, this accent may
- *     carry small text. Paper-white on a brick fill measures ≈6.1:1, so the
- *     filled valuation buttons hold AA at 14px.
- *   · on the slate band brick dies (<2.5:1), so anything that resolves to
- *     accent type steps up to --mk-clay (L 76%, ≈7:1 on slate) and the
- *     primary action inverts to a paper button with ink text (≈12:1).
- *   · ink on paper ≈13:1; --muted-foreground (L 43.5%) ≈7:1 on paper and
- *     ≈6:1 on the deeper stone band; the slate band's muted text (L 80%)
- *     ≈7:1 on slate. */
-
+/* Moorhouse & Kent. Square-edged photographic plates, fine rules and
+   traditional book type for the property magazine and its listings. */
 [data-template-theme='real-estate-listing'] {
-  /* ————— Moorhouse palette ————— */
-  --mk-paper: oklch(96.8% 0.009 84deg); /* the page: warm stone */
+  --mk-serif: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+  --mk-gutter: max(1.25rem, 4.25vw);
+  --mk-paper: #faf9f4; /* the page: warm stone */
   --mk-paper-deep: oklch(93.4% 0.012 82deg); /* muted band */
   --mk-panel: oklch(99% 0.004 84deg); /* every card and inner panel */
-  --mk-sheet: oklch(94.8% 0.014 82deg); /* the drawing sheet in media wells */
-  --mk-ink: oklch(25.5% 0.018 255deg); /* foreground: slate ink */
-  --mk-slate: oklch(24.5% 0.02 252deg); /* the dark band paint */
-  --mk-slate-panel: oklch(28.5% 0.024 252deg); /* panels on the dark band */
 
-  /* The one accent. Brick is dark enough to BE type on paper; --mk-clay is
+  --mk-ink: #24291f; /* foreground: slate ink */
+  --mk-slate: #22281c; /* the dark band paint */
+  --mk-slate-panel: #32392b; /* panels on the dark band */
+
+  /* The one accent. Ochre is dark enough to BE type on paper; --mk-clay is
      the same earth lifted light enough to be read on slate. */
-  --mk-brick: oklch(45.5% 0.118 35deg);
-  --mk-brick-deep: oklch(40.5% 0.112 35deg);
-  --mk-clay: oklch(76% 0.075 45deg);
-
-  /* The painted shopfront frame (the "blue-framed window" of the fiction). */
-  --mk-frame-blue: oklch(40% 0.05 245deg);
+  --mk-ochre: #67542f;
+  --mk-ochre-deep: #413117;
+  --mk-clay: #e7cfaa;
 
   /* Hairlines. --mk-line-strong is the rule weight for table heads and the
      masthead's Oxford rule. */
@@ -71,9 +30,9 @@
   --popover: var(--mk-panel);
   --popover-foreground: var(--mk-ink);
 
-  /* Actions are brick with warm paper-white on them — a letterpress button,
+  /* Actions are ochre with warm paper-white on them — a letterpress button,
      and the pairing that keeps them AA at 14px. */
-  --primary: var(--mk-brick);
+  --primary: var(--mk-ochre);
   --primary-foreground: oklch(97.8% 0.006 84deg);
   --secondary: oklch(92.4% 0.013 82deg);
   --secondary-foreground: var(--mk-ink);
@@ -84,24 +43,22 @@
   --accent: oklch(91.8% 0.016 76deg);
   --accent-foreground: oklch(33% 0.05 40deg);
 
-  --brand: var(--mk-brick);
+  --brand: var(--mk-ochre);
   --brand-foreground: oklch(97.8% 0.006 84deg);
   --brand-50: oklch(96.4% 0.012 50deg);
   --brand-100: oklch(92.6% 0.028 46deg);
   --brand-200: oklch(86.4% 0.052 42deg);
-  --brand-600: var(--mk-brick);
+  --brand-600: var(--mk-ochre);
 
   --border: var(--mk-line);
   --input: oklch(82.5% 0.015 80deg);
-  --ring: var(--mk-brick);
+  --ring: var(--mk-ochre);
 
   /* Printed particulars have corners. --radius feeds the sm–xl scale; the
      named container radii are @theme literals, zeroed per class below. */
   --radius: 0px;
 
-  /* Letterhead type. The serif wants looser tracking than the catalog's
-     Geist display scale, and the display sizes step up a little so the
-     italic can breathe. */
+  /* Keep the table and listing headings on a shared type scale. */
   --tracking-display: -0.014em;
   --tracking-title: -0.012em;
   --tracking-snug: -0.014em;
@@ -118,7 +75,7 @@
 }
 
 [data-template-theme='real-estate-listing'] ::selection {
-  background-color: color-mix(in oklab, var(--mk-brick) 26%, transparent);
+  background-color: color-mix(in oklab, var(--mk-ochre) 26%, transparent);
   color: var(--mk-ink);
 }
 
@@ -142,28 +99,15 @@
   border-radius: 0;
 }
 
-/* ————————————————————— Typography: the letterhead voice ————————————————————— */
-
-/* Display headlines and the ledger figures (stats-proof's dd numerals share
-   .tracking-display) take Instrument Serif. The loaded face is italic-only,
-   so italic is declared to match it exactly. */
-[data-template-theme='real-estate-listing'] [data-template-canvas] .tracking-display {
-  font-family: var(--font-serif);
-  font-style: italic;
+[data-template-theme='real-estate-listing']
+  [data-template-canvas]
+  :is(.tracking-display, .text-3xl.tracking-title) {
+  font-family: var(--mk-serif);
+  font-style: normal;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
 }
-
-/* Section-scale .tracking-title headlines (reviews, the team, the wall) join
-   the serif voice; the text-3xl guard keeps card titles, FAQ questions, and
-   plan names in the table set by their own rules. */
-[data-template-theme='real-estate-listing'] [data-template-canvas] .text-3xl.tracking-title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.006em;
-}
-
 /* FAQ questions and other small tracking-title lines firm up so the question
    reads a step darker than its answer. */
 [data-template-theme='real-estate-listing'] [data-template-canvas] .text-base.tracking-title {
@@ -175,7 +119,7 @@
 /* Every twin eyebrow is a Badge carrying `rounded-full px-3 py-1 uppercase
    tracking-eyebrow`. The px-3 guard keeps the comparator's small px-2 badges
    (Chain free / By arrangement) on their own stamp rule below. The pill
-   dissolves into a brick small-caps label led by a short brick rule — a
+   dissolves into an ochre small-caps label led by a short ochre rule — a
    schedule heading, not a chip. */
 [data-template-theme='real-estate-listing']
   [data-template-canvas]
@@ -183,7 +127,7 @@
   background-color: transparent;
   border: 0;
   border-radius: 0;
-  color: var(--mk-brick);
+  color: var(--mk-ochre);
   font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.16em;
@@ -193,7 +137,7 @@
 [data-template-theme='real-estate-listing']
   [data-template-canvas]
   .rounded-full.px-3.tracking-eyebrow::before {
-  background-color: var(--mk-brick);
+  background-color: var(--mk-ochre);
   content: '';
   height: 1px;
   margin-inline-end: 0.625rem;
@@ -209,17 +153,6 @@
   border-radius: 0;
   color: var(--muted-foreground);
   font-weight: 600;
-}
-
-/* hero-basic's proof chips (rounded-full px-3 py-1 text-sm, never
-   tracking-eyebrow): surveyed stamps — hairline ring, square corners, quiet
-   stone fill. */
-[data-template-theme='real-estate-listing'] [data-template-canvas] .rounded-full.px-3.py-1.text-sm {
-  background-color: transparent;
-  border-radius: 0;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-ink) 34%, transparent);
-  color: var(--foreground);
-  font-weight: 500;
 }
 
 /* ————————————————————— Actions ————————————————————— */
@@ -315,7 +248,7 @@
   padding-block: clamp(3.75rem, 7vw, 5.5rem);
 }
 
-/* Brick type steps up to clay wherever the band is slate, including the
+/* Ochre type steps up to clay wherever the band is slate, including the
    spotlight's quote mark and the stars if a rated section ever lands there. */
 [data-template-theme='real-estate-listing']
   [data-tone='contrast']
@@ -323,8 +256,8 @@
   color: var(--mk-clay);
 }
 
-/* The dash-rule eyebrow paints --mk-brick literally (it is not a .text-brand
-   consumer), so the step-up above misses it — brick on slate is 2.1:1. Re-cut
+/* The dash-rule eyebrow paints --mk-ochre literally (it is not a .text-brand
+   consumer), so the step-up above misses it — ochre on slate is 2.1:1. Re-cut
    the label and its leading rule in clay on the slate bands. */
 [data-template-theme='real-estate-listing']
   [data-tone='contrast']
@@ -351,7 +284,7 @@
 }
 
 /* Avatars become monogram medallions: raised paper, a hairline ring, and the
-   initial in the letterhead serif inked brick — the wax-seal detail in place
+   initial in the letterhead serif inked ochre — the wax-seal detail in place
    of the portraits this concept never fabricates. */
 [data-template-theme='real-estate-listing'] [data-template-canvas] .rounded-full.bg-card {
   background-color: var(--mk-panel);
@@ -359,335 +292,294 @@
 }
 
 [data-template-theme='real-estate-listing'] [data-template-canvas] .rounded-full.bg-card > span {
-  color: var(--mk-brick);
+  color: var(--mk-ochre);
   font-family: var(--font-serif);
   font-size: 1.0625rem;
   font-style: italic;
 }
 
-/* On the slate band the medallion's brick initial dies against the raised
+/* On the slate band the medallion's ochre initial dies against the raised
    slate — it steps up to clay like every other accent glyph. */
 [data-template-theme='real-estate-listing'] [data-tone='contrast'] .rounded-full.bg-card > span {
   color: var(--mk-clay);
 }
 
-/* ————————————————— The letterhead and interior headers ————————————————— */
-
-/* The surveyor's grid, fading in from the right of the band — the sheet the
-   whole concept is drawn on. A solid paper layer covers the left so the type
-   column stays clean, and the grid emerges under the actions' side. One
-   treatment for the whole site; the home letterhead runs it deeper. */
-[data-template-theme='real-estate-listing']
-  :is([data-template-section='letterhead'], [data-template-section='hero']) {
-  background-color: var(--mk-paper);
-  background-image:
-    linear-gradient(
-      90deg,
-      var(--mk-paper) 0 44%,
-      color-mix(in oklab, var(--mk-paper) 72%, transparent) 64%,
-      transparent 90%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--mk-ink) 8%, transparent) 0 1px,
-      transparent 1px 26px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--mk-ink) 8%, transparent) 0 1px,
-      transparent 1px 26px
-    );
-  box-shadow: inset 0 -1px 0 var(--border);
-}
-
+/* The front page is a property spread. The twin's three proof fields form
+   the caption of the house shown, in the same order as the listing below. */
 [data-template-theme='real-estate-listing']
   [data-template-section='letterhead']
-  > [aria-hidden='true']
+  > [aria-hidden]
   > div {
-  padding-block: clamp(4.5rem, 9vw, 6.75rem);
+  padding: clamp(2rem, 3.5vw, 5rem) var(--mk-gutter) 0;
+  border: 0;
+}
+[data-template-theme='real-estate-listing'] [data-template-section='letterhead'] .max-w-4xl {
+  max-width: none;
+  gap: 1.35rem;
+}
+[data-template-theme='real-estate-listing'] [data-template-section='letterhead'] .tracking-display {
+  font-size: clamp(2.2rem, 10.9vw, 6.5rem);
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+}
+[data-template-theme='real-estate-listing'] [data-template-section='letterhead'] p {
+  max-width: 33rem;
+  font-size: clamp(0.94rem, 1.22vw, 1.15rem);
+  line-height: 1.55;
+}
+[data-template-theme='real-estate-listing']
+  :is([data-template-section='letterhead'], [data-template-section='hero'])
+  .flex-col.gap-3 {
+  flex-flow: row wrap;
+  gap: 0.75rem 1.5rem;
+}
+[data-template-theme='real-estate-listing']
+  [data-template-section='letterhead']
+  span.h-10.rounded-md {
+  height: auto;
+  padding: 0 0 0.2rem;
+  background: none;
+  font-weight: 500;
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  font-size: 0.86rem;
+  color: var(--mk-ink);
+}
+[data-template-theme='real-estate-listing'] [data-template-section='letterhead'] span.h-10::after {
+  content: '↗';
+  margin-left: 0.55rem;
+  font-size: 1.1rem;
+}
+[data-template-theme='real-estate-listing'] [data-template-section='letterhead'] .flex-wrap {
+  align-content: end;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  background:
+    linear-gradient(to top, rgb(9 15 3 / 90%), rgb(9 15 3 / 66%) 4.5rem, transparent 10rem),
+    url('/templates/real-estate-listing/garden-house.webp') center 50% / cover;
+  min-height: clamp(21rem, 38vw, 48rem);
+  padding: clamp(1.25rem, 3.1vw, 3.25rem);
+  margin-top: clamp(0.25rem, 1.5vw, 2rem);
+}
+[data-template-theme='real-estate-listing']
+  [data-template-section='letterhead']
+  .flex-wrap
+  .text-sm.rounded-full {
+  color: white;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+  font-size: 0.8rem;
+  font-weight: 450;
+}
+[data-template-theme='real-estate-listing']
+  [data-template-section='letterhead']
+  .flex-wrap
+  .text-sm:first-child {
+  font-family: var(--mk-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.8rem);
+  margin-inline-end: auto;
+  letter-spacing: -0.035em;
+  width: 100%;
+  line-height: 1;
+}
+[data-template-theme='real-estate-listing']
+  [data-template-section='letterhead']
+  .flex-wrap
+  .text-sm:last-child {
+  padding-inline-start: 1.25rem;
+  border-radius: 0;
+  border-inline-start: 1px solid #ffffff96;
+}
+@media (min-width: 860px) {
+  [data-template-theme='real-estate-listing'] [data-template-section='letterhead'] .max-w-4xl {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    column-gap: 4vw;
+    row-gap: 1.25rem;
+    align-items: end;
+  }
+  /* Keep the recipe in source order while pairing the description with its actions. */
+  [data-template-theme='real-estate-listing']
+    [data-template-section='letterhead']
+    .max-w-4xl
+    > .gap-4,
+  [data-template-theme='real-estate-listing'] [data-template-section='letterhead'] .max-w-3xl {
+    display: contents;
+  }
+  [data-template-theme='real-estate-listing']
+    [data-template-section='letterhead']
+    .tracking-display {
+    grid-area: 2/1;
+    font-size: clamp(3.75rem, 6.65vw, 8.75rem);
+    margin-left: -0.04em;
+  }
+  [data-template-theme='real-estate-listing'] [data-template-section='letterhead'] p {
+    grid-area: 1/2/3/3;
+    align-self: center;
+    margin-bottom: 2.9rem;
+  }
+  [data-template-theme='real-estate-listing'] [data-template-section='letterhead'] .flex-col.gap-3 {
+    grid-area: 2/2;
+    align-self: end;
+    margin-bottom: 0.35rem;
+  }
+  [data-template-theme='real-estate-listing'] [data-template-section='letterhead'] .flex-wrap {
+    grid-column: 1/-1;
+    margin-top: 1.25rem;
+  }
+  [data-template-theme='real-estate-listing']
+    [data-template-section='letterhead']
+    .flex-wrap
+    .text-sm:first-child {
+    width: auto;
+  }
 }
 
+/* Each page has its own location or property detail on the facing page. */
+[data-template-theme='real-estate-listing'] [data-mk-page='properties'] {
+  --mk-cover: url('/templates/real-estate-listing/vale.webp');
+}
+[data-template-theme='real-estate-listing'] [data-mk-page='selling'] {
+  --mk-cover: url('/templates/real-estate-listing/garden.webp');
+}
+[data-template-theme='real-estate-listing'] [data-mk-page='about'] {
+  --mk-cover: url('/templates/real-estate-listing/town.webp');
+}
+[data-template-theme='real-estate-listing'] [data-mk-page='contact'] {
+  --mk-cover: url('/templates/real-estate-listing/sheep-street.webp');
+}
+[data-template-theme='real-estate-listing'] [data-template-section='hero'] > [aria-hidden] > div {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(2rem, 4vw, 5rem) var(--mk-gutter);
+}
 [data-template-theme='real-estate-listing']
   [data-template-section='hero']
-  > [aria-hidden='true']
-  > div {
-  padding-block: clamp(3rem, 6vw, 4.25rem);
+  > [aria-hidden]
+  > div::after {
+  content: '';
+  background: var(--mk-cover) center / cover;
+  width: 100%;
+  min-height: clamp(16rem, 32vw, 39rem);
+  align-self: stretch;
+}
+[data-template-theme='real-estate-listing'] [data-template-section='hero'] .tracking-display {
+  font-size: clamp(2.7rem, 5.4vw, 6rem);
+  line-height: 1;
+}
+[data-template-theme='real-estate-listing'] [data-template-section='hero'] .flex-wrap {
+  column-gap: 1.3rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+[data-template-theme='real-estate-listing'] [data-template-section='hero'] .flex-wrap .text-sm {
+  box-shadow: none;
+  font-size: 0.8rem;
+  padding: 0;
+}
+@media (min-width: 860px) {
+  [data-template-theme='real-estate-listing'] [data-template-section='hero'] > [aria-hidden] > div {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-/* ————————————————— Homes as cards: the floor plans ————————————————— */
-
-/* feature-cards-media's media well is the property-photography slot, and it
-   becomes a surveyor's drawing sheet: warm paper with a fine plot grid. */
+/* Home and Properties share the order of the first three homes. */
+[data-template-theme='real-estate-listing'] [data-slot='card']:nth-child(1) {
+  --mk-house: url('/templates/real-estate-listing/courtyard.webp');
+}
+[data-template-theme='real-estate-listing'] [data-slot='card']:nth-child(2) {
+  --mk-house: url('/templates/real-estate-listing/ropewalk.webp');
+}
+[data-template-theme='real-estate-listing'] [data-slot='card']:nth-child(3) {
+  --mk-house: url('/templates/real-estate-listing/wren.webp');
+}
+[data-template-theme='real-estate-listing'] [data-slot='card']:nth-child(4) {
+  --mk-house: url('/templates/real-estate-listing/priory.webp');
+}
+[data-template-theme='real-estate-listing'] [data-slot='card']:nth-child(5) {
+  --mk-house: url('/templates/real-estate-listing/quarry.webp');
+}
+[data-template-theme='real-estate-listing'] [data-slot='card']:nth-child(6) {
+  --mk-house: url('/templates/real-estate-listing/bield.webp');
+}
 [data-template-theme='real-estate-listing'] [data-template-canvas] .aspect-video.bg-muted {
-  background-color: var(--mk-sheet);
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--mk-ink) 7%, transparent) 0 1px,
-      transparent 1px 13px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--mk-ink) 7%, transparent) 0 1px,
-      transparent 1px 13px
-    );
+  background: var(--mk-house) center / cover;
+  aspect-ratio: 3/2;
 }
-
-/* The twin's opaque illustration panel drops away so the sheet shows through
-   the 3px gaps between cells — the gaps become the plan's wall lines. */
-[data-template-theme='real-estate-listing'] [data-template-canvas] .grid-cols-3.bg-background {
-  background-color: transparent;
+[data-template-theme='real-estate-listing'] .aspect-video.bg-muted > div {
+  display: none;
 }
-
-/* The four cells become the rooms of a floor plan: hairline walls and
-   directional hatching, with the one brick-tinted cell reading as the
-   garden. Hatch angle and pitch are per-card variables so no two plans on
-   the page draw alike. */
-[data-template-theme='real-estate-listing'] [data-template-canvas] .rounded-inset.bg-accent\/30 {
-  background-color: color-mix(in oklab, var(--mk-panel) 76%, transparent);
-  background-image: repeating-linear-gradient(
-    var(--mk-hatch, 45deg),
-    color-mix(in oklab, var(--mk-ink) 9%, transparent) 0 1px,
-    transparent 1px var(--mk-hatch-pitch, 8px)
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-ink) 34%, transparent);
-}
-
-[data-template-theme='real-estate-listing'] [data-template-canvas] .rounded-inset.bg-muted {
-  background-color: color-mix(in oklab, var(--mk-panel) 55%, transparent);
-  background-image:
-    repeating-linear-gradient(
-      var(--mk-hatch, 45deg),
-      color-mix(in oklab, var(--mk-ink) 10%, transparent) 0 1px,
-      transparent 1px 5px
-    ),
-    repeating-linear-gradient(
-      calc(var(--mk-hatch, 45deg) + 90deg),
-      color-mix(in oklab, var(--mk-ink) 10%, transparent) 0 1px,
-      transparent 1px 5px
-    );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-ink) 34%, transparent);
-}
-
-[data-template-theme='real-estate-listing'] [data-template-canvas] .rounded-inset.bg-primary\/15 {
-  background-color: color-mix(in oklab, var(--mk-brick) 10%, var(--mk-sheet));
-  background-image: repeating-linear-gradient(
-    var(--mk-hatch, 45deg),
-    color-mix(in oklab, var(--mk-brick) 30%, transparent) 0 1px,
-    transparent 1px 6px
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-brick) 55%, transparent);
-}
-
-[data-template-theme='real-estate-listing'] [data-template-canvas] .rounded-inset.bg-muted\/70 {
-  background-color: color-mix(in oklab, var(--mk-panel) 68%, transparent);
-  background-image: repeating-linear-gradient(
-    calc(var(--mk-hatch, 45deg) + 45deg),
-    color-mix(in oklab, var(--mk-ink) 9%, transparent) 0 1px,
-    transparent 1px 9px
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-ink) 34%, transparent);
-}
-
-/* Per-card plan variation. The home page's three and the register's six each
-   rotate the hatch so the row reads as different houses, not one plan
-   copied. */
 [data-template-theme='real-estate-listing']
   :is([data-template-section='new-this-week'], [data-template-section='for-sale'])
-  .grid.gap-5
-  > div:nth-child(2) {
-  --mk-hatch: 135deg;
-  --mk-hatch-pitch: 10px;
+  [data-slot='card'] {
+  border: 0;
+  background: none;
+  gap: 0;
 }
-
 [data-template-theme='real-estate-listing']
-  :is([data-template-section='new-this-week'], [data-template-section='for-sale'])
-  .grid.gap-5
-  > div:nth-child(3) {
-  --mk-hatch: 90deg;
-  --mk-hatch-pitch: 6px;
+  [data-slot='card']:has(.aspect-video)
+  [data-slot='card-header'] {
+  padding: 1.25rem 0 0;
+  gap: 0.55rem;
 }
-
 [data-template-theme='real-estate-listing']
-  [data-template-section='for-sale']
-  .grid.gap-5
-  > div:nth-child(4) {
-  --mk-hatch: 0deg;
-  --mk-hatch-pitch: 9px;
+  [data-slot='card']:has(.aspect-video)
+  [data-slot='card-title'] {
+  font: 400 clamp(1.5rem, 2.1vw, 2.15rem)/1.05 var(--mk-serif);
+  letter-spacing: -0.04em;
 }
-
-[data-template-theme='real-estate-listing']
-  [data-template-section='for-sale']
-  .grid.gap-5
-  > div:nth-child(5) {
-  --mk-hatch: 160deg;
-  --mk-hatch-pitch: 7px;
+[data-template-theme='real-estate-listing'] [data-template-section='for-sale'] .grid {
+  row-gap: 3rem;
 }
-
-[data-template-theme='real-estate-listing']
-  [data-template-section='for-sale']
-  .grid.gap-5
-  > div:nth-child(6) {
-  --mk-hatch: 20deg;
-  --mk-hatch-pitch: 11px;
-}
-
-/* Three homes on the home page read as a window display, not two cards and an
-   orphan: the grid widens to three-up on desktop. The register page keeps the
-   twin's two-column ledger. */
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
   [data-template-theme='real-estate-listing']
     [data-template-section='new-this-week']
     .md\:grid-cols-2 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
-/* ————————————————— Just agreed: elevations with the sash ————————————————— */
-
-/* content-rows' plates become house elevations — slate roofline, a window
-   grid drawn in mullions — each pasted with the brick corner sash an agent
-   slips across the particulars the morning a sale is agreed. Pane pitch and
-   sash depth vary per row. */
-[data-template-theme='real-estate-listing'] [data-template-section='just-agreed'] .bg-muted {
-  background-color: var(--mk-sheet);
-  background-image:
-    linear-gradient(
-      135deg,
-      var(--mk-brick) 0 var(--mk-sash, 2.75rem),
-      transparent var(--mk-sash, 2.75rem)
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--mk-slate) 86%, transparent) 0 17%,
-      transparent 17%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 var(--mk-pane-w, 56px),
-      color-mix(in oklab, var(--mk-ink) 20%, transparent) var(--mk-pane-w, 56px)
-        calc(var(--mk-pane-w, 56px) + 2px)
-    ),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 var(--mk-pane-h, 46px),
-      color-mix(in oklab, var(--mk-ink) 15%, transparent) var(--mk-pane-h, 46px)
-        calc(var(--mk-pane-h, 46px) + 2px)
-    ),
-    linear-gradient(180deg, transparent 40%, color-mix(in oklab, var(--mk-ink) 9%, transparent));
-}
-
 [data-template-theme='real-estate-listing']
   [data-template-section='just-agreed']
-  .grid:nth-child(2)
-  .bg-muted {
-  --mk-pane-h: 30px;
-  --mk-pane-w: 34px;
-  --mk-sash: 3.375rem;
+  .grid:nth-child(1) {
+  --mk-house: url('/templates/real-estate-listing/green.webp');
 }
-
 [data-template-theme='real-estate-listing']
   [data-template-section='just-agreed']
-  .grid:nth-child(3)
-  .bg-muted {
-  --mk-pane-h: 52px;
-  --mk-pane-w: 62px;
-  --mk-sash: 2.25rem;
+  .grid:nth-child(2) {
+  --mk-house: url('/templates/real-estate-listing/town.webp');
 }
-
-/* ————————————————— The buyers' book ————————————————— */
-
-/* content-quote's plate is Davey's notebook drawn in CSS: a raised-paper
-   page, feint rules, and the brick margin line of a ledger. */
-[data-template-theme='real-estate-listing'] [data-template-section='buying-through-us'] .bg-muted {
-  background-color: var(--mk-panel);
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 0 calc(15% - 1px),
-      color-mix(in oklab, var(--mk-brick) 52%, transparent) calc(15% - 1px) 15%,
-      transparent 15%
-    ),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 25px,
-      color-mix(in oklab, var(--mk-ink) 13%, transparent) 25px 26px
-    ),
-    linear-gradient(115deg, color-mix(in oklab, var(--mk-ink) 5%, transparent), transparent 42%);
-}
-
-/* ————————————————— The office: six sash windows ————————————————— */
-
-/* team-grid's tall portrait plates become the sash windows of 12 Sheep
-   Street — a pane grid, evening light down the glass, and a warm lamp pooled
-   low, each member's window lit a little differently. No likenesses. */
-[data-template-theme='real-estate-listing'] [data-template-section='the-office'] .bg-muted {
-  background-color: oklch(84.5% 0.016 82deg);
-  background-image:
-    linear-gradient(
-      var(--mk-light, 205deg),
-      color-mix(in oklab, var(--mk-panel) 58%, transparent),
-      transparent 56%
-    ),
-    radial-gradient(
-      58% 42% at var(--mk-lamp, 30%) 80%,
-      color-mix(in oklab, var(--mk-brick) 24%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-      90deg,
-      transparent 0 calc(50% - 1.5px),
-      color-mix(in oklab, var(--mk-ink) 36%, transparent) calc(50% - 1.5px) calc(50% + 1.5px),
-      transparent calc(50% + 1.5px)
-    ),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 calc(33.333% - 3px),
-      color-mix(in oklab, var(--mk-ink) 36%, transparent) calc(33.333% - 3px) 33.333%
-    );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-ink) 32%, transparent);
-}
-
 [data-template-theme='real-estate-listing']
-  [data-template-section='the-office']
-  .grid
-  > div:nth-child(2) {
-  --mk-lamp: 72%;
-  --mk-light: 155deg;
+  [data-template-section='just-agreed']
+  .grid:nth-child(3) {
+  --mk-house: url('/templates/real-estate-listing/garden.webp');
 }
-
+[data-template-theme='real-estate-listing'] [data-template-section='buying-through-us'] {
+  --mk-house: url('/templates/real-estate-listing/hills.webp');
+}
+[data-template-theme='real-estate-listing'] [data-template-section='the-window'] {
+  --mk-house: url('/templates/real-estate-listing/sheep-street.webp');
+}
 [data-template-theme='real-estate-listing']
-  [data-template-section='the-office']
-  .grid
-  > div:nth-child(3) {
-  --mk-lamp: 50%;
-  --mk-light: 180deg;
+  [data-template-canvas]
+  .w-full.bg-muted[class*='aspect-'] {
+  background: var(--mk-house) center / cover;
 }
 
-[data-template-theme='real-estate-listing']
-  [data-template-section='the-office']
-  .grid
-  > div:nth-child(4) {
-  --mk-lamp: 18%;
-  --mk-light: 230deg;
+/* Keep staff names and roles together in a printed directory. */
+[data-template-theme='real-estate-listing'] [data-template-section='the-office'] .h-96 {
+  display: none;
 }
-
-[data-template-theme='real-estate-listing']
-  [data-template-section='the-office']
-  .grid
-  > div:nth-child(5) {
-  --mk-lamp: 84%;
-  --mk-light: 195deg;
+[data-template-theme='real-estate-listing'] [data-template-section='the-office'] .group {
+  border-top: 1px solid var(--mk-line-strong);
 }
-
-[data-template-theme='real-estate-listing']
-  [data-template-section='the-office']
-  .grid
-  > div:nth-child(6) {
-  --mk-lamp: 40%;
-  --mk-light: 165deg;
+[data-template-theme='real-estate-listing'] [data-template-section='the-office'] .group .text-base {
+  font: 400 1.55rem/1.2 var(--mk-serif);
+  letter-spacing: -0.025em;
 }
-
 /* The twin hides roles behind a hover translate. Tailwind v4 compiles
    translate-* to the `translate` property, so `transform: none` is inert —
    the variable itself is zeroed and opacity restored, pinning "Founder ·
@@ -706,50 +598,17 @@
   display: none;
 }
 
-/* The _01… index marks set in mono brick, a plan-drawer's sheet number. */
+/* The _01… index marks set in mono ochre, a plan-drawer's sheet number. */
 [data-template-theme='real-estate-listing'] [data-template-section='the-office'] span.text-xs {
-  color: var(--mk-brick);
+  color: var(--mk-ochre);
   font-family: var(--font-mono);
-}
-
-/* ————————————————— The window on Sheep Street ————————————————— */
-
-/* content-image-frame's nested plates become the shopfront: the outer plate
-   is the painted blue frame the Contact page describes, the inner plate the
-   card display itself — a spaced grid of window cards, each with its brick
-   header band, over a raking glass reflection. */
-[data-template-theme='real-estate-listing']
-  [data-template-section='the-window']
-  .rounded-panel.bg-muted {
-  background-color: var(--mk-frame-blue);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--mk-panel) 14%, transparent),
-    transparent 45%
-  );
-}
-
-[data-template-theme='real-estate-listing'] [data-template-section='the-window'] .shadow-xl {
-  border-color: color-mix(in oklab, var(--mk-ink) 45%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-ink) 30%, transparent);
-}
-
-[data-template-theme='real-estate-listing'] [data-template-section='the-window'] .aspect-\[16\/9\] {
-  background-color: var(--mk-paper-deep);
-  background-image:
-    linear-gradient(115deg, color-mix(in oklab, var(--mk-panel) 42%, transparent), transparent 38%),
-    linear-gradient(180deg, var(--mk-brick) 0 13%, var(--mk-panel) 13%);
-  background-repeat: no-repeat, space;
-  background-size:
-    auto,
-    15% 32%;
 }
 
 /* ————————————————— The schedule tables ————————————————— */
 
 /* The comparator is set like a printed schedule of particulars: serif plan
    names, a double rule closing the header row (the classic table-head rule),
-   and the highlighted column washed in the palest brick. Applies to both the
+   and the highlighted column washed in the palest ochre. Applies to both the
    three-homes table and the two-ways-to-sell table. */
 [data-template-theme='real-estate-listing'] [data-template-canvas] th .text-base.font-medium {
   font-family: var(--font-serif);
@@ -774,8 +633,8 @@
   letter-spacing: 0.2em;
 }
 
-/* Step numerals want the weight of a stamped folio number on their brick
-   squares (rounded-full survives — a brick roundel reads as a surveyor's
+/* Step numerals want the weight of a stamped folio number on their ochre
+   squares (rounded-full survives — an ochre roundel reads as a surveyor's
    button). */
 [data-template-theme='real-estate-listing'] [data-template-canvas] .bg-primary.font-mono {
   font-weight: 700;
@@ -814,8 +673,8 @@
   align-items: start;
 }
 
-/* The office number is the lead channel: brick, and heavy enough to be dialled
-   from across the desk. (Brick holds 5.5:1 on paper, so unlike trade's orange
+/* The office number is the lead channel: ochre, and heavy enough to be dialled
+   from across the desk. (Ochre holds 5.5:1 on paper, so unlike trade's orange
    it may carry type.) */
 [data-template-theme='real-estate-listing'] [data-template-canvas] span.text-primary {
   font-weight: 700;
@@ -823,59 +682,21 @@
 
 /* ————————————————— Shell chrome ————————————————— */
 
-/* The slate utility strip: address and hours in tracked caps, the number in
-   clay — the top rule of the letterhead. */
-[data-template-theme='real-estate-listing'] .mk-utility {
-  background-color: var(--mk-slate);
-  color: oklch(88% 0.01 80deg);
-  font-size: 0.6875rem;
-  font-weight: 550;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-[data-template-theme='real-estate-listing'] .mk-utility-lead {
-  color: var(--mk-clay);
-  font-weight: 700;
-}
-
-/* The masthead: opaque paper under an Oxford rule (one strong line at the
-   bottom edge, a hairline above it) — the double rule every page of
-   particulars is printed under. Opaque on purpose: no translucency or blur
-   composites the brick action toward the page while the header is pinned. */
 [data-template-theme='real-estate-listing'] .mk-masthead {
   background-color: var(--mk-paper);
-  box-shadow:
-    inset 0 -1px 0 var(--mk-line-strong),
-    inset 0 -4px 0 var(--mk-paper),
-    inset 0 -5px 0 var(--border);
+  border-bottom: 1px solid var(--mk-line);
+  padding-inline: var(--mk-gutter);
 }
 
-/* The wordmark is the letterhead itself: the two names in Instrument Serif
-   italic, the trade line in tracked caps beneath. */
 [data-template-theme='real-estate-listing'] .mk-wordmark-name {
   color: var(--foreground);
-  font-family: var(--font-serif);
-  font-size: 1.4375rem;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  font: 400 clamp(1.35rem, 2.4vw, 2.6rem)/1 var(--mk-serif);
+  letter-spacing: -0.06em;
 }
-
-[data-template-theme='real-estate-listing'] .mk-wordmark-trade {
-  color: var(--muted-foreground);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 [data-template-theme='real-estate-listing'] .mk-nav-link {
   color: var(--muted-foreground);
   font-size: 0.875rem;
-  font-weight: 550;
+  font-weight: 450;
   transition: color 0.15s ease-out;
 }
 
@@ -885,15 +706,15 @@
 
 [data-template-theme='real-estate-listing'] [data-mk-active] {
   color: var(--foreground);
-  text-decoration-color: var(--mk-brick);
+  text-decoration-color: var(--mk-ochre);
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 7px;
 }
 
-/* The one filled action in the chrome: brick, square, letterpress. */
+/* The one filled action in the chrome: ochre, square, letterpress. */
 [data-template-theme='real-estate-listing'] .mk-action {
-  background-color: var(--mk-brick);
+  background-color: var(--mk-ink);
   border-radius: 0;
   color: oklch(97.8% 0.006 84deg);
   font-size: 0.875rem;
@@ -903,13 +724,11 @@
 }
 
 [data-template-theme='real-estate-listing'] .mk-action:hover {
-  background-color: var(--mk-brick-deep);
+  background-color: var(--mk-ochre-deep);
 }
 
 [data-template-theme='real-estate-listing'] .mk-trigger {
-  background-color: var(--mk-panel);
-  border-radius: 0;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mk-ink) 40%, transparent);
+  padding: 0;
   color: var(--foreground);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -938,7 +757,7 @@
 
 [data-template-theme='real-estate-listing'] .mk-sheet-link[data-mk-active] {
   box-shadow:
-    inset 3px 0 0 var(--mk-brick),
+    inset 3px 0 0 var(--mk-ochre),
     inset 0 -1px 0 var(--border);
   text-decoration: none;
 }
@@ -952,7 +771,7 @@
 }
 
 [data-template-theme='real-estate-listing'] .mk-focus:focus-visible {
-  outline: 2px solid var(--mk-brick);
+  outline: 2px solid var(--mk-ochre);
   outline-offset: 2px;
 }
 
@@ -992,33 +811,14 @@
 }
 
 [data-template-theme='real-estate-listing'] .mk-footer-link[data-mk-active] {
-  color: var(--mk-brick);
+  color: var(--mk-ochre);
   text-decoration: none;
 }
 
 [data-template-theme='real-estate-listing'] .mk-rail {
   background-color: var(--mk-slate);
-  box-shadow: inset 0 3px 0 var(--mk-brick);
+  box-shadow: inset 0 3px 0 var(--mk-ochre);
   color: oklch(82% 0.012 80deg);
-}
-
-/* ————————————————— Narrow chrome ————————————————— */
-
-/* At 390px the masthead must fit the serif wordmark and the menu trigger in
-   ~350px: the trade line drops, the names tighten, and the utility strip
-   sheds its address so it stays one line. */
-@media (max-width: 639px) {
-  [data-template-theme='real-estate-listing'] .mk-wordmark-trade {
-    display: none;
-  }
-
-  [data-template-theme='real-estate-listing'] .mk-wordmark-name {
-    font-size: 1.25rem;
-  }
-
-  [data-template-theme='real-estate-listing'] .mk-utility-address {
-    display: none;
-  }
 }
 
 /* ————————————————— Reduced motion ————————————————— */

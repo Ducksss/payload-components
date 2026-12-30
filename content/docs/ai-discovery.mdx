@@ -43,7 +43,7 @@ reviewable source establish that claim.
 | `/llms-full.txt`                         | Compiled docs and blog content in one text response            | `src/app/llms-full.txt/route.ts`, Fumadocs collections                                               |
 | `/docs/<slug>.md` and content endpoints  | Page-level markdown representation                             | `src/proxy.ts`, `src/app/[locale]/llms.mdx/docs/[[...slug]]/route.ts`                                         |
 | `/blog/<slug>.md` | Blog text with author and publication date | `src/lib/blog-source.ts`, `src/app/[locale]/llms.mdx/blog/[slug]/content.md/route.ts` |
-| `/templates/<slug>.md` | Template block recipe, install command, and page plan | `src/lib/template-markdown.ts`, `src/app/[locale]/llms.mdx/templates/[slug]/content.md/route.ts` |
+| `/templates/<slug>.md` | New site setup, block recipe, install commands and page plan | `src/lib/template-markdown.ts`, `src/app/[locale]/llms.mdx/templates/[slug]/content.md/route.ts` |
 | `/api/search`                            | Search index built from the same docs source                   | `src/app/api/search/route.ts`                                                                        |
 | JSON-LD                                  | Stable project, software, catalog, article, blog, and FAQ IDs  | `src/lib/structured-data.ts`, page routes                                                            |
 | canonical, Open Graph, and RSS metadata  | Browser/search identity and sharing declarations               | `src/app/[locale]/layout.tsx`, route metadata                                                                 |
@@ -57,8 +57,11 @@ the public project surfaces.
 Docs, blog posts, and template detail pages accept `Accept: text/markdown` as well
 as the `.md` suffix. Their markdown responses carry `X-Robots-Tag: noindex` so the
 HTML page stays the search target. Locale-prefixed URLs follow the same content
-fallback as HTML. Template markdown includes the installation boundary: the CLI
-installs the block set; it does not seed the concept's curated page content.
+fallback as HTML. Template Markdown includes [new site setup](/docs/cli#create-a-site-from-a-template)
+and commands for installing a block, a page or a complete set in an existing app.
+The read-only MCP tool `get_template` describes block installs, curated drafts,
+unresolved actions and compatibility. Show the dry run first and leave database
+writes to the operator after review.
 
 ## Evidence states and tags
 

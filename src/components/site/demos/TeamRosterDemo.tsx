@@ -19,7 +19,7 @@ export function TeamRosterDemo({
   className?: string
   content?: TeamSectionDemoContent
 }) {
-  const { eyebrow, groups, title } = content
+  const { description, eyebrow, groups, title } = content
 
   return (
     <div aria-hidden="true" className={className}>
@@ -36,6 +36,12 @@ export function TeamRosterDemo({
             ) : null}
 
             <div className="text-4xl font-medium tracking-display text-balance">{title}</div>
+
+            {description ? (
+              <p className="max-w-2xl text-base leading-7 wrap-anywhere text-muted-foreground">
+                {description}
+              </p>
+            ) : null}
           </div>
 
           {groups && groups.length > 0 ? (

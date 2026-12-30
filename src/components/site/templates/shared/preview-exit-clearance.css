@@ -22,12 +22,26 @@
  *
  * Scoped with :has() to the preview routes — the pill is the only thing those
  * routes render outside the template canvas, so its presence IS the condition.
- * The detail page mounts these same routes in an iframe and gets the clearance
- * there too, which is what we want. The poster tool hides the pill but the
+ * The detail page supplies its own navigation. The poster tool hides the pill but the
  * element still exists, so posters keep the same footer metrics as the previews
  * they stand in for. */
-body:has([data-template-preview-exit]) footer {
+body:not(:has([data-template-embedded])):has([data-template-preview-exit]) footer {
   /* The pill sits 1rem off the bottom and is ~2.4rem tall; 4.5rem clears it
      with room to spare, so it never abuts the last line of type either. */
   border-bottom: 4.5rem solid transparent;
+}
+
+/* Avoid flashing the floating exit over an embedded hero before hydration.
+ * Browsers with scripting disabled retain the ordinary standalone link. */
+@media (scripting: enabled) {
+  [data-template-draft]:not([data-template-standalone]) ~ [data-template-preview-exit] {
+    display: none;
+  }
+}
+
+/* Only the detail inspector marks its own frame. Standalone previews keep
+ * the exit control and the full shell, including its layout clearance. */
+[data-template-embedded] ~ [data-template-preview-exit],
+body:has([data-template-embedded] > *) [data-template-theme] {
+  display: none;
 }

@@ -121,7 +121,7 @@ test('catalog preview settings survive collapsing the toolbar, filtering and res
   const card = page.locator('#hero-basic')
   await card.getByRole('button', { name: 'Add hero-basic to the install command' }).click()
   const tray = page.getByRole('region', { name: 'Selected components' })
-  await expect(tray.locator('code')).toHaveText('npx payload-components add hero-basic')
+  await expect(tray.locator('code:visible')).toHaveText('npx payload-components add hero-basic')
   await expect(tray.getByRole('button', { name: 'Copy install command' })).toBeInViewport({
     ratio: 1,
   })

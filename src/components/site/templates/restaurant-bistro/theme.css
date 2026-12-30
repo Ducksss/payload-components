@@ -1,43 +1,4 @@
-/* Tansy (restaurant-bistro) scoped theme — the candlelit room.
- *
- * Convention (frozen contract): every rule in this file lives beneath the
- * [data-template-theme='restaurant-bistro'] root the shell renders. It
- * overrides the semantic variables the demo twins consume and adds named Tansy
- * tokens; it never touches :root, .dark, another template's scope, or
- * src/app/globals.css. The site stays forced-light — the night bands and the
- * candlelit plates below are intentional dark surfaces built from these
- * tokens, not a theme.
- *
- * Art direction — low light on a forced-light site, solved by inverting where
- * the light lives:
- *   · the PAGE stays warm cream paper; the candlelight lives in the objects on
- *     it — every backend-free image plate is repainted as a small dark still
- *     with a candle glow pooled in it, and each page carries exactly ONE night
- *     band (the room after dark);
- *   · headlines, dish names, and pull quotes move to the serif the root layout
- *     already loads (Instrument Serif), so every page reads as a written menu
- *     — which is the fiction: the menu is written at four, daily, by hand;
- *   · eyebrows drop the catalog pill for a copper small-caps course heading
- *     between two diamonds, the way a printed menu titles its courses;
- *   · body type steps up to 17px on an opened leading — "generous type" is one
- *     third of the brief, and an unhurried room reads at arm's length;
- *   · geometry is a printed card: one small radius everywhere, hairline rules
- *     between sections, and the reservation panel framed by a double rule like
- *     a menu cover.
- *
- * Contrast, measured (oklch → sRGB → WCAG, not guessed):
- *   · ink on paper 14.80:1, on the deep-cream band 13.73:1, on raised cream
- *     15.69:1;
- *   · muted ink (--ty-ink-soft) is held at AAA everywhere it can land:
- *     8.08:1 on paper, 7.50:1 on the deep band, 8.56:1 on raised cream;
- *   · burnt copper is the accent that survives as TYPE: 6.67:1 on paper,
- *     6.19:1 on the deep band, 7.08:1 on raised cream. Cream on a copper fill
- *     (every primary action) is 6.67:1, 8.41:1 on the hover step;
- *   · the night band: cream text 14.84:1 (13.23:1 on raised night), muted
- *     cream 8.96:1 (7.98:1 raised), and copper flips to candle amber — 8.53:1
- *     as type, 8.53:1 as the inverted primary action with night ink on it.
- *     Bright flame (--ty-flame) is a GLOW, never a text colour, anywhere. */
-
+/* Tansy uses cream menu paper, copper ink and local photographs of service. */
 [data-template-theme='restaurant-bistro'] {
   /* ————— Tansy palette ————— */
   --ty-paper: oklch(96.6% 0.018 88deg); /* the page: warm cream */
@@ -51,24 +12,13 @@
   --ty-night-text: oklch(95.8% 0.018 86deg);
   --ty-night-muted: oklch(80% 0.032 78deg);
 
-  /* The one accent, in three registers: copper reads on paper, candle reads on
-     night, flame is only ever light. */
   --ty-copper: oklch(46.5% 0.128 45deg);
   --ty-copper-deep: oklch(41% 0.118 44deg);
   --ty-candle: oklch(79% 0.112 72deg);
-  --ty-flame: oklch(70% 0.15 55deg);
 
   /* Accent-as-ink that survives the band it sits on: copper on paper,
      re-pointed to candle inside the night band below. */
   --ty-accent-ink: var(--ty-copper);
-
-  /* Candlelit plate defaults — sections move the glow so no two stills on the
-     site are the same photograph. */
-  --ty-plate: oklch(31% 0.034 54deg);
-  --ty-glow-x: 30%;
-  --ty-glow-y: 74%;
-  --ty-glow-mix: 58%;
-  --ty-table: 84%;
 
   /* ————— Semantic variables the twins consume ————— */
   --background: var(--ty-paper);
@@ -441,227 +391,258 @@
   font-weight: 600;
 }
 
-/* ————————————————————————— The candlelit plates ————————————————————————— */
+/* Cover. Ink over the centre and nav stays readable against the lamp and
+   the table linen. A separate line at the foot carries the service details. */
+[data-template-theme='restaurant-bistro'] [data-template-section='welcome'] {
+  --foreground: #fff9eb;
+  --muted-foreground: #fff6e8;
+  --primary: var(--ty-paper);
+  --primary-foreground: var(--ty-night);
+  --ty-accent-ink: var(--foreground);
+  background:
+    linear-gradient(to bottom, #160c06bf, #160c067d 13%, #160c0608 24%, #160c0621 68%, #160c06da),
+    radial-gradient(ellipse at center, #130b059c 0%, #130b0599 43%, #130b0540 65%, #130b0519 78%),
+    url('/templates/restaurant-bistro/tables.webp') center 54% / cover var(--ty-night);
+  color: var(--foreground);
 
-/* Every backend-free upload placeholder becomes a small candlelit still: deep
-   umber shade falling from the ceiling, a candle glow pooled where the
-   section says the light is, the flame's bright heart above it, and a thin
-   amber line where the table edge catches. It reads as the low-lit room the
-   copy describes rather than a missing photograph, it is derived entirely
-   from the tokens above, and no likeness — real or invented — is depicted
-   anywhere. Sections move --ty-glow-x/-y, the table height, and the plate
-   tint, so no two stills on the site are the same photograph. */
-[data-template-theme='restaurant-bistro']
-  [data-template-canvas]
-  :is(div[class*='aspect-'].bg-muted, .h-full.w-full.bg-muted) {
-  background-color: var(--ty-plate);
-  background-image:
-    /* the table edge, caught by the flame */
-    linear-gradient(
-      180deg,
-      transparent calc(var(--ty-table) - 1.5%),
-      color-mix(in oklab, var(--ty-candle) 38%, transparent) var(--ty-table),
-      color-mix(in oklab, var(--ty-candle) 12%, transparent) calc(var(--ty-table) + 3%),
-      transparent calc(var(--ty-table) + 16%)
-    ),
-    /* the flame's bright heart */
-    radial-gradient(
-        7% 9% at var(--ty-glow-x) calc(var(--ty-glow-y) - 7%),
-        color-mix(in oklab, var(--ty-candle) 88%, transparent),
-        transparent 100%
-      ),
-    /* the glow, pooled */
-    radial-gradient(
-        56% 54% at var(--ty-glow-x) var(--ty-glow-y),
-        color-mix(in oklab, var(--ty-flame) var(--ty-glow-mix), transparent),
-        color-mix(in oklab, var(--ty-flame) 16%, transparent) 48%,
-        transparent 74%
-      ),
-    /* ceiling shade */
-    linear-gradient(180deg, color-mix(in oklab, var(--ty-ink) 58%, transparent), transparent 46%),
-    /* shade gathering in the far corner */
-    radial-gradient(
-        110% 120% at calc(100% - var(--ty-glow-x)) -18%,
-        color-mix(in oklab, var(--ty-ink) 44%, transparent),
-        transparent 58%
-      );
+  & > [aria-hidden='true'] > div {
+    border: 0;
+    padding: 0 clamp(1.25rem, 5vw, 6rem);
+  }
+
+  & .max-w-4xl {
+    align-items: center;
+    max-width: 100rem;
+    text-align: center;
+    min-height: clamp(42rem, 96svh, 64rem);
+    padding-top: clamp(8rem, 11vw, 13rem);
+    padding-bottom: 1.75rem;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  & .max-w-4xl > :first-child {
+    margin-top: auto;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  & .max-w-3xl {
+    align-items: center;
+    max-width: none;
+    gap: 1.75rem;
+  }
+
+  & .tracking-display {
+    max-width: 7.4em;
+    font-size: clamp(3.5rem, min(9vw, 15svh), 9.5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-style: italic;
+  }
+
+  & .max-w-3xl p.max-w-2xl {
+    max-width: 25rem;
+    font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  & .rounded-full.tracking-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+  }
+
+  & .rounded-full.tracking-eyebrow::before,
+  & .rounded-full.tracking-eyebrow::after {
+    width: clamp(1rem, 20vw - 3rem, 2rem);
+    height: 1px;
+    transform: none;
+  }
+
+  & .gap-3:not(.flex-wrap) {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  & span.rounded-md.h-10 {
+    border-radius: 0;
+    font-size: 0.875rem;
+  }
+
+  & span.rounded-md.h-10.border {
+    padding-inline: 0.25rem;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+  }
+
+  & .flex-wrap.gap-3 {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  & .flex-wrap .rounded-full.px-3.py-1.text-sm {
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  & .flex-wrap .rounded-full.px-3.py-1.text-sm::after {
+    content: none;
+  }
+
+  @media (max-width: 48rem) {
+    & .max-w-4xl {
+      min-height: max(42rem, 92svh);
+      padding-top: 7rem;
+      padding-bottom: 2rem;
+    }
+    & .tracking-display {
+      font-size: clamp(3.375rem, 15vw, 6.5rem);
+    }
+    & .flex-wrap.gap-3 {
+      flex-direction: column;
+      gap: 0.375rem;
+      padding-top: 1rem;
+    }
+    & .flex-wrap .rounded-full.px-3.py-1.text-sm {
+      font-size: 0.6875rem;
+    }
+  }
 }
 
-/* Small round wells (the town's faces on the story page) are too small for a
-   still — they become lit windows: a warm pane glowing out of the night
-   surface, which on the "Porthmere keeps the lights on" band is the design
-   pun played straight. */
-[data-template-theme='restaurant-bistro']
-  [data-template-canvas]
-  .rounded-full
-  > .h-full.w-full.bg-muted {
-  background-color: var(--ty-night-raised);
-  background-image: radial-gradient(
-    72% 72% at 50% 60%,
-    color-mix(in oklab, var(--ty-candle) 76%, transparent),
-    color-mix(in oklab, var(--ty-flame) 30%, transparent) 56%,
-    transparent 88%
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ty-candle) 30%, transparent);
+/* Inside covers pair each chapter with its own service photograph. */
+[data-template-theme='restaurant-bistro'][data-page='menu'] {
+  --ty-cover: url('/templates/restaurant-bistro/garnish.webp');
 }
 
-/* ————————————————————————— Per-section light ————————————————————————— */
+[data-template-theme='restaurant-bistro'][data-page='private-dining'] {
+  --ty-cover: url('/templates/restaurant-bistro/wine-bar.webp');
+}
 
-/* Home, "The room": the counter lamp sits low left; the wide 16/7 still gets
-   a slightly higher table line so the zinc counter reads across it. */
+[data-template-theme='restaurant-bistro'][data-page='story'] {
+  --ty-cover: url('/templates/restaurant-bistro/saucing.webp');
+}
+
+[data-template-theme='restaurant-bistro'][data-page='visit'] {
+  --ty-cover: url('/templates/restaurant-bistro/booth.webp');
+}
+
+[data-template-theme='restaurant-bistro'] [data-template-section='hero'] {
+  & > [aria-hidden='true'] > div {
+    display: grid;
+    padding: clamp(1.5rem, 4vw, 4rem) clamp(1.25rem, 5vw, 6rem);
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: center;
+    max-width: 112rem;
+    margin-inline: auto;
+  }
+
+  & > [aria-hidden='true'] > div::after {
+    content: '';
+    height: 68vw;
+    background: var(--ty-cover) center / cover;
+  }
+
+  & .tracking-display {
+    font-size: clamp(3.875rem, 6.5vw, 7rem);
+    line-height: 1.015;
+  }
+
+  @media (min-width: 52rem) {
+    & > [aria-hidden='true'] > div {
+      grid-template-columns: 1fr 0.95fr;
+    }
+    & > [aria-hidden='true'] > div::after {
+      height: 100%;
+      min-height: clamp(30rem, 44vw, 47rem);
+    }
+  }
+}
+
+/* Use the kitchen at work for the team cards. No stock face stands in
+   for any of the fictional people in this story. */
+[data-template-theme='restaurant-bistro'] [data-template-canvas] .w-full.bg-muted {
+  background: var(--ty-photo) center / cover;
+}
+
 [data-template-theme='restaurant-bistro'] [data-template-section='the-room'] {
-  --ty-glow-x: 20%;
-  --ty-glow-y: 70%;
-  --ty-table: 80%;
-}
-
-/* Home, "Tonight, roughly": three dishes, three corners of the same room. */
-[data-template-theme='restaurant-bistro']
-  [data-template-section='tonight']
-  .flex-col
-  > div:nth-child(2) {
-  --ty-glow-x: 74%;
-  --ty-glow-y: 66%;
-  --ty-plate: oklch(29% 0.036 50deg);
-}
-
-[data-template-theme='restaurant-bistro']
-  [data-template-section='tonight']
-  .flex-col
-  > div:nth-child(3) {
-  --ty-glow-x: 46%;
-  --ty-glow-y: 82%;
-  --ty-table: 90%;
-  --ty-plate: oklch(33% 0.032 58deg);
-}
-
-/* Menu, "From the fire": the page's one image band burns hotter and lower
-   than anywhere else — coals, not candles. */
-[data-template-theme='restaurant-bistro'] [data-template-section='from-the-fire'] {
-  --ty-glow-mix: 74%;
-  --ty-glow-y: 92%;
-  --ty-table: 97%;
-  --ty-plate: oklch(27.5% 0.04 46deg);
-}
-
-[data-template-theme='restaurant-bistro']
-  [data-template-section='from-the-fire']
-  .flex-col
-  > div:nth-child(2) {
-  --ty-glow-x: 68%;
-}
-
-[data-template-theme='restaurant-bistro']
-  [data-template-section='from-the-fire']
-  .flex-col
-  > div:nth-child(3) {
-  --ty-glow-x: 44%;
-  --ty-glow-mix: 62%;
-}
-
-/* Story, "The idea": the menu is written at four, so this one still is
-   afternoon — the plate lifts, the light comes high from the window side, and
-   the table line sits where a desk would. */
-[data-template-theme='restaurant-bistro'] [data-template-section='the-idea'] {
-  --ty-glow-x: 72%;
-  --ty-glow-y: 30%;
-  --ty-glow-mix: 44%;
-  --ty-table: 70%;
-  --ty-plate: oklch(40% 0.032 62deg);
-}
-
-/* Story, "The people": six portraits, each lit from a different side, the
-   glow raised to head height. */
-[data-template-theme='restaurant-bistro'] [data-template-section='the-people'] .group {
-  --ty-glow-y: 58%;
-  --ty-glow-mix: 48%;
-  --ty-table: 92%;
-}
-
-[data-template-theme='restaurant-bistro']
-  [data-template-section='the-people']
-  .group:nth-child(2n) {
-  --ty-glow-x: 68%;
-}
-
-[data-template-theme='restaurant-bistro']
-  [data-template-section='the-people']
-  .group:nth-child(3n) {
-  --ty-glow-x: 48%;
-  --ty-plate: oklch(29% 0.032 50deg);
-}
-
-/* Private dining, "The Long Room": the twins nest a plate inside a plate, and
-   the theme uses that literally — the outer plate is the dark landing at the
-   top of the chandlery stair (flat, near-black, no glow), the inner 16/9 is
-   the lit room seen through the doorway, one long pool of light down the
-   middle where the table runs. */
-[data-template-theme='restaurant-bistro'] [data-template-canvas] .rounded-panel.bg-muted {
-  background-color: oklch(20.5% 0.024 52deg);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--ty-ink) 40%, transparent),
-    transparent 60%
-  );
+  --ty-photo: url('/templates/restaurant-bistro/supper.webp');
 }
 
 [data-template-theme='restaurant-bistro'] [data-template-section='the-long-room'] {
-  --ty-glow-x: 50%;
-  --ty-glow-y: 64%;
-  --ty-glow-mix: 66%;
-  --ty-table: 86%;
+  --ty-photo: url('/templates/restaurant-bistro/tables.webp');
 }
 
-/* ————————————————————————— The heroes ————————————————————————— */
-
-/* Candlelight comes from LOW: the home hero's wash rises from the foot of the
-   band — a wide warm glow under the serif headline — with a deeper cream
-   settling at the top and a hairline closing the band like the front of a
-   menu card. Ink keeps ≥13:1 at the warmest point of the wash. */
-[data-template-theme='restaurant-bistro'] [data-template-section='welcome'] {
-  background-image:
-    radial-gradient(
-      64rem 30rem at 50% calc(100% + 16rem),
-      color-mix(in oklab, var(--ty-flame) 20%, transparent),
-      transparent 68%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--ty-paper-deep) 78%, transparent),
-      transparent 56%
-    );
-  box-shadow: inset 0 -1px 0 var(--border);
+[data-template-theme='restaurant-bistro'] [data-template-section='the-idea'] {
+  --ty-photo: url('/templates/restaurant-bistro/garnish.webp');
 }
 
-[data-template-theme='restaurant-bistro']
-  [data-template-section='welcome']
-  > [aria-hidden='true']
-  > div {
-  padding-block: clamp(4.5rem, 9.5vw, 7.5rem) clamp(4rem, 8vw, 6rem);
-}
+[data-template-theme='restaurant-bistro'] [data-template-section='tonight'],
+[data-template-theme='restaurant-bistro'] [data-template-section='from-the-fire'] {
+  & .grid:first-child {
+    --ty-photo: url('/templates/restaurant-bistro/fish.webp');
+  }
+  & .grid:nth-child(2) {
+    --ty-photo: url('/templates/restaurant-bistro/main.webp');
+  }
+  & .grid:nth-child(3) {
+    --ty-photo: url('/templates/restaurant-bistro/greens.webp');
+  }
 
-/* Interior page headers take the same light, dialled back — one header
-   treatment for the whole site. */
-[data-template-theme='restaurant-bistro'] [data-template-section='hero'] {
-  background-image:
-    radial-gradient(
-      56rem 24rem at 50% calc(100% + 14rem),
-      color-mix(in oklab, var(--ty-flame) 12%, transparent),
-      transparent 66%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--ty-paper-deep) 62%, transparent),
-      transparent 58%
-    );
-  box-shadow: inset 0 -1px 0 var(--border);
-}
+  & .tracking-heading {
+    font-size: clamp(2rem, 3.4vw, 3.375rem);
+    line-height: 1.1;
+  }
 
-[data-template-theme='restaurant-bistro']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > div {
-  padding-block: clamp(3.5rem, 7vw, 5.25rem) clamp(3rem, 6vw, 4.5rem);
+  @media (min-width: 40rem) {
+    & .grid:nth-child(even) .rounded-card {
+      order: 1;
+    }
+  }
+}
+[data-template-theme='restaurant-bistro'] [data-template-section='tonight'] .grid:nth-child(2) {
+  --ty-photo: url('/templates/restaurant-bistro/garnish.webp');
+}
+[data-template-theme='restaurant-bistro'] [data-template-section='tonight'] .grid:nth-child(3) {
+  --ty-photo: url('/templates/restaurant-bistro/wine.webp');
+}
+[data-template-theme='restaurant-bistro'] [data-template-section='the-people'],
+[data-template-theme='restaurant-bistro'] [data-template-section='the-harbour'] {
+  & .grid > :nth-child(1),
+  & .size-14:nth-child(1) {
+    --ty-photo: url('/templates/restaurant-bistro/greens.webp');
+  }
+  & .grid > :nth-child(2),
+  & .size-14:nth-child(2) {
+    --ty-photo: url('/templates/restaurant-bistro/wine-bar.webp');
+  }
+  & .grid > :nth-child(3),
+  & .size-14:nth-child(3) {
+    --ty-photo: url('/templates/restaurant-bistro/fish.webp');
+  }
+  & .grid > :nth-child(4),
+  & .size-14:nth-child(4) {
+    --ty-photo: url('/templates/restaurant-bistro/wine.webp');
+  }
+  & .grid > :nth-child(5),
+  & .size-14:nth-child(5) {
+    --ty-photo: url('/templates/restaurant-bistro/main.webp');
+  }
+  & .grid > :nth-child(6),
+  & .size-14:nth-child(6) {
+    --ty-photo: url('/templates/restaurant-bistro/booth.webp');
+  }
+  & .size-14:nth-child(7) {
+    --ty-photo: url('/templates/restaurant-bistro/supper.webp');
+  }
 }
 
 /* ————————————————————————— Per-section refinements ————————————————————————— */
@@ -766,133 +747,107 @@
   font-weight: 400;
 }
 
-/* Portrait plates step down from h-96 — six full-height empty frames would
-   swallow the page — and take a hairline ring so the candlelit stills sit ON
-   the deep-cream band rather than punching holes in it. */
 [data-template-theme='restaurant-bistro'] [data-template-section='the-people'] .h-96 {
-  border-radius: 0.375rem;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ty-ink) 22%, transparent);
-  height: 15rem;
+  aspect-ratio: 4/3;
+  height: auto;
 }
 
-@media (min-width: 64rem) {
-  [data-template-theme='restaurant-bistro'] [data-template-section='the-people'] .h-96 {
-    height: 17rem;
-  }
+/* The masthead floats over the room on the cover. The inside pages have
+   a paper masthead so that the menu never shares space with the picture. */
+[data-template-theme='restaurant-bistro'] .tansy-header {
+  position: relative;
+  padding-inline: clamp(0.875rem, 5vw, 6rem);
 }
 
-/* ————————————————————————— Shell chrome ————————————————————————— */
-
-/* The strip above the masthead is the evening sky over the room: night ink,
-   the hours in tracked caps, and the phone number in candle — the single
-   most important string on the site, at the highest point of every page. */
-[data-template-theme='restaurant-bistro'] .tansy-utility {
-  background-color: var(--ty-night);
-  color: var(--ty-night-muted);
-}
-
-[data-template-theme='restaurant-bistro'] .tansy-utility-fact {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.7;
-  text-transform: uppercase;
-}
-
-[data-template-theme='restaurant-bistro'] .tansy-utility-phone {
-  color: var(--ty-candle);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+[data-template-theme='restaurant-bistro'][data-page='home'] .tansy-header {
+  position: absolute;
+  inset: 0 0 auto;
+  color: var(--ty-paper);
 }
 
 [data-template-theme='restaurant-bistro'] .tansy-masthead {
-  background-color: var(--ty-paper);
-  box-shadow: inset 0 -1px 0 var(--border);
-}
-
-/* The wordmark is the menu cover: Tansy in the serif at size, the town in
-   copper small caps beneath it. */
-[data-template-theme='restaurant-bistro'] .tansy-wordmark {
   display: flex;
-  flex-direction: column;
-  gap: 0.1875rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-block: clamp(0.875rem, 1.6vw, 1.75rem);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 }
 
-[data-template-theme='restaurant-bistro'] .tansy-wordmark-name {
-  color: var(--foreground);
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1;
+[data-template-theme='restaurant-bistro'] .tansy-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  font: italic 400 clamp(2.375rem, 4.1vw, 3.5rem) / 1 var(--font-serif);
+  letter-spacing: -0.04em;
 }
 
-[data-template-theme='restaurant-bistro'] .tansy-wordmark-place {
-  color: var(--ty-copper);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  line-height: 1;
-  text-transform: uppercase;
+[data-template-theme='restaurant-bistro'] .tansy-wordmark svg {
+  width: 0.72em;
+  height: 1em;
 }
 
 [data-template-theme='restaurant-bistro'] .tansy-nav-link {
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color 0.15s ease-out;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-underline-offset: 0.45rem;
+  text-decoration-thickness: 1px;
 }
 
-[data-template-theme='restaurant-bistro'] .tansy-nav-link:hover {
-  color: var(--foreground);
-}
-
-/* The active page carries a copper diamond beneath it — the same fleuron the
-   eyebrows use, so the chrome and the canvas speak one language. */
-[data-template-theme='restaurant-bistro'] .tansy-nav-link {
-  position: relative;
-}
-
-[data-template-theme='restaurant-bistro'] .tansy-nav-link[data-tansy-active] {
-  color: var(--foreground);
-}
-
-[data-template-theme='restaurant-bistro'] .tansy-nav-link[data-tansy-active]::after {
-  background-color: var(--ty-copper);
-  bottom: 0.375rem;
-  content: '';
-  height: 0.3125rem;
-  left: 50%;
-  position: absolute;
-  transform: translateX(-50%) rotate(45deg);
-  width: 0.3125rem;
+[data-template-theme='restaurant-bistro'] .tansy-nav-link:is(:hover, [data-tansy-active]) {
+  text-decoration-line: underline;
 }
 
 [data-template-theme='restaurant-bistro'] .tansy-action {
-  background-color: var(--ty-copper);
-  border-radius: 0.25rem;
-  color: oklch(97.8% 0.012 88deg);
-  transition: background-color 0.15s ease-out;
+  padding: 0.875rem clamp(0.875rem, 2vw, 1.875rem);
+  border: 1px solid currentColor;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color 160ms,
+    color 160ms;
 }
 
 [data-template-theme='restaurant-bistro'] .tansy-action:hover {
-  background-color: var(--ty-copper-deep);
+  background: var(--ty-night);
+  color: var(--ty-paper);
 }
 
-[data-template-theme='restaurant-bistro'] .tansy-trigger {
-  border: 1px solid color-mix(in oklab, var(--ty-copper) 55%, var(--border));
-  border-radius: 0.25rem;
-  color: var(--foreground);
+[data-template-theme='restaurant-bistro'][data-page='home'] .tansy-action:hover {
+  background: var(--ty-paper);
+  color: var(--ty-night);
+}
+
+@media (max-width: 63.99rem) {
+  [data-template-theme='restaurant-bistro'] .tansy-action {
+    margin-inline-start: auto;
+    font-size: 0.8125rem;
+    padding-block: 0.6875rem;
+  }
 }
 
 [data-template-theme='restaurant-bistro'] .tansy-trigger-bar {
-  background-color: currentcolor;
-  display: block;
-  height: 2px;
-  width: 1.125rem;
+  background: currentColor;
+  height: 1.5px;
+  width: 1.5rem;
+}
+
+[data-template-theme='restaurant-bistro'] .tansy-trigger-bar + .tansy-trigger-bar {
+  margin-top: 3px;
+}
+
+[data-template-theme='restaurant-bistro']
+  .tansy-trigger[aria-expanded='true']
+  .tansy-trigger-bar:first-child {
+  transform: translateY(4.25px) rotate(45deg);
+}
+
+[data-template-theme='restaurant-bistro']
+  .tansy-trigger[aria-expanded='true']
+  .tansy-trigger-bar:last-child {
+  transform: translateY(-4.25px) rotate(-45deg);
 }
 
 /* The mobile sheet is a plain full-width card flush under the masthead:
@@ -927,7 +882,7 @@
 }
 
 [data-template-theme='restaurant-bistro'] .tansy-focus:focus-visible {
-  outline: 2px solid var(--ty-copper);
+  outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
@@ -952,8 +907,6 @@
   text-transform: uppercase;
 }
 
-/* The rail is the same night as the utility strip, so the page closes the way
-   it opened — the room, after dark. */
 [data-template-theme='restaurant-bistro'] .tansy-rail {
   background-color: var(--ty-night);
   color: var(--ty-night-muted);

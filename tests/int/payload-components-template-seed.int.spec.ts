@@ -3,7 +3,7 @@ import path from 'node:path'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import * as add from '../../tools/payload-components/commands/add'
+import * as batch from '../../tools/payload-components/commands/add-batch'
 import { addTemplateCommand } from '../../tools/payload-components/commands/add-template'
 import { applyPayloadFragments, detectProject } from '../../tools/payload-components/project'
 import {
@@ -12,7 +12,11 @@ import {
   writeTemplateSeedScripts,
 } from '../../tools/payload-components/seed/template-seed'
 import { recordInstalledState } from '../../tools/payload-components/state'
-import { loadTemplateManifest } from '../../tools/payload-components/templates'
+import {
+  loadAllTemplateManifests,
+  loadTemplateManifest,
+  selectTemplatePages,
+} from '../../tools/payload-components/templates'
 import { loadManifest } from '../../tools/payload-components/manifest'
 
 import { createInstallFixtureForComponents } from './payload-components-fixture'
@@ -23,8 +27,7 @@ import { createInstallFixtureForComponents } from './payload-components-fixture'
  * naive fan-out would have them all claim the same one. */
 
 const fixtureDirs: string[] = []
-/* portfolio-solo is the smallest template (17 blocks, 5 pages) and its pages
- * share hero and content blocks, so it exercises the collision case. */
+/* Portfolio pages share hero and content blocks, exercising the collision case. */
 const TEMPLATE_SLUG = 'portfolio-solo'
 
 afterEach(async () => {
@@ -32,8 +35,8 @@ afterEach(async () => {
   vi.restoreAllMocks()
 })
 
-const installTemplateFixture = async () => {
-  const template = await loadTemplateManifest(TEMPLATE_SLUG)
+const installTemplateFixture = async (slug = TEMPLATE_SLUG, page?: string) => {
+  const template = selectTemplatePages(await loadTemplateManifest(slug), page)
   const { fixtureDir, manifests } = await createInstallFixtureForComponents(template.components, {
     preseedSource: true,
   })
@@ -72,8 +75,38 @@ describe('template seed targets', () => {
     expect(target.slug).toBe(`payload-components-demo-${TEMPLATE_SLUG}-home`)
     expect(target.ownership).toEqual({
       id: `template:${TEMPLATE_SLUG}:home`,
-      version: `${template.revision}.0.0`,
+      version: '2.0.0',
     })
+  })
+
+  it('keys every ownership version to the ordered layout, independently of previews and scope', async () => {
+    for (const template of await loadAllTemplateManifests()) {
+      for (const page of template.pages) {
+        const configFileRelPath = 'src/payload.config.ts'
+        const target = buildTemplateSeedTarget({ configFileRelPath, page, template })
+        const selected = selectTemplatePages(template, templatePageKey(page), true)
+        const preview = { ...selected, revision: template.revision + 1 }
+        const ownership = (components: string[]) =>
+          buildTemplateSeedTarget({
+            configFileRelPath,
+            curated: true,
+            template: preview,
+            page: { ...page, components },
+          }).ownership!
+        expect(ownership(page.components)).toEqual(target.ownership)
+        const repeated = [...page.components, page.components[0]]
+        const changed = ownership(repeated)
+        expect(changed.id).toBe(target.ownership!.id)
+        expect(changed.version).not.toBe(target.ownership!.version)
+        expect(changed.compatibleVersions).toBeUndefined()
+        // A symmetric layout (e.g. the magazine archive) is unchanged by
+        // reversal. Move a distinct block between the ends to test order.
+        const other = page.components[0] === 'hero-basic' ? 'content-columns' : 'hero-basic'
+        expect(ownership([other, ...repeated]).version).not.toBe(
+          ownership([...repeated, other]).version,
+        )
+      }
+    }
   })
 
   it('derives a distinct identity, script, and state path for every page', async () => {
@@ -169,7 +202,7 @@ describe('writeTemplateSeedScripts', () => {
 
   it('reports one package-manager command for all the drafts after a successful --demo install', async () => {
     const { fixtureDir, template } = await installTemplateFixture()
-    vi.spyOn(add, 'addCommand').mockResolvedValue(undefined)
+    vi.spyOn(batch, 'addBatchCommand').mockResolvedValue(undefined)
     const messages: string[] = []
     vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
       messages.push(String(chunk))
@@ -190,6 +223,71 @@ describe('writeTemplateSeedScripts', () => {
     expect(output).toContain('resets its verified draft to samples')
     expect(output).toContain('recover-a-deleted-template-page')
     expect(output).not.toContain('Pages to assemble in /admin')
+  })
+
+  it('writes only the selected curated draft and lists every unfinished action', async () => {
+    const { fixtureDir, template } = await installTemplateFixture(
+      'restaurant-bistro',
+      'private-dining',
+    )
+    const messages: string[] = []
+    vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+      messages.push(String(chunk))
+      return true
+    })
+
+    await addTemplateCommand({
+      cwd: fixtureDir,
+      demo: true,
+      page: 'private-dining',
+      curated: true,
+      templateSlug: template.slug,
+    })
+
+    const output = messages.join('')
+    const dir = path.join(fixtureDir, 'payload-components')
+    const runner = 'seed-template-restaurant-bistro--page-private-dining--curated.ts'
+    const script = 'seed-template-restaurant-bistro-private-dining--curated.ts'
+    expect((await readdir(dir)).sort()).toEqual([runner, script].sort())
+    expect(await readdir(path.join(fixtureDir, '.payload-components', 'demo-state'))).toEqual([
+      'template-restaurant-bistro-private-dining.json',
+    ])
+    const text = await readFile(path.join(dir, runner), 'utf8')
+    expect(text).toContain(template.pages[0].title)
+    expect(text).not.toContain('payload.update')
+    expect(text).not.toContain('payload.delete')
+    expect(output).toContain(`pnpm exec payload run payload-components/${runner}`)
+    expect(output).toContain('1 draft Page:')
+    expect(output).toContain(
+      'Configure a handler for "Send the enquiry" in enquire (/private-dining)',
+    )
+    for (const { label, section } of template.pages[0].curated!.unresolvedLinks) {
+      expect(output).toContain(`Replace # for "${label}" in ${section}`)
+    }
+  })
+
+  it('prepares five curated pages in one runner and keeps the contact form inactive', async () => {
+    const { fixtureDir, template } = await installTemplateFixture('restaurant-bistro')
+    const messages: string[] = []
+    vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+      messages.push(String(chunk))
+      return true
+    })
+    await addTemplateCommand({
+      cwd: fixtureDir,
+      demo: true,
+      curated: true,
+      templateSlug: template.slug,
+    })
+    const dir = path.join(fixtureDir, 'payload-components')
+    const runner = 'seed-template-restaurant-bistro--curated.ts'
+    const script = await readFile(path.join(dir, runner), 'utf8')
+    expect(await readdir(dir)).toHaveLength(6)
+    for (const page of template.pages) expect(script).toContain(page.title)
+    expect(script).toContain('Anything we should know')
+    expect(script).not.toContain('payload.update')
+    expect(messages.join('')).toContain('"Ask for a table" in book is disabled.')
+    expect(messages.join('')).toContain(`pnpm exec payload run payload-components/${runner}`)
   })
 
   it('writes a single self-contained runner with every draft in page order', async () => {

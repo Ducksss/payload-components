@@ -1,19 +1,21 @@
-# Northline (agency-studio) — asset provenance
+# Northline — image credits
 
-This concept ships **no runtime raster assets**. The template definition
-(`src/lib/templates/agency-studio.ts`) declares `assets: []`.
+Northline, its clients, founders, commissions and results are fictional. The photographs illustrate a concept. They do not identify or imply endorsement by the people or organizations represented.
 
-- All imagery on the preview pages is presentational: the demo twins render
-  backend-free placeholder surfaces (gradient posters, `bg-muted` plates,
-  monogram avatars), tinted by the scoped theme in
-  `src/components/site/templates/agency-studio/theme.css`.
-- Typography uses only the fonts the root layout already loads via
-  `next/font` (Geist Sans, Geist Mono, Instrument Serif). No new font files
-  are added by this template.
-- All copy, client names, people, metrics, and testimonials are original
-  fiction written for this concept. Any resemblance to real companies or
-  people is coincidental.
-- Poster images under `public/templates/agency-studio/posters/` are **build
-  artifacts** generated later by `tools/templates/capture.ts` from the
-  template's own preview routes; they are screenshots of this repository's
-  rendered output and carry the repository license.
+## Photography
+
+Each photograph was requested at the dimensions below and encoded locally as WebP for this preview. The photographs retain the [Unsplash License](https://unsplash.com/license). The browser never needs to contact Unsplash.
+
+- `tidewater.webp` (1680 × 1160) by [Look Up Look Down Photography](https://unsplash.com/photos/a-ferry-travels-across-the-water-leaving-a-wake-xO2zmRDo7Tc)
+- `letterpress.webp` (1440 × 970) by [Egor Myznik](https://unsplash.com/photos/wooden-letterpress-type-blocks-IIeILbUe8Eo)
+- `studio.webp` (1536 × 960) by [Tiago ib Machado](https://unsplash.com/photos/modern-open-plan-office-workspace-rRpYF8BIInI)
+- `atrium.webp` (1440 × 1200) by [argelis disla](https://unsplash.com/photos/dark-concrete-building-interior-with-red-railings-and-multiple-levels-FUtEOxWGeP4)
+- `facade.webp` (1280 × 960) by [CHRSNDRSN](https://unsplash.com/photos/red-and-clear-concrete-glass-building-low-angle-photography-E_qQaw1zDdk)
+
+## Original artwork
+
+`cobalt.svg` is an original book cover for the Cobalt Editions campaign released under the repository’s MIT license.
+
+## Posters
+
+The JPEGs in `posters/` are generated from these pages by `pnpm templates:capture`. Source images remain subject to their licenses. The CLI installs blocks and optional copy. It does not copy these preview assets.

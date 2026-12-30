@@ -1,0 +1,506 @@
+[data-template-theme='watch-atelier'] {
+  --verrin-ink: #162e2c;
+  --verrin-paper: #f3f0e9;
+  --verrin-gutter: max(6vw, calc(50vw - 46rem));
+  --background: var(--verrin-paper);
+  --foreground: var(--verrin-ink);
+  --muted-foreground: #4e534f;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --border: #ccc5b7;
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --brand: var(--foreground);
+  --radius: 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  & a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  & a:focus-visible,
+  & input:focus-visible + span {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  & header,
+  & footer > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: 1.2rem var(--verrin-gutter);
+    column-gap: 2rem;
+  }
+  & header {
+    background: #fbfaf6;
+    border-bottom: 1px solid #d7d3c8;
+  }
+  & .verrin-sign {
+    font-family: var(--verrin-serif), Georgia, serif;
+    text-transform: uppercase;
+    gap: 0.8rem;
+    letter-spacing: 0.155em;
+    font-size: 1.55rem;
+    justify-self: start;
+  }
+  & nav {
+    display: flex;
+    gap: clamp(1.5rem, 2.9vw, 3rem);
+    font-size: 0.92rem;
+  }
+  & nav a:is([aria-current], :hover),
+  & .verrin-address:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.5em;
+  }
+  & .verrin-address {
+    justify-self: end;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+  }
+  & footer {
+    background: var(--verrin-ink);
+    padding: 3.5rem var(--verrin-gutter) 2rem;
+    color: var(--verrin-paper);
+  }
+  & footer > div {
+    padding: 0 0 2rem;
+  }
+  & footer p {
+    font-size: 0.82rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #81918b;
+  }
+  & [data-template-section] > [aria-hidden] > .rounded-frame {
+    padding: clamp(4rem, 7vw, 8rem) var(--verrin-gutter);
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+  &[data-verrin-page='home'] main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  &[data-verrin-page='home'] [data-template-canvas] {
+    display: contents;
+  }
+  & .verrin-config,
+  & [data-template-section='courbe'] {
+    grid-area: 1/1;
+  }
+  & .verrin-config {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    min-height: clamp(41rem, 53vw, 57rem);
+    background: linear-gradient(110deg, #f8f6f0 24%, #e9e5dc 57%, #c7c5bf 94%);
+    position: relative;
+    isolation: isolate;
+  }
+  & .verrin-stage {
+    position: absolute;
+    inset: 0 0 0 42%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    z-index: -1;
+  }
+  & .verrin-watch {
+    position: absolute;
+    width: clamp(31rem, 43vw, 48rem);
+    height: auto;
+    transform: rotate(14deg);
+    filter: drop-shadow(4px 10px 4px #25160647) drop-shadow(19px 32px 20px #21180155);
+  }
+  & [data-template-section='courbe'] {
+    align-self: center;
+    z-index: 1;
+    pointer-events: none;
+    margin-bottom: 19rem;
+    & > [aria-hidden] > .rounded-frame {
+      padding-block: 0;
+      overflow: visible;
+    }
+    & :is(.max-w-4xl, .max-w-3xl) {
+      margin: 0;
+      max-width: 40vw;
+    }
+    & .tracking-display {
+      font:
+        400 clamp(4.1rem, 7.6vw, 8.4rem)/1.05 var(--verrin-serif),
+        Georgia,
+        serif;
+      letter-spacing: -0.07em;
+    }
+    & .tracking-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      background: none;
+      padding: 0;
+      border: 0;
+      color: var(--foreground);
+    }
+    & p {
+      font-size: clamp(1rem, 1.35vw, 1.4rem);
+      line-height: 1.55;
+      max-width: 23em;
+    }
+  }
+  & .verrin-materials {
+    grid-column: 1;
+    align-self: center;
+    margin-top: 17rem;
+    margin-left: var(--verrin-gutter);
+    width: min(35vw, 26rem);
+  }
+  & .verrin-materials fieldset {
+    border-top: 1px solid #abae9e;
+    padding: 1.25rem 0;
+    display: flow-root;
+  }
+  & .verrin-materials legend {
+    float: left;
+    font-size: 0.92rem;
+    font-weight: 550;
+    line-height: 2.75rem;
+  }
+  & .verrin-materials fieldset > div {
+    display: flex;
+    gap: clamp(0.8rem, 1.7vw, 1.7rem);
+    justify-content: end;
+  }
+  & .verrin-materials label {
+    position: relative;
+    cursor: pointer;
+  }
+  & .verrin-materials input {
+    position: absolute;
+    scroll-margin-block: 5rem;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & .verrin-materials label > span {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    min-width: 3rem;
+  }
+  & .verrin-materials i {
+    width: 2.4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px #2718082b;
+  }
+  & .verrin-materials input:checked + span i {
+    outline: 1.5px solid;
+    outline-offset: 3px;
+  }
+  & .verrin-materials input:is(:hover, :checked) + span {
+    text-decoration: underline;
+    text-underline-offset: 0.27em;
+  }
+  & .verrin-materials output {
+    display: block;
+    border-top: 1px solid #abae9e;
+    padding-top: 1.2rem;
+    font:
+      400 1.17rem/1.2 var(--verrin-serif),
+      Georgia,
+      serif;
+  }
+}
+
+[data-template-theme='watch-atelier'] {
+  & [data-tone='contrast'] {
+    --background: #102a2a;
+    --foreground: #fbf8ec;
+    --muted-foreground: #dadcd3;
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --border: #637170;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  & [data-tone='muted'] {
+    background: #e4ded2;
+  }
+  & [data-template-canvas] :is(.max-w-5xl, .max-w-6xl) {
+    max-width: none;
+  }
+  & [data-template-canvas] :is(.rounded-panel, .rounded-card, .rounded-inset) {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  & [data-template-section]:not([data-template-section='courbe']) {
+    & :is(.tracking-heading, .tracking-display, .tracking-title) {
+      font-family: var(--verrin-serif), Georgia, serif;
+      line-height: 1.08;
+      font-weight: 400;
+      letter-spacing: -0.052em;
+      text-wrap: balance;
+    }
+    & .tracking-display {
+      font-size: clamp(2.7rem, 5.4vw, 6.3rem);
+    }
+    & .tracking-heading {
+      font-size: clamp(2.1rem, 3.5vw, 4.15rem);
+    }
+    & .tracking-title {
+      font-size: clamp(1.5rem, 2.1vw, 2.5rem);
+      letter-spacing: -0.035em;
+    }
+    & .tracking-eyebrow {
+      background: none;
+      color: var(--foreground);
+      padding: 0;
+      border: 0;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.73rem;
+    }
+    & p {
+      font-size: clamp(1rem, 1.22vw, 1.25rem);
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+    & .max-w-5xl.grid {
+      column-gap: clamp(2.5rem, 7vw, 8rem);
+    }
+    & .bg-muted.w-full {
+      background: var(--verrin-image) var(--verrin-focus, center) / cover no-repeat;
+    }
+    & .max-w-5xl.grid .bg-muted.w-full {
+      aspect-ratio: 9/10;
+    }
+    & blockquote {
+      padding: 1.3rem 0 0;
+      border: 0;
+      border-top: 1px solid var(--border);
+    }
+    & blockquote p {
+      font:
+        italic clamp(1.3rem, 1.9vw, 2.25rem)/1.45 Georgia,
+        serif;
+    }
+  }
+  & [data-template-section='bridge'] {
+    --verrin-image: url('/templates/watch-atelier/bridges.webp');
+  }
+  & [data-template-section='proportion'] {
+    --verrin-image: url('/templates/watch-atelier/tweezers.webp');
+  }
+  & [data-template-section='calibre'] {
+    --verrin-image: url('/templates/watch-atelier/spindle.webp');
+    --verrin-focus: center 59%;
+  }
+  & [data-template-section='setting'] {
+    --verrin-image: url('/templates/watch-atelier/calibre.webp');
+  }
+  & [data-template-section='loupe'] {
+    --verrin-image: url('/templates/watch-atelier/inspection.webp');
+    & .rounded-panel {
+      padding: 0;
+    }
+  }
+  & [data-template-section='leather'] {
+    --verrin-image: url('/templates/watch-atelier/grain.webp');
+  }
+  & [data-template-section='cut'] {
+    & .grid:nth-child(1) {
+      --verrin-image: url('/templates/watch-atelier/pattern.webp');
+    }
+    & .grid:nth-child(2) {
+      --verrin-image: url('/templates/watch-atelier/fit.webp');
+    }
+    & .grid:nth-child(3) {
+      --verrin-image: url('/templates/watch-atelier/needle.webp');
+    }
+  }
+  & [data-template-section='window'] {
+    --verrin-image: url('/templates/watch-atelier/workshop.webp');
+  }
+  & [data-template-section='teacher'] {
+    --verrin-image: url('/templates/watch-atelier/partners.webp');
+  }
+  & [data-template-section='water'] {
+    --verrin-image: url('/templates/watch-atelier/lake.webp');
+  }
+  & [data-template-section='final-look'] {
+    --verrin-image: url('/templates/watch-atelier/loupe.webp');
+  }
+  & [data-template-section='morning'] {
+    --verrin-image: url('/templates/watch-atelier/tools.webp');
+  }
+  & [data-template-section='return'] {
+    --verrin-image: url('/templates/watch-atelier/bench.webp');
+  }
+  & [data-template-section='records'] {
+    --verrin-image: url('/templates/watch-atelier/window.webp');
+    & .max-w-5xl::after {
+      content: '';
+      background: var(--verrin-image) center 41% / cover;
+      aspect-ratio: 4/3;
+      width: 100%;
+      grid-column: 1;
+    }
+  }
+}
+@media (min-width: 900px) {
+  [data-template-theme='watch-atelier'] {
+    &
+      :is([data-template-section='setting'], [data-template-section='water'])
+      .max-w-5xl.grid
+      > .rounded-panel {
+      order: 2;
+    }
+    & [data-template-section='cut'] .grid:nth-child(even) > .rounded-card {
+      order: 2;
+    }
+    & [data-template-section='records'] .max-w-5xl::after {
+      grid-row: 1/3;
+    }
+    & [data-template-section='records'] .max-w-5xl > div {
+      grid-column: 2;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  [data-template-theme='watch-atelier'] {
+    --verrin-gutter: 5vw;
+    & header,
+    & footer > div {
+      grid-template-columns: auto 1fr;
+    }
+    & nav {
+      justify-self: end;
+      gap: 2.4vw;
+    }
+    & .verrin-address {
+      display: none;
+    }
+    & .verrin-watch {
+      width: 51vw;
+    }
+    & .verrin-materials {
+      width: 39vw;
+    }
+    & .verrin-materials fieldset > div {
+      gap: 0.55rem;
+    }
+    & .verrin-materials legend {
+      font-size: 0.86rem;
+    }
+    & [data-template-section='courbe'] .tracking-display {
+      font-size: 7.8vw;
+    }
+    & [data-template-section='courbe'] p {
+      font-size: 1rem;
+    }
+  }
+}
+@media (max-width: 760px) {
+  [data-template-theme='watch-atelier'] {
+    --verrin-gutter: 5vw;
+    & header,
+    & footer > div {
+      grid-template-columns: 100%;
+      justify-items: center;
+      gap: 0.2rem;
+    }
+    & header {
+      padding-block: 0.45rem 0.25rem;
+    }
+    & .verrin-sign {
+      justify-self: center;
+      font-size: 1.35rem;
+    }
+    & nav {
+      justify-self: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 28rem;
+      gap: 0.25rem;
+      font-size: clamp(0.755rem, 3.35vw, 0.96rem);
+    }
+    & footer {
+      padding-block: 2rem;
+    }
+    & footer p {
+      text-align: center;
+    }
+    & .verrin-config {
+      display: contents;
+    }
+    & .verrin-stage {
+      position: relative;
+      grid-area: 1/1;
+      inset: auto;
+      height: clamp(16.2rem, 78vw, 26rem);
+      z-index: 0;
+      background: linear-gradient(128deg, #fcfaf4, #e6e1d6 52%, #bdbbb5);
+    }
+    & .verrin-watch {
+      width: clamp(17rem, 80vw, 27rem);
+    }
+    & [data-template-section='courbe'] {
+      grid-area: 2/1;
+      margin-bottom: 0;
+      padding: 1.65rem 0 1.25rem;
+      & :is(.max-w-4xl, .max-w-3xl, .flex-col) {
+        max-width: none;
+        gap: 0.6rem;
+      }
+      & .tracking-display {
+        font-size: clamp(2.85rem, 11vw, 4.7rem);
+      }
+      & .tracking-eyebrow {
+        font-size: 0.67rem;
+      }
+      & p {
+        font-size: 0.96rem;
+        line-height: 1.48;
+        max-width: 29rem;
+      }
+    }
+    & .verrin-materials {
+      grid-area: 3/1;
+      width: auto;
+      margin: 0 var(--verrin-gutter) 2rem;
+    }
+    & .verrin-materials fieldset {
+      padding: 0.85rem 0;
+    }
+    & .verrin-materials legend {
+      font-size: 0.86rem;
+    }
+    & .verrin-materials fieldset > div {
+      gap: clamp(0.7rem, 5vw, 3rem);
+    }
+    & .verrin-materials i {
+      width: 2rem;
+    }
+    & .verrin-materials output {
+      font-size: 1.05rem;
+    }
+    & [data-template-section]:not([data-template-section='courbe']) {
+      & > [aria-hidden] > .rounded-frame {
+        padding-block: 3.4rem;
+      }
+      & .bg-muted.w-full {
+        aspect-ratio: 4/3;
+      }
+      & .max-w-5xl.grid .bg-muted.w-full {
+        aspect-ratio: 1/1;
+      }
+    }
+  }
+}

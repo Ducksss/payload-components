@@ -27,7 +27,7 @@ export const FeatureCardsMedia: Block = {
       type: 'array',
       required: true,
       minRows: 2,
-      maxRows: 4,
+      maxRows: 6,
       admin: {
         initCollapsed: true,
       },

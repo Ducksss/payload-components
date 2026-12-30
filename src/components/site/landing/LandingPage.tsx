@@ -93,6 +93,9 @@ export async function LandingPage() {
           </Link>
           <AddCommand />
         </div>
+        <Link className="lp-link lp-draft" href="/templates/restaurant-bistro?draft=home#inspector">
+          Try an editable restaurant page →
+        </Link>
       </section>
 
       <section aria-label="How it works" className="lp-wrap">

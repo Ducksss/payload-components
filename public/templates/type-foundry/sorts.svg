@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>The type case</title>
+  <defs>
+    <g id="leaf" fill="#11110f">
+      <path d="M0 0h192A192 192 0 0 1 0 192Z" />
+      <path d="M384 384H192a192 192 0 0 1 192-192Z" />
+      <path d="M0 384V192a192 192 0 0 1 192 192Z" />
+      <path d="M384 0v192A192 192 0 0 1 192 0Z" />
+    </g>
+  </defs>
+  <rect width="1200" height="900" fill="#c0b1ff"/>
+  <g transform="translate(202 52)">
+    <use href="#leaf"/>
+    <path d="M412 0h384v384H412zM604 66a126 126 0 1 0 1 0M604 144a48 48 0 1 0 1 0" fill-rule="evenodd" fill="#11110f"/>
+    <path d="M0 412h384v96H0zm0 144h384v96H0zm0 144h384v96H0z" fill="#11110f"/>
+    <path d="M412 604a192 192 0 1 1 384 0H604v192A192 192 0 0 1 412 604ZM604 604h192v192H604Z" fill="#11110f"/>
+  </g>
+</svg>

@@ -1,0 +1,573 @@
+{
+  "category": "ceramics",
+  "components": [
+    "content-columns",
+    "content-feature-split",
+    "content-image-frame",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "content-showcase",
+    "faq-accordion",
+    "faq-split",
+    "feature-cards-media",
+    "feature-steps",
+    "hero-basic"
+  ],
+  "description": "Pipkin is a small pottery in Rye. Its five-page shop opens on six pieces of breakfast ware, with a filter for each shape. Visitors can compare glaze samples, follow a firing, choose a workshop and find the studio door.",
+  "pages": [
+    {
+      "components": [
+        "hero-basic",
+        "feature-cards-media",
+        "content-feature-split",
+        "content-image-lead",
+        "faq-accordion"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "The breakfast shelf",
+              "description": "Cups, plates and little jugs, thrown and painted by hand in Rye.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "title": "Firing No. 36",
+              "items": [
+                {
+                  "title": "Tide cup",
+                  "description": "Cobalt swirl · 240 ml",
+                  "image": null
+                },
+                {
+                  "title": "Jam plate",
+                  "description": "Sour cherry · 19 cm",
+                  "image": null
+                },
+                {
+                  "title": "Peach jug",
+                  "description": "Apricot slip · 300 ml",
+                  "image": null
+                },
+                {
+                  "title": "Bay cup",
+                  "description": "Leaf green · 240 ml",
+                  "image": null
+                },
+                {
+                  "title": "Picnic plate",
+                  "description": "Paintbox · 21 cm",
+                  "image": null
+                },
+                {
+                  "title": "Milk jug",
+                  "description": "Buttermilk · 850 ml",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "From the glaze bench",
+              "title": "A little blue goes a long way",
+              "paragraphs": [
+                {
+                  "text": "We start with a pot of white slip, stir in one spoonful of cobalt and stop after half a turn. Each cup picks up a different part of the swirl."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Clay",
+                  "description": "Pale stoneware from Staffordshire."
+                },
+                {
+                  "title": "Finish",
+                  "description": "Clear gloss over marbled slip."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Kiln notes",
+              "title": "Opening day",
+              "paragraphs": [
+                {
+                  "text": "The cups come out first. We smooth each foot on a wet stone, set it on the table and give the handle a gentle nudge. Wobbly ones stay in the studio kitchen."
+                },
+                {
+                  "text": "The new batch reaches the shop on Thursday morning. We keep a few pieces aside for Sunday visitors."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "title": "Taking a piece home",
+              "items": [
+                {
+                  "question": "Can I choose the exact cup?",
+                  "answer": "Yes. Tell us which glaze you like and we’ll photograph the available cups together in daylight. Pick one by its position in the row."
+                },
+                {
+                  "question": "Can I put one aside?",
+                  "answer": "Write to hello@pipkin.example with the name of the piece. Once we confirm it, we’ll hold it through the next shop weekend."
+                },
+                {
+                  "question": "Do you post pots?",
+                  "answer": "We pack each piece in a paper collar and double box it. Tell us where it’s going and we’ll confirm delivery before you decide."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "shelf"
+        ]
+      },
+      "label": "Shop",
+      "path": "",
+      "title": "Pipkin — Handmade tableware from Rye"
+    },
+    {
+      "components": [
+        "content-feature-split",
+        "feature-cards-media",
+        "content-image-lead",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-feature-split",
+            "content": {
+              "eyebrow": "Studio reference 01",
+              "title": "The glaze book",
+              "paragraphs": [
+                {
+                  "text": "Each recipe gets a postcard with a smear of colour, the date and a sketch of where the pot sat in the kiln. Here are the cards we pulled for the breakfast shelf."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Slip",
+                  "description": "Liquid clay brushed onto the pot."
+                },
+                {
+                  "title": "Glaze",
+                  "description": "The glassy coat that seals the surface."
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "title": "The six finishes",
+              "items": [
+                {
+                  "title": "Cobalt swirl",
+                  "description": "A dark blue line curls through a white base. Look inside the Tide cup for the last turn.",
+                  "image": null
+                },
+                {
+                  "title": "Sour cherry",
+                  "description": "A pool of deep red stops just short of the Jam plate’s bare clay rim.",
+                  "image": null
+                },
+                {
+                  "title": "Apricot slip",
+                  "description": "A thin pink wash. On the Peach jug it catches most strongly where the handle meets the body.",
+                  "image": null
+                },
+                {
+                  "title": "Leaf green",
+                  "description": "Two greens meet in the curve of the Bay cup, one almost black and one the colour of a pea shoot.",
+                  "image": null
+                },
+                {
+                  "title": "Paintbox",
+                  "description": "A wide brush lays down orange, teal and ochre marks on the Picnic plate.",
+                  "image": null
+                },
+                {
+                  "title": "Buttermilk",
+                  "description": "A warm ivory glaze gathers in a soft line around the spout of the Milk jug.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "title": "A shelf of small experiments",
+              "eyebrow": "Test pieces",
+              "paragraphs": [
+                {
+                  "text": "A flat tile tells us about colour. A little cup tells us how the same mixture will run around a handle or settle in the bottom. We keep one of each."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "Matching a set",
+              "items": [
+                {
+                  "question": "Will two pieces match?",
+                  "answer": "The shapes come from the same measurements. Hand mixing makes small differences in tone, even between neighbours in the kiln."
+                },
+                {
+                  "question": "Can you match a piece I bought last year?",
+                  "answer": "Send a photo of the foot stamp and a second one in daylight. The number under the stamp leads us to the right recipe card."
+                },
+                {
+                  "question": "Can I see the tests in person?",
+                  "answer": "Ask for the glaze drawer when you visit. It lives beneath the counter by the front window."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "swatches"
+        ]
+      },
+      "label": "Glazes",
+      "path": "glazes",
+      "title": "Pipkin — The glaze book"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-rows",
+        "content-quote",
+        "content-showcase",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "title": "Behind the shop",
+              "eyebrow": "Our studio",
+              "paragraphs": [
+                {
+                  "text": "Beyond the counter is a room with three wheels and a very long table. On quiet mornings the only sound in the yard is the soft thump of clay landing on wood."
+                },
+                {
+                  "text": "Pipkin began here in 2017. We still make every piece in this room and carry the finished pots through to the shop."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Before the handle",
+              "paragraphs": [
+                {
+                  "text": "There are two early signs of a good cup. The clay turns smoothly between both palms and the lip feels right against a thumb."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "01 / Wedge",
+                  "description": "We knead the clay on a plaster board, then weigh it into twelve even portions. One row on the board makes one row of cups."
+                },
+                {
+                  "title": "02 / Throw",
+                  "description": "Each portion goes on the wheel. A wooden gauge marks the height and a pencilled dot tells us how far to open the rim."
+                },
+                {
+                  "title": "03 / Lift",
+                  "description": "A wire slides under the foot. The cup comes off the wheel and sits under a cloth until the clay is firm enough to take a handle."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "At the bench",
+              "title": "The thumb test",
+              "paragraphs": [
+                {
+                  "text": "The handle goes on while the cup is still damp. We leave a thumb rest where the top joins the body."
+                }
+              ],
+              "quote": "I hold it as though I’m carrying tea upstairs with a book under my arm. If I have to think about my grip, I start again.",
+              "citation": "Nell, potter at Pipkin"
+            }
+          },
+          {
+            "component": "content-showcase",
+            "content": {
+              "title": "Twice through the kiln",
+              "paragraphs": [
+                {
+                  "text": "A raw cup and a glazed one can share a shape, but the light catches them quite differently."
+                }
+              ],
+              "features": [
+                {
+                  "title": "First firing",
+                  "description": "The clay hardens and turns a pale biscuit colour. The surface still draws in water."
+                },
+                {
+                  "title": "Glaze firing",
+                  "description": "The surface melts into a gloss. The pots cool behind the closed lid until the following day."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "What’s in the blue bucket?",
+              "paragraphs": [
+                {
+                  "text": "Every curl of unfired clay from the trimming wheel. We soak the scraps, spread the mixture onto plaster and knead it back into the next batch."
+                },
+                {
+                  "text": "When you come for a class, your first lump may already have been a small bowl."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Studio",
+      "path": "studio",
+      "title": "Pipkin — Inside the pottery"
+    },
+    {
+      "components": [
+        "content-feature-split",
+        "feature-cards-media",
+        "feature-steps",
+        "faq-accordion"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-feature-split",
+            "content": {
+              "title": "A seat at the table",
+              "eyebrow": "Pottery workshops",
+              "paragraphs": [
+                {
+                  "text": "Join us for a morning with clay. We set out tools, aprons and a pot of tea while you decide what to make."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Group size",
+                  "description": "Up to six at the bench or three at the wheels."
+                },
+                {
+                  "title": "Where",
+                  "description": "The covered yard behind the shop in Rye."
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "title": "Choose a class",
+              "items": [
+                {
+                  "title": "Pinch a breakfast bowl",
+                  "description": "Fridays, 10 to noon. Build a small bowl from one ball of clay. A good first session.",
+                  "image": null
+                },
+                {
+                  "title": "Try the wheel",
+                  "description": "Saturdays, 10 to 1. Learn to centre the clay, open a rim and throw a pair of cups.",
+                  "image": null
+                },
+                {
+                  "title": "Paint a plate",
+                  "description": "Sundays, 2 to 4. Choose a biscuit-fired plate, test a pattern on paper and brush it onto the clay.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "title": "What happens to my pot?",
+              "items": [
+                {
+                  "title": "Leave a mark",
+                  "description": "Press your initials into the base and add a note about the finish you chose."
+                },
+                {
+                  "title": "Into the kiln",
+                  "description": "We dry, glaze and fire your piece with the other pots from your class."
+                },
+                {
+                  "title": "Collect it",
+                  "description": "We write when the shelf is ready, usually three weeks after class. Bring your collection note to the shop."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "title": "Planning a class",
+              "items": [
+                {
+                  "question": "How do I ask about a place?",
+                  "answer": "Write to classes@pipkin.example with the class, your preferred weekend and the number of people coming. We’ll reply with availability."
+                },
+                {
+                  "question": "What should I wear?",
+                  "answer": "An old shirt, closed shoes and sleeves that roll up. We have aprons in the yard."
+                },
+                {
+                  "question": "Can you post the finished pots?",
+                  "answer": "Yes. Leave your delivery details at the studio after class and we’ll confirm postage when the pots are packed."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "sessions"
+        ]
+      },
+      "label": "Workshops",
+      "path": "workshops",
+      "title": "Pipkin — Pottery workshops"
+    },
+    {
+      "components": [
+        "content-feature-split",
+        "content-columns",
+        "content-image-frame",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-feature-split",
+            "content": {
+              "title": "Follow the plates",
+              "eyebrow": "Visit Pipkin",
+              "paragraphs": [
+                {
+                  "text": "Walk through the arch beside the old print shop and turn left at the pear tree. Look for three blue plates in the front window."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Shop",
+                  "description": "6 Bramble Yard, Rye, East Sussex."
+                },
+                {
+                  "title": "Hours",
+                  "description": "Thursday to Sunday, 10am to 5pm."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "title": "Getting here",
+              "paragraphs": [
+                {
+                  "text": "From the station, follow the lane uphill towards the clock. Bramble Yard is the second arch on the left."
+                },
+                {
+                  "text": "For step-free access, continue past the arch to the wide green gate. A level path runs across the courtyard to the side entrance."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "title": "The collection table",
+              "paragraphs": [
+                {
+                  "text": "If you’re picking up a workshop piece or a pot we’ve set aside, bring the name from your note. Collections are ready at the rear table throughout shop hours."
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "Before you set off",
+              "items": [
+                {
+                  "question": "Can you check a piece is still there?",
+                  "answer": "Write to hello@pipkin.example with its name and glaze. Wait for our confirmation before travelling for a particular piece."
+                },
+                {
+                  "question": "Can I see the potters at work?",
+                  "answer": "The window beside the collection table looks into the throwing room. We work at the wheels on Thursday and Friday mornings."
+                },
+                {
+                  "question": "What if I’m coming for a class?",
+                  "answer": "Come through the shop ten minutes before the class begins. We’ll show you where to leave your coat and meet your tutor."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Visit",
+      "path": "visit",
+      "title": "Pipkin — Visit the shop"
+    }
+  ],
+  "revision": 1,
+  "slug": "ceramics-shop",
+  "summary": "A Rye pottery with a filterable shelf of hand-painted tableware, a glaze book, workshops and a guide to the studio.",
+  "title": "Ceramics Shop",
+  "version": 1
+}

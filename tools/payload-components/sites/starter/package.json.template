@@ -1,0 +1,54 @@
+{
+  "name": "payload-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1",
+    "pnpm": "^10 || ^11"
+  },
+  "scripts": {
+    "dev": "next dev --hostname localhost",
+    "build": "payload generate:importmap && payload generate:types && next build",
+    "start": "next start",
+    "seed": "node scripts/prepare-env.mjs && payload generate:types && payload run ./src/seed.ts",
+    "generate:importmap": "payload generate:importmap",
+    "generate:types": "payload generate:types",
+    "payload": "payload",
+    "typecheck": "payload generate:types && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.1",
+    "@fontsource/instrument-serif": "6.0.0",
+    "@payloadcms/db-sqlite": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "geist": "1.7.2",
+    "graphql": "^16.8.1",
+    "lucide-react": "1.62.0",
+    "motion": "14.14.0",
+    "next": "16.5.3",
+    "payload": "3.97.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "tailwind-merge": "3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.23",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

@@ -1,0 +1,559 @@
+/* The left margin is a book spine with navigation and a manual plate
+   selector. At narrow widths the spine becomes a two-line masthead. */
+[data-template-theme='architecture-office'] {
+  --fo-paper: #f9f9f6;
+  --fo-ink: #171713;
+  --fo-stock: #eeeee9;
+  --fo-rule: #c8c5b9;
+  --fo-edge: clamp(1.1rem, 2vw, 3.25rem);
+  --fo-height: clamp(36rem, min(100svh, 72vw), 75rem);
+  --background: var(--fo-paper);
+  --foreground: var(--fo-ink);
+  --card: var(--fo-paper);
+  --card-foreground: var(--fo-ink);
+  --primary: var(--fo-ink);
+  --primary-foreground: var(--fo-paper);
+  --secondary: var(--fo-stock);
+  --secondary-foreground: var(--fo-ink);
+  --muted: var(--fo-stock);
+  --muted-foreground: #50504a;
+  --accent: var(--fo-stock);
+  --accent-foreground: var(--fo-ink);
+  --brand: var(--fo-ink);
+  --brand-foreground: var(--fo-paper);
+  --border: var(--fo-rule);
+  --input: #96968c;
+  --ring: var(--fo-ink);
+  --radius: 0px;
+  display: grid;
+  grid-template-columns: minmax(0, 22fr) minmax(0, 78fr);
+  min-height: 100svh;
+  color: var(--fo-ink);
+  background: var(--fo-paper);
+  letter-spacing: -0.023em;
+
+  & :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  & button {
+    cursor: pointer;
+  }
+  & button:hover,
+  & a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.26em;
+  }
+  & header {
+    height: var(--fo-height);
+    padding: var(--fo-edge);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  & .fo-index {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3.5rem, 8.5vw, 8rem);
+  }
+  & .fo-name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start;
+    font-size: clamp(2.4rem, 4.6vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.078em;
+    font-weight: 580;
+    white-space: nowrap;
+    text-decoration: none;
+    & span {
+      font-size: 0.416em;
+      letter-spacing: -0.045em;
+      font-weight: 450;
+      line-height: 1.25;
+      margin-top: 0.17em;
+    }
+  }
+  & nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    font-size: clamp(1rem, 1.34vw, 1.375rem);
+    letter-spacing: -0.04em;
+    & a {
+      padding: 0.15em 0;
+    }
+    & [aria-current] {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+    }
+    & [aria-current]::before {
+      content: '';
+      width: 0.48em;
+      height: 0.48em;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+  & .fo-menu {
+    display: none;
+  }
+  & .fo-turn {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--fo-ink);
+    padding-top: 0.5rem;
+    gap: 0.3rem;
+    & [role='status'] {
+      margin-inline-end: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    & button {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    & button:last-child {
+      margin-inline-end: -0.5rem;
+    }
+  }
+  & footer {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 22fr 36fr 16fr 26fr;
+    align-items: start;
+    margin-inline: var(--fo-edge);
+    padding-block: var(--fo-edge) 4rem;
+    border-top: 1px solid var(--fo-ink);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    & a:first-child {
+      font-weight: 600;
+    }
+    & span {
+      text-align: end;
+    }
+  }
+  & main {
+    min-width: 0;
+  }
+  & [data-template-section] {
+    padding-inline-end: var(--fo-edge);
+    & + [data-template-section] {
+      border-top: 1px solid var(--fo-rule);
+    }
+    & > [aria-hidden] > .rounded-frame {
+      padding: clamp(3rem, 7.5vw, 8rem) 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    &:first-of-type > [aria-hidden] > .rounded-frame {
+      padding-top: var(--fo-edge);
+    }
+    & :is(.max-w-5xl, .max-w-6xl, .max-w-4xl) {
+      max-width: none;
+    }
+    &
+      :is(
+        .rounded-card,
+        .rounded-panel,
+        .rounded-inset,
+        .rounded-md,
+        .rounded-lg,
+        .rounded-2xl,
+        .rounded-xl
+      ) {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    & :is(.rounded-card, .rounded-panel):has(> .w-full.bg-muted) {
+      border: 0;
+    }
+    & .tracking-display {
+      font-size: clamp(2rem, 3.5vw, 4.75rem);
+      font-weight: 460;
+      letter-spacing: -0.064em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+    & .tracking-heading {
+      font-size: clamp(1.5rem, 2.2vw, 3rem);
+      line-height: 1.08;
+      font-weight: 460;
+      letter-spacing: -0.055em;
+    }
+    & .tracking-eyebrow {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      text-transform: none;
+      font-size: 0.825rem;
+      letter-spacing: -0.025em;
+      line-height: 1.4;
+      color: var(--muted-foreground);
+    }
+    & p {
+      line-height: 1.5;
+      max-width: 56ch;
+    }
+    & .inline-flex.h-10 {
+      padding: 0.4rem 0;
+      justify-content: start;
+      height: auto;
+      border: 0;
+      width: fit-content;
+      color: var(--foreground);
+      background: transparent;
+      font-size: 1rem;
+      text-decoration: underline;
+      text-underline-offset: 0.32em;
+      &::after {
+        content: '↗' / '';
+        margin-inline-start: 0.6em;
+      }
+    }
+  }
+  & [data-tone='muted'] {
+    background: var(--fo-stock);
+    padding-inline-start: var(--fo-edge);
+  }
+
+  /* Each entry pairs a main view and a detail. All project data comes from
+     the ordered content rows, so the ordinary draft reads as a complete list. */
+  & [data-template-section='plates'] {
+    & > [aria-hidden] > .rounded-frame {
+      padding-block: var(--fo-edge);
+    }
+    & .max-w-5xl {
+      display: grid;
+      height: calc(var(--fo-height) - 2 * var(--fo-edge));
+      grid-template-columns: minmax(0, 1.86fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: var(--fo-edge);
+    }
+    & .max-w-5xl > div:first-child {
+      grid-column: 2;
+      border-top: 1px solid currentColor;
+      padding-top: 0.8rem;
+      gap: 0.12rem;
+      & .tracking-display {
+        font-size: clamp(0.95rem, 1.4vw, 1.4rem);
+        letter-spacing: -0.035em;
+        font-weight: 550;
+        line-height: 1.25;
+      }
+      & p {
+        font-size: 0.875rem;
+      }
+    }
+    & .max-w-5xl > div:last-child,
+    & .grid {
+      display: contents;
+    }
+    & .grid:first-child {
+      --fo-main: url('/templates/architecture-office/archive.webp');
+      --fo-detail: url('/templates/architecture-office/gallery.webp');
+    }
+    & .grid:nth-child(2) {
+      --fo-main: url('/templates/architecture-office/library.webp');
+      --fo-detail: url('/templates/architecture-office/steps.webp');
+    }
+    & .grid:nth-child(3) {
+      --fo-main: url('/templates/architecture-office/housing.webp');
+      --fo-detail: url('/templates/architecture-office/court.webp');
+    }
+    & .rounded-card {
+      grid-column: 1;
+      grid-row: 1/3;
+      min-height: 0;
+      & .bg-muted {
+        height: 100%;
+        aspect-ratio: auto;
+        background: var(--fo-main) center / cover;
+      }
+    }
+    & .grid > div:last-child {
+      grid-column: 2;
+      grid-row: 2;
+      justify-content: flex-end;
+      min-height: 0;
+      gap: 0.6rem;
+      &::after {
+        content: '';
+        width: 100%;
+        aspect-ratio: 1.13;
+        background: var(--fo-detail) center / cover;
+        margin-top: calc(var(--fo-edge) * 0.7);
+      }
+    }
+    & .tracking-heading {
+      font-size: clamp(1.7rem, 3.18vw, 4rem);
+    }
+  }
+  &[data-folio='1'] [data-template-section='plates'] .grid:not(:first-child),
+  &[data-folio='2'] [data-template-section='plates'] .grid:not(:nth-child(2)),
+  &[data-folio='3'] [data-template-section='plates'] .grid:not(:nth-child(3)) {
+    display: none;
+  }
+
+  /* Drawings, photographs and project register. */
+  & [data-template-section='plan'] .rounded-panel .bg-muted {
+    background: url('/templates/architecture-office/archive-plan.svg') center/contain no-repeat;
+    aspect-ratio: 1.75;
+  }
+  & [data-template-section='open-table'] .text-center {
+    text-align: start;
+    align-items: flex-start;
+    margin: 0;
+  }
+  & [data-template-section='register'] .rounded-panel .bg-muted {
+    background: url('/templates/architecture-office/sheds.webp') center/cover;
+  }
+  & [data-template-section='public-buildings'] {
+    & .grid:first-child {
+      --fo-image: url('/templates/architecture-office/archive.webp');
+    }
+    & .grid:last-child {
+      --fo-image: url('/templates/architecture-office/library.webp');
+    }
+  }
+  & [data-template-section='homes'] {
+    & .grid:first-child {
+      --fo-image: url('/templates/architecture-office/housing.webp');
+    }
+    & .grid:last-child {
+      --fo-image: url('/templates/architecture-office/light.webp');
+    }
+  }
+  & :is([data-template-section='public-buildings'], [data-template-section='homes']) {
+    & .grid .bg-muted {
+      background: var(--fo-image) center/cover;
+      aspect-ratio: 1;
+    }
+    & .grid {
+      align-items: flex-end;
+    }
+    & .grid:last-child .rounded-card {
+      order: 1;
+    }
+    & .grid > .flex {
+      border-top: 1px solid currentColor;
+      padding-top: 1rem;
+    }
+  }
+  & [data-template-section='archive-detail'] .bg-muted {
+    background: url('/templates/architecture-office/gallery.webp') center/cover;
+  }
+  & [data-template-section='office'] .rounded-panel .bg-muted {
+    background: url('/templates/architecture-office/models.webp') center/cover;
+  }
+  & [data-template-section='people'] {
+    & .grid {
+      row-gap: 2.25rem;
+    }
+    & .grid .size-20 {
+      display: none;
+    }
+    & .grid .text-sm {
+      font-weight: 500;
+      letter-spacing: -0.032em;
+      font-size: 1.12rem;
+    }
+    & .grid .text-xs {
+      font-size: 0.875rem;
+    }
+  }
+  & [data-template-section='models'] {
+    & .max-w-2xl {
+      align-items: flex-start;
+      text-align: start;
+      margin: 0;
+    }
+    & .rounded-inset {
+      border: 0;
+      margin: 0;
+    }
+    & .rounded-inset .bg-muted {
+      background: url('/templates/architecture-office/maquette.webp') center/cover;
+    }
+  }
+  & [data-template-section='process'] [data-slot='card'] {
+    border-width: 1px 0 0;
+    border-color: currentColor;
+    & > div {
+      padding-inline: 0;
+    }
+  }
+  & [data-template-section='journal'] .tracking-display {
+    font-size: clamp(3.5rem, 7.2vw, 8rem);
+  }
+  & [data-template-section='stair'] .bg-muted {
+    background: url('/templates/architecture-office/steps.webp') center/cover;
+  }
+  & [data-template-section='trees'] .bg-muted {
+    background: url('/templates/architecture-office/court.webp') center/cover;
+  }
+  & [data-template-section='sound'] .bg-muted {
+    background: url('/templates/architecture-office/curve.webp') center/cover;
+  }
+  & [data-template-section='visit'] .max-w-5xl::after {
+    content: '';
+    grid-column: 1/-1;
+    width: 100%;
+    aspect-ratio: 2.5;
+    background: url('/templates/architecture-office/steps.webp') center/cover;
+  }
+  & [data-template-section='enquiries'] .rounded-panel {
+    padding-inline: 0;
+    border-width: 1px 0 0;
+    background: none;
+  }
+
+  /* Long project lists keep the index at hand. On the overview, controls
+     travel with the cover, so they never turn an off-screen photograph. */
+  @media (min-width: 861px) and (min-height: 34rem) {
+    & header:not(:has(.fo-turn)) {
+      height: auto;
+      & .fo-index {
+        position: sticky;
+        top: var(--fo-edge);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .fo-turn svg {
+      transition: translate 0.17s ease-out;
+    }
+    & .fo-turn button:hover svg {
+      translate: -0.22rem 0;
+    }
+    & .fo-turn button:last-child:hover svg {
+      translate: 0.22rem 0;
+    }
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+    & header {
+      height: auto;
+      padding-bottom: 0;
+    }
+    & .fo-index {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row;
+      gap: 1rem;
+    }
+    & .fo-name {
+      font-size: 2.1rem;
+    }
+    & .fo-menu {
+      display: inline-flex;
+      height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+    }
+    & nav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.25rem);
+      max-height: min(20rem, calc(100svh - 9.5rem));
+      overflow-y: auto;
+      inset-inline: var(--fo-edge);
+      background: var(--background);
+      border-block: 1px solid;
+      padding-block: 0.65rem;
+      & a {
+        padding: 0.6rem 0;
+        width: 100%;
+      }
+      &[data-open='true'] {
+        display: flex;
+      }
+    }
+    & .fo-turn {
+      margin-top: 1.25rem;
+      padding-top: 0.18rem;
+    }
+    & [data-template-section] {
+      padding-inline: var(--fo-edge);
+    }
+    & [data-template-section='plates'] {
+      & > [aria-hidden] > .rounded-frame {
+        padding-top: 0.5rem;
+      }
+      & .max-w-5xl {
+        height: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        grid-template-rows: auto auto;
+        gap: 1.1rem;
+      }
+      & .max-w-5xl > div:first-child {
+        grid-column: 1;
+        grid-row: 2;
+        border: 0;
+        padding-top: 0;
+        & p {
+          font-size: 0.8rem;
+        }
+      }
+      & .rounded-card {
+        grid-column: 1/-1;
+        grid-row: 1;
+        aspect-ratio: 1;
+        max-height: 62svh;
+        width: 100%;
+        min-height: 15rem;
+      }
+      & .grid > div:last-child {
+        grid-row: 2;
+        grid-column: 2;
+        gap: 0.25rem;
+        justify-content: flex-start;
+        &::after {
+          margin-top: 0.6rem;
+          aspect-ratio: 1.4;
+        }
+      }
+      & .tracking-heading {
+        font-size: clamp(1.28rem, 5vw, 1.75rem);
+      }
+      & .grid > div:last-child > p {
+        font-size: 0.875rem;
+      }
+    }
+    & footer {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 1rem;
+      padding-block: 2rem;
+    }
+    & footer span {
+      text-align: start;
+    }
+  }
+  @media (max-width: 639px) {
+    &
+      :is([data-template-section='public-buildings'], [data-template-section='homes'])
+      .grid:last-child
+      .rounded-card {
+      order: 0;
+    }
+    & [data-template-section='plan'] .rounded-panel .bg-muted {
+      aspect-ratio: 1.4;
+    }
+    & [data-template-section='visit'] .max-w-5xl::after {
+      aspect-ratio: 1.55;
+    }
+  }
+}

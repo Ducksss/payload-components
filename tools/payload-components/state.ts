@@ -287,74 +287,55 @@ export const recordBaseBundleState = async ({
   })
 }
 
-export const recordInstallAttempt = async ({
-  cwd,
-  localized,
-  manifest,
-  patchedFiles,
-  targetId,
-}: {
-  cwd: string
+type InstallRecord = {
   localized?: boolean
   manifest: Pick<ComponentManifest, 'name' | 'registryItemName' | 'version'>
   patchedFiles: string[]
   targetId: string
+}
+
+/* A single journal write covers every component waiting on a shared stage.
+ * An interrupted generator must never leave the first N components reporting
+ * success and the rest absent. Existing ownership survives every retry. */
+export const recordInstallProgress = async ({
+  cwd,
+  entries,
+  lastError = null,
+}: {
+  cwd: string
+  entries: InstallRecord[]
+  lastError?: InstallError | null
 }) => {
+  if (!entries.length) return
   await mutateState(cwd, (state) => {
     const now = new Date().toISOString()
-    const currentEntry = state.components[manifest.name]
-
-    state.components[manifest.name] = upsertEntry({
-      fileHashes: currentEntry?.fileHashes ?? {},
-      installedAt: currentEntry?.installedAt ?? null,
-      lastAttemptAt: now,
-      lastError: null,
-      localized: localized ?? currentEntry?.localized,
-      manifest,
-      patchedFiles,
-      status: 'partial',
-      targetId,
-    })
+    for (const { localized, manifest, patchedFiles, targetId } of entries) {
+      const current = state.components[manifest.name]
+      state.components[manifest.name] = upsertEntry({
+        fileHashes: current?.fileHashes ?? {},
+        installedAt: current?.installedAt ?? null,
+        lastAttemptAt: now,
+        lastError,
+        localized: localized ?? current?.localized,
+        manifest,
+        patchedFiles,
+        status: 'partial',
+        targetId,
+      })
+    }
   })
 }
+
+export const recordInstallAttempt = async ({ cwd, ...entry }: InstallRecord & { cwd: string }) =>
+  recordInstallProgress({ cwd, entries: [entry] })
 
 export const recordInstallFailure = async ({
   cwd,
-  localized,
-  manifest,
-  patchedFiles,
-  stage,
-  targetId,
   message,
-}: {
-  cwd: string
-  localized?: boolean
-  manifest: Pick<ComponentManifest, 'name' | 'registryItemName' | 'version'>
-  patchedFiles: string[]
-  stage: InstallStage
-  targetId: string
-  message: string
-}) => {
-  await mutateState(cwd, (state) => {
-    const now = new Date().toISOString()
-    const currentEntry = state.components[manifest.name]
-
-    state.components[manifest.name] = upsertEntry({
-      fileHashes: currentEntry?.fileHashes ?? {},
-      installedAt: currentEntry?.installedAt ?? null,
-      lastAttemptAt: now,
-      lastError: {
-        message,
-        stage,
-      },
-      localized: localized ?? currentEntry?.localized,
-      manifest,
-      patchedFiles,
-      status: 'partial',
-      targetId,
-    })
-  })
-}
+  stage,
+  ...entry
+}: InstallRecord & { cwd: string; message: string; stage: InstallStage }) =>
+  recordInstallProgress({ cwd, entries: [entry], lastError: { message, stage } })
 
 /* Drop a component's record after its files and wiring are gone. Returns
    whether anything was recorded so callers can stay quiet on a no-op. */
@@ -375,104 +356,102 @@ export const removeRecordedState = async ({
   })
 }
 
-export const recordInstalledState = async ({
+type CompletedInstall = InstallRecord & {
+  installedAt?: string
+  manifest: Pick<ComponentManifest, 'files' | 'name' | 'registryItemName' | 'version'>
+  /* Only files actually created or transformed may establish a new clean
+   * baseline. An existing shared source may carry consumer edits. */
+  rewrittenFiles?: string[]
+  retryBaseline?: Record<string, string>
+}
+
+export const recordInstalledState = async ({ cwd, ...entry }: CompletedInstall & { cwd: string }) =>
+  recordInstalledBatch({ cwd, entries: [entry] })
+
+export const recordInstalledBatch = async ({
   cwd,
-  installedAt,
-  localized,
-  manifest,
-  patchedFiles,
-  rewrittenFiles = [],
-  targetId,
+  entries,
 }: {
   cwd: string
-  installedAt?: string
-  localized?: boolean
-  manifest: Pick<ComponentManifest, 'files' | 'name' | 'registryItemName' | 'version'>
-  patchedFiles: string[]
-  /* Only files this invocation actually created or transformed may establish a
-   * new clean baseline. Existing shared files can carry consumer edits; a later
-   * component must inherit the earlier owner's baseline instead of blessing the
-   * current bytes as pristine. */
-  rewrittenFiles?: string[]
-  targetId: string
+  entries: CompletedInstall[]
 }) => {
-  const installedFileHashes = await snapshotInstalledFiles({ cwd, files: manifest.files })
-  const rewritten = new Set(rewrittenFiles)
+  if (!entries.length) return
+  const installedHashes = await snapshotInstalledFiles({
+    cwd,
+    files: entries.flatMap(({ manifest }) => manifest.files),
+  })
+  const rewritten = new Set(entries.flatMap(({ rewrittenFiles }) => rewrittenFiles ?? []))
+  const completing = new Set(entries.map(({ manifest }) => manifest.name))
 
   await mutateState(cwd, async (state) => {
     const now = new Date().toISOString()
-    const currentEntry = state.components[manifest.name]
-    const resolvedOwnerHashes = new Map<string, Record<string, string>>()
+    const inheritedHashes = new Map<string, string>()
 
-    for (const [componentName, entry] of Object.entries(state.components)) {
-      if (componentName === manifest.name) {
-        continue
+    // Resolve each existing owner once, in the same deterministic order used
+    // for single installs. A new partial entry has no prior ownership to lend.
+    for (const [name, owner] of Object.entries(state.components).sort(([a], [b]) =>
+      a.localeCompare(b),
+    )) {
+      if (entries.length === 1 && entries[0].manifest.name === name) continue
+
+      if (Object.keys(owner.fileHashes).length === 0) {
+        if (!owner.installedAt && completing.has(name)) continue
+        const manifest = await readJsonFile<ComponentManifest>(getManifestPath(name)).catch(
+          () => undefined,
+        )
+        const hashes = await resolveRecordedFileHashes({
+          componentName: name,
+          installed: owner,
+          manifest,
+        })
+        if (!hashes) continue
+        // Materialize the full legacy baseline before synchronizing a rewrite.
+        owner.fileHashes = normalizeFileHashes(hashes)
       }
 
-      const ownerManifest = await readJsonFile<ComponentManifest>(
-        getManifestPath(componentName),
-      ).catch(() => undefined)
-      const fileHashes = await resolveRecordedFileHashes({
-        componentName,
-        installed: entry,
-        manifest: ownerManifest,
-      })
-
-      if (fileHashes) {
-        resolvedOwnerHashes.set(componentName, fileHashes)
-        /* Materialize a reconstructable legacy baseline before synchronizing a
-         * shared rewrite. Keeping only one path would make the remaining owned
-         * files disappear from v3 ownership state. */
-        if (Object.keys(entry.fileHashes).length === 0) {
-          entry.fileHashes = normalizeFileHashes(fileHashes)
+      for (const [projectPath, hash] of Object.entries(owner.fileHashes)) {
+        if (rewritten.has(projectPath) && installedHashes[projectPath]) {
+          owner.fileHashes[projectPath] = installedHashes[projectPath]
+        } else if (!inheritedHashes.has(projectPath)) {
+          inheritedHashes.set(projectPath, hash)
         }
       }
     }
 
-    const fileHashes = Object.fromEntries(
-      Object.entries(installedFileHashes).map(([projectPath, installedHash]) => {
-        if (rewritten.has(projectPath)) {
-          /* A shared source rewrite upgrades every recorded owner at once. Keep
-           * their merge bases aligned so the new registry bytes do not look like
-           * a consumer edit to a sibling component later. */
-          for (const [componentName, entry] of Object.entries(state.components)) {
-            if (
-              componentName !== manifest.name &&
-              resolvedOwnerHashes.get(componentName)?.[projectPath]
-            ) {
-              entry.fileHashes[projectPath] = installedHash
-            }
-          }
-
-          return [projectPath, installedHash]
-        }
-
-        const currentBaseline = currentEntry?.fileHashes[projectPath]
-
-        if (currentBaseline) {
-          return [projectPath, currentBaseline]
-        }
-
-        const inheritedBaseline = [...resolvedOwnerHashes.entries()]
-          .sort(([left], [right]) => left.localeCompare(right))
-          .map(([, hashes]) => hashes[projectPath])
-          .find((hash): hash is string => Boolean(hash))
-
-        return [projectPath, inheritedBaseline ?? installedHash]
-      }),
-    )
-
-    state.components[manifest.name] = upsertEntry({
-      fileHashes,
-      installedAt: installedAt ?? currentEntry?.installedAt ?? now,
-      lastAttemptAt: now,
-      lastError: null,
+    for (const {
+      installedAt,
       localized,
       manifest,
       patchedFiles,
-      status: 'installed',
+      retryBaseline,
       targetId,
-    })
+    } of entries) {
+      const current = state.components[manifest.name]
+      const fileHashes = Object.fromEntries(
+        manifest.files.map((projectPath) => {
+          const installedHash = installedHashes[projectPath]
+          const baseline =
+            current?.fileHashes[projectPath] ??
+            inheritedHashes.get(projectPath) ??
+            retryBaseline?.[projectPath]
+          return [
+            projectPath,
+            rewritten.has(projectPath) ? installedHash : (baseline ?? installedHash),
+          ]
+        }),
+      )
+      state.components[manifest.name] = upsertEntry({
+        fileHashes,
+        installedAt: installedAt ?? current?.installedAt ?? now,
+        lastAttemptAt: now,
+        lastError: null,
+        localized,
+        manifest,
+        patchedFiles,
+        status: 'installed',
+        targetId,
+      })
+    }
   })
 }
 

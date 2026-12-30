@@ -1,63 +1,20 @@
-/* Alder Practice (healthcare-clinic) scoped theme — the calm clinic direction.
- *
- * Convention (frozen contract): every rule in this file lives beneath the
- * [data-template-theme='healthcare-clinic'] root the shell renders. It overrides
- * the semantic variables the demo twins consume and adds named Alder tokens; it
- * never touches :root, .dark, another template's scope, or src/app/globals.css.
- * The site stays forced-light — and unlike every sibling concept there is no
- * inverted band anywhere here, by design.
- *
- * Art direction — the airiest and most readable concept in the gallery:
- *   · warm-white daylight paper, deep alder ink, one alder-green accent and one
- *     pale sky; the two tone bands are a *breath* of each, never a slab;
- *   · accessibility IS the art direction. Body copy runs at 17px on a trimmed
- *     measure with 1.8 line-height; every text pairing on the concept measures
- *     AAA (the worst case anywhere is 8.73:1 against a 4.5:1 AA floor); every
- *     action and form field is a 48px target; field borders clear the 3:1
- *     non-text threshold; and the team grid's hover-only role labels — the one
- *     genuinely inaccessible thing the twins do — are pinned visible;
- *   · eyebrows drop the catalog's uppercase pill for a sentence-case label with
- *     an alder dot — nothing on a clinic site should shout;
- *   · every backend-free upload placeholder is repainted as an ARCH OF DAYLIGHT
- *     — a crisp pale-sky window in a warm wall, with light spilling across it
- *     and a soft pool on the floor. It is the concept's one motif (the shell
- *     wordmark is the same arch), it is derived entirely from these tokens, and
- *     it reads as a calm interior rather than as a missing photograph;
- *   · the twins arrive wrapped in the catalog's specimen frame (rounded-frame
- *     border bg-card/35); the rhythm rules below dissolve it so each page reads
- *     as one quiet room instead of a stack of specimens. */
-
+/* Alder Practice. The letterforms, photographs and arched picture frame
+   are confined to the concept. The underlying blocks keep their contents. */
 [data-template-theme='healthcare-clinic'] {
-  /* ————— Alder palette —————
-   * One green hue (158deg) carries paper, ink and accent so the whole site is
-   * a single family; sky (232deg) is the only other hue and is used for light. */
-  --al-daylight: oklch(98.7% 0.006 116deg);
-  /* The 'muted' band: a breath of alder on the same stock. */
-  --al-paper-deep: oklch(96.3% 0.013 140deg);
-  /* The 'contrast' band: a breath of sky. This concept's strongest surface. */
-  --al-sky-band: oklch(96.8% 0.014 228deg);
-  /* Raised paper. Pure white, so every inner card lifts off the tinted paper
-     AND off both bands without needing a per-section tone. */
-  --al-linen: oklch(100% 0 0deg);
-
-  /* Body and headings. 15.81:1 on raised white, 15.21:1 on daylight paper. */
-  --al-ink: oklch(25% 0.028 158deg);
-  /* The accent, for eyebrows, icons and rules. 9.34:1 on paper. */
-  --al-green: oklch(38% 0.068 158deg);
-  /* Filled actions — 12.02:1 for the label, the strongest button pairing here. */
-  --al-green-deep: oklch(32% 0.062 158deg);
-  /* Muted body text, held at AAA on every surface it can land on rather than at
-     the AA floor. Measured from rendered sRGB, not from the tokens: 9.69:1 on
-     raised white, 9.32:1 on daylight paper, 8.88:1 on the sky band, 8.73:1 on
-     the alder band. The 8.73:1 worst case is still 1.9x the 4.5:1 AA floor. */
-  --al-quiet: oklch(38.5% 0.018 158deg);
-
-  --al-sky: oklch(74% 0.058 232deg);
-  --al-sky-pale: oklch(90.5% 0.036 232deg);
-  /* The warm wall the window is cut into, and where along it the window sits.
-     Sections override --al-plate-x so no two rooms are identical. */
-  --al-wall: oklch(97.8% 0.009 92deg);
-  --al-plate-x: 32%;
+  --al-daylight: #faf7ee;
+  --al-paper-deep: #e5f0df;
+  --al-sky-band: #ebf2f2;
+  --al-linen: #fffefa;
+  --al-ink: #113c33;
+  --al-green: #195b49;
+  --al-green-deep: #124b3f;
+  --al-quiet: #344a43;
+  --al-sky: #b4cede;
+  --al-sky-pale: #dfebee;
+  --al-wall: #e5f0df;
+  --al-serif: var(--font-instrument-serif), Georgia, serif;
+  --al-photo: url('/templates/healthcare-clinic/welcome.webp');
+  --al-crop: 58% center;
 
   /* ————— Semantic variables the twins consume ————— */
   --background: var(--al-daylight);
@@ -193,114 +150,70 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* The arched window — every backend-free image plate                */
-/* ---------------------------------------------------------------- */
-
-/* A tall arched window in a warm wall: a pale-sky pane divided by a mullion and
-   a transom, daylight spilling right across the plaster, warm shade gathering in
-   the far corner, and a soft pool on the floor. The pane is a hard-stopped
-   ellipse whose centre sits below the plate, so only its arched top is visible —
-   that silhouette, plus the two glazing bars, is what makes the plate read as a
-   quiet room rather than as a gradient or a missing photograph. Everything is
-   percentage-sized, so it stays a well-proportioned window in a 16/7 letterbox,
-   a 4/3 row and a tall portrait alike, and every colour is mixed from the tokens
-   above — no raster assets anywhere in this concept. */
-[data-template-theme='healthcare-clinic'] [data-template-canvas] .bg-muted {
-  background-color: var(--al-wall);
-  background-image:
-    /* light from above, across the whole wall */
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--al-daylight) 80%, transparent),
-      transparent 50%
-    ),
-    /* transom */
-    linear-gradient(
-        180deg,
-        transparent 51%,
-        color-mix(in oklab, var(--al-daylight) 64%, transparent) 51%,
-        color-mix(in oklab, var(--al-daylight) 64%, transparent) 52.8%,
-        transparent 52.8%
-      ),
-    /* mullion */
-    linear-gradient(
-        90deg,
-        transparent calc(var(--al-plate-x) - 0.9%),
-        color-mix(in oklab, var(--al-daylight) 64%, transparent) calc(var(--al-plate-x) - 0.9%),
-        color-mix(in oklab, var(--al-daylight) 64%, transparent) calc(var(--al-plate-x) + 0.9%),
-        transparent calc(var(--al-plate-x) + 0.9%)
-      ),
-    /* the pane */
-    radial-gradient(
-        20% 68% at var(--al-plate-x) 90%,
-        color-mix(in oklab, var(--al-sky-pale) 72%, transparent) 97%,
-        transparent 100%
-      ),
-    /* daylight spilling right across the plaster */
-    linear-gradient(
-        100deg,
-        color-mix(in oklab, var(--al-sky-pale) 26%, transparent) 6%,
-        transparent 58%
-      ),
-    /* warm shade in the far corner */
-    radial-gradient(
-        80% 84% at 108% 106%,
-        color-mix(in oklab, var(--al-green) 15%, transparent),
-        transparent 62%
-      ),
-    /* the floor */
-    linear-gradient(180deg, transparent 84%, color-mix(in oklab, var(--al-green) 10%, transparent));
+/* The images are atmosphere only. The separate names and roles in
+   both staff lists must never imply a pictured person works here. */
+[data-template-theme='healthcare-clinic']
+  [data-template-canvas]
+  :is(.tracking-display, .text-3xl.tracking-title),
+[data-template-theme='healthcare-clinic'] .alder-footer > div > p:first-child {
+  font-family: var(--al-serif);
+  font-size: clamp(2.4rem, 4vw, 3.65rem);
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1.06;
 }
 
-/* Where plates repeat — the three clinicians, the three appointment kinds — the
-   window slides along the wall so no two rooms are the same photograph. */
-[data-template-theme='healthcare-clinic'] [data-template-section='clinicians'] .group:nth-child(2),
-[data-template-theme='healthcare-clinic'] [data-template-section='pathways'] div.grid:nth-child(2) {
-  --al-plate-x: 41%;
+[data-template-theme='healthcare-clinic'] [data-template-section='pathways'] .grid:nth-child(1) {
+  --al-photo: url('/templates/healthcare-clinic/discussion.webp');
 }
 
-[data-template-theme='healthcare-clinic'] [data-template-section='clinicians'] .group:nth-child(3),
-[data-template-theme='healthcare-clinic'] [data-template-section='pathways'] div.grid:nth-child(3) {
-  --al-plate-x: 25%;
+[data-template-theme='healthcare-clinic'] [data-template-section='pathways'] .grid:nth-child(3) {
+  --al-photo: url('/templates/healthcare-clinic/notes.webp');
 }
 
-/* Round wells (team-roster's staff avatars, content-community's team row) are
-   too small for an arch — the silhouette reads as a smudge at 3.5rem. They take
-   the same daylight instead, flat: sky at the top falling to warm wall at the
-   foot. Deliberately not a lit sphere; a glossy ball reads as an interface
-   element, and these stand in for people. */
-[data-template-theme='healthcare-clinic'] [data-template-canvas] .rounded-full > .bg-muted {
-  background-color: var(--al-wall);
-  background-image: linear-gradient(
-    172deg,
-    color-mix(in oklab, var(--al-sky-pale) 58%, transparent),
-    color-mix(in oklab, var(--al-sky-pale) 12%, transparent) 62%,
-    color-mix(in oklab, var(--al-green) 7%, transparent)
-  );
+[data-template-theme='healthcare-clinic'] [data-template-section='pathways'] .grid:nth-child(2) {
+  --al-photo: url('/templates/healthcare-clinic/welcome.webp');
 }
 
-/* content-image-frame nests a plate inside a plate (a mat around the picture).
-   The outer one steps back to a flat sky mat so the pair reads as a framed
-   view rather than two arches on top of each other. */
-[data-template-theme='healthcare-clinic'] [data-template-canvas] .rounded-panel.bg-muted {
-  background-color: color-mix(in oklab, var(--al-sky-pale) 24%, var(--al-daylight));
-  background-image: none;
+@media (min-width: 40rem) {
+  [data-template-theme='healthcare-clinic']
+    [data-template-section='pathways']
+    .grid:nth-child(even)
+    > :first-child {
+    order: 1;
+  }
 }
 
-/* That mat is very wide, so its window sits closer to the middle of the room. */
+[data-template-theme='healthcare-clinic'] [data-template-section='practice'] {
+  --al-photo: url('/templates/healthcare-clinic/consultation.webp');
+}
+
+[data-template-theme='healthcare-clinic'] [data-template-section='philosophy'] {
+  --al-photo: url('/templates/healthcare-clinic/welcome.webp');
+}
+
 [data-template-theme='healthcare-clinic'] [data-template-section='building'] {
-  --al-plate-x: 43%;
+  --al-photo: url('/templates/healthcare-clinic/building.webp');
 }
 
-/* content-quote ends its citation with a 24px wordmark sliver. A fake logo
-   under a clinician's name would be nonsense, so it becomes a short alder rule
-   — a signature stroke. */
-[data-template-theme='healthcare-clinic'] [data-template-canvas] .h-6.bg-muted {
-  background-color: var(--al-green);
-  background-image: none;
-  height: 2px;
-  opacity: 1;
-  width: 3rem;
+[data-template-theme='healthcare-clinic'] [data-template-canvas] .bg-muted.w-full {
+  background: var(--al-wall) var(--al-photo) center / cover no-repeat;
+}
+
+[data-template-theme='healthcare-clinic'] [data-template-section='community'] .max-w-3xl {
+  background: var(--al-wall) url('/templates/healthcare-clinic/building.webp') center 65% / cover
+    no-repeat;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 2.5;
+  border-radius: 1rem;
+}
+
+[data-template-theme='healthcare-clinic'] [data-template-section='community'] .size-14,
+[data-template-theme='healthcare-clinic']
+  [data-template-section='clinicians']
+  :is(.size-20, .h-96) {
+  display: none;
 }
 
 /* The quote's own left rule joins in. */
@@ -352,7 +265,7 @@
    the twins (the fields with the same metrics are divs), so this reaches real
    actions only. 3rem clears the 44px AAA target size comfortably. */
 [data-template-theme='healthcare-clinic'] [data-template-canvas] span.h-10.rounded-md {
-  border-radius: 0.75rem;
+  border-radius: 999px;
   font-size: 0.9375rem;
   font-weight: 500;
   height: 3rem;
@@ -380,38 +293,44 @@
   height: 8.5rem;
 }
 
-/* hero-basic's proof items arrive as filled secondary pills. They become calm
-   white facts with an alder hairline — a row of practical statements, generous
-   enough to read on a phone at arm's length. */
+/* Show practical details as one concise strip, with no chip chrome. */
 [data-template-theme='healthcare-clinic'] [data-template-canvas] .rounded-full.text-sm {
-  background-color: var(--al-linen);
-  border: 1px solid color-mix(in oklab, var(--al-green) 34%, var(--border));
+  background: transparent;
+  border: 0;
   color: var(--al-ink);
-  font-size: 0.9375rem;
-  font-weight: 400;
-  padding: 0.5rem 1rem;
+  font-weight: 500;
+  padding: 0;
 }
 
-/* ---------------------------------------------------------------- */
+[data-template-theme='healthcare-clinic'] [data-template-canvas] .rounded-full.text-sm::before {
+  content: '';
+  background: var(--al-green);
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  flex: none;
+}
+
 /* Icons                                                             */
 /* ---------------------------------------------------------------- */
 
-/* feature-icon-grid's decorator is a technical graph-paper field in the
-   catalog. Here the grid is dropped and the header becomes a wash of daylight
-   falling from above, with the icon well left as raised white. */
+/* The service index uses small left-aligned symbols on paper. */
 [data-template-theme='healthcare-clinic'] [data-template-canvas] .h-32.overflow-hidden {
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--al-sky-pale) 62%, transparent),
-    color-mix(in oklab, var(--al-wall) 70%, transparent)
-  );
+  height: 4.75rem;
+  justify-content: start;
+  align-items: end;
+  padding-inline: 1.5rem;
+  border: 0;
 }
-
-[data-template-theme='healthcare-clinic']
-  [data-template-canvas]
-  .h-32.overflow-hidden
-  > .absolute.inset-0 {
+[data-template-theme='healthcare-clinic'] [data-template-canvas] .h-32.overflow-hidden > .absolute {
   display: none;
+}
+[data-template-theme='healthcare-clinic'] [data-template-canvas] .size-14.rounded-panel {
+  background: var(--al-paper-deep);
+  border-radius: 50%;
+  border: 0;
+  box-shadow: none;
 }
 
 [data-template-theme='healthcare-clinic']
@@ -461,24 +380,18 @@
   transition: none;
 }
 
-/* Portrait plates step down from 24rem: an arch of daylight at that height
-   dominates the page, and three of them read as three empty frames. At 15–17rem
-   the row balances the names below it. */
-/* The portrait plates are the only ones the twins give no bordered wrapper, and
-   on paper this pale an undefined edge reads as a gap. A hairline ring fixes it. */
-[data-template-theme='healthcare-clinic'] [data-template-section='clinicians'] .h-96 {
-  border-radius: var(--radius);
-  box-shadow: inset 0 0 0 1px var(--border);
-  height: 15rem;
+[data-template-theme='healthcare-clinic'] [data-template-section='clinicians'] .group {
+  border-top: 2px solid var(--al-green);
 }
-
-@media (min-width: 64rem) {
-  [data-template-theme='healthcare-clinic'] [data-template-section='clinicians'] .h-96 {
-    height: 17rem;
-  }
+[data-template-theme='healthcare-clinic'] [data-template-section='clinicians'] .group .text-base {
+  font: 400 2rem/1.1 var(--al-serif);
 }
-
+[data-template-theme='healthcare-clinic'] [data-template-section='clinicians'] .grid > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 /* ---------------------------------------------------------------- */
+
 /* Tone bands — `tone` is declared per section in the definition      */
 /* ---------------------------------------------------------------- */
 
@@ -509,64 +422,178 @@
 /* The heroes                                                        */
 /* ---------------------------------------------------------------- */
 
-/* hero-basic is the quietest hero in the registry, and on this concept that is
-   the feature: the largest, calmest type on the site says when we are open and
-   how to be seen, and nothing competes with it. What keeps it from reading
-   unfinished is light — a wide arch of daylight rising behind the headline,
-   built from the same two gradients as the image plates, plus a hairline at the
-   foot so the band reads as a masthead panel rather than a gap. */
-[data-template-theme='healthcare-clinic']
-  :is([data-template-section='welcome'], [data-template-section='hero']) {
-  background-image:
-    radial-gradient(
-      54rem 26rem at 50% -9rem,
-      color-mix(in oklab, var(--al-sky) 19%, transparent),
-      transparent 66%
-    ),
-    radial-gradient(
-      72rem 30rem at 88% -4rem,
-      color-mix(in oklab, var(--al-green) 8%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--al-paper-deep) 62%, transparent),
-      transparent 62%
-    );
-  box-shadow: inset 0 -1px 0 var(--border);
+/* The hero's image fills a second grid column, then becomes a
+   landscape between the lead paragraph and the list of practical facts. */
+[data-template-theme='healthcare-clinic'][data-practice-page='services'] {
+  --al-photo: url('/templates/healthcare-clinic/stethoscope.webp');
+}
+[data-template-theme='healthcare-clinic'][data-practice-page='team'] {
+  --al-photo: url('/templates/healthcare-clinic/practice.webp');
+}
+[data-template-theme='healthcare-clinic'][data-practice-page='visiting'] {
+  --al-photo: url('/templates/healthcare-clinic/waiting-room.webp');
+}
+[data-template-theme='healthcare-clinic'][data-practice-page='book'] {
+  --al-photo: url('/templates/healthcare-clinic/notes.webp');
 }
 
-/* hero-basic sets its copy in a left column, so on a wide screen the right side
-   of the band is open. It stays open. An arch or a graphic was tried there and
-   read as decoration filling a hole; air is the whole argument of this concept,
-   and a hero that is mostly light is the most reassuring thing on the site. What
-   makes it read as composed rather than unfinished is the directional wash above
-   and the hairline below, not something to look at.
- *
- * Heroes also get the most air of any section — the above-fold frame is the
- * entire reassurance argument, so it is allowed to be mostly space. */
 [data-template-theme='healthcare-clinic']
   :is([data-template-section='welcome'], [data-template-section='hero'])
   > [aria-hidden='true']
   > div {
-  padding-block: clamp(4.5rem, 10vw, 8rem) clamp(4rem, 8.5vw, 6.5rem);
+  padding: clamp(1.5rem, 4vw, 4.25rem) clamp(1.25rem, 5vw, 5rem) 0;
+  border: 0;
+  background: var(--al-daylight);
 }
 
-/* ---------------------------------------------------------------- */
-/* Shell chrome                                                      */
-/* ---------------------------------------------------------------- */
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  max-width: 75rem;
+  gap: 1.6rem;
+}
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl::before {
+  content: '';
+  background: var(--al-wall) var(--al-photo) var(--al-crop) / cover no-repeat;
+  border-radius: 50% 50% 0.6rem 0.6rem / 44% 44% 0.6rem 0.6rem;
+  aspect-ratio: 1.48;
+  order: 1;
+}
 
-/* The practical strip above the masthead: address, hours, telephone number, in
-   deep alder on a breath of green. The most-read line on the site is also the
-   highest-contrast one. */
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  > .flex-wrap {
+  justify-content: space-evenly;
+  gap: 0.5rem 1.4rem;
+  order: 2;
+  padding-block: 1.6rem;
+  border-block: 1px solid color-mix(in srgb, var(--al-green) 25%, transparent);
+}
+
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  > .flex-col.gap-3 {
+  flex-flow: row wrap;
+}
+
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  .tracking-display {
+  font-size: clamp(3.2rem, 5.7vw, 5rem);
+  line-height: 1;
+}
+[data-template-theme='healthcare-clinic']
+  [data-template-section='welcome']
+  .max-w-4xl
+  .tracking-display {
+  font-size: clamp(3.65rem, 7.1vw, 6.4rem);
+}
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  .leading-7 {
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  line-height: 1.58;
+  max-width: 43ch;
+}
+
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  .tracking-eyebrow {
+  font-weight: 500;
+  gap: 0.5rem;
+}
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  .tracking-eyebrow::before {
+  background: #ed9e67;
+}
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  span.h-10 {
+  padding-inline: 1.25rem;
+}
+[data-template-theme='healthcare-clinic']
+  :is([data-template-section='welcome'], [data-template-section='hero'])
+  .max-w-4xl
+  span.border-border {
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  padding-inline: 0.3rem;
+}
+@media (min-width: 50rem) {
+  [data-template-theme='healthcare-clinic']
+    :is([data-template-section='welcome'], [data-template-section='hero'])
+    .max-w-4xl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 5%;
+  }
+  [data-template-theme='healthcare-clinic']
+    :is([data-template-section='welcome'], [data-template-section='hero'])
+    .max-w-4xl::before {
+    grid-column: 2;
+    grid-row: 1/4;
+    order: 0;
+    align-self: stretch;
+    min-height: clamp(25rem, 40vw, 34rem);
+    aspect-ratio: auto;
+  }
+  [data-template-theme='healthcare-clinic']
+    :is([data-template-section='welcome'], [data-template-section='hero'])
+    .max-w-4xl
+    > .flex-col:first-child {
+    align-self: end;
+    grid-row: 1/3;
+  }
+  [data-template-theme='healthcare-clinic']
+    :is([data-template-section='welcome'], [data-template-section='hero'])
+    .max-w-4xl
+    > .flex-col.gap-3 {
+    align-self: start;
+    grid-row: 3;
+  }
+  [data-template-theme='healthcare-clinic'][data-practice-page='book']
+    .max-w-4xl
+    > .flex-col:first-child {
+    grid-row: 1/4;
+    align-self: center;
+  }
+  [data-template-theme='healthcare-clinic']
+    :is([data-template-section='welcome'], [data-template-section='hero'])
+    .max-w-4xl
+    > .flex-wrap {
+    grid-column: 1/-1;
+    grid-row: 4;
+    margin-top: 1.5rem;
+  }
+}
+/* Masthead */
 [data-template-theme='healthcare-clinic'] .alder-utility {
-  background-color: oklch(95% 0.02 148deg);
-  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--al-green) 22%, transparent);
-  color: var(--al-ink);
+  background-color: var(--al-green-deep);
+  color: var(--al-linen);
 }
 
-[data-template-theme='healthcare-clinic'] .alder-header {
-  background-color: var(--al-daylight);
+[data-template-theme='healthcare-clinic'] .alder-utility > div,
+[data-template-theme='healthcare-clinic'] .alder-masthead nav {
+  max-width: 85rem;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+[data-template-theme='healthcare-clinic'] .alder-utility > div {
+  font-size: 0.8125rem;
 }
 
 [data-template-theme='healthcare-clinic'] .alder-masthead {
@@ -574,8 +601,53 @@
   border-bottom: 1px solid var(--border);
 }
 
+[data-template-theme='healthcare-clinic'] .alder-name {
+  font: 400 clamp(1.72rem, 2.7vw, 2.25rem)/1 var(--al-serif);
+  letter-spacing: -0.035em;
+}
+
 [data-template-theme='healthcare-clinic'] .alder-mark {
   color: var(--al-green);
+  width: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+[data-template-theme='healthcare-clinic'] .alder-footer {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 22rem) {
+  [data-template-theme='healthcare-clinic']
+    [data-template-canvas]
+    :is(.tracking-display, .text-3xl.tracking-title) {
+    font-size: 2.1rem;
+  }
+  [data-template-theme='healthcare-clinic']
+    [data-template-section='welcome']
+    .max-w-4xl
+    .tracking-display {
+    font-size: 15.5vw;
+  }
+  [data-template-theme='healthcare-clinic']
+    [data-template-section='welcome']
+    .max-w-4xl
+    span.bg-primary {
+    padding-inline: 0.8rem;
+  }
+
+  [data-template-theme='healthcare-clinic'] .alder-masthead nav,
+  [data-template-theme='healthcare-clinic'] .alder-utility > div {
+    padding-inline: 0.8rem;
+    gap: 0.35rem;
+  }
+  [data-template-theme='healthcare-clinic'] .alder-utility > div {
+    font-size: 0.75rem;
+  }
+  [data-template-theme='healthcare-clinic'] .alder-name {
+    font-size: 1.5rem;
+  }
+  [data-template-theme='healthcare-clinic'] .alder-action {
+    padding-inline: 0.8rem;
+  }
 }
 
 /* The active page carries a solid alder underline, not a tint — a state mark
@@ -616,6 +688,8 @@
 /* The mobile sheet is a plain full-width panel flush under the masthead: 56px
    rows, hairline separated, no floating card and no animation. */
 [data-template-theme='healthcare-clinic'] .alder-sheet {
+  max-height: calc(100dvh - 9rem);
+  overflow-y: auto;
   background-color: var(--al-daylight);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 20px 40px -36px color-mix(in oklab, var(--al-ink) 55%, transparent);

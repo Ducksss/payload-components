@@ -1,0 +1,68 @@
+import type { Page } from '@/payload-types'
+import type { TemplateSection, TemplateSectionTone } from '@/lib/templates/types'
+
+import { blockSlugs } from '@/blocks/slugs'
+import { TemplateSectionReveal } from '@/components/site/templates/TemplateSectionReveal'
+/* BLOCK_IMPORTS */
+
+type Block = NonNullable<Page['layout']>[number]
+
+function renderBlock(block: Block, pageSlug: string) {
+  switch (block.blockType) {
+    /* BLOCK_CASES */
+    default:
+      return null
+  }
+}
+
+function isBlock(value: unknown): value is Block {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'blockType' in value &&
+    typeof value.blockType === 'string' &&
+    Object.hasOwn(blockSlugs, value.blockType)
+  )
+}
+
+/** When an editor duplicates a block, preserve the original anchor exactly once. */
+function placements(layout: unknown[]) {
+  const seen = new Set<string>()
+  return layout.filter(isBlock).map((block, index) => {
+    const componentSlug = blockSlugs[block.blockType]
+    const key = block.templateSectionKey || componentSlug
+    let id = key
+    if (seen.has(id)) {
+      const copy = key + '-' + (block.id ?? index)
+      id = copy
+      for (let suffix = 2; seen.has(id); suffix++) id = copy + '-' + suffix
+    }
+    seen.add(id)
+    const tone: TemplateSectionTone =
+      block.templateTone === 'muted' || block.templateTone === 'contrast'
+        ? block.templateTone
+        : 'base'
+    return { block, componentSlug, id, tone }
+  })
+}
+
+/** The shell's filters, indexes and reading aids use the same CMS records
+ * as the visible blocks. Normalize optional row lists after an editor clears them. */
+export function getSections(layout: unknown[]): TemplateSection[] {
+  return placements(layout).map(({ block, componentSlug, id, tone }) => {
+    const content = { ...block }
+    if ('paragraphs' in content) content.paragraphs ??= []
+    if ('items' in content) content.items ??= []
+    if ('rows' in content) content.rows ??= []
+    if ('stats' in content) content.stats ??= []
+    return { id, tone, componentSlug, content } as TemplateSection
+  })
+}
+
+export function Sections({ layout, pageSlug }: { layout: unknown[]; pageSlug: string }) {
+  return placements(layout).map(({ block, id, tone }, index) => (
+    <TemplateSectionReveal key={block.id ?? id} id={id} index={index} tone={tone}>
+      {renderBlock(block, pageSlug)}
+    </TemplateSectionReveal>
+  ))
+}

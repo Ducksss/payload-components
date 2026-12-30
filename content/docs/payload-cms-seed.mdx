@@ -24,6 +24,7 @@ This guide shows both sides of that job:
 | What you need | Best path | Result |
 | --- | --- | --- |
 | Your own baseline users, settings, or fixtures | Write a project-owned script | A script shaped around your collections and ownership rules |
+| A new site from the [template gallery](/templates) | Run `pnpm seed` in the [generated project](/docs/cli#create-a-site-from-a-template) | Five published sample pages in its local SQLite database |
 | A draft page for one installed Payload Components block | Generate a component demo seed | A reviewable TypeScript file plus private local ownership state |
 | A disposable test database for automated tests | Keep fixtures inside the test harness | Test-scoped data that does not share production credentials |
 
@@ -163,6 +164,60 @@ pnpm exec payload run payload-components/seed-hero-basic.ts
 
 The standalone `seed` command checks the recorded install, component files, dependencies, `Pages` registration, renderer mapping, manifest, and registry dependencies before it writes anything. If those checks do not describe a complete current install, it exits non-zero and leaves the seed path unchanged. Repair the install with `npx payload-components add hero-basic`, then retry.
 
+## Start with one editable template page
+
+For an existing project, list page keys with `npx payload-components templates`. Use `home` for the root
+and the listed path for another page, such as `menu` or `private-dining`.
+An asterisk marks pages that support the preview's own copy. Leave the
+asterisk out of the command.
+
+```bash
+npx payload-components add-template restaurant-bistro --page home --dry-run
+npx payload-components add-template restaurant-bistro --page home --demo --curated
+```
+
+The first command shows the combined wiring diff. The second installs the
+blocks used on this page and writes a runner for review. Confirm that your
+project points at a development database, inspect the generated code, then
+run the command printed by the CLI. For pnpm, use
+
+```bash
+pnpm exec payload run payload-components/seed-template-restaurant-bistro--page-home--curated.ts
+```
+
+Open the draft with slug `payload-components-demo-restaurant-bistro-home`
+in **Pages**. The heading, menu rows, quotes and buttons are editable block
+fields. Replace the six `#` links listed by the CLI. For other pages, check
+any form handlers and placeholder uploads it identifies. A form action in a
+draft is a path you must implement. The commands leave the preview's site
+navigation, custom styling and artwork out of your project.
+
+All 175 pages support curated copy. Use `--demo` alone for generic samples.
+To prepare all five pages with authored content, omit `--page home`.
+The restaurant runner is then `payload-components/seed-template-restaurant-bistro--curated.ts`.
+A whole-template run and a single-page run share the same per-page ownership
+records. Run `npx payload-components templates --json` to inspect each page’s
+fields, placeholder links, actions and media.
+
+Contact forms preserve the field order and labels of the concept. They have
+no action until you connect a same-origin handler. Review required fields,
+submission keys, validation and data handling before enabling the form.
+Video heroes start with an image poster and an empty video field. Supply
+your own media in Admin. The template runner never uploads a fake video.
+
+**Use the printed runner to resume.** Both content modes share the same
+private page record. A rerun skips an existing verified draft, even after you
+switch modes. Keep the generated scripts and private state together. A change to
+preview artwork or styling leaves the draft compatible. If the ordered block
+list changes, use the matching CLI and review the draft before migrating it.
+
+**To replace sample content with authored copy**, first back up the draft.
+Regenerate the scripts with `--page home --demo --curated` and review the
+individual script `seed-template-restaurant-bistro-home--curated.ts`.
+Running that script resets the same Page and discards edits. To reset to samples,
+generate the scripts without `--curated` and use `seed-template-restaurant-bistro-home.ts`.
+The printed runner with `--page-home` in its filename always preserves a verified draft.
+
 ## What the generated demo owns
 
 The generated script uses a narrow contract rather than a generic same-slug update.
@@ -189,8 +244,9 @@ The [template runner](/docs/cli#install-a-template) creates new drafts. It can
 skip a renamed or rearranged Page when the saved ID matches and at least one original
 block still has its expected type and exact marker, including the private token and
 operation token. If the ID was never saved, recovering an interrupted create still
-requires the original slug, title and first block. Individual page scripts keep those
-stricter checks when resetting a draft.
+requires the original slug, title and first block. An individual reset with a
+recorded ID accepts either generated title for that page. It still requires the
+exact ID, slug, first block type and private marker. A custom title blocks a reset.
 
 <Callout type="warn" title="Keep the private demo-state file">
   Deleting or editing `.payload-components/demo-state/hero-basic.json` removes the
