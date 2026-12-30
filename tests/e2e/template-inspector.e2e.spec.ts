@@ -166,6 +166,56 @@ test('mobile navigation keeps the embedded recipe in sync and standalone retains
   await expect(page.locator('[data-template-preview-exit]')).toBeVisible()
 })
 
+test('embedded class links open the selected class and allow jumps within the guide', async ({
+  page,
+}) => {
+  await page.goto(base + templateDetailHref('dance-studio'))
+  const inspector = page.locator('#inspector')
+  const frame = page.frameLocator('iframe')
+  await expect(frame.locator('[data-template-embedded]')).toHaveCount(1)
+  await frame.getByRole('link', { name: 'Find a class' }).click()
+  await expect(frame.locator('#finder')).toBeInViewport()
+  await frame.getByRole('link', { name: 'First Steps class details' }).click()
+  await expect(inspector.getByRole('button', { name: 'Classes', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(frame.locator('#first-steps:target')).toBeInViewport()
+  await frame.getByRole('link', { name: 'Phrase Lab', exact: true }).click()
+  await expect(frame.locator('#phrase-lab:target')).toBeInViewport()
+  await expect(frame.locator('#first-steps')).toBeHidden()
+  await inspector.getByRole('button', { name: 'Timetable', exact: true }).click()
+  await expect(page.locator('iframe')).toHaveAttribute(
+    'src',
+    templatePreviewHref('dance-studio', 'timetable'),
+  )
+})
+
+test('the gelato preview can return to the mixer from the flavours page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(base + templateDetailHref('gelato-shop'))
+  const inspector = page.locator('#inspector')
+  const frame = page.frameLocator('iframe')
+  await inspector.getByRole('button', { name: 'Flavours', exact: true }).click()
+  await expect(
+    frame.locator('[data-template-embedded][data-template-draft="flavours"]'),
+  ).toHaveCount(1)
+  await frame.getByRole('link', { name: 'Build a cone' }).click()
+  await expect(inspector.getByRole('button', { name: 'Home', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(frame.locator('[data-template-embedded][data-template-draft=""]')).toHaveCount(1)
+  await expect(frame.locator('#scoop-mixer:target')).toBeInViewport()
+  const blocks = inspector.getByLabel('Selected block')
+  await blocks.selectOption('1')
+  await expect(frame.locator('[data-template-section]').nth(1)).toBeInViewport()
+  await blocks.selectOption('0')
+  await expect
+    .poll(() => frame.locator('body').evaluate((body) => body.ownerDocument.defaultView?.scrollY))
+    .toBe(0)
+})
+
 test('switching to Find us keeps the curated command and editable reservation fields', async ({
   page,
 }) => {

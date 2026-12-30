@@ -52,7 +52,7 @@ function Inspector({
   data: InspectorData
   initial?: InspectorData['pages'][number]
 }) {
-  const [activePath, setActivePath] = useState(initial?.path ?? '')
+  const [target, setTarget] = useState({ path: initial?.path ?? '', hash: '' })
   const [preset, setPreset] = useState<TemplateViewportPreset>('desktop')
   const [selected, setSelected] = useState(0)
   const [panel, setPanel] = useState<Panel>(initial ? 'fields' : 'recipe')
@@ -65,9 +65,10 @@ function Inspector({
   const t = useTranslations('TemplateInspector')
   const templates = useTranslations('Templates')
 
-  const page = data.pages.find((item) => item.path === activePath) ?? data.pages[0]
+  const page = data.pages.find((item) => item.path === target.path) ?? data.pages[0]
   const scope = requestedScope === 'curated' && !page.curated ? 'page' : requestedScope
   const src = localizeHref(page.href, locale)
+  const frameSrc = src + target.hash
   const section = page.sections[selected]
   const block = data.blocks[section.componentSlug]
   const commands = templateCommands(data.slug, page.path, block.slug)
@@ -96,10 +97,10 @@ function Inspector({
     return edits[keyFor(id)] ?? (authored ? { blockType: sample.blockType, ...authored } : sample)
   })
 
-  function selectPage(path: string) {
+  function selectPage(path: string, hash = '') {
     const next = data.pages.find((item) => item.path === path)
     if (!next) return
-    setActivePath(path)
+    setTarget({ path, hash })
     setSelected(0)
     trackTemplateEvent('template_preview_page_change', { ...properties, page: path })
   }
@@ -219,14 +220,14 @@ function Inspector({
             style={{ maxWidth: PRESETS.find((item) => item.value === preset)?.width }}
           >
             <TemplateInspectorFrame
-              key={src}
+              key={frameSrc}
               content={content}
               data={data}
               draft={draft}
               onPage={selectPage}
               page={page}
               selected={selected}
-              src={src}
+              src={frameSrc}
             />
           </div>
         </div>

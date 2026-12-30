@@ -43,6 +43,8 @@ export const templateCategoryGroups = {
     'ceramics',
     'developer',
     'typography',
+    'gelato',
+    'watches',
   ],
   business: [
     'trade',
@@ -54,9 +56,19 @@ export const templateCategoryGroups = {
     'travel',
     'florist',
     'surf',
+    'rail',
   ],
-  community: ['education', 'event', 'civic', 'nonprofit', 'fitness', 'cinema', 'recipes'],
-  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial', 'automotive'],
+  community: [
+    'education',
+    'event',
+    'civic',
+    'nonprofit',
+    'fitness',
+    'cinema',
+    'recipes',
+    'astronomy',
+  ],
+  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial', 'automotive', 'dance'],
 } as const
 export type TemplateCategory =
   (typeof templateCategoryGroups)[keyof typeof templateCategoryGroups][number]

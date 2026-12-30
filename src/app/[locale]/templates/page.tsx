@@ -26,20 +26,10 @@ import { breadcrumbNode, graph, websiteId } from '@/lib/structured-data'
  * capture. Category filtering stays client-side and URL-synced, while every
  * rendered card still ships in the initial server HTML. */
 
-/* Category chips in first-appearance (curated registry) order. */
-const galleryCategories = (() => {
-  const order: string[] = []
-  const counts = new Map<string, number>()
-  for (const template of templateShowcases) {
-    if (!counts.has(template.category)) order.push(template.category)
-    counts.set(template.category, (counts.get(template.category) ?? 0) + 1)
-  }
-  return order.map((value) => ({
-    count: counts.get(value) ?? 0,
-    label: value,
-    value,
-  }))
-})()
+const categoryCounts = new Map<string, number>()
+for (const { category } of templateShowcases) {
+  categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1)
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getSiteLocale()
@@ -72,10 +62,12 @@ export default async function TemplatesPage() {
   const publication = getPublication('/templates', locale)
   const t = await getTranslations({ locale, namespace: 'Templates' })
   const commonT = await getTranslations({ locale, namespace: 'Common' })
-  const localizedCategories = galleryCategories.map((category) => ({
-    ...category,
-    label: t(`categories.${category.value}`),
-  }))
+  // Keep the industry picker alphabetical as the curated gallery order changes.
+  const localizedCategories = Array.from(categoryCounts, ([value, count]) => ({
+    count,
+    label: t(`categories.${value}`),
+    value,
+  })).sort((a, b) => a.label.localeCompare(b.label, locale))
   const templatesStructuredData = graph(
     breadcrumbNode([
       { name: commonT('home'), path: localizeHref('/', locale) },

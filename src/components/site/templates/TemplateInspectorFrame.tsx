@@ -22,7 +22,7 @@ export function TemplateInspectorFrame({
   content: DraftContent[]
   data: InspectorData
   draft: boolean
-  onPage: (path: string) => void
+  onPage: (path: string, hash: string) => void
   page: InspectorPage
   selected: number
   src: string
@@ -31,6 +31,7 @@ export function TemplateInspectorFrame({
   const t = useTranslations('TemplateInspector')
   const templates = useTranslations('Templates')
   const frame = useRef<HTMLIFrameElement>(null)
+  const openingFragment = useRef(src.includes('#'))
   const [container, setContainer] = useState<HTMLElement | null>(null)
 
   const connect = useCallback(() => {
@@ -60,16 +61,24 @@ export function TemplateInspectorFrame({
       if (!link || link.target === '_blank' || link.origin !== window.location.origin) return
       const next = data.pages.find((item) => localizeHref(item.href, locale) === link.pathname)
       if (!next) return
-      event.preventDefault()
       event.stopPropagation()
-      onPage(next.path)
+      // Let the browser handle anchors within the current document. A page
+      // switch mounts a new frame and needs the fragment in its initial URL.
+      if (link.hash && next.path === page.path) return
+      event.preventDefault()
+      onPage(next.path, link.hash)
     }
     doc.addEventListener('click', navigate, true)
     return () => doc.removeEventListener('click', navigate, true)
-  }, [container, data.pages, locale, onPage])
+  }, [container, data.pages, locale, onPage, page.path])
 
   useLayoutEffect(() => {
-    if (!container || draft) return
+    if (!container) return
+    // Preserve the browser's initial anchor scroll. Later block selections
+    // (including a return to the first block) still control the frame.
+    const atAnchor = openingFragment.current
+    openingFragment.current = false
+    if (draft || (atAnchor && selected === 0)) return
     const doc = container.ownerDocument
     const block = doc.querySelectorAll<HTMLElement>('[data-template-section]')[selected]
     const view = doc.defaultView

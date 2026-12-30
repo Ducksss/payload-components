@@ -60,6 +60,101 @@ function switcherButton(page: Page, label: string) {
 test.beforeEach(async ({ context }) => grantConsent(context))
 
 test.describe('Template interactions', () => {
+  test('the planetarium opens the selected world with the keyboard', async ({ page }) => {
+    const href = (path = '') => templatePreviewHref('planetarium-show', path)
+    await page.goto(baseURL + href())
+    const picker = page.getByRole('group', { name: 'Choose a world' })
+    await expect(page.getByRole('link', { name: 'Explore Mars' })).toHaveAttribute(
+      'href',
+      href('mars'),
+    )
+    await picker.getByRole('radio', { name: 'Mars' }).press('ArrowRight')
+    await expect(page.getByRole('link', { name: 'Explore the Moon' })).toHaveAttribute(
+      'href',
+      href('moon'),
+    )
+    await picker.getByRole('radio', { name: 'Moon' }).press('ArrowRight')
+    await expect(picker.getByRole('radio', { name: 'Saturn' })).toBeChecked()
+    await page.getByRole('link', { name: 'Explore Saturn' }).click()
+    await expect(page).toHaveURL(baseURL + href('saturn'))
+    await expect(page.locator('h1')).toContainText('Saturn')
+  })
+
+  test('the gelato mixer keeps both scoops in sync through swaps and resets', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(baseURL + templatePreviewHref('gelato-shop'))
+    const mixer = page.getByRole('region', { name: 'Build a cone' })
+    const top = mixer.getByRole('group', { name: 'Top scoop' })
+    const bottom = mixer.getByRole('group', { name: 'Bottom scoop' })
+    const result = mixer.getByRole('status')
+    await expect(result).toHaveText('Strawberry on Pistachio')
+    await top.getByRole('radio', { name: 'Lemon' }).check()
+    await bottom.getByRole('radio', { name: 'Chocolate' }).check()
+    await expect(result).toHaveText('Lemon on Chocolate')
+    await mixer.getByRole('button', { name: 'Swap scoops' }).click()
+    await expect(mixer.getByRole('img')).toHaveAccessibleName(/Chocolate gelato above Lemon/)
+    await expect(top.getByRole('radio', { name: 'Chocolate' })).toBeChecked()
+    await expect(bottom.getByRole('radio', { name: 'Lemon' })).toBeChecked()
+    await mixer.getByRole('button', { name: 'Reset cone' }).click()
+    await expect(result).toHaveText('Strawberry on Pistachio')
+  })
+
+  test('the watch atelier pairs independent dial and strap choices', async ({ page }) => {
+    await page.goto(baseURL + templatePreviewHref('watch-atelier'))
+    const model = page.getByRole('region', { name: 'Courbe 38 configurator' })
+    const result = model.getByRole('status')
+    await expect(result).toHaveText('Petrol dial · Cognac strap')
+    await model.getByRole('radio', { name: 'Petrol' }).press('ArrowRight')
+    await expect(result).toHaveText('Silver dial · Cognac strap')
+    await model.getByRole('radio', { name: 'Cognac' }).press('ArrowRight')
+    await expect(result).toHaveText('Silver dial · Onyx strap')
+    const watch = model.getByRole('img', { name: 'Courbe 38 with Silver dial and Onyx strap' })
+    await expect(watch).toHaveAttribute('data-dial', 'Silver')
+    await expect(watch).toHaveAttribute('data-strap', 'Onyx')
+  })
+
+  test('the dance timetable recovers from an empty filter and opens class details', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const href = (path: string) => templatePreviewHref('dance-studio', path)
+    await page.goto(baseURL + href('timetable'))
+    const option = (name: string) => page.getByRole('radio', { name, exact: true })
+    const details = page.getByRole('link', { name: 'First Steps class details' })
+    await option('Thursday').check()
+    await option('Intermediate').check()
+    await expect(details).toHaveCount(0)
+    await page.getByRole('button', { name: 'Show all classes' }).click()
+    await expect(option('All days')).toBeChecked()
+    await expect(option('All levels')).toBeChecked()
+    await option('Thursday').check()
+    await option('Beginner').check()
+    await expect(details).toHaveCount(1)
+    await details.click()
+    await expect(page).toHaveURL(baseURL + href('classes') + '#first-steps')
+    await expect(page.locator('#first-steps')).toBeVisible()
+  })
+
+  test('the seaside railway follows the selected station along the line', async ({ page }) => {
+    const href = (path = '') => templatePreviewHref('rail-journey', path)
+    await page.goto(baseURL + href())
+    const map = page.getByRole('region', { name: 'Station explorer' })
+    await expect(map.getByRole('link', { name: 'Explore Minato' })).toHaveAttribute(
+      'href',
+      href('minato'),
+    )
+    await map.getByRole('radio', { name: 'Minato' }).press('ArrowRight')
+    await expect(map.getByRole('heading', { name: 'Sakamichi' })).toBeVisible()
+    await expect(map.getByRole('link', { name: 'Explore Sakamichi' })).toHaveAttribute(
+      'href',
+      href('sakamichi'),
+    )
+    await map.getByRole('radio', { name: 'Sakamichi' }).press('ArrowRight')
+    await map.getByRole('link', { name: 'Explore Shiosaki' }).click()
+    await expect(page).toHaveURL(baseURL + href('shiosaki'))
+    await expect(page.locator('h1')).toContainText('Shiosaki')
+  })
+
   test('the garage opens the file for the selected car', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(baseURL + templatePreviewHref('classic-garage'))
@@ -762,13 +857,7 @@ test.describe('Template full previews (/templates/<slug>/preview/<page>)', () =>
        the regression. 390px is the tight case — one content column. */
     const occluded: string[] = []
 
-    for (const template of templateShowcases) {
-      await page.setViewportSize({ height: 844, width: 390 })
-      await page.goto(`${baseURL}${templatePreviewHref(template.slug)}`)
-      await expect(page.locator('[data-template-canvas]')).toBeVisible()
-      // Font swap moves every line; measuring before it lands reads stale boxes.
-      await page.evaluate(() => document.fonts.ready)
-
+    async function checkFooter(label: string) {
       /* `behavior: instant` because globals.css sets `scroll-behavior: smooth`
          on html — a plain scrollTo animates, and the first measurement then
          reads the page still at the top, reporting hero content as "covered". */
@@ -806,7 +895,13 @@ test.describe('Template full previews (/templates/<slug>/preview/<page>)', () =>
           if (!text || !parent) continue
           if (parent.closest('[data-template-preview-exit]') || parent.closest('.sr-only')) continue
           const style = getComputedStyle(parent)
-          if (style.visibility === 'hidden' || style.display === 'none') continue
+          // Range can return rectangles for unpainted text in closed disclosures.
+          // A display: contents parent can still have visible text without a box.
+          if (
+            style.visibility === 'hidden' ||
+            (style.display !== 'contents' && !parent.checkVisibility())
+          )
+            continue
 
           const range = document.createRange()
           range.selectNodeContents(node)
@@ -827,7 +922,26 @@ test.describe('Template full previews (/templates/<slug>/preview/<page>)', () =>
         return hits
       })
 
-      if (covered.length > 0) occluded.push(`${template.slug}: ${covered.join(' | ')}`)
+      if (covered.length > 0) occluded.push(`${label}: ${covered.join(' | ')}`)
+    }
+
+    for (const template of templateShowcases) {
+      await page.setViewportSize({ height: 844, width: 390 })
+      await page.goto(`${baseURL}${templatePreviewHref(template.slug)}`)
+      await expect(page.locator('[data-template-canvas]')).toBeVisible()
+      // Font swap moves every line; measuring before it lands reads stale boxes.
+      await page.evaluate(() => document.fonts.ready)
+
+      await checkFooter(template.slug)
+      for (const disclosure of await page.locator('footer details').all()) {
+        const open = await disclosure.evaluate((el) => el.hasAttribute('open'))
+        const toggle = disclosure.locator('summary')
+        await toggle.click()
+        await expect(disclosure).toHaveJSProperty('open', !open)
+        await checkFooter(
+          `${template.slug} (${await toggle.innerText()} ${open ? 'closed' : 'expanded'})`,
+        )
+      }
     }
 
     expect(

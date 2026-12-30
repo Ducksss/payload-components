@@ -137,15 +137,36 @@ test('gallery groups and industry filters lead to the expected previews', async 
   const filter = page.getByRole('combobox', { name: 'Filter concepts by category' })
   const gallery = page.locator('main article')
   const previews = gallery.locator('a[href$="/preview"]')
+  const industries = (await filter.locator('option').allTextContents()).slice(
+    1 + Object.keys(templateCategoryGroups).length,
+  )
+  expect(industries).toEqual([...industries].sort((a, b) => a.localeCompare(b, 'en')))
   const all: string[] = []
   for (const [group, examples] of [
     [
       'business',
-      ['hotel-retreat', 'outdoor-adventure', 'pet-care', 'floral-studio', 'surf-school'],
+      [
+        'hotel-retreat',
+        'outdoor-adventure',
+        'pet-care',
+        'floral-studio',
+        'surf-school',
+        'rail-journey',
+      ],
     ],
-    ['creative', ['architecture-office', 'editorial-magazine', 'classic-garage']],
-    ['products', ['fashion-label', 'developer-tools', 'ceramics-shop', 'type-foundry']],
-    ['community', ['running-club', 'cinema-program', 'recipe-journal']],
+    ['creative', ['architecture-office', 'editorial-magazine', 'classic-garage', 'dance-studio']],
+    [
+      'products',
+      [
+        'fashion-label',
+        'developer-tools',
+        'ceramics-shop',
+        'type-foundry',
+        'gelato-shop',
+        'watch-atelier',
+      ],
+    ],
+    ['community', ['running-club', 'cinema-program', 'recipe-journal', 'planetarium-show']],
   ] as const) {
     await filter.selectOption(group)
     await expect(previews).toHaveCount(groupSize(group))
@@ -170,6 +191,9 @@ test('gallery groups and industry filters lead to the expected previews', async 
   }
   await filter.selectOption('all')
   const search = page.getByRole('searchbox', { name: 'Search templates' })
+  await search.fill('Vesper Saturn')
+  await expect(gallery).toHaveCount(1)
+  await expect(previews).toHaveAttribute('href', templatePreviewHref('planetarium-show'))
   // This dish appears in a recipe title, outside the brand and navigation labels.
   await search.fill('burst tomato spaghetti')
   await expect(gallery).toHaveCount(1)
