@@ -244,8 +244,10 @@ Put commands and source excerpts in the article where readers can copy them.
   JPEG must fit 250 KiB and retain at least 1280 × 800 pixels.
 - Check the five posters and gallery thumbnail against the live pages. Run
   `pnpm test:int tests/int/template` and refresh the matching Linux
-  [visual baselines](#visual-baselines). Include the manifests, posters,
-  credits and snapshots with the source changes.
+  [visual baselines](#visual-baselines). Check `src/components/site/demos/` for
+  uses of the changed posters, too. The Image Gallery and Before/After demos
+  reuse template artwork and have their own Linux snapshots. Include the
+  manifests, posters, credits and snapshots with the source changes.
 
 ### Visual baselines
 
