@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 
 import { componentEntries } from '../../src/lib/component-catalog'
 import { parseRecipe } from '../../src/lib/install-recipe'
+import { templatePreviewHref, templateShowcases } from '../../src/lib/templates/registry'
 import { themeCSS } from '../../tools/payload-components/theme-css'
 import { grantConsent } from './support/consent'
 import { expectNoHorizontalOverflow } from './support/horizontal-overflow'
@@ -102,7 +103,7 @@ test('template search combines brand, industry and category and clears without l
   await page.goto(`${base}/templates?category=business`)
   const search = page.getByRole('searchbox', { name: 'Search templates' })
   const results = page.locator('main article')
-  await expect(results).toHaveCount(5)
+  await expect(results).toHaveCount(7)
   await search.fill('  restaurant   TANSY ')
   await expect(results).toHaveCount(1)
   const card = results.first()
@@ -120,34 +121,49 @@ test('template search combines brand, industry and category and clears without l
   await expect(search).toBeFocused()
   await expect(search).toHaveValue('')
   await expect(page).toHaveURL(`${base}/templates`)
-  await expect(results).toHaveCount(20)
+  await expect(results).toHaveCount(templateShowcases.length)
 })
 
-test('new collections are discoverable through their group and individual filters', async ({
-  page,
-}) => {
+test('gallery groups and industry filters lead to the expected previews', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(`${base}/templates`)
   const filter = page.getByRole('combobox', { name: 'Filter concepts by category' })
   const gallery = page.locator('main article')
-  for (const [group, category, slug] of [
-    ['business', 'hotel', 'hotel-retreat'],
-    ['creative', 'architecture', 'architecture-office'],
-    ['community', 'fitness', 'running-club'],
-    ['products', 'fashion', 'fashion-label'],
-    ['creative', 'editorial', 'editorial-magazine'],
-  ]) {
+  const previews = gallery.locator('a[href$="/preview"]')
+  const all: string[] = []
+  for (const [group, count, examples] of [
+    ['business', 7, ['hotel-retreat', 'outdoor-adventure', 'pet-care']],
+    ['creative', 5, ['architecture-office', 'editorial-magazine']],
+    ['community', 6, ['running-club', 'cinema-program']],
+    ['products', 7, ['fashion-label', 'developer-tools', 'ceramics-shop']],
+  ] as const) {
     await filter.selectOption(group)
-    await expect(gallery).toHaveCount(5)
-    const preview = gallery.locator(`a[href="/templates/${slug}/preview"]`)
-    await expect(preview).toBeVisible()
+    await expect(previews).toHaveCount(count)
+    const shown = await previews.evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href')!),
+    )
+    expect(shown).toEqual(expect.arrayContaining(examples.map((slug) => templatePreviewHref(slug))))
+    all.push(...shown)
+  }
+  // Every preview must appear in exactly one group.
+  expect(all.sort()).toEqual(templateShowcases.map(({ slug }) => templatePreviewHref(slug)).sort())
+
+  for (const category of new Set(templateShowcases.map((template) => template.category))) {
     await filter.selectOption(category)
-    await expect(gallery).toHaveCount(1)
-    await expect(preview).toBeVisible()
+    const expected = templateShowcases.filter((template) => template.category === category)
+    await expect(gallery).toHaveCount(expected.length)
+    for (const { slug } of expected) {
+      await expect(gallery.locator(`a[href="${templatePreviewHref(slug)}"]`)).toBeVisible()
+    }
     await expect(page).toHaveURL(`${base}/templates?category=${category}`)
   }
   await filter.selectOption('all')
-  await page.getByRole('searchbox', { name: 'Search templates' }).fill('casa noria')
+  const search = page.getByRole('searchbox', { name: 'Search templates' })
+  await search.fill('grooming')
+  await expect(gallery).toHaveCount(1)
+  await expect(previews).toHaveAttribute('href', templatePreviewHref('pet-care'))
+  await search.fill('casa noria')
   await expect(gallery).toHaveCount(1)
   await expect(gallery.getByRole('heading', { name: 'Casa Nòria' })).toBeVisible()
   await expectNoHorizontalOverflow(page, 'hotel gallery search')

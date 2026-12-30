@@ -4,8 +4,11 @@ import type { TemplateShowcase } from '@/lib/templates/types'
 
 import { AgencyStudioShell } from './agency-studio/Shell'
 import { ArchitectureOfficeShell } from './architecture-office/Shell'
+import { CeramicsShopShell } from './ceramics-shop/Shell'
+import { CinemaProgramShell } from './cinema-program/Shell'
 import { CivicCouncilShell } from './civic-council/Shell'
 import { CommerceBrandShell } from './commerce-brand/Shell'
+import { DeveloperToolsShell } from './developer-tools/Shell'
 import { EditorialMagazineShell } from './editorial-magazine/Shell'
 import { EducationCourseShell } from './education-course/Shell'
 import { EventConferenceShell } from './event-conference/Shell'
@@ -16,6 +19,8 @@ import { HotelRetreatShell } from './hotel-retreat/Shell'
 import { MarketplaceWholesaleShell } from './marketplace-wholesale/Shell'
 import { MusicArtistShell } from './music-artist/Shell'
 import { NonprofitCauseShell } from './nonprofit-cause/Shell'
+import { OutdoorAdventureShell } from './outdoor-adventure/Shell'
+import { PetCareShell } from './pet-care/Shell'
 import { PortfolioSoloShell } from './portfolio-solo/Shell'
 import { RealEstateListingShell } from './real-estate-listing/Shell'
 import { RestaurantBistroShell } from './restaurant-bistro/Shell'
@@ -36,8 +41,11 @@ export type TemplateShellProps = {
 export const templateShellsBySlug: Record<string, ComponentType<TemplateShellProps>> = {
   'agency-studio': AgencyStudioShell,
   'architecture-office': ArchitectureOfficeShell,
+  'ceramics-shop': CeramicsShopShell,
+  'cinema-program': CinemaProgramShell,
   'civic-council': CivicCouncilShell,
   'commerce-brand': CommerceBrandShell,
+  'developer-tools': DeveloperToolsShell,
   'editorial-magazine': EditorialMagazineShell,
   'education-course': EducationCourseShell,
   'event-conference': EventConferenceShell,
@@ -48,6 +56,8 @@ export const templateShellsBySlug: Record<string, ComponentType<TemplateShellPro
   'marketplace-wholesale': MarketplaceWholesaleShell,
   'music-artist': MusicArtistShell,
   'nonprofit-cause': NonprofitCauseShell,
+  'outdoor-adventure': OutdoorAdventureShell,
+  'pet-care': PetCareShell,
   'portfolio-solo': PortfolioSoloShell,
   'real-estate-listing': RealEstateListingShell,
   'restaurant-bistro': RestaurantBistroShell,

@@ -1,0 +1,906 @@
+[data-template-theme='pet-care'] {
+  --snout-ink: #321e48;
+  --snout-lemon: #fff0a9;
+  --snout-pink: #ffadc8;
+  --snout-lilac: #d9c6ff;
+  --snout-cream: #fffaf0;
+  --snout-green: #c2ebb1;
+  --snout-type: var(--font-snout), system-ui, sans-serif;
+  --snout-pad: max(6vw, (100vw - 79rem) / 2);
+  color: var(--snout-ink);
+  background: var(--snout-lemon);
+}
+
+[data-template-theme='pet-care'] {
+  --foreground: var(--snout-ink);
+  --muted-foreground: #463351;
+  --background: var(--snout-cream);
+  --card: var(--snout-cream);
+  --primary: var(--snout-ink);
+  --primary-foreground: var(--snout-cream);
+  --ring: var(--snout-ink);
+  --border: #937e93;
+  --brand: var(--snout-ink);
+  --snout-top: var(--snout-lemon);
+  background: var(--snout-top);
+
+  &[data-snout-page='daycare'] {
+    --snout-top: var(--snout-lilac);
+  }
+  &[data-snout-page='grooming'] {
+    --snout-top: var(--snout-pink);
+  }
+  &[data-snout-page='first-visit'] {
+    --snout-top: var(--snout-green);
+  }
+  &[data-snout-page='find-us'] {
+    --snout-top: #bee8ff;
+  }
+
+  & :is(a, button, input):focus-visible {
+    outline: 3px solid var(--snout-ink);
+    outline-offset: 5px;
+  }
+  & .snout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(1rem, 2vw, 2rem) var(--snout-pad);
+    position: relative;
+    z-index: 5;
+  }
+  & .snout-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.12em;
+    letter-spacing: -0.065em;
+    font: 680 clamp(2.6rem, 4.1vw, 3.9rem)/1 var(--snout-type);
+    transform: rotate(-3deg);
+  }
+  & .snout-logo svg {
+    width: 1.27em;
+    height: auto;
+  }
+  & .snout-nav button {
+    display: none;
+  }
+  & #snout-pages {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.35rem, 3.2vw, 4rem);
+  }
+  & #snout-pages a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    position: relative;
+    font: 510 clamp(1.1rem, 1.49vw, 1.38rem)/1.2 var(--snout-type);
+  }
+  & #snout-pages a:not(:last-child):is([aria-current], :hover)::after {
+    content: '';
+    position: absolute;
+    bottom: 0.12rem;
+    left: -4%;
+    width: 108%;
+    height: 0.5rem;
+    border-top: 0.22rem solid currentColor;
+    border-radius: 50%;
+    transform: rotate(-4deg);
+  }
+  & #snout-pages a:last-child {
+    padding: 0.7em 1.5em;
+    border-radius: 5rem;
+    border: 2px solid currentColor;
+    background: var(--snout-pink);
+    box-shadow: 2px 3px 0 currentColor;
+  }
+  & #snout-pages a:last-child:is([aria-current], :hover) {
+    background: var(--snout-cream);
+  }
+  & .snout-main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  & [data-template-canvas] {
+    display: contents;
+  }
+  & [data-template-section] {
+    min-width: 0;
+    grid-column: 1/-1;
+    background: var(--snout-cream);
+  }
+  & [data-template-section] > [aria-hidden='true'] > div {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: clamp(3.25rem, 7.5vw, 7.75rem) var(--snout-pad);
+  }
+  & .tracking-display,
+  & .snout-planner h2 {
+    font: 570 clamp(2.5rem, 4.8vw, 4.7rem)/1.015 var(--snout-type);
+    letter-spacing: -0.041em;
+    text-wrap: balance;
+  }
+  & .tracking-eyebrow {
+    border: 0;
+    padding: 0;
+    color: var(--snout-ink);
+    background: transparent;
+    letter-spacing: 0.09em;
+    line-height: 1.45;
+    font-size: clamp(0.72rem, 1vw, 0.91rem);
+    font-weight: 720;
+    white-space: normal;
+  }
+  & [data-template-section] p {
+    text-wrap: pretty;
+    font-size: clamp(1rem, 1.32vw, 1.21rem);
+    line-height: 1.65;
+  }
+  & [data-template-section='welcome'] {
+    align-self: end;
+    grid-column: 1;
+    grid-row: 1;
+    background: transparent;
+    margin: clamp(1.5rem, 3vw, 3rem) 1vw 0 var(--snout-pad);
+    & > [aria-hidden='true'] > div {
+      padding: 0;
+      overflow: visible;
+    }
+    & .gap-4 {
+      gap: clamp(1rem, 1.8vw, 1.8rem);
+    }
+    & .tracking-display {
+      font-size: clamp(3.45rem, 7.85vw, 7.2rem);
+      line-height: 0.94;
+      font-weight: 620;
+      letter-spacing: -0.032em;
+    }
+    & p {
+      max-width: 24em;
+      line-height: 1.5;
+      font-size: clamp(1.06rem, 1.62vw, 1.47rem);
+      color: inherit;
+    }
+  }
+  &[data-snout-page='home'] [data-template-section='welcome'] .tracking-display {
+    font-size: clamp(3.9rem, 10.2vw, 9.2rem);
+  }
+  & .snout-actions {
+    grid-column: 1;
+    grid-row: 2;
+    margin: clamp(1.5rem, 2.5vw, 2.75rem) 0 clamp(3rem, 6vw, 6rem) var(--snout-pad);
+    display: flex;
+    align-self: start;
+    gap: clamp(1rem, 2.45vw, 2.75rem);
+    align-items: center;
+    flex-wrap: wrap;
+    font: 500 clamp(1.07rem, 1.6vw, 1.5rem)/1.15 var(--snout-type);
+  }
+  & .snout-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    border-radius: 10rem;
+    background: var(--snout-ink);
+    color: var(--snout-cream);
+    padding: 0.91em 1.43em;
+  }
+  & .snout-primary:hover {
+    background: #55356f;
+  }
+  & .snout-primary svg {
+    width: 1.04em;
+    height: 1.04em;
+  }
+  & .snout-secondary {
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  & .snout-secondary:hover {
+    text-decoration-thickness: 3px;
+  }
+  & .snout-portrait {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    position: relative;
+    isolation: isolate;
+    margin: clamp(2.25rem, 3vw, 4.5rem) var(--snout-pad) clamp(5.35rem, 8.2vw, 9rem) 1.35vw;
+  }
+  & .snout-portrait img {
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+    border-radius: 48% 52% 56% 44% / 50% 46% 54% 50%;
+  }
+  & .snout-heart,
+  & .snout-noise,
+  & .snout-tag {
+    position: absolute;
+  }
+  & .snout-heart {
+    width: 21.5%;
+    top: 1%;
+    right: 1%;
+    transform: rotate(20deg);
+  }
+  & .snout-noise {
+    width: 17%;
+    left: -4%;
+    top: 6%;
+    transform: rotate(5deg);
+  }
+  & .snout-tag {
+    display: grid;
+    place-items: center;
+    bottom: 0;
+    right: 1%;
+    width: 36%;
+    transform: rotate(-14deg);
+    font: 600 min(2.2vw, 2rem)/1 var(--snout-type);
+    letter-spacing: -0.025em;
+  }
+  & .snout-tag svg {
+    width: 100%;
+    height: auto;
+    grid-area: 1/1;
+  }
+  & .snout-tag span {
+    grid-area: 1/1;
+  }
+  &[data-snout-page='daycare'] .snout-tag {
+    width: 44%;
+    right: -2%;
+    font-size: min(2.05vw, 1.82rem);
+  }
+  &[data-snout-page='daycare'] .snout-tag path {
+    fill: var(--snout-lemon);
+  }
+  &[data-snout-page='daycare'] .snout-portrait img {
+    object-position: 50% 95%;
+  }
+  &[data-snout-page='first-visit'] .snout-portrait img {
+    border-radius: 49% 51% 37% 63% / 60% 45% 55% 40%;
+  }
+  &[data-snout-page='grooming'] .snout-portrait img {
+    border-radius: 63% 37% 58% 42% / 46% 51% 49% 54%;
+    object-position: 50% 95%;
+  }
+  &[data-snout-page='grooming'] .snout-heart {
+    fill: var(--snout-lemon);
+  }
+}
+
+[data-template-theme='pet-care'] {
+  & .snout-planner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1/-1;
+    grid-row: 3;
+    gap: 6vw;
+    position: relative;
+    align-items: center;
+    padding: clamp(3.25rem, 7.5vw, 7.75rem) var(--snout-pad);
+    background: var(--snout-lilac);
+  }
+  & .snout-planner::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: 2rem;
+    background: radial-gradient(ellipse at center bottom, var(--snout-lilac) 68%, transparent 70%)
+      center bottom / 5.5rem 100% repeat-x;
+  }
+  & .snout-planner p:not(.sr-only) {
+    font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 32ch;
+    margin-top: 1.2rem;
+  }
+  & .snout-planner fieldset {
+    margin-top: 2rem;
+  }
+  & .snout-planner legend {
+    font-weight: 650;
+    margin-bottom: 0.75rem;
+  }
+  & .snout-planner fieldset > div {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  & .snout-planner label {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    gap: 0.65rem;
+    font: 510 clamp(1rem, 1.38vw, 1.25rem)/1.2 var(--snout-type);
+  }
+  & .snout-planner fieldset label {
+    position: relative;
+    padding: 0.68em 1.02em;
+    border: 2px solid currentColor;
+    border-radius: 5rem;
+  }
+  & .snout-planner fieldset label:hover {
+    background: var(--snout-cream);
+  }
+  & .snout-planner fieldset label:has(:checked) {
+    background: var(--snout-lemon);
+    box-shadow: 2px 2px 0;
+  }
+  & .snout-planner fieldset label:has(:focus-visible) {
+    outline: 3px solid;
+    outline-offset: 4px;
+  }
+  & .snout-planner input[type='radio'] {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  & .snout-wash {
+    margin-top: 0.9rem;
+  }
+  & .snout-wash input {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--snout-ink);
+    cursor: pointer;
+  }
+  & .snout-itinerary {
+    background: var(--snout-cream);
+    border-radius: 2rem;
+    position: relative;
+    padding: clamp(1.4rem, 3.6vw, 3.5rem);
+    border: 2px solid;
+    box-shadow: 0.34rem 0.4rem 0;
+  }
+  & .snout-itinerary::before {
+    content: '';
+    position: absolute;
+    inset: -1.25rem 36% auto;
+    height: 2.6rem;
+    transform: rotate(-4deg);
+    background: #ff9dbce6;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      98% 25%,
+      100% 50%,
+      98% 75%,
+      100% 100%,
+      0 100%,
+      2% 75%,
+      0 50%,
+      2% 25%
+    );
+  }
+  & .snout-itinerary h3 {
+    margin: 0.4rem 0 1.1rem;
+    font: 570 clamp(1.65rem, 2.65vw, 2.5rem)/1.07 var(--snout-type);
+    letter-spacing: -0.03em;
+  }
+  & .snout-itinerary li {
+    display: flex;
+    gap: 1rem;
+    padding-block: 0.59em;
+    font-size: clamp(0.96rem, 1.28vw, 1.125rem);
+    border-top: 1px dashed var(--border);
+  }
+  & .snout-itinerary li:last-child {
+    font-weight: 700;
+    padding-bottom: 0;
+  }
+  & .snout-itinerary time {
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+  }
+}
+
+/* The stock twins provide the copy and layout. Their picture wells carry the yard photographs. */
+[data-template-theme='pet-care'] {
+  & .max-w-5xl {
+    max-width: 72rem;
+  }
+  & .tracking-heading {
+    font: 550 clamp(1.95rem, 3.3vw, 3.4rem)/1.06 var(--snout-type);
+    letter-spacing: -0.035em;
+  }
+  & :is(.tracking-micro, .tracking-title, .tracking-snug) {
+    font: 540 clamp(1.45rem, 2.1vw, 2rem)/1.1 var(--snout-type);
+    letter-spacing: -0.02em;
+  }
+  & .rounded-panel:has(.w-full.bg-muted),
+  & .rounded-card:has(.w-full.bg-muted) {
+    border: 0;
+    border-radius: clamp(2.2rem, 5vw, 5rem);
+  }
+  & .w-full.bg-muted {
+    background: var(--snout-photo) center / cover;
+  }
+  & [data-template-section='neighbours'] {
+    --snout-photo: url('/templates/pet-care/sky.webp');
+    & .w-full.bg-muted {
+      aspect-ratio: 2;
+      background-position: 50% 32%;
+    }
+  }
+  & :is([data-template-section='mud'], [data-template-section='breaks']) {
+    background: var(--snout-green);
+  }
+  & [data-template-section='pack'] {
+    --snout-photo: url('/templates/pet-care/run.webp');
+    & .w-full.bg-muted {
+      aspect-ratio: 1;
+    }
+  }
+  & [data-template-section='games'] {
+    background: var(--snout-green);
+    & .grid:nth-child(1) {
+      --snout-photo: url('/templates/pet-care/fort.webp');
+    }
+    & .grid:nth-child(2) {
+      --snout-photo: url('/templates/pet-care/duck.webp');
+    }
+  }
+  & [data-template-section='salon'] {
+    & .grid:nth-child(1) {
+      --snout-photo: url('/templates/pet-care/ears.webp');
+    }
+    & .grid:nth-child(2) {
+      --snout-photo: url('/templates/pet-care/haircut.webp');
+    }
+  }
+  & [data-template-section='visit'] {
+    & .grid:nth-child(1) {
+      --snout-photo: url('/templates/pet-care/hello.webp');
+    }
+    & .grid:nth-child(2) {
+      --snout-photo: url('/templates/pet-care/tray.webp');
+    }
+  }
+  &
+    :is(
+      [data-template-section='visit'],
+      [data-template-section='salon'],
+      [data-template-section='games']
+    ) {
+    & .max-w-5xl > .gap-4 {
+      align-items: center;
+      text-align: center;
+      max-width: 44rem;
+      margin-inline: auto;
+    }
+    & .grid:nth-child(1) .rounded-card {
+      border-radius: 49% 51% 35% 65% / 55% 35% 65% 45%;
+    }
+    & .grid:nth-child(2) .rounded-card {
+      border-radius: 64% 36% 44% 56% / 55% 67% 33% 45%;
+    }
+    & .w-full.bg-muted {
+      aspect-ratio: 1.25;
+    }
+    @media (min-width: 40rem) {
+      & .grid:nth-child(2) > :first-child {
+        order: 1;
+      }
+      & .grid {
+        gap: 7vw;
+      }
+    }
+  }
+  & [data-template-section='bow'] {
+    --snout-photo: url('/templates/pet-care/tie.webp');
+    & .w-full.bg-muted {
+      aspect-ratio: 1;
+      background-position: 50% 15%;
+    }
+    & blockquote {
+      border-left: 5px solid var(--snout-pink);
+    }
+    & blockquote p {
+      font: 490 clamp(1.5rem, 2.25vw, 2rem)/1.15 var(--snout-type);
+      letter-spacing: -0.02em;
+    }
+  }
+  & [data-template-section='bag'] {
+    background: var(--snout-lemon);
+    & [data-slot='card'] {
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      gap: 0;
+      padding: 0;
+    }
+    & .size-9 {
+      font: 560 1.35rem var(--snout-type);
+      width: 3.2rem;
+      height: 3.2rem;
+      background: var(--snout-pink);
+      color: var(--snout-ink);
+      border: 2px solid;
+      transform: rotate(-8deg);
+    }
+    & [data-slot='card']:nth-child(2) .size-9 {
+      background: var(--snout-green);
+      transform: rotate(9deg);
+    }
+    & [data-slot='card']:nth-child(3) .size-9 {
+      background: var(--snout-lilac);
+    }
+    & [data-slot='card-description'] {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    & [data-slot='card-header'],
+    & [data-slot='card-content'] {
+      padding-inline: 0;
+    }
+    & .grid {
+      gap: 2.4rem;
+    }
+  }
+  & [data-template-section='reunion'] {
+    --snout-photo: url('/templates/pet-care/flower.webp');
+    & .rounded-panel {
+      background: none;
+      max-width: 40rem;
+      width: 100%;
+      margin-inline: auto;
+      transform: rotate(-3deg);
+      border-radius: 1rem;
+    }
+    & .rounded-inset {
+      margin: 0;
+      box-shadow: none;
+      border: 0.9rem solid white;
+      border-radius: 1rem;
+    }
+    & .w-full.bg-muted {
+      aspect-ratio: 1.4;
+      background-position: 50% 83%;
+    }
+  }
+  & [data-template-section='arrivals'] {
+    background: var(--snout-lemon);
+    --snout-photo: url('/templates/pet-care/lineup.webp');
+    & .w-full.bg-muted {
+      aspect-ratio: 1.95;
+    }
+    & .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  &
+    :is(
+      [data-template-section='clock'],
+      [data-template-section='arrivals'],
+      [data-template-section='pack']
+    ) {
+    & .grid svg {
+      display: none;
+    }
+    & .grid p {
+      font-size: 1rem;
+    }
+  }
+  & [data-template-section='clock'] {
+    & .max-w-3xl {
+      max-width: 64rem;
+    }
+    & .tracking-heading {
+      font-size: clamp(1.65rem, 2.25vw, 2.3rem);
+    }
+    & ul {
+      gap: 0;
+      border-top: 0;
+      padding: 0;
+    }
+    & li {
+      padding-block: 0.7rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+    }
+    & li span {
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    & li svg {
+      display: none;
+    }
+  }
+  & [data-template-section='questions'] {
+    & .border-b {
+      border-bottom: 1px dashed var(--border);
+      padding-block: 1.5rem;
+    }
+    & .border-b:last-child {
+      border-bottom: 0;
+    }
+    & .mt-3 {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    & [data-slot='card'] {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+    & .px-4 {
+      padding-inline: 0;
+    }
+  }
+  &:is([data-snout-page='daycare'], [data-snout-page='grooming'])
+    [data-template-section='questions'] {
+    background: var(--snout-lilac);
+  }
+  & :is([data-template-section='pip'], [data-template-section='reassurance']) {
+    background: var(--snout-pink);
+    & figure {
+      max-width: 53rem;
+      text-align: center;
+      border: none;
+      padding: 0;
+    }
+    & figcaption {
+      justify-content: center;
+    }
+    & figcaption .bg-card {
+      display: none;
+    }
+    & cite {
+      font-weight: 700;
+      font-size: 1.12rem;
+    }
+    & figure > svg {
+      fill: currentColor;
+    }
+    & blockquote {
+      font: 500 clamp(2rem, 3.75vw, 3.75rem)/1.12 var(--snout-type);
+      letter-spacing: -0.034em;
+      text-wrap: balance;
+    }
+  }
+  & .snout-footer {
+    background: var(--snout-lemon);
+    padding: clamp(3.25rem, 5.5vw, 5rem) var(--snout-pad) 6rem;
+  }
+  & .snout-footer > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+  & .snout-footer address {
+    font-style: normal;
+  }
+  & .snout-footer nav {
+    display: flex;
+    flex-direction: column;
+    font-weight: 580;
+  }
+  & .snout-footer nav a {
+    padding-block: 0.25rem;
+  }
+  & .snout-footer nav a:is(:hover, [aria-current]) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  & .snout-footer > p {
+    padding-top: 1.5rem;
+    margin-top: 2.5rem;
+    border-top: 1px dashed currentColor;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 58rem) {
+  [data-template-theme='pet-care'] {
+    & .snout-nav button {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      cursor: pointer;
+      border-radius: 50%;
+      border: 2px solid;
+      background: var(--snout-cream);
+    }
+    & .snout-nav [aria-expanded='true'] {
+      background: var(--snout-pink);
+    }
+    & #snout-pages {
+      display: none;
+    }
+    & #snout-pages[data-open='true'] {
+      display: flex;
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0.25rem;
+      position: absolute;
+      top: 100%;
+      left: var(--snout-pad);
+      right: var(--snout-pad);
+      background: var(--snout-cream);
+      border: 2px solid;
+      border-radius: 1.6rem;
+      box-shadow: 0.25rem 0.25rem 0;
+      padding: 1.4rem;
+    }
+    & #snout-pages a {
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    & #snout-pages a:not(:last-child):is([aria-current], :hover)::after {
+      width: 3rem;
+      left: calc(50% - 1.5rem);
+      bottom: 0;
+    }
+    & #snout-pages a:last-child {
+      margin-top: 0.5rem;
+    }
+    & .snout-actions {
+      font-size: 1rem;
+      gap: 1rem;
+    }
+    & .snout-primary {
+      padding: 0.96em 1.1em;
+    }
+    & .snout-planner fieldset > div {
+      gap: 0.5rem;
+    }
+    & .snout-planner fieldset label {
+      padding-inline: 0.65em;
+    }
+    & .snout-footer > div {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+@media (max-width: 46rem) {
+  [data-template-theme='pet-care'] {
+    & .snout-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & [data-template-section='welcome'] {
+      margin: 1.9rem var(--snout-pad) 0;
+      & .gap-4 {
+        gap: 1rem;
+      }
+      & p {
+        font-size: 1.07rem;
+        line-height: 1.48;
+        max-width: 32em;
+      }
+      & .tracking-display {
+        font-size: clamp(3.2rem, 13.8vw, 5.5rem);
+        max-width: 11ch;
+      }
+    }
+    &[data-snout-page='home'] [data-template-section='welcome'] .tracking-display {
+      font-size: clamp(3.55rem, 18.3vw, 6.7rem);
+      max-width: 9ch;
+    }
+    & .snout-actions {
+      margin: 1.5rem var(--snout-pad) 0;
+      gap: 1.4rem;
+      font-size: 1.12rem;
+    }
+    & .snout-primary {
+      padding: 0.95em 1.3em;
+    }
+    & .snout-portrait {
+      grid-column: 1;
+      grid-row: 3;
+      width: min(81vw, 26rem);
+      margin: 2.25rem auto 4rem;
+    }
+    & .snout-tag {
+      font-size: min(4.55vw, 1.42rem);
+    }
+    &[data-snout-page='daycare'] .snout-tag {
+      font-size: min(4vw, 1.25rem);
+    }
+    &[data-snout-page='home'] .snout-portrait {
+      margin-bottom: 5rem;
+    }
+    & .snout-planner {
+      grid-row: 4;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3.2rem;
+    }
+    & .snout-planner::before {
+      height: 1.25rem;
+      background-size: 3.35rem 100%;
+    }
+    & .snout-itinerary li {
+      gap: 0.75rem;
+    }
+    & .snout-itinerary {
+      padding: 1.4rem;
+      border-radius: 1.4rem;
+    }
+    & [data-template-section='pack'] .w-full.bg-muted {
+      aspect-ratio: 1.4;
+    }
+    & [data-template-section='arrivals'] .grid {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+    & [data-template-section='arrivals'] .rounded-panel {
+      border-radius: 1.4rem;
+    }
+    & [data-template-section='neighbours'] .w-full.bg-muted {
+      aspect-ratio: 1.45;
+    }
+    & [data-template-section='reunion'] .rounded-inset {
+      border-width: 0.5rem;
+    }
+    & [data-template-section='bag'] .grid {
+      gap: 0.3rem;
+    }
+    & [data-template-section='bag'] .gap-8 {
+      gap: 1rem;
+    }
+    & .snout-footer > div {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    & .snout-footer nav {
+      flex-flow: row wrap;
+      column-gap: 1.25rem;
+    }
+    & .snout-footer nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+}
+@media (max-width: 24rem) {
+  [data-template-theme='pet-care'] {
+    & .snout-actions {
+      gap: 0.86rem;
+      font-size: 1rem;
+    }
+    & .snout-primary {
+      gap: 0.4em;
+      padding: 1em;
+    }
+    & .snout-tag {
+      font-size: 4.35vw;
+    }
+    & .snout-planner fieldset label {
+      font-size: 0.92rem;
+      padding-inline: 0.49em;
+    }
+    & .snout-itinerary {
+      padding-inline: 1rem;
+    }
+    & .snout-itinerary li {
+      font-size: 0.9rem;
+    }
+    & .snout-wash {
+      font-size: 0.96rem;
+    }
+  }
+}

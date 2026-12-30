@@ -32,27 +32,15 @@ import type {
  * being an install manifest. */
 
 export type TemplateStatus = 'concept'
+/* Every industry must be reachable from one of the gallery's browsing groups. */
+export const templateCategoryGroups = {
+  products: ['saas', 'commerce', 'fintech', 'marketplace', 'fashion', 'ceramics', 'developer'],
+  business: ['trade', 'real-estate', 'restaurant', 'healthcare', 'hotel', 'pets', 'travel'],
+  community: ['education', 'event', 'civic', 'nonprofit', 'fitness', 'cinema'],
+  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial'],
+} as const
 export type TemplateCategory =
-  | 'agency'
-  | 'architecture'
-  | 'civic'
-  | 'commerce'
-  | 'editorial'
-  | 'education'
-  | 'event'
-  | 'fashion'
-  | 'fintech'
-  | 'fitness'
-  | 'healthcare'
-  | 'hotel'
-  | 'marketplace'
-  | 'music'
-  | 'nonprofit'
-  | 'portfolio'
-  | 'real-estate'
-  | 'restaurant'
-  | 'saas'
-  | 'trade'
+  (typeof templateCategoryGroups)[keyof typeof templateCategoryGroups][number]
 export type TemplateSectionTone = 'base' | 'contrast' | 'muted'
 export type TemplateViewportPreset = 'desktop' | 'mobile' | 'tablet'
 

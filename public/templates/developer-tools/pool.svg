@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460">
+  <title>A checkout waiting to borrow a connection from a full four-slot pool</title>
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#32363a"/></pattern>
+    <pattern id="stripes" width="12" height="12" patternTransform="rotate(30)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#1d3533"/><path d="M0 0v12" stroke="#89dfc7" stroke-width="5"/></pattern>
+    <g id="slot"><rect width="180" height="38" x="370" rx="3" stroke="#89dfc7" fill="url(#stripes)" stroke-width="2"/></g>
+  </defs>
+  <rect width="640" height="460" fill="#15181b"/><rect width="640" height="460" fill="url(#dots)"/>
+  <rect x="330" y="92" width="260" height="308" rx="5" fill="#131517" stroke="#485057" stroke-width="2"/>
+  <use href="#slot" y="128"/><use href="#slot" y="194"/><use href="#slot" y="260"/><use href="#slot" y="326"/>
+  <rect x="44" y="216" width="165" height="60" rx="4" fill="#ff845b"/>
+  <path d="M209 246H307" fill="none" stroke="#ff845b" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M306 229v34" stroke="#ff845b" stroke-width="4"/>
+  <g font-family="monospace" font-size="23" text-anchor="middle">
+    <text x="460" y="62" fill="#89dfc7">4 / 4 busy</text>
+    <text x="126" y="253" fill="#131517">checkout</text>
+    <text x="126" y="320" fill="#ff9b75">548 ms</text>
+  </g>
+</svg>

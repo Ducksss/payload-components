@@ -1,0 +1,585 @@
+[data-template-theme='ceramics-shop'] {
+  --pip-ink: #173cbe;
+  --pip-paper: #fff9e9;
+  --pip-apricot: #ffb994;
+  --pip-serif: var(--font-pipkin), Georgia, serif;
+  --pip-inset: max(4vw, calc(50% - 47rem));
+  --background: var(--pip-paper);
+  --foreground: var(--pip-ink);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --muted: #ffe6ce;
+  --muted-foreground: #433c36;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --brand: var(--foreground);
+  --border: #c8bbb2;
+  --radius: 0;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-geist-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  & a {
+    min-height: 44px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: inherit;
+  }
+  & a:focus-visible,
+  & .pipkin-filter input:focus-visible + span {
+    outline: 2px dashed currentColor;
+    outline-offset: 3px;
+  }
+  & header,
+  & .pipkin-bottom {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: 1.05rem var(--pip-inset);
+    gap: 1.25rem;
+  }
+  & header {
+    border-bottom: 1.5px solid var(--pip-ink);
+  }
+  & .pipkin-sign {
+    font: 880 clamp(2.35rem, 3.5vw, 3.75rem)/1 var(--pip-serif);
+    letter-spacing: -0.075em;
+    justify-self: start;
+    gap: 0.14em;
+  }
+  & .pipkin-cup {
+    width: 1.15em;
+    transform: rotate(-8deg);
+  }
+  & nav {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.8rem);
+    font-size: 1rem;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+  }
+  & nav a[aria-current],
+  & nav a:hover,
+  & .pipkin-hours:hover span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.32em;
+    text-decoration-thickness: 2px;
+  }
+  & .pipkin-hours,
+  & footer address {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    letter-spacing: -0.012em;
+    text-align: right;
+    justify-self: end;
+    font-style: normal;
+  }
+  & .pipkin-hours {
+    align-items: end;
+    flex-direction: column;
+  }
+  & .pipkin-hours span:first-child {
+    font-weight: 650;
+  }
+  & footer {
+    padding: clamp(3rem, 5vw, 6rem) var(--pip-inset) 1.5rem;
+    color: var(--pip-paper);
+    background: var(--pip-ink);
+  }
+  & .pipkin-bottom {
+    padding: 0 0 2rem;
+  }
+  & footer p {
+    padding-top: 1.25rem;
+    border-top: 1px solid;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  /* The same brush and type treatment follows the pots into the studio. */
+  & [data-template-section] > [aria-hidden] > .rounded-frame {
+    padding: clamp(3rem, 6vw, 6.5rem) var(--pip-inset);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  & [data-tone='contrast'] {
+    --foreground: var(--pip-paper);
+    --muted-foreground: var(--pip-paper);
+    --background: var(--pip-ink);
+    --border: #a3b6fc;
+    --card: var(--pip-ink);
+    --card-foreground: var(--pip-paper);
+    color: var(--foreground);
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+  & [data-tone='muted'] {
+    background: #ffe4cb;
+  }
+  & [data-template-canvas] :is(.max-w-5xl, .max-w-6xl) {
+    max-width: none;
+  }
+  & [data-template-canvas] :is(.tracking-display, .tracking-heading, .tracking-title) {
+    font-family: var(--pip-serif);
+    font-weight: 690;
+    line-height: 1.08;
+    letter-spacing: -0.047em;
+    text-wrap: balance;
+  }
+  & [data-template-canvas] .tracking-display {
+    font-weight: 750;
+    font-size: clamp(2.55rem, 5.2vw, 6rem);
+  }
+  & [data-template-canvas] .tracking-heading {
+    font-size: clamp(1.8rem, 3.5vw, 3.25rem);
+  }
+  & [data-template-canvas] .tracking-title {
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+  }
+  & [data-template-canvas] p {
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.58;
+    text-wrap: pretty;
+  }
+  & [data-template-canvas] .tracking-eyebrow {
+    color: var(--foreground);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    font-weight: 550;
+    font-size: 0.95rem;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  & [data-template-canvas] :is(.rounded-panel, .rounded-card, .rounded-inset) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* The shelf switch sits in the same row as the firing label.
+     The complete six-item recipe stays intact in the canvas. */
+  &[data-pipkin-page='shop'] main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    & [data-template-canvas] {
+      display: contents;
+    }
+  }
+  & [data-template-section='shop'] {
+    grid-area: 1/1;
+    & > [aria-hidden] > .rounded-frame {
+      padding-block: clamp(3.5rem, 6vw, 6.75rem);
+    }
+    & :is(.max-w-4xl, .max-w-3xl, .max-w-2xl) {
+      max-width: none;
+      margin-inline: auto;
+      text-align: center;
+    }
+    & .tracking-display {
+      font-size: min(6.7vw, 6.8rem);
+      line-height: 1.02;
+      letter-spacing: -0.066em;
+      font-weight: 820;
+    }
+    & p {
+      color: var(--pip-ink);
+      font-size: clamp(1.02rem, 1.4vw, 1.4rem);
+      letter-spacing: -0.02em;
+    }
+  }
+  & .pipkin-drawings {
+    grid-area: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1;
+    pointer-events: none;
+    padding-inline: var(--pip-inset);
+  }
+  & .pipkin-drawings svg {
+    width: 16.5%;
+  }
+  & .pipkin-filter {
+    grid-area: 2/1;
+    z-index: 1;
+    align-self: start;
+    min-height: 5.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-inline: var(--pip-inset);
+    border-top: 1px solid var(--pip-ink);
+    letter-spacing: -0.02em;
+    font-size: 0.95rem;
+    font-weight: 550;
+    & fieldset {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    & label {
+      display: flex;
+      position: relative;
+      cursor: pointer;
+    }
+    & input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    & label span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 1.05rem;
+      min-height: 44px;
+      border-radius: 3rem;
+    }
+    & input:hover + span {
+      background: #ffdfbb;
+    }
+    & input:checked + span {
+      color: var(--pip-paper);
+      background: var(--pip-ink);
+    }
+    & input:focus-visible + span {
+      outline-color: var(--pip-ink);
+    }
+  }
+  & [data-template-section='shelf'] {
+    grid-area: 2/1;
+    & > [aria-hidden] > .rounded-frame {
+      padding-top: 0;
+    }
+    & .max-w-6xl {
+      gap: 0;
+    }
+    & .max-w-3xl {
+      max-width: none;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      min-height: 5.5rem;
+    }
+    & .tracking-display {
+      font-size: 1.4rem;
+      letter-spacing: -0.035em;
+    }
+  }
+
+  &
+    :is(
+      [data-template-section='shelf'],
+      [data-template-section='swatches'],
+      [data-template-section='sessions']
+    ) {
+    & .grid.gap-5 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.8rem, 3.1vw, 3rem) clamp(1rem, 1.65vw, 2rem);
+    }
+    & .grid.gap-5 > div {
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      gap: 0;
+    }
+    & .aspect-video {
+      aspect-ratio: 1/1;
+      border: 0;
+      border-radius: 1rem;
+    }
+    & .aspect-video > div {
+      display: none;
+    }
+    & .aspect-video + div {
+      gap: 0.35rem;
+      padding: 1.15rem 0.1rem 0;
+    }
+    & .aspect-video + div > div {
+      gap: 0.3rem;
+    }
+    & p {
+      font-size: 1rem;
+      letter-spacing: -0.016em;
+    }
+  }
+  & :is([data-template-section='shelf'], [data-template-section='swatches']) {
+    & .grid.gap-5 > :nth-child(1) {
+      --pip-photo: url('/templates/ceramics-shop/tide.webp');
+      --pip-position: center 72%;
+    }
+    & .grid.gap-5 > :nth-child(2) {
+      --pip-photo: url('/templates/ceramics-shop/jam.webp');
+      --pip-position: center 68%;
+    }
+    & .grid.gap-5 > :nth-child(3) {
+      --pip-photo: url('/templates/ceramics-shop/peach.webp');
+      --pip-position: left center;
+      --pip-size: auto 120%;
+    }
+    & .grid.gap-5 > :nth-child(4) {
+      --pip-photo: url('/templates/ceramics-shop/bay.webp');
+    }
+    & .grid.gap-5 > :nth-child(5) {
+      --pip-photo: url('/templates/ceramics-shop/picnic.webp');
+    }
+    & .grid.gap-5 > :nth-child(6) {
+      --pip-photo: url('/templates/ceramics-shop/milk.webp');
+    }
+  }
+
+  &
+    .pipkin-filter[data-shelf='Cups']
+    ~ [data-template-canvas]
+    [data-template-section='shelf']
+    .grid.gap-5
+    > :not(:nth-child(3n + 1)),
+  &
+    .pipkin-filter[data-shelf='Plates']
+    ~ [data-template-canvas]
+    [data-template-section='shelf']
+    .grid.gap-5
+    > :not(:nth-child(3n + 2)),
+  &
+    .pipkin-filter[data-shelf='Jugs']
+    ~ [data-template-canvas]
+    [data-template-section='shelf']
+    .grid.gap-5
+    > :not(:nth-child(3n)) {
+    display: none;
+  }
+
+  & [data-template-section='blue'] {
+    --pip-photo: url('/templates/ceramics-shop/breakfast.webp');
+    background: var(--pip-apricot);
+  }
+  & [data-template-section='unloading'] {
+    --pip-photo: url('/templates/ceramics-shop/kiln.webp');
+  }
+  & [data-template-section='glaze-book'] {
+    --pip-photo: url('/templates/ceramics-shop/glaze.webp');
+  }
+  & [data-template-section='test-pieces'] {
+    --pip-photo: url('/templates/ceramics-shop/test.webp');
+  }
+  & [data-template-section='pottery'] {
+    --pip-photo: url('/templates/ceramics-shop/wheel.webp');
+  }
+  & [data-template-section='throwing'] {
+    & .grid:nth-child(1) {
+      --pip-photo: url('/templates/ceramics-shop/wedging.webp');
+    }
+    & .grid:nth-child(2) {
+      --pip-photo: url('/templates/ceramics-shop/throwing.webp');
+    }
+    & .grid:nth-child(3) {
+      --pip-photo: url('/templates/ceramics-shop/handbuilding.webp');
+    }
+  }
+  & [data-template-section='making'] {
+    --pip-photo: url('/templates/ceramics-shop/bay.webp');
+    --pip-position: center 72%;
+  }
+  & [data-template-section='firings'] {
+    --pip-photo: url('/templates/ceramics-shop/bisque.webp');
+    & .grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  & [data-template-section='classes'] {
+    --pip-photo: url('/templates/ceramics-shop/lesson.webp');
+  }
+  & [data-template-section='sessions'] {
+    & .grid.gap-5 > :nth-child(1) {
+      --pip-photo: url('/templates/ceramics-shop/handbuilding.webp');
+    }
+    & .grid.gap-5 > :nth-child(2) {
+      --pip-photo: url('/templates/ceramics-shop/wheel.webp');
+    }
+    & .grid.gap-5 > :nth-child(3) {
+      --pip-photo: url('/templates/ceramics-shop/picnic.webp');
+    }
+  }
+  & [data-template-section='shopfront'] {
+    --pip-photo: url('/templates/ceramics-shop/shopfront.webp');
+  }
+  & [data-template-section='pickup'] {
+    --pip-photo: url('/templates/ceramics-shop/table.webp');
+    & .rounded-panel {
+      padding: 0;
+    }
+  }
+  & [data-template-canvas] :is(.bg-muted.w-full, .aspect-video.bg-muted) {
+    background: var(--pip-photo) var(--pip-position, center) / var(--pip-size, cover) no-repeat;
+    border-radius: 1rem;
+  }
+  & [data-template-canvas] .max-w-5xl.grid .bg-muted.w-full {
+    aspect-ratio: 1/1;
+  }
+}
+
+@media (max-width: 960px) {
+  [data-template-theme='ceramics-shop'] {
+    & header,
+    & .pipkin-bottom {
+      grid-template-columns: auto 1fr;
+    }
+    & .pipkin-hours {
+      display: none;
+    }
+    & .pipkin-bottom address {
+      grid-column: 1/-1;
+      text-align: left;
+      justify-self: start;
+    }
+    & nav {
+      justify-content: flex-end;
+    }
+    & .pipkin-filter {
+      min-height: 4.75rem;
+    }
+    & .pipkin-filter label span {
+      padding-inline: 0.78rem;
+    }
+    & [data-template-section='shelf'] .max-w-3xl {
+      min-height: 4.75rem;
+      align-items: flex-end;
+      padding-right: 7rem;
+    }
+    & [data-template-section='shop'] p {
+      max-width: 53vw;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  [data-template-theme='ceramics-shop'] {
+    --pip-inset: 4.5vw;
+    & header,
+    & .pipkin-bottom {
+      grid-template-columns: 100%;
+      justify-items: center;
+      gap: 0.5rem;
+    }
+    & header {
+      padding-block: 0.8rem 0.25rem;
+    }
+    & .pipkin-sign {
+      justify-self: center;
+      font-size: 2.3rem;
+    }
+    & nav {
+      width: 100%;
+      max-width: 28rem;
+      justify-content: space-between;
+      gap: 0.2rem;
+      font-size: clamp(0.8rem, 3.55vw, 1rem);
+    }
+    & .pipkin-bottom address,
+    & footer p {
+      text-align: center;
+      justify-self: center;
+    }
+    & [data-template-section='shop'] {
+      & > [aria-hidden] > .rounded-frame {
+        padding-block: 2rem 1.7rem;
+      }
+      & .tracking-display {
+        align-self: center;
+        font-size: min(8.5vw, 3.8rem);
+        max-width: 6.45em;
+        line-height: 1;
+      }
+      & p {
+        max-width: 24rem;
+        font-size: 0.98rem;
+      }
+    }
+    & .pipkin-drawings {
+      align-items: start;
+      margin-top: 2rem;
+      padding-inline: 2.5vw;
+    }
+    & .pipkin-drawings svg {
+      width: 21%;
+      max-width: 6rem;
+    }
+    & .pipkin-filter {
+      grid-area: 2/1;
+      flex-wrap: wrap;
+      gap: 0;
+      min-height: 0;
+      padding-block: 0.6rem 0.85rem;
+      font-size: 0.88rem;
+    }
+    & .pipkin-filter fieldset {
+      justify-content: space-between;
+      width: 100%;
+      gap: 0;
+    }
+    & .pipkin-filter output {
+      margin: 0.85rem 0 0 auto;
+    }
+    & [data-template-section='shelf'] {
+      grid-area: 3/1;
+      & .max-w-3xl {
+        min-height: auto;
+        align-items: flex-start;
+        padding: 0;
+        margin-top: -2.25rem;
+        margin-bottom: 0.85rem;
+      }
+      & > [aria-hidden] > .rounded-frame {
+        overflow: visible;
+      }
+      & .tracking-display {
+        font-size: 1.16rem;
+      }
+    }
+    & :is([data-template-section='shelf'], [data-template-section='swatches']) {
+      & .grid.gap-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.8rem;
+      }
+      & .aspect-video + div {
+        padding-top: 0.8rem;
+      }
+      & p {
+        font-size: 0.875rem;
+        line-height: 1.35;
+      }
+      & .aspect-video {
+        border-radius: 0.65rem;
+      }
+    }
+    & [data-template-section='sessions'] .grid.gap-5 {
+      grid-template-columns: 1fr;
+    }
+    & [data-template-section='sessions'] .aspect-video {
+      aspect-ratio: 4/3;
+    }
+    & [data-template-canvas] .tracking-display {
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  [data-template-theme='ceramics-shop'] {
+    & .pipkin-filter label span {
+      padding-inline: 0.6rem;
+    }
+    & .pipkin-filter {
+      font-size: 0.82rem;
+    }
+  }
+}

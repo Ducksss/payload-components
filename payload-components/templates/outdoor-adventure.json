@@ -1,0 +1,583 @@
+{
+  "category": "travel",
+  "components": [
+    "content-columns",
+    "content-image-lead",
+    "content-rows",
+    "faq-split",
+    "feature-cards-media",
+    "feature-steps",
+    "hero-basic",
+    "hero-video",
+    "testimonials-quote"
+  ],
+  "description": "Passo Nord is a fictional walking company in the Italian Dolomites. Visitors can switch between three routes, read the day-by-day itineraries and compare nights in the huts before planning their journey.",
+  "pages": [
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "feature-cards-media",
+        "content-image-lead",
+        "testimonials-quote"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "title": "Dolomiti",
+              "description": "Guided hut walks in the Italian Alps",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Passo Nord",
+              "title": "The long way to supper",
+              "paragraphs": [
+                {
+                  "text": "Our first walk was a favour to a friend. He had a summer job in a mountain kitchen and wanted company on the way up. We stayed for the dumplings and walked home three days later."
+                },
+                {
+                  "text": "Now we take six guests at a time between the huts of the Dolomites. A guide walks with you, the hut keepers cook, and each morning you leave for the next table."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "eyebrow": "The summer programme",
+              "title": "Three ways across",
+              "items": [
+                {
+                  "title": "Passo Giau",
+                  "description": "3 days · 28 km · 2 hut nights. A long weekend among the meadows and rock towers west of Cortina.",
+                  "image": null
+                },
+                {
+                  "title": "Seceda",
+                  "description": "4 days · 37 km · 3 hut nights. Four days above Val Gardena, from hay barns to the pale teeth of the Odle.",
+                  "image": null
+                },
+                {
+                  "title": "Tre Cime",
+                  "description": "5 days · 46 km · 4 hut nights. Five days of limestone, high lakes and early starts in the eastern Dolomites.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Life in a rifugio",
+              "title": "A bed above the clouds",
+              "paragraphs": [
+                {
+                  "text": "The last hour of each day is the quietest. Boots stay by the door, damp socks hang in the sun and the kitchen windows steam up."
+                },
+                {
+                  "text": "We eat at long tables with whoever has walked in that afternoon. Expect a bowl of soup, something substantial from the stove and a very early night."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "testimonials-quote",
+            "content": {
+              "author": "Lidia Ferri",
+              "role": "Seceda walk, September",
+              "quote": "I came home with the names of three mountains, two kinds of dumpling and the address of a new friend in Parma."
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "cover",
+          "routes"
+        ]
+      },
+      "label": "Overview",
+      "path": "",
+      "title": "Passo Nord — Walking in the Dolomites"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-rows",
+        "content-columns",
+        "content-image-lead",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "Walk 01 / Cortina",
+              "title": "Passo Giau",
+              "description": "A long weekend among the meadows and rock towers west of Cortina.",
+              "proofItems": [
+                {
+                  "label": "3 days"
+                },
+                {
+                  "label": "28 km"
+                },
+                {
+                  "label": "2 hut nights"
+                }
+              ],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "The itinerary",
+              "title": "Day by day",
+              "paragraphs": [
+                {
+                  "text": "We start and finish in Cortina. This is how our 28 km walk usually unfolds."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Up from the larches",
+                  "description": "We meet beside the old station in Cortina. A short ride puts us at the edge of the woods. Our first walk ends on a bench outside the hut, where you can usually hear the cows before you see them."
+                },
+                {
+                  "title": "The high pastures",
+                  "description": "Today belongs to the open grassland around Giau. Lunch comes out of the rucksacks at the pass. Leave room for a slice of buckwheat cake when we get in."
+                },
+                {
+                  "title": "A last look at Ra Gusela",
+                  "description": "The tower behind the hut catches the early light. After breakfast we spend the morning walking down through the trees, with time for lunch in Cortina before the afternoon buses."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Under the roof",
+              "title": "The boot room",
+              "paragraphs": [
+                {
+                  "text": "Hang your wet jacket on the peg above your boots. The hut keeps a basket of felt slippers at the door, and you’ll hear the clatter of the kitchen from the stairs."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "From the notebook",
+              "title": "The hour before supper",
+              "paragraphs": [
+                {
+                  "text": "The day visitors have gone down the pass. From the terrace, the only moving things are clouds and the long shadow of Ra Gusela coming across the grass."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "eyebrow": "Before you set out",
+              "title": "About this walk",
+              "items": [
+                {
+                  "question": "How many nights are in the huts?",
+                  "answer": "Two, in two different huts. We leave our overnight bags in Cortina and carry what we need for the weekend."
+                },
+                {
+                  "question": "Is there time for a slow start?",
+                  "answer": "Our first meeting is at ten. The second morning starts earlier so we can take a long midday break up on the grass."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "trip"
+        ]
+      },
+      "label": "Passo Giau",
+      "path": "giau",
+      "title": "Passo Nord — Passo Giau"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-rows",
+        "content-columns",
+        "content-image-lead",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "Walk 02 / Ortisei",
+              "title": "Seceda",
+              "description": "Four days above Val Gardena, from hay barns to the pale teeth of the Odle.",
+              "proofItems": [
+                {
+                  "label": "4 days"
+                },
+                {
+                  "label": "37 km"
+                },
+                {
+                  "label": "3 hut nights"
+                }
+              ],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "The itinerary",
+              "title": "Day by day",
+              "paragraphs": [
+                {
+                  "text": "We start and finish in Ortisei. This is how our 37 km walk usually unfolds."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "The wooden barns",
+                  "description": "We leave the cafés of Ortisei behind and walk among old hay barns. The family at our first hut keeps a notebook of the wildflowers beside the terrace."
+                },
+                {
+                  "title": "The edge of the grass",
+                  "description": "On the shoulder of Seceda the meadow falls away into a wall of grey rock. We bring lunch for a long stop here, then head on to a second hut in the pastures."
+                },
+                {
+                  "title": "Below the Odle",
+                  "description": "The path beneath the towers changes colour with every bend. Today is the longest outing, with a late return to the same hut for a second night."
+                },
+                {
+                  "title": "Coffee in the valley",
+                  "description": "The sound of water follows us into the woods. We take a final break by the stream before coming back to Ortisei for coffee at the table where we first met."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Under the roof",
+              "title": "Two nights in one place",
+              "paragraphs": [
+                {
+                  "text": "Leave your sleeping liner on the bunk and borrow a small day bag for the third morning. That evening, the same carving in the wooden bedstead tells you you’re home."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "From the notebook",
+              "title": "First light on the Odle",
+              "paragraphs": [
+                {
+                  "text": "In the half-hour before breakfast the valley is still blue. A little gold appears on the points of the range, then travels down the stone like a tide."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "eyebrow": "Before you set out",
+              "title": "About this walk",
+              "items": [
+                {
+                  "question": "Why start in Ortisei?",
+                  "answer": "Our walks begin and end in the same valley. It gives you a place to leave a suitcase and a familiar meeting point when you come back."
+                },
+                {
+                  "question": "Which day is the longest?",
+                  "answer": "Allow most of the third day for the walk below the Odle. We keep the last morning short so there is time to get back to town."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "trip"
+        ]
+      },
+      "label": "Seceda",
+      "path": "seceda",
+      "title": "Passo Nord — Seceda"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-rows",
+        "content-columns",
+        "content-image-lead",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "Walk 03 / Dobbiaco",
+              "title": "Tre Cime",
+              "description": "Five days of limestone, high lakes and early starts in the eastern Dolomites.",
+              "proofItems": [
+                {
+                  "label": "5 days"
+                },
+                {
+                  "label": "46 km"
+                },
+                {
+                  "label": "4 hut nights"
+                }
+              ],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "The itinerary",
+              "title": "Day by day",
+              "paragraphs": [
+                {
+                  "text": "We start and finish in Dobbiaco. This is how our 46 km walk usually unfolds."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Into the valley",
+                  "description": "We gather at the station in Dobbiaco, share out the picnic and take the morning bus to the trail. The first night is beside the tree line."
+                },
+                {
+                  "title": "White stone",
+                  "description": "The woods thin and the footpath turns to pale gravel. We settle in at the high hut in time to watch its shadow stretch across the basin."
+                },
+                {
+                  "title": "The three towers",
+                  "description": "We spend an unhurried day looking at the same three peaks from different sides. At lunch, compare the outline in your sketchbook with the one you drew at breakfast."
+                },
+                {
+                  "title": "An afternoon by the water",
+                  "description": "The longest stretch of walking comes before lunch. We finish the day beside a pair of lakes with the last of the bread and cheese from the hut."
+                },
+                {
+                  "title": "Back among the pines",
+                  "description": "A slow descent takes us into the shade. At the bottom we trade boots for spare shoes and catch a ride back to the station."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Under the roof",
+              "title": "The early table",
+              "paragraphs": [
+                {
+                  "text": "Breakfast is laid out the night before. At first light the hut keeper brings coffee and warm milk in two enamel pots. Everyone packs their own lunch before we leave."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "From the notebook",
+              "title": "A different skyline",
+              "paragraphs": [
+                {
+                  "text": "At noon sunlight fills every corner of the basin. By supper the pale rock has darkened to violet, and the last light is sitting in a thin line along the tops."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "eyebrow": "Before you set out",
+              "title": "About this walk",
+              "items": [
+                {
+                  "question": "Where do we spend the four nights?",
+                  "answer": "We stay at three huts. The middle two nights are under the same roof, so our walk around the towers starts and ends at the same table."
+                },
+                {
+                  "question": "What makes this the longest walk?",
+                  "answer": "The fourth morning covers the most ground of any of our trips. The first and final days are shorter, with time set aside for the bus at either end."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "trip"
+        ]
+      },
+      "label": "Tre Cime",
+      "path": "tre-cime",
+      "title": "Passo Nord — Tre Cime"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "feature-steps",
+        "content-rows",
+        "content-columns",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Before the walk",
+              "title": "Trip planner",
+              "description": "Decide how long you want to be away, where to meet us and what to carry between huts.",
+              "proofItems": [],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "eyebrow": "Choose a walk",
+              "title": "How many nights?",
+              "items": [
+                {
+                  "title": "Passo Giau",
+                  "description": "2 hut nights and 28 km on foot. Meet the group in Cortina."
+                },
+                {
+                  "title": "Seceda",
+                  "description": "3 hut nights and 37 km on foot. Meet the group in Ortisei."
+                },
+                {
+                  "title": "Tre Cime",
+                  "description": "4 hut nights and 46 km on foot. Meet the group in Dobbiaco."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Getting ready",
+              "title": "From train to trail",
+              "paragraphs": [
+                {
+                  "text": "There is a night in town on either side of every walk. We keep those evenings free so everyone has time to arrive and unpack."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "At the station",
+                  "description": "Tell us which train or bus you plan to take. We send a meeting point with a photo of the corner, so the first morning starts with coffee instead of a search."
+                },
+                {
+                  "title": "In the rucksack",
+                  "description": "Keep a small bag for town clothes. The huts have blankets and pillows, and everyone brings a light sleeping liner. Your guide goes through the full kit list with the group before the walk."
+                },
+                {
+                  "title": "At the table",
+                  "description": "Breakfast and supper are served at the hut. Tell us about dietary needs before we arrange the bunks so we can check each kitchen individually."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "The walking season",
+              "title": "Late June to September",
+              "paragraphs": [
+                {
+                  "text": "Early summer brings flowers to the meadows. By September the hay is stacked, evenings come sooner and the coffee rooms in the villages are quieter."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "eyebrow": "Correspondence",
+              "title": "Questions from walkers",
+              "items": [
+                {
+                  "question": "Can I come on my own?",
+                  "answer": "Yes. Most people join as individuals. The group meets over coffee on the first morning, and the hut rooms are shared."
+                },
+                {
+                  "question": "Who leads each walk?",
+                  "answer": "One local guide stays with the group for the entire trip. You’ll meet them on the group call before travelling."
+                },
+                {
+                  "question": "What does the operator arrange?",
+                  "answer": "Passo Nord organises the guide, bunks, hut breakfasts and evening meals. You organise travel to the meeting town and your nights in the valley."
+                },
+                {
+                  "question": "Can the programme change?",
+                  "answer": "Yes. Hut opening dates and conditions can change the plan. The guide confirms the next stage with the group each evening."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Trip planner",
+      "path": "planner",
+      "title": "Passo Nord — Trip planner"
+    }
+  ],
+  "revision": 1,
+  "slug": "outdoor-adventure",
+  "summary": "An alpine walking company with a trip switcher, three hut-to-hut itineraries and a practical travel planner.",
+  "title": "Outdoor Adventure",
+  "version": 1
+}

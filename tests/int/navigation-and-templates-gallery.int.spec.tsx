@@ -70,7 +70,7 @@ describe('TemplateGalleryFilter', () => {
     { count: 1, label: 'SaaS', value: 'saas' },
     { count: 1, label: 'Agency', value: 'agency' },
     { count: 1, label: 'Civic', value: 'civic' },
-  ]
+  ] as const
 
   const items = singleItemCategories.map((category) => ({
     card: createElement('article', null, category.label),

@@ -1,0 +1,817 @@
+[data-template-theme='outdoor-adventure'] {
+  --passo-ink: #172222;
+  --passo-paper: #f5f1e7;
+  --passo-orange: #ff653a;
+  --passo-inset: clamp(1.25rem, 4.5vw, 6rem);
+  --passo-height: clamp(41rem, min(62.5vw, 100svh), 64rem);
+  --passo-font: var(--passo-display), Impact, sans-serif;
+  --background: var(--passo-paper);
+  --foreground: var(--passo-ink);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --muted-foreground: #44504c;
+  --primary: var(--passo-ink);
+  --primary-foreground: var(--passo-paper);
+  --border: #abb3a8;
+  --radius: 0;
+  position: relative;
+  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* A field guide masthead sits on the same plate as the page opening.
+   Every live control belongs to the shell, outside the presentation twins. */
+[data-template-theme='outdoor-adventure'] {
+  .passo-header,
+  .passo-footer-top,
+  .passo-nav,
+  .passo-nav-links,
+  .passo-footer-top nav,
+  .passo-brand,
+  .passo-footer-note {
+    display: flex;
+    align-items: center;
+  }
+  .passo-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 5;
+    padding: 1.25rem var(--passo-inset);
+    justify-content: space-between;
+    color: var(--passo-paper);
+  }
+  .passo-nav {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+  }
+  .passo-brand {
+    gap: 0.55rem;
+    font-size: clamp(1.25rem, 1.85vw, 2rem);
+    letter-spacing: -0.065em;
+    font-weight: 720;
+    line-height: 1;
+  }
+  .passo-brand svg {
+    width: clamp(2.1rem, 3.45vw, 3.5rem);
+    color: var(--passo-orange);
+  }
+  .passo-nav-links {
+    margin: auto;
+    gap: clamp(1.6rem, 3vw, 3.5rem);
+  }
+  .passo-nav-links a,
+  .passo-footer-top nav a,
+  .passo-planner-link,
+  .passo-trigger {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .passo-nav-links a:is([aria-current], :hover),
+  .passo-footer-top nav a:is([aria-current], :hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+    text-decoration-color: var(--passo-orange);
+    text-decoration-thickness: 2px;
+  }
+  .passo-planner-link {
+    gap: 1rem;
+    border-bottom: 1px solid currentColor;
+  }
+  .passo-planner-link svg {
+    transform: rotate(-45deg);
+  }
+  .passo-trigger {
+    display: none;
+  }
+  :is(a, button):focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px var(--passo-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  .passo-footer {
+    background: var(--passo-ink);
+    padding: clamp(2rem, 4vw, 5rem) var(--passo-inset) 2rem;
+    color: var(--passo-paper);
+  }
+  .passo-footer-top,
+  .passo-footer-note {
+    gap: 1.4rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .passo-footer-top nav {
+    flex-wrap: wrap;
+    gap: 0.1rem 1.6rem;
+    font-size: 0.93rem;
+  }
+  .passo-footer-note {
+    border-top: 1px solid #ffffff4d;
+    color: #d8ddd6;
+    margin-top: 2rem;
+    padding-top: 1.6rem;
+    font-size: 0.835rem;
+  }
+  .passo-footer-note span,
+  .passo-index {
+    font-family: var(--font-geist-mono), monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+  }
+  @media (max-width: 870px) {
+    .passo-header {
+      padding-block: 0.93rem;
+    }
+    .passo-nav {
+      flex: 0 0 auto;
+    }
+    .passo-nav-links {
+      display: none;
+      position: absolute;
+      inset: calc(100% - 0.4rem) var(--passo-inset) auto;
+      padding: 1rem 1.35rem;
+      background: var(--passo-ink);
+      color: var(--passo-paper);
+      gap: 0;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .passo-nav-links[data-open='true'] {
+      display: flex;
+    }
+    .passo-nav-links a {
+      min-height: 3.15rem;
+      border-bottom: 1px solid #ffffff38;
+    }
+    .passo-nav-links a:last-child {
+      border: none;
+    }
+    .passo-trigger {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .passo-planner-link {
+      margin-right: 1.65rem;
+      order: -1;
+    }
+  }
+  @media (max-width: 580px) {
+    .passo-brand {
+      font-size: 1.16rem;
+      gap: 0.35rem;
+    }
+    .passo-planner-link {
+      margin-right: 0.95rem;
+      font-size: 0.82rem;
+      gap: 0.25rem;
+      border: none;
+    }
+    .passo-planner-link svg {
+      display: none;
+    }
+    .passo-trigger {
+      font-size: 0.83rem;
+      gap: 0.3rem;
+    }
+  }
+  @media (max-width: 370px) {
+    .passo-trigger {
+      width: 2.75rem;
+      justify-content: center;
+      font-size: 0;
+      gap: 0;
+    }
+    .passo-planner-link {
+      margin-right: 0.25rem;
+    }
+    .passo-brand {
+      font-size: 1.04rem;
+    }
+    .passo-brand svg {
+      width: 1.8rem;
+    }
+  }
+}
+
+/* The route controls and photograph share one selection. Wrap-around
+   navigation always leaves the itinerary link pointing at the visible walk. */
+[data-template-theme='outdoor-adventure'] {
+  --passo-cover: url('/templates/outdoor-adventure/giau.webp');
+  &:is([data-passo-page='seceda'], :has(.passo-selector[data-walk='seceda'])) {
+    --passo-cover: url('/templates/outdoor-adventure/seceda.webp');
+  }
+  &:is([data-passo-page='tre-cime'], :has(.passo-selector[data-walk='tre-cime'])) {
+    --passo-cover: url('/templates/outdoor-adventure/tre-cime.webp');
+  }
+  .passo-selector {
+    position: absolute;
+    top: calc(var(--passo-height) - clamp(3rem, 4.75vw, 6rem));
+    transform: translateY(-100%);
+    inset-inline: var(--passo-inset);
+    z-index: 2;
+    color: var(--passo-paper);
+    display: flex;
+    align-items: end;
+    gap: clamp(1.25rem, 3vw, 4rem);
+  }
+  .passo-current h2 {
+    font-size: clamp(2.25rem, 4vw, 4.4rem);
+    font-weight: 590;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    margin-block: 0.75rem 0.45rem;
+  }
+  .passo-current p {
+    font-size: 0.95rem;
+    letter-spacing: 0.015em;
+  }
+  .passo-index {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    gap: 0.65rem;
+  }
+  .passo-index span:nth-child(2) {
+    width: 3rem;
+    height: 2px;
+    background: var(--passo-orange);
+  }
+  .passo-profile {
+    width: clamp(9rem, 16vw, 18rem);
+    margin-bottom: 0.1rem;
+  }
+  .passo-arrows {
+    display: flex;
+    gap: 0.6rem;
+    margin-left: auto;
+  }
+  .passo-arrows button {
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff9e;
+    border-radius: 50%;
+    width: 3.35rem;
+    height: 3.35rem;
+    color: white;
+    background: #10222630;
+  }
+  .passo-arrows button:first-child svg {
+    transform: rotate(180deg);
+  }
+  .passo-itinerary {
+    display: inline-flex;
+    gap: 1.8rem;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--passo-orange);
+    min-height: 3.35rem;
+    padding-inline: 1.5rem;
+    color: #151a18;
+    font-size: 0.975rem;
+    font-weight: 625;
+    letter-spacing: -0.015em;
+  }
+  .passo-itinerary:is(:hover, :focus-visible),
+  .passo-arrows button:is(:hover, :focus-visible) {
+    background: var(--passo-paper);
+    color: var(--passo-ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .passo-arrows button,
+    .passo-itinerary {
+      transition:
+        background-color 0.18s,
+        color 0.18s;
+    }
+  }
+  @media (max-width: 780px) {
+    .passo-selector {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.25rem 0.75rem;
+      align-items: center;
+    }
+    .passo-current {
+      min-width: 0;
+    }
+    .passo-current p {
+      font-size: 0.82rem;
+    }
+    .passo-profile {
+      width: clamp(5rem, 24vw, 9rem);
+      align-self: end;
+      margin-bottom: 0.2rem;
+    }
+    .passo-arrows {
+      grid-area: 2/2;
+      gap: 0.35rem;
+    }
+    .passo-arrows button {
+      width: 2.85rem;
+      height: 2.85rem;
+    }
+    .passo-itinerary {
+      justify-self: start;
+      gap: 0.8rem;
+      min-height: 2.95rem;
+      font-size: 0.9rem;
+      padding-inline: 1.1rem;
+    }
+  }
+  @media (max-width: 365px) {
+    .passo-profile {
+      display: none;
+    }
+    .passo-current {
+      grid-column: 1/-1;
+    }
+    .passo-itinerary {
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      padding-inline: 0.95rem;
+    }
+  }
+}
+
+/* Keep the hero-video twin and its CMS fields, replacing its upload well
+   with each local photograph. The title sits high enough to leave the trail
+   and the independently focusable controls below it. */
+[data-template-theme='outdoor-adventure'] {
+  [data-template-section] > [aria-hidden] > div {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    padding: clamp(3.5rem, 7vw, 7rem) var(--passo-inset);
+  }
+  [data-template-section] :is(.max-w-5xl, .max-w-6xl) {
+    max-width: 85rem;
+  }
+  [data-template-section] .tracking-display {
+    font: 900 clamp(3rem, 6.35vw, 6.3rem)/0.93 var(--passo-font);
+    letter-spacing: -0.018em;
+    text-transform: uppercase;
+  }
+  [data-template-section] .tracking-eyebrow {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    color: var(--foreground);
+    font:
+      550 0.75rem/1.45 var(--font-geist-mono),
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.115em;
+  }
+  [data-template-section] .tracking-eyebrow::before {
+    content: '';
+    flex-shrink: 0;
+    margin-right: 0.8rem;
+    background: currentColor;
+    width: 1.55rem;
+    height: 2px;
+  }
+  [data-template-section] p {
+    line-height: 1.6;
+  }
+  [data-tone='contrast'] {
+    --foreground: var(--passo-paper);
+    --muted-foreground: #d1d6d2;
+    --border: #617572;
+    background: var(--passo-ink);
+    color: var(--foreground);
+  }
+  [data-tone='contrast'] .tracking-eyebrow::before {
+    background-color: var(--passo-orange);
+  }
+  [data-tone='muted'] {
+    background: #e5dfcf;
+  }
+  :is([data-template-section='cover'], [data-template-section='trip']) {
+    > [aria-hidden] > div {
+      padding: 0;
+      background: var(--passo-ink);
+    }
+    .absolute.bg-muted {
+      background: var(--passo-cover) center center / cover;
+    }
+    .bg-muted > .absolute {
+      background: none;
+    }
+    .max-w-5xl {
+      max-width: none;
+      color: var(--passo-paper);
+    }
+  }
+  [data-template-section='cover'] {
+    .max-w-5xl {
+      height: var(--passo-height);
+      padding: clamp(7rem, min(9.8vw, 15.6svh), 11rem) 0 0;
+      justify-content: start;
+      align-items: center;
+    }
+    .max-w-3xl {
+      max-width: none;
+    }
+    .flex-col.gap-4 {
+      align-items: center;
+      gap: 1rem;
+    }
+    .tracking-display {
+      font-size: min(20.5vw, max(13rem, 32.8svh), 20.5rem);
+      letter-spacing: -0.008em;
+      padding-right: 0.008em;
+      line-height: 1;
+    }
+    p {
+      order: -1;
+      font-family: var(--font-geist-mono), monospace;
+      font-size: clamp(0.73rem, 1.04vw, 1.07rem);
+      color: var(--passo-paper);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+    }
+    .bg-muted > .bg-foreground\/70 {
+      background: linear-gradient(
+        to bottom,
+        #101d25d9,
+        #102430af 22%,
+        #112430a0 50%,
+        #09151533 64%,
+        #0b171ba5 76%,
+        #080f11ed
+      );
+    }
+  }
+  [data-template-section='trip'] {
+    .max-w-5xl {
+      min-height: clamp(37rem, 48vw, 52rem);
+      padding: 9rem var(--passo-inset) 3.75rem;
+    }
+    .tracking-eyebrow {
+      color: var(--passo-paper);
+    }
+    .tracking-eyebrow::before {
+      background-color: var(--passo-orange);
+    }
+    .tracking-display {
+      font-size: clamp(4rem, 10vw, 11rem);
+      line-height: 1;
+    }
+    p {
+      color: var(--passo-paper);
+      font-size: clamp(1rem, 1.55vw, 1.3rem);
+      max-width: 26em;
+    }
+    .flex-wrap {
+      column-gap: 1.75rem;
+      row-gap: 0.65rem;
+    }
+    .flex-wrap .rounded-full {
+      border: 0;
+      padding: 0 0 0 0.8rem;
+      background: none;
+      border-radius: 0;
+      border-left: 2px solid var(--passo-orange);
+      font-family: var(--font-geist-mono), monospace;
+      font-weight: 500;
+    }
+    .bg-muted > .bg-foreground\/70 {
+      background:
+        linear-gradient(0deg, #0e191bf2, transparent 80%),
+        linear-gradient(90deg, #0c191b99, transparent 78%),
+        linear-gradient(180deg, #0e191bec, #0e191bb0 14%, transparent 38%);
+    }
+  }
+  @media (max-width: 780px) {
+    --passo-height: clamp(40rem, 84svh, 49rem);
+    [data-template-section='cover'] {
+      .max-w-5xl {
+        padding-top: 7rem;
+      }
+      .tracking-display {
+        font-size: 23vw;
+      }
+      p {
+        font-size: clamp(0.66rem, 2.7vw, 0.85rem);
+        letter-spacing: 0.095em;
+      }
+      .bg-muted > .bg-foreground\/70 {
+        /* On a tablet the wider letters extend farther into the sky. */
+        --passo-sky-stop: #13253085 38%;
+        @media (min-width: 490px) {
+          --passo-sky-stop: #132530a0 45%;
+          --passo-ridge-stop: #0d191bc2 67%;
+        }
+        background: linear-gradient(
+          to bottom,
+          #101d25de,
+          #132530af 26%,
+          var(--passo-sky-stop),
+          #0e171908 54%,
+          var(--passo-ridge-stop, #0d191b90 67%),
+          #080f11f5
+        );
+      }
+    }
+    [data-template-section='trip'] .flex-wrap {
+      column-gap: 1rem;
+    }
+  }
+}
+
+/* At full poster scale the tip of the summit breaks the baseline. The
+   silhouette is traced on Giau's 2048 × 1368 plate and disappears with it. */
+@media (min-width: 1100px) {
+  [data-template-theme='outdoor-adventure']
+    .passo-selector[data-walk='giau']
+    + [data-template-canvas]
+    [data-template-section='cover']
+    .isolate::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, calc(var(--passo-height) * 2048 / 1368));
+    aspect-ratio: 2048/1368;
+    pointer-events: none;
+    background: var(--passo-cover) center/cover;
+    clip-path: polygon(
+      46.9% 55%,
+      47.2% 52%,
+      47.9% 51.4%,
+      48.05% 48.17%,
+      48.63% 47.66%,
+      49.2% 46.9%,
+      50.1% 46.35%,
+      50.68% 46.56%,
+      51.56% 46.2%,
+      52.15% 46.35%,
+      53.61% 48.17%,
+      53.9% 55%
+    );
+    mask-image: linear-gradient(#000 49%, transparent 55%);
+  }
+}
+
+/* A field notebook accompanies every walk. Day photography uses the same
+   section boundaries as the editable itinerary. */
+[data-template-theme='outdoor-adventure'] {
+  [data-template-section='company'] .tracking-display {
+    max-width: 9ch;
+  }
+  [data-template-section='company'] p,
+  [data-template-section='overnight'] p,
+  [data-template-section='season'] p {
+    font-size: clamp(1.07rem, 1.55vw, 1.4rem);
+    letter-spacing: -0.02em;
+    line-height: 1.5;
+  }
+  [data-template-section='routes'] {
+    .max-w-6xl > .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1rem, 2.5vw, 2.5rem);
+    }
+    [data-slot='card'] {
+      background: none;
+      border: none;
+      border-radius: 0;
+    }
+    .aspect-video {
+      background: var(--passo-photo) center/cover;
+      border: 0;
+      aspect-ratio: 4/5;
+    }
+    .aspect-video > div {
+      display: none;
+    }
+    [data-slot='card']:first-child {
+      --passo-photo: url('/templates/outdoor-adventure/pass.webp');
+    }
+    [data-slot='card']:nth-child(2) {
+      --passo-photo: url('/templates/outdoor-adventure/ridge.webp');
+    }
+    [data-slot='card']:nth-child(3) {
+      --passo-photo: url('/templates/outdoor-adventure/alpenglow.webp');
+    }
+    [data-slot='card-header'] {
+      padding: 1.1rem 0 0;
+      gap: 0.7rem;
+    }
+    [data-slot='card-title'] {
+      font-size: clamp(1.6rem, 2.35vw, 2.75rem);
+      letter-spacing: -0.05em;
+      line-height: 1.12;
+    }
+    [data-slot='card-description'] {
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+  }
+  [data-template-section='hut'] {
+    --passo-photo: url('/templates/outdoor-adventure/rifugio.webp');
+  }
+  [data-template-section] .w-full.bg-muted[class*='aspect-'] {
+    background: var(--passo-photo) center / cover;
+  }
+  [data-template-section] :is(.rounded-panel, .rounded-card) {
+    border: none;
+    border-radius: 0;
+  }
+  [data-template-section='postcard'] {
+    figure {
+      max-width: 60rem;
+      padding: 0;
+      border: 0;
+    }
+    blockquote {
+      font-size: clamp(1.7rem, 3.6vw, 3.7rem);
+      line-height: 1.16;
+      letter-spacing: -0.05em;
+      font-weight: 525;
+    }
+    figcaption .size-10 {
+      display: none;
+    }
+    figcaption cite,
+    figcaption span {
+      font-size: 0.94rem;
+    }
+  }
+  [data-template-section='stages'] {
+    counter-reset: day;
+    .grid {
+      counter-increment: day;
+    }
+    .tracking-heading::before {
+      display: block;
+      content: counter(day, decimal-leading-zero) ' /';
+      font:
+        550 0.92rem/1.5 var(--font-geist-mono),
+        monospace;
+      margin-bottom: 1rem;
+      color: #ac3c1a;
+    }
+    .grid:nth-child(1) {
+      --passo-photo: var(--passo-day-one);
+    }
+    .grid:nth-child(2) {
+      --passo-photo: var(--passo-day-two);
+    }
+    .grid:nth-child(3) {
+      --passo-photo: var(--passo-day-three);
+    }
+    .grid:nth-child(4) {
+      --passo-photo: var(--passo-day-four);
+    }
+    .grid:nth-child(5) {
+      --passo-photo: var(--passo-day-five);
+    }
+  }
+  &:is([data-passo-page='giau']) {
+    --passo-day-one: url('/templates/outdoor-adventure/forest.webp');
+    --passo-day-two: url('/templates/outdoor-adventure/flowers.webp');
+    --passo-day-three: url('/templates/outdoor-adventure/pass.webp');
+    --passo-photo: url('/templates/outdoor-adventure/valley.webp');
+  }
+  &[data-passo-page='seceda'] {
+    --passo-day-one: url('/templates/outdoor-adventure/barn.webp');
+    --passo-day-two: url('/templates/outdoor-adventure/ridge.webp');
+    --passo-day-three: url('/templates/outdoor-adventure/party.webp');
+    --passo-day-four: url('/templates/outdoor-adventure/larch.webp');
+    --passo-photo: url('/templates/outdoor-adventure/morning.webp');
+  }
+  &[data-passo-page='tre-cime'] {
+    --passo-day-one: url('/templates/outdoor-adventure/party.webp');
+    --passo-day-two: url('/templates/outdoor-adventure/scree.webp');
+    --passo-day-three: url('/templates/outdoor-adventure/roof.webp');
+    --passo-day-four: url('/templates/outdoor-adventure/rifugio.webp');
+    --passo-day-five: url('/templates/outdoor-adventure/forest.webp');
+    --passo-photo: url('/templates/outdoor-adventure/alpenglow.webp');
+  }
+  :is([data-template-section='stages'], [data-template-section='preparations']) {
+    .grid {
+      row-gap: 1.5rem;
+    }
+    .tracking-heading {
+      font-size: clamp(1.65rem, 3.1vw, 3rem);
+      letter-spacing: -0.052em;
+      line-height: 1.12;
+      font-weight: 580;
+    }
+    .tracking-heading + p {
+      max-width: 32rem;
+    }
+    .w-full.bg-muted {
+      aspect-ratio: 3/2;
+    }
+  }
+  @media (min-width: 640px) {
+    :is([data-template-section='stages'], [data-template-section='preparations'])
+      .grid:nth-child(even)
+      > .rounded-card {
+      order: 1;
+    }
+  }
+  :is([data-template-section='overnight'], [data-template-section='season']) {
+    background: var(--passo-orange);
+    --muted-foreground: #151917;
+  }
+  [data-template-section] .tracking-title.text-base {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  [data-template-section] .tracking-title.text-base + div {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 700px) {
+    [data-template-section='routes'] .max-w-6xl > .grid {
+      grid-template-columns: 1fr;
+      gap: 2.35rem;
+    }
+    [data-template-section='routes'] .aspect-video {
+      aspect-ratio: 4/3;
+    }
+    :is([data-template-section='field-note'], [data-template-section='hut']) .bg-muted {
+      aspect-ratio: 4/3;
+    }
+  }
+}
+
+[data-template-theme='outdoor-adventure'][data-passo-page='planner'] {
+  .passo-header {
+    background: var(--passo-ink);
+  }
+  [data-template-section='planner'] {
+    background: var(--passo-orange);
+    padding-top: 5rem;
+    --muted-foreground: var(--passo-ink);
+    > [aria-hidden] > div {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+      padding-block: clamp(2rem, 4vw, 5rem);
+    }
+    > [aria-hidden] > div::after {
+      content: '';
+      background: url('/templates/outdoor-adventure/dusk.webp') center / cover;
+      aspect-ratio: 1.25;
+    }
+    .tracking-display {
+      font-size: clamp(4rem, 9vw, 10rem);
+    }
+    p {
+      font-size: clamp(1rem, 1.6vw, 1.38rem);
+      max-width: 25em;
+    }
+  }
+  [data-template-section='compare'] [data-slot='card'] {
+    background: none;
+    border: 0;
+    border-top: 2px solid var(--passo-ink);
+    border-radius: 0;
+    padding-top: 0.7rem;
+  }
+  [data-template-section='compare'] [data-slot='card'] > div {
+    padding-inline: 0;
+  }
+  [data-template-section='compare'] [data-slot='card-title'] {
+    font-size: 1.6rem;
+    letter-spacing: -0.04em;
+  }
+  [data-template-section='preparations'] {
+    .grid:nth-child(1) {
+      --passo-photo: url('/templates/outdoor-adventure/valley.webp');
+    }
+    .grid:nth-child(2) {
+      --passo-photo: url('/templates/outdoor-adventure/pack.webp');
+    }
+    .grid:nth-child(3) {
+      --passo-photo: url('/templates/outdoor-adventure/rifugio.webp');
+    }
+  }
+  @media (max-width: 700px) {
+    [data-template-section='planner'] {
+      padding-top: 4rem;
+      > [aria-hidden] > div {
+        grid-template-columns: 1fr;
+      }
+      > [aria-hidden] > div::after {
+        aspect-ratio: 1.6;
+      }
+    }
+  }
+}

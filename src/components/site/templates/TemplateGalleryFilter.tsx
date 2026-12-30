@@ -8,6 +8,7 @@ import type { ReactNode } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
+import { templateCategoryGroups as jobs, type TemplateCategory } from '@/lib/templates/types'
 import { cn } from '@/utilities/ui'
 
 import './template-surface-motion.css'
@@ -47,7 +48,7 @@ import './template-surface-motion.css'
 export type TemplateFilterCategory = { count: number; label: string; value: string }
 export type TemplateFilterItem = {
   card: ReactNode
-  category: string
+  category: TemplateCategory
   keywords?: string
   slug: string
 }
@@ -56,13 +57,7 @@ export type TemplateFilterItem = {
 const searchText = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 const ALL = 'all'
-const jobs = {
-  products: ['saas', 'commerce', 'fintech', 'marketplace', 'fashion'],
-  business: ['trade', 'real-estate', 'restaurant', 'healthcare', 'hotel'],
-  community: ['education', 'event', 'civic', 'nonprofit', 'fitness'],
-  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial'],
-}
-const categoriesFor = (key: string): string[] =>
+const categoriesFor = (key: string): readonly string[] =>
   Object.hasOwn(jobs, key) ? jobs[key as keyof typeof jobs] : [key]
 
 /* Quick and confident — this is a catalog, not a splash screen. Six cards at

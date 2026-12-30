@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104">
+  <title>Latency signal with two tall peaks</title>
+  <path d="M0 52H480" stroke="#ff845b" stroke-width="2" opacity=".32"/>
+  <g fill="none" stroke="#ff845b" stroke-width="4">
+    <path d="M2 47v10m8-13v15m8-17v19m8-19v18m8-15v14m8-11v8m8-9v9m8-12v15m8-20v25m8-28v32m8-28v24m8-17v10m8-10v11m8-19v24m8-32v42m8-50v58m8-65v72m8-83v94m8-80v65m8-57v49m8-37v27m8-23v16m8-13v11m8-9v6m8-8v10m8-11v13m8-19v23m8-27v31m8-36v42m8-42v40m8-36v32m8-28v23m8-20v17m8-14v10"/>
+    <path d="M258 49v7m8-7v6m8-7v8m8-10v11m8-13v15m8-20v26m8-34v41m8-53v63m8-73v86m8-92v98m8-88v76m8-66v61m8-47v30m8-25v20m8-17v13m8-11v8m8-7v6m8-7v8m8-10v12m8-17v20m8-27v35m8-31v25m8-20v15m8-13v11m8-8v6m8-6v5m8-7v9m8-9v9m8-7v6"/>
+  </g>
+</svg>

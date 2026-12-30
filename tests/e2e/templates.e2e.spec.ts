@@ -60,6 +60,120 @@ function switcherButton(page: Page, label: string) {
 test.beforeEach(async ({ context }) => grantConsent(context))
 
 test.describe('Template interactions', () => {
+  test('cinema dates change screening times and the dialog returns focus', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(baseURL + templatePreviewHref('cinema-program'))
+    const programme = page.getByRole('region', { name: 'Weekly programme' })
+    const screening = programme.getByRole('button', { name: 'Salt Index at 13:45', exact: true })
+    await expect(screening).toBeHidden()
+    await programme.getByRole('radio', { name: /Fri 8/ }).press('ArrowRight')
+    await expect(programme.getByRole('status')).toContainText('Sat 9')
+    await screening.click()
+    const detail = page.getByRole('dialog', { name: 'Screening details' })
+    await expect(detail).toContainText('Sat 9 Oct 2027 · 13:45')
+    await expect(detail.getByRole('heading')).toHaveText('Salt Index')
+    await page.keyboard.press('Escape')
+    await expect(detail).toBeHidden()
+    await expect(screening).toBeFocused()
+  })
+
+  test('daycare plans recalculate pickup when the session or wash changes', async ({ page }) => {
+    await page.goto(baseURL + templatePreviewHref('pet-care'))
+    const day = page.getByRole('region', { name: /Plan a day/ })
+    const pickup = day.getByRole('status')
+    await expect(pickup).toContainText('17:30')
+    await day.getByText('Morning', { exact: true }).click()
+    await expect(pickup).toContainText('12:00')
+    const wash = day.getByRole('checkbox', { name: /Add a wash/ })
+    await wash.press('Space')
+    await expect(pickup).toContainText('12:30')
+    await expect(day.getByRole('list')).toContainText('Wash, dry & brush')
+    await day.getByText('Full day', { exact: true }).click()
+    await expect(pickup).toContainText('18:00')
+    await wash.press('Space')
+    await expect(day.getByRole('list')).not.toContainText('Wash, dry & brush')
+    await expect(pickup).toContainText('17:30')
+  })
+
+  test('a session and wash chosen before scripts load survive hydration', async ({ page }) => {
+    let resume!: () => void
+    const scripts = new Promise<void>((resolve) => {
+      resume = resolve
+    })
+    await page.route('**/_next/static/**/*.js*', async (route) => {
+      await scripts
+      await route.continue()
+    })
+
+    const planner = page.getByRole('region', { name: /Plan a day/ })
+    const pickup = planner.getByRole('status')
+    const wash = planner.getByRole('checkbox', { name: /Add a wash/ })
+    try {
+      await page.goto(baseURL + templatePreviewHref('pet-care'), { waitUntil: 'commit' })
+      await planner.getByText('Morning', { exact: true }).click()
+      await wash.press('Space')
+      await expect(wash).toBeChecked()
+      await expect(pickup).toContainText('17:30')
+    } finally {
+      resume()
+    }
+    await expect(pickup).toContainText('12:30')
+    await wash.press('Space')
+    await expect(pickup).toContainText('12:00')
+  })
+
+  test('a featured walk opens the itinerary currently on screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const href = (path = '') => templatePreviewHref('outdoor-adventure', path)
+    await page.goto(baseURL + href())
+    const walks = page.getByRole('region', { name: 'Featured walks' })
+    const itinerary = walks.getByRole('link', { name: /View itinerary for/ })
+    await expect(itinerary).toHaveAttribute('href', href('giau'))
+    await walks.getByRole('button', { name: 'Previous trip' }).click()
+    await expect(itinerary).toHaveAttribute('href', href('tre-cime'))
+    const next = walks.getByRole('button', { name: 'Next trip' })
+    await next.click()
+    await next.click()
+    await expect(itinerary).toHaveAttribute('href', href('seceda'))
+    await itinerary.click()
+    await expect(page).toHaveURL(baseURL + href('seceda'))
+    await expect(page.locator('h1')).toContainText('Seceda')
+  })
+
+  test('filtering the pottery shelf updates both the visible pieces and the count', async ({
+    page,
+  }) => {
+    await page.goto(baseURL + templatePreviewHref('ceramics-shop'))
+    const filter = page.getByRole('group', { name: 'Filter by object type' })
+    const shelf = page.locator('[data-template-section="shelf"]')
+    const count = page.getByRole('status').filter({ hasText: 'pieces' })
+    await filter.getByRole('radio', { name: 'All pieces' }).press('ArrowRight')
+    await expect(filter.getByRole('radio', { name: 'Cups' })).toBeChecked()
+    await expect(count).toContainText('2 pieces')
+    await expect(shelf.getByText('Tide cup', { exact: true })).toBeVisible()
+    await expect(shelf.getByText('Jam plate', { exact: true })).toBeHidden()
+    await filter.getByRole('radio', { name: 'Cups' }).press('ArrowLeft')
+    await expect(count).toContainText('6 pieces')
+    await expect(shelf.getByText('Jam plate', { exact: true })).toBeVisible()
+  })
+
+  test('switching trace samples recalculates latency and preserves the selected span', async ({
+    page,
+  }) => {
+    await page.goto(baseURL + templatePreviewHref('developer-tools', 'lab'))
+    const chart = page.getByRole('region', { name: 'Checkout waterfall' })
+    await expect(chart.getByRole('button', { name: /pool\.acquire, 548 ms/ })).toBeVisible()
+    const query = chart.getByRole('button', { name: /SELECT cart, 58 ms/ })
+    await query.click()
+    await chart.getByRole('button', { name: 'After', exact: true }).click()
+    await expect(query).toHaveAttribute('aria-pressed', 'true')
+    const checkout = chart.getByRole('button', { name: /POST \/checkout, 302 ms/ })
+    await expect(checkout).toBeVisible()
+    await chart.getByRole('checkbox', { name: 'Leaf spans only' }).check()
+    await expect(checkout).toBeHidden()
+    await expect(chart.getByRole('button', { name: /pool\.acquire, 8 ms/ })).toBeVisible()
+  })
+
   test('building controls wrap and announce the visible project', async ({ page }) => {
     await page.goto(`${baseURL}${templatePreviewHref('architecture-office')}`)
     const controls = page.getByRole('group', { name: 'Selected buildings' })

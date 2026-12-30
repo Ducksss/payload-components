@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460">
+  <title>Checkout waits for cart and rules before starting the charge</title>
+  <defs>
+    <pattern id="points" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#373b40"/></pattern>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="m0 0 5 3-5 3Z" fill="#a3a8ae"/></marker>
+  </defs>
+  <rect width="640" height="460" fill="#15181b"/><rect width="640" height="460" fill="url(#points)"/>
+  <g fill="none" stroke="#a3a8ae" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M164 230h20q20 0 20-20v-76q0-20 20-20h18"/>
+    <path d="M164 230h20q20 0 20 20v76q0 20 20 20h18"/>
+    <path d="M394 114h20q20 0 20 20v76q0 20 20 20h18"/>
+    <path d="M394 346h20q20 0 20-20v-76q0-20 20-20h18"/>
+  </g>
+  <g stroke-width="2" fill="#15181b">
+    <rect x="24" y="196" width="140" height="68" rx="6" stroke="#89dfc7"/>
+    <rect x="246" y="80" width="148" height="68" rx="6" stroke="#ff845b"/>
+    <rect x="246" y="312" width="148" height="68" rx="6" stroke="#98bcff"/>
+    <rect x="476" y="196" width="140" height="68" rx="6" stroke="#89dfc7"/>
+  </g>
+  <g font-family="monospace" font-size="23" fill="#f2f3f1" text-anchor="middle">
+    <text x="94" y="237">checkout</text><text x="320" y="121">cart.load</text>
+    <text x="320" y="353">rules</text><text x="546" y="237">charge</text>
+    <text x="320" y="55" fill="#ff9b75">638 ms</text><text x="320" y="418" fill="#98bcff">86 ms</text>
+  </g>
+</svg>

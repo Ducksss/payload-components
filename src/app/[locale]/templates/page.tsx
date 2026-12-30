@@ -126,6 +126,8 @@ export default async function TemplatesPage() {
                   template.title,
                   t(`categories.${template.category}`),
                   template.pages[0].title,
+                  template.summary,
+                  ...template.navigation.map(({ label }) => label),
                   ...template.visualTone,
                 ].join(' '),
                 slug: template.slug,
