@@ -1,0 +1,30 @@
+import type { CollectionConfig } from 'payload'
+
+export const Submissions: CollectionConfig = {
+  slug: 'submissions',
+  admin: {
+    useAsTitle: 'form',
+    defaultColumns: ['form', 'page', 'createdAt'],
+  },
+  // The public handler validates input against the published form before
+  // creating a record. Never grant collection API access to visitors.
+  access: {
+    create: () => false,
+    read: ({ req }) => Boolean(req.user),
+    update: () => false,
+    delete: ({ req }) => Boolean(req.user),
+  },
+  fields: [
+    { name: 'form', type: 'text', required: true },
+    { name: 'page', type: 'text', required: true },
+    {
+      name: 'answers',
+      type: 'array',
+      required: true,
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'value', type: 'textarea', required: true },
+      ],
+    },
+  ],
+}

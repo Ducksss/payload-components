@@ -9,6 +9,13 @@ describe('template markdown', () => {
   it('includes every page and ordered section without losing the install boundary', () => {
     for (const template of templateShowcases) {
       const text = getTemplateLLMText(template)
+      const create = `npx payload-components create-site ${template.slug}`
+      expect(text).toContain(
+        `${create}\ncd ${template.slug} && pnpm install && pnpm seed && pnpm dev`,
+      )
+      expect(text).toContain(`${create} --dry-run`)
+      expect(text).toContain(`/sites/${template.slug}.zip)`)
+      expect(text).toContain('/admin')
       expect(text).toContain(`npx payload-components add-template ${template.slug}`)
       expect(text).toContain('development database')
       for (const page of template.pages) {

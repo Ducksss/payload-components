@@ -31,6 +31,7 @@ type CliModule = {
       convertCommand: (options: unknown) => Promise<void>
       recipeCommand: (options: unknown) => Promise<void>
       themeCommand: (options: unknown) => Promise<void>
+      createSiteCommand: (options: unknown) => Promise<void>
       addTemplateCommand: (options: unknown) => Promise<void>
       diffCommand: (options: unknown) => Promise<boolean>
       doctorCommand: (options: unknown) => Promise<0 | 1 | 2>
@@ -55,6 +56,7 @@ const makeCommands = () => ({
   convertCommand: vi.fn().mockResolvedValue(undefined),
   recipeCommand: vi.fn().mockResolvedValue(undefined),
   themeCommand: vi.fn().mockResolvedValue(undefined),
+  createSiteCommand: vi.fn().mockResolvedValue(undefined),
   addTemplateCommand: vi.fn().mockResolvedValue(undefined),
   diffCommand: vi.fn().mockResolvedValue(true),
   doctorCommand: vi.fn().mockResolvedValue(0),
@@ -306,6 +308,30 @@ describe('payload-components CLI parsing and orchestration', () => {
       dryRun: false,
       localized: false,
     })
+  })
+
+  it('routes new sites separately from existing-project installs', async () => {
+    const commands = makeCommands()
+    const options = { commands, defaultCwd: '/tmp/workspace', write: vi.fn() }
+    const argv = ['create-site', 'saas-launch']
+    await cli.runCli?.({ ...options, argv: [...argv, 'new site', '--dry-run', '--cwd', 'out'] })
+    expect(commands.createSiteCommand).toHaveBeenCalledWith({
+      cwd: path.resolve(options.defaultCwd, 'out'),
+      templateSlug: 'saas-launch',
+      directory: 'new site',
+      dryRun: true,
+    })
+    for (const invalid of [
+      ['create-site'],
+      [...argv, 'one', 'two'],
+      [...argv, '--force'],
+      [...argv, '--demo'],
+      [...argv, '--page', 'home'],
+    ]) {
+      await expect(cli.runCli?.({ ...options, argv: invalid })).rejects.toThrow(/create-site/)
+    }
+    expect(commands.createSiteCommand).toHaveBeenCalledTimes(1)
+    expect(commands.addTemplateCommand).not.toHaveBeenCalled()
   })
 
   it('opts in to registry tracing for a batch and a template', async () => {

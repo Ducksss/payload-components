@@ -9,7 +9,10 @@ Use the Payload Components CLI to install a typed block in a supported Payload C
 
 That command copies the block's source files and dependencies, then registers it in the `Pages` layout and `RenderBlocks` renderer. It runs `generate:types` and `generate:importmap`, then records the install in `.payload-components/state.json`.
 
-If the Payload project itself is not running yet, start with the [Payload CMS npm setup guide](/docs/payload-cms-npm). It covers app creation, the required packages and database adapter, exact version alignment, and duplicate dependency checks.
+For a new project with the gallery's design and five editable pages,
+[create a site from a template](/docs/cli#create-a-site-from-a-template).
+For the official starters or an existing Next.js app, the [Payload CMS npm setup guide](/docs/payload-cms-npm)
+covers app creation, database adapters, version alignment and duplicate dependency checks.
 
 If the admin cannot resolve a custom component path, use the
 [Payload `generate:importmap` reference](/docs/payload-generate-importmap) to check the command,

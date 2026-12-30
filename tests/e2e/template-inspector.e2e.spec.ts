@@ -44,6 +44,11 @@ for (const template of templateShowcases) {
       `/docs/components/${block}`,
     )
     const commands = templateCommands(template.slug, example.path, block)
+    await expect(action).toHaveAttribute(
+      'data-copy-command',
+      `npx payload-components create-site ${template.slug}`,
+    )
+    await inspector.getByRole('button', { name: 'Existing project', exact: true }).click()
     await expect(scope.locator('option[value="curated"]')).toHaveCount(curated ? 1 : 0)
     for (const key of [
       'one',
@@ -71,6 +76,57 @@ for (const template of templateShowcases) {
     await expect(frame.locator('[data-template-theme]')).toBeHidden()
   })
 }
+
+test('new site setup and dry run stay separate from existing projects on a phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto(restaurant)
+  const inspector = page.locator('#inspector')
+  const site = inspector.getByRole('button', { name: 'New site', exact: true })
+  const action = inspector.locator('[data-cta-level="primary"]')
+  const command = 'npx payload-components create-site restaurant-bistro'
+  await expect(site).toHaveAttribute('aria-pressed', 'true')
+  await expect(action).toHaveAttribute('data-copy-command', command)
+  await expect(inspector.getByLabel('Install scope')).toHaveCount(0)
+  await expect(inspector.getByRole('link', { name: 'Download project ZIP' })).toHaveAttribute(
+    'href',
+    '/sites/restaurant-bistro.zip',
+  )
+  await inspector.getByText('Run the site locally', { exact: true }).click()
+  await expect(inspector.getByText(/If you chose the ZIP/)).toContainText('restaurant-bistro/')
+  const setup = inspector.getByRole('button', { name: 'Copy the local setup command' })
+  await expect(setup).not.toHaveAttribute('data-track-install')
+  await setup.click()
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe('cd restaurant-bistro && pnpm install && pnpm seed && pnpm dev')
+  await expect(inspector.getByText(/Open \/admin/)).toBeVisible()
+  await inspector.getByRole('button', { name: 'Changes', exact: true }).click()
+  const dryRun = inspector.getByRole('button', { name: 'Copy the dry run for this scope' })
+  await expect(dryRun).toHaveAttribute('data-copy-command', `${command} --dry-run`)
+  await expect(inspector.getByRole('link', { name: 'Read the setup guide' })).toHaveAttribute(
+    'href',
+    '/docs/cli#create-a-site-from-a-template',
+  )
+  const { offenders, message } = await expectNoHorizontalOverflow(page, 'site setup at 360px')
+  expect(offenders, message).toEqual([])
+  await inspector.getByRole('button', { name: 'Existing project', exact: true }).click()
+  await expect(inspector).toContainText('Your project supplies the theme, media and navigation.')
+  await expect(dryRun).toHaveAttribute('data-copy-command', / add .+ --dry-run$/)
+  await inspector.getByLabel('Install scope').selectOption('all')
+  await expect(action).toHaveAttribute(
+    'data-copy-command',
+    'npx payload-components add-template restaurant-bistro',
+  )
+  await site.click()
+  await expect(action).toHaveAttribute('data-copy-command', command)
+  await expect(inspector).not.toContainText(
+    'Your project supplies the theme, media and navigation.',
+  )
+  await inspector.getByRole('button', { name: 'Existing project', exact: true }).click()
+  await expect(inspector.getByLabel('Install scope')).toHaveValue('all')
+})
 
 test('curated drafts keep nested edits local, surface unresolved links and reset per block', async ({
   page,

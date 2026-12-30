@@ -196,6 +196,24 @@ describe('GA4 production-host gate', () => {
     })
   })
 
+  it('tracks new sites without recording directory names or options', async () => {
+    const { trackInstallCommandCopy } = await import('../../src/lib/analytics')
+    const gtag = stubOptedInBrowser('www.payload-components.xyz')
+    const command = 'npx payload-components create-site restaurant-bistro'
+    trackInstallCommandCopy(command)
+    expect(gtag).toHaveBeenLastCalledWith('event', 'copy_install_command', {
+      command,
+      component: 'template',
+      template: 'restaurant-bistro',
+      scope: 'site',
+      source_path: '/',
+    })
+    trackInstallCommandCopy(`${command} /private/client`)
+    trackInstallCommandCopy(`${command} --dry-run`)
+    trackInstallCommandCopy(`${command} && pnpm dev`)
+    expect(gtag).toHaveBeenCalledTimes(1)
+  })
+
   it('sends opted-in events to gtag from the production hosts only', async () => {
     const { trackInstallCommandCopy } = await import('../../src/lib/analytics')
 

@@ -1,28 +1,92 @@
+import { Download } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { CommandCopyButton } from '@/components/site/CommandCopyButton'
+import { templateSiteArchiveHref, templateSiteCommands } from '@/lib/templates/commands'
 import type { InstallScope } from '@/lib/templates/inspector'
 import type { InspectorData, InspectorPage } from '@/lib/templates/inspector-data'
 
-export function TemplateInstall({
-  block,
-  command,
-  data,
-  onScope,
-  page,
-  scope,
-}: {
+type InstallerProps = {
   block: InspectorData['blocks'][string]
   command: string
   data: InspectorData
   onScope: (scope: InstallScope) => void
   page: InspectorPage
   scope: InstallScope
+}
+
+export function TemplateInstall({
+  newSite,
+  onNewSite,
+  ...props
+}: InstallerProps & {
+  newSite: boolean
+  onNewSite: (newSite: boolean) => void
 }) {
+  const t = useTranslations('TemplateInspector')
+  return (
+    <div className="grid min-w-0 gap-2 border-b border-border bg-muted/30 p-3 sm:p-4">
+      <div
+        role="group"
+        aria-label={t('destination')}
+        className="grid grid-cols-2 rounded-lg border border-border bg-background p-0.5"
+      >
+        {(['newSite', 'existing'] as const).map((target) => (
+          <button
+            key={target}
+            type="button"
+            aria-pressed={newSite === (target === 'newSite')}
+            onClick={() => onNewSite(target === 'newSite')}
+            className="min-h-9 rounded-md px-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-pressed:bg-brand/10 aria-pressed:text-brand-600"
+          >
+            {t(target)}
+          </button>
+        ))}
+      </div>
+      {newSite ? <NewSite data={props.data} /> : <ExistingProject {...props} />}
+    </div>
+  )
+}
+
+function NewSite({ data }: Pick<InstallerProps, 'data'>) {
+  const t = useTranslations('TemplateInspector')
+  const site = templateSiteCommands(data.slug)
+  return (
+    <>
+      <CommandRow
+        command={site.create}
+        label={t('copySite', { title: data.title })}
+        templateSlug={data.slug}
+      />
+      <p className="text-xs leading-5 text-muted-foreground">
+        {t('siteNote', { count: data.pages.length })}{' '}
+        <a
+          href={templateSiteArchiveHref(data.slug)}
+          download
+          className="inline-flex min-h-7 items-center gap-1.5 rounded-sm align-middle font-medium text-brand-600 underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <Download className="size-3.5" aria-hidden="true" />
+          {t('siteZip')}
+        </a>
+      </p>
+      <details className="text-xs leading-5 text-muted-foreground">
+        <summary className="cursor-pointer rounded-md py-1 font-medium text-foreground focus-visible:outline-ring">
+          {t('siteStart')}
+        </summary>
+        <div className="mt-1 grid gap-2">
+          <p>{t('siteFolder', { slug: data.slug })}</p>
+          <CommandRow command={site.start} label={t('copyStart')} />
+          <p>{t('siteAdmin')}</p>
+        </div>
+      </details>
+    </>
+  )
+}
+
+function ExistingProject({ block, command, data, onScope, page, scope }: InstallerProps) {
   const t = useTranslations('TemplateInspector')
   const allDrafts = scope === 'drafts' || scope === 'curatedDrafts'
   const showDraft = scope === 'curated' || scope === 'page' || allDrafts
-  const common = useTranslations('Common')
   const pageCount = new Set(page.sections.map((section) => section.componentSlug)).size
   const total = Object.keys(data.blocks).length
   const labels = {
@@ -44,7 +108,7 @@ export function TemplateInstall({
           : t('script', { count: allDrafts ? total : pageCount })
 
   return (
-    <div className="grid min-w-0 gap-2 border-b border-border bg-muted/30 p-3 sm:p-4">
+    <>
       <label
         className="sr-only lg:not-sr-only lg:font-mono lg:text-[11px] lg:font-medium lg:uppercase lg:tracking-eyebrow lg:text-muted-foreground"
         htmlFor="template-install-scope"
@@ -66,31 +130,15 @@ export function TemplateInstall({
           ),
         )}
       </select>
-      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md border border-border bg-background p-2 pl-2.5">
-        <code className="min-w-0 font-mono text-xs leading-[1.15rem] text-foreground [overflow-wrap:anywhere]">
-          {command.split(/(\s+)/).map((token, index) =>
-            index % 2 === 0 ? (
-              <span key={index} className="inline-block max-w-full align-top">
-                {token}
-              </span>
-            ) : (
-              token
-            ),
-          )}
-        </code>
-        <CommandCopyButton
-          key={command}
-          command={command}
-          ariaLabel={
-            scope === 'one'
-              ? t('copyBlock', { block: block.slug })
-              : t('copyScope', { scope: labels[scope] })
-          }
-          emphasis="solid"
-          label={common('copy')}
-          templateSlug={data.slug}
-        />
-      </div>
+      <CommandRow
+        command={command}
+        label={
+          scope === 'one'
+            ? t('copyBlock', { block: block.slug })
+            : t('copyScope', { scope: labels[scope] })
+        }
+        templateSlug={data.slug}
+      />
       <p className="text-xs leading-5 text-muted-foreground" aria-live="polite">
         {note} {scope === 'plan' ? null : t('styleNote')}
       </p>
@@ -119,6 +167,42 @@ export function TemplateInstall({
           </ul>
         </details>
       )}
+    </>
+  )
+}
+
+function CommandRow({
+  command,
+  label,
+  templateSlug,
+}: {
+  command: string
+  label: string
+  templateSlug?: string
+}) {
+  const common = useTranslations('Common')
+  return (
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md border border-border bg-background p-2 pl-2.5">
+      <code className="min-w-0 font-mono text-xs leading-[1.15rem] text-foreground [overflow-wrap:anywhere]">
+        {command.split(/(\s+)/).map((token, index) =>
+          index % 2 === 0 ? (
+            <span key={index} className="inline-block max-w-full align-top">
+              {token}
+            </span>
+          ) : (
+            token
+          ),
+        )}
+      </code>
+      <CommandCopyButton
+        key={command}
+        command={command}
+        ariaLabel={label}
+        emphasis={templateSlug ? 'solid' : 'default'}
+        label={common('copy')}
+        trackInstall={Boolean(templateSlug)}
+        templateSlug={templateSlug}
+      />
     </div>
   )
 }

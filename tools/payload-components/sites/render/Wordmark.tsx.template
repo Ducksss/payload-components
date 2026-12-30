@@ -1,0 +1,31 @@
+import { Aperture, Boxes, Cpu, Gem, Globe, Hexagon, Layers, Leaf, Waves } from 'lucide-react'
+
+const marks = [Waves, Globe, Cpu, Hexagon, Leaf, Aperture, Gem, Boxes]
+
+export function Wordmark({
+  name,
+  index,
+  iconSize,
+}: {
+  name?: string
+  index: number
+  iconSize?: 'size-6' | 'size-8' | 'size-9'
+}) {
+  const Icon = index < 0 ? Layers : marks[index % marks.length]
+  return (
+    <span className="inline-flex items-center gap-1.5 text-foreground/70">
+      <Icon
+        aria-hidden="true"
+        className={index < 0 ? 'size-9 text-primary' : (iconSize ?? 'size-5 shrink-0')}
+        strokeWidth={1.75}
+      />
+      <span
+        className={
+          iconSize ? 'sr-only' : 'whitespace-nowrap text-base font-semibold tracking-tight'
+        }
+      >
+        {name}
+      </span>
+    </span>
+  )
+}

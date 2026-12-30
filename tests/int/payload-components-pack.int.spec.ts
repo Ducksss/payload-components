@@ -100,6 +100,7 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
        allowlist, or a command silently stops working once published. */
     for (const asset of [
       'dist/THIRD-PARTY-LICENSES.txt',
+      'dist/sites/saas-launch.json',
       'payload-components/registry.json',
       'payload-components/install-baselines.json',
       'payload-components/support-matrix.json',
@@ -128,6 +129,31 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
       )
     }
 
+    // This command must work from a pristine install without the catalog,
+    // repository build tools, a database, or a network request for design files.
+    const newSite = path.join(toolDir, 'my new site')
+    await runCommand({
+      command: process.execPath,
+      args: [cliEntry, 'create-site', 'gelato-shop', newSite],
+      captureOutput: true,
+      cwd: toolDir,
+      env: process.env,
+      timeoutMs: packCommandTimeoutMs,
+    })
+    const site = await listFilesRecursive(newSite)
+    expect(site).toEqual(
+      expect.arrayContaining([
+        '.env',
+        '.gitignore',
+        'src/payload.config.ts',
+        'src/blocks/index.ts',
+        'src/app/(payload)/admin/[[...segments]]/page.tsx',
+        'public/templates/gelato-shop/cones.webp',
+      ]),
+    )
+    expect(site).not.toContain('site.db')
+    expect(site.some((name) => name.startsWith('node_modules/'))).toBe(false)
+    expect(site.some((name) => name.includes('/posters/'))).toBe(false)
     const { fixtureDir, manifest } = await createInstallFixture('hero-basic')
     tempDirs.push(fixtureDir)
 

@@ -91,7 +91,16 @@ test.describe('Analytics consent gate', () => {
 
       await page.goto(`${baseURL}/templates/saas-launch`)
       await expect(panel).toBeVisible()
-      const copy = page.locator('#template-install-scope + div button[data-copy-command]')
+      const inspector = page.locator('#inspector')
+      const copy = inspector.locator('button[data-cta-level="primary"]')
+      await expect(copy).toHaveAttribute(
+        'data-copy-command',
+        'npx payload-components create-site saas-launch',
+      )
+      await expect(copy).toBeInViewport({ ratio: 1 })
+      await copy.click({ trial: true })
+      await inspector.getByRole('button', { name: 'Existing project', exact: true }).click()
+      await expect(copy).toHaveAttribute('data-copy-command', /^npx payload-components add /)
       await expect(copy).toBeInViewport({ ratio: 1 })
       await copy.click({ trial: true })
       await page.evaluate(() =>

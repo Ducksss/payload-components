@@ -30,7 +30,7 @@ import { expectNoHorizontalOverflow } from './support/horizontal-overflow'
  *
  * Everything is data-driven from src/lib/templates/registry so the suite can
  * never drift from the frozen showcase contract: indexable gallery/detail with
- * the concept status impossible to miss and one honest block action, noindexed
+ * a site command and a separate block installer, noindexed
  * chrome-free previews rendered by each template's own shell, real-width
  * viewport presets on the detail iframe, and the general analytics stream kept
  * off the preview routes (AnalyticsShell returns null there). House patterns
@@ -522,7 +522,7 @@ test.describe('Template detail pages (/templates/<slug>)', () => {
   for (const template of templateShowcases) {
     const detailHref = templateDetailHref(template.slug)
 
-    test(`${template.slug}: publishes metadata, status, disclosure, and one attributed block action`, async ({
+    test(`${template.slug}: offers attributed site and block installs with matching metadata`, async ({
       context,
       page,
     }) => {
@@ -548,6 +548,38 @@ test.describe('Template detail pages (/templates/<slug>)', () => {
       await expect(page.getByText(TEMPLATE_CONCEPT_STATUS_LABEL).first()).toBeVisible()
       await expect(page.getByText(TEMPLATE_CONCEPT_DISCLOSURE).first()).toBeVisible()
 
+      const zip = page.getByRole('link', { name: 'Download project ZIP' })
+      await expect(zip).toBeVisible()
+      await expect(zip).toHaveAttribute('href', `/sites/${template.slug}.zip`)
+      await expect(zip).toHaveAttribute('download')
+      const createCommand = `npx payload-components create-site ${template.slug}`
+      const createButton = page.getByRole('button', {
+        name: `Copy the command to create a new ${template.title} site`,
+      })
+      await expect(createButton).toHaveAttribute('data-cta-level', 'primary')
+      await expect(createButton).toHaveAttribute('data-copy-command', createCommand)
+      await createButton.click()
+      await expect
+        .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+        .toBe(createCommand)
+      expect(await page.evaluate(() => window.__posthogEvents)).toEqual(
+        expect.arrayContaining([
+          {
+            event: 'copy_install_command',
+            properties: {
+              command: createCommand,
+              component: 'template',
+              template: template.slug,
+              scope: 'site',
+              source_path: detailHref,
+            },
+          },
+        ]),
+      )
+
+      await page.getByRole('button', { name: 'Existing project', exact: true }).click()
+      await expect(createButton).toHaveCount(0)
+      await expect(zip).toHaveCount(0)
       const starterBlockSlug = templateStarterBlockSlug(template)
       const starterInstallCommand = templateStarterInstallCommand(template)
       const installButton = page.getByRole('button', {

@@ -16,7 +16,8 @@ import {
   templateInstallCommand,
   templateShowcases,
 } from '@/lib/templates/registry'
-import { TEMPLATE_CONCEPT_DISCLOSURE, TEMPLATE_CONCEPT_STATUS_LABEL } from '@/lib/templates/types'
+import { templateSiteCommands } from '@/lib/templates/commands'
+import { TEMPLATE_CONCEPT_DISCLOSURE } from '@/lib/templates/types'
 
 /* Concise, AI-readable site index following the llmstxt.org convention:
    H1 + one-line summary, then linked sections. The FAQ is included verbatim
@@ -66,12 +67,12 @@ export function GET() {
         `- ${component.title}: ${component.command} — ${component.description} (${siteUrl}${component.href})`,
     ),
     '',
-    '## Full-site template concepts',
-    'Browsable multi-page site concepts composed from the blocks above. Each is a',
-    `${TEMPLATE_CONCEPT_STATUS_LABEL.toLowerCase()}: ${TEMPLATE_CONCEPT_DISCLOSURE} Open the template Markdown for each page’s dry run and draft options.`,
+    '## Payload CMS templates',
+    TEMPLATE_CONCEPT_DISCLOSURE,
+    'Open the template Markdown for site setup, dry runs and draft options.',
     ...templateShowcases.map(
       (template) =>
-        `- [${template.title}](${siteUrl}${templateDetailHref(template.slug)}): ${templateInstallCommand(template)} — ${template.summary}`,
+        `- [${template.title}](${siteUrl}${templateDetailHref(template.slug)}) — ${template.summary} For a new site, run \`${templateSiteCommands(template.slug).create}\`. For an existing project, run \`${templateInstallCommand(template)}\`.`,
     ),
     '',
     '## FAQ',

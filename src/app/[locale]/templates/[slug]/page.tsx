@@ -176,8 +176,8 @@ export default async function TemplateDetailPage({ params }: { params: DetailPar
           <TemplateReveal>
             <SectionHeading
               eyebrow="Pages"
-              heading="Every page in the concept"
-              accentWord="concept"
+              heading="Every page in the template"
+              accentWord="template"
               intro={template.description}
             />
           </TemplateReveal>

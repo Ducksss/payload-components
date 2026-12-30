@@ -1,0 +1,33 @@
+import { notFound } from 'next/navigation'
+import { cache } from 'react'
+import { getPublishedPage } from '@/getPublishedPage'
+import { SitePage } from '@/site/SitePage'
+
+// De-duplicate metadata and page reads for this request only.
+const load = cache(async (slug: string) => (await getPublishedPage(slug)) ?? notFound())
+
+export async function pageMetadata(slug: string) {
+  const { title, description } = await load(slug)
+  return { title, description }
+}
+
+export type RouteProps = {
+  searchParams: Promise<{ submitted?: string }>
+}
+
+export async function SiteRoute({ slug, searchParams }: RouteProps & { slug: string }) {
+  const page = await load(slug)
+  const { submitted } = await searchParams
+  return (
+    <>
+      {submitted === '1' && (
+        <noscript>
+          <p role="status" className="bg-white p-4 text-center text-black">
+            Thank you. We received your submission.
+          </p>
+        </noscript>
+      )}
+      <SitePage page={page} />
+    </>
+  )
+}

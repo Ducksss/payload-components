@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { addCommand } from './commands/add'
 import { addBatchCommand } from './commands/add-batch'
 import { convertCommand } from './commands/convert'
+import { createSiteCommand } from './commands/create-site'
 import { recipeCommand } from './commands/recipe'
 import { normalizeTheme } from './theme-css'
 import { themeCommand } from './theme'
@@ -28,6 +29,7 @@ export const usage = `payload-components
 
 Usage:
   payload-components add <component-name...> [--cwd <path>] [--demo | --dry-run] [--localized] [--verbose]
+  payload-components create-site <template> [directory] [--dry-run] [--cwd <path>]
   payload-components add-template <template> [--page <path>] [--demo [--curated] | --dry-run] [--localized] [--verbose] [--cwd <path>]
   payload-components theme [--hue <degrees>] [--radius <rem>] [--dry-run] [--cwd <path>]
   payload-components recipe export <file.json> [component-name...] [--hue <degrees>] [--radius <rem>] [--dry-run] [--cwd <path>]
@@ -48,6 +50,7 @@ Usage:
 
 Commands:
   add     Install one or more components through the payload-components wrapper and shadcn-compatible registry flow.
+  create-site  Create a new Payload + Next.js project with the template design, assets and editable pages.
   add-template  Install a template’s blocks or those of one page. Run the generated script yourself to create drafts.
   theme   Add missing Tailwind v4 defaults and optionally export a scoped palette and radius.
   recipe  Export or apply a versioned selection of blocks and optional theme settings.
@@ -334,6 +337,7 @@ type CliCommands = {
   addCommand: typeof addCommand
   addBatchCommand: typeof addBatchCommand
   convertCommand: typeof convertCommand
+  createSiteCommand: typeof createSiteCommand
   recipeCommand: typeof recipeCommand
   themeCommand: typeof themeCommand
   addTemplateCommand: typeof addTemplateCommand
@@ -353,6 +357,7 @@ const commands: CliCommands = {
   addCommand,
   addBatchCommand,
   convertCommand,
+  createSiteCommand,
   recipeCommand,
   themeCommand,
   addTemplateCommand,
@@ -457,6 +462,7 @@ export const runCli = async ({
         add: ['demo', 'dryRun', 'localized', 'verbose'],
         'add-template': ['curated', 'demo', 'dryRun', 'localized', 'page', 'verbose'],
         convert: ['dryRun'],
+        'create-site': ['dryRun'],
         recipe: ['dryRun', 'hue', 'radius'],
         theme: ['dryRun', 'hue', 'radius'],
         diff: ['json'],
@@ -504,6 +510,22 @@ export const runCli = async ({
 
       if (curated && !demo) {
         throw new Error('--curated requires --demo.')
+      }
+
+      if (command === 'create-site') {
+        if (rest.length < 1 || rest.length > 2) {
+          throw new Error(
+            'Usage: payload-components create-site <template> [directory] [--dry-run]',
+          )
+        }
+        // No host project to lock. An exclusive mkdir reserves the new site.
+        await commandHandlers.createSiteCommand({
+          cwd,
+          templateSlug: rest[0],
+          directory: rest[1],
+          dryRun,
+        })
+        return 0
       }
 
       if (command === 'convert') {

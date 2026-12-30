@@ -89,9 +89,9 @@ describe('TemplateGalleryFilter', () => {
     expect(markup).toContain('<select')
     expect(markup).toContain('class="sr-only"')
     expect(markup).toContain('role="group"')
-    expect(markup).toContain('aria-label="Filter concepts by category"')
+    expect(markup).toContain('aria-label="Filter templates by category"')
     expect(markup.match(/role="status"/g)).toHaveLength(1)
-    expect(markup).toContain('Showing 3 of 3 concepts')
+    expect(markup).toContain('Showing 3 of 3 templates')
   })
 
   it('hides redundant per-category counts when every category has one concept', async () => {
@@ -102,7 +102,7 @@ describe('TemplateGalleryFilter', () => {
       }),
     )
 
-    expect(markup).toContain('All concepts (3)')
+    expect(markup).toContain('All templates (3)')
     expect(markup).toContain('>SaaS</option>')
     expect(markup).not.toContain('>SaaS (1)</option>')
     expect(markup).not.toContain('>Agency (1)</option>')
@@ -128,7 +128,7 @@ describe('TemplateGalleryFilter', () => {
       }),
     )
 
-    expect(markup).toContain('All concepts (3)')
+    expect(markup).toContain('All templates (3)')
     expect(markup).toContain('>SaaS (2)</option>')
     expect(markup).toContain('>Agency (1)</option>')
   })

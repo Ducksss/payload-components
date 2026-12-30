@@ -101,6 +101,15 @@ Two bookkeeping rules make the after-the-fact wrap safe. `recordLocalizedInstall
 
 **Templates:** `payload-components/templates/*.json` is **generated** from `src/lib/templates` by `pnpm templates:build` and committed; `tests/int/template-install-manifests.int.spec.ts` is the drift gate. It carries the block plan and verified projections of curated copy. Use `--demo --curated` for all five authored drafts or include `--page home` for one draft. Every template page must map every section without truncation. Run `pnpm test:curated:all` to check the complete catalog in a temporary website. `add-template <slug>` installs the deduplicated union and prints the page plan, preserving repeated sections. With `--demo` it also writes a self-contained operator-run template script and individual page scripts. The template runner creates missing drafts from block samples and skips verified Pages on retry. An individual page script may reset its own verified draft. Keep one private record per page and never open Payload from the CLI.
 
+`pnpm sites:build` generates the project ZIPs under `public/sites/` for dev and production. Both downloads and the packed CLI use the same generator. ZIPs never include credentials. Their first local seed creates the secret.
+
+`create-site <slug> [directory]` builds an independent Payload project in a new
+directory. The generator lives in `tools/payload-components/sites/`. Keep the
+app routes, collections and database adapter in the starter. The generator
+only writes files. The explicit `pnpm seed` in the generated project publishes
+the sample pages. Verify both the generated app and the catalog when changing
+shared template structure, artwork, block fields or theme selectors.
+
 **MCP:** `payload-components mcp` is a hand-rolled JSON-RPC 2.0 stdio MCP server (`tools/payload-components/mcp/server.ts`) — no SDK, because the published CLI ships only `ajv` and `semver` at runtime. Every tool is read-only and stdout _is_ the transport. Command reporting goes through the request-scoped `command-output.ts` port, so MCP captures tool text without monkey-patching process globals; overlapping requests stay isolated.
 
 Template draft ownership follows the page's ordered blocks. Visual revisions

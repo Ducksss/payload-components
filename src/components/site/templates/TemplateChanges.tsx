@@ -3,8 +3,31 @@ import { ArrowUpRight } from 'lucide-react'
 
 import Link from '@/i18n/Link'
 import { CommandCopyButton } from '@/components/site/CommandCopyButton'
+import { templateSiteCommands } from '@/lib/templates/commands'
 import { serializeRecipe } from '@/lib/install-recipe'
 import type { InspectorData } from '@/lib/templates/inspector-data'
+
+export function SiteChanges({ slug }: { slug: string }) {
+  const t = useTranslations('TemplateInspector')
+  return (
+    <div className="grid min-w-0 justify-items-start gap-3 text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">
+      <p>{t('sitePlan', { slug })}</p>
+      <CommandCopyButton
+        command={templateSiteCommands(slug).plan}
+        ariaLabel={t('copyPlan')}
+        label={t('previewPlan')}
+        trackInstall={false}
+      />
+      <p>{t('siteSeed')}</p>
+      <Link
+        href="/docs/cli#create-a-site-from-a-template"
+        className="font-medium text-brand-600 hover:underline"
+      >
+        {t('siteGuide')} <ArrowUpRight className="inline size-3.5" aria-hidden="true" />
+      </Link>
+    </div>
+  )
+}
 
 export function TemplateChanges({
   blocks,

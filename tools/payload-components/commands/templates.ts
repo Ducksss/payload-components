@@ -34,7 +34,8 @@ export const templatesCommand = async ({ cwd, json = false }: { cwd: string; jso
 
   lines.push(
     '',
-    'Install one with "payload-components add-template <template>".',
+    'Create a new site with "payload-components create-site <template>".',
+    'Install blocks in an existing project with "payload-components add-template <template>".',
     'Select a page with --page <key>. Add --demo for editable sample drafts.',
     '* Use --demo --curated for authored copy. Omit --page to prepare every page in a template.',
   )

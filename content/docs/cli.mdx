@@ -7,8 +7,8 @@ icon: SquareTerminal
 
 Payload CMS projects use two command-line tools with similar names. The official Payload
 CLI creates projects, generates types and import maps, and manages database migrations.
-The community-built Payload Components CLI installs blocks and wires them into a Payload
-v3 project. It complements the Payload CLI; it does not replace it.
+The community-built Payload Components CLI creates sites from the template gallery
+and wires blocks into existing Payload projects.
 
 This guide maps each job to the right command, then documents every Payload Components
 command. Start with the table below if you arrived here looking for the Payload CMS CLI.
@@ -18,6 +18,7 @@ command. Start with the table below if you arrived here looking for the Payload 
 | Job | Command | Provided by |
 | --- | --- | --- |
 | Create a Payload app | `npx create-payload-app@latest` | Payload |
+| [Start with a designed site](#create-a-site-from-a-template) | `npx payload-components create-site restaurant-bistro` | Payload Components CLI |
 | Generate TypeScript types | `pnpm payload generate:types` | Payload CLI |
 | Generate the admin import map | `pnpm payload generate:importmap` | Payload CLI |
 | Create a database migration | `pnpm payload migrate:create` | Payload CLI |
@@ -115,9 +116,9 @@ Run the package help command to see the available commands and flags:
 npx payload-components --help
 ```
 
-Payload Components commands accept `--cwd <path>` when the target project is not the
-working directory. Commands that change files validate the project shape first. Planning
-commands such as `diff`, `doctor`, and `--dry-run` do not write to the target project.
+Use `--cwd <path>` to change the working directory. Block installs validate the
+target project first. Planning commands such as `diff`, `doctor`, and `--dry-run`
+leave the target project untouched.
 
 ## Install blocks
 
@@ -226,10 +227,62 @@ The scope must be configured in your `components.json` (or `package.json`) first
   registries are accepted.
 </Callout>
 
+## Create a site from a template
+
+Choose **New site** on any [template](/templates) to get a standalone Payload v3
+and Next.js project with SQLite, Admin, the template design and all five pages.
+If you already have an app, choose **Existing project** and
+[install the blocks](#install-a-template) into it.
+
+Use Node.js 24.22.3 or a newer 24.x and pnpm 10 for this example.
+
+- **Download project ZIP** on the template page, extract the folder, and start
+  at `cd restaurant-bistro` below. The first local seed creates a private `.env`.
+- **CLI** users can run the full sequence from their projects directory.
+
+```bash
+npx payload-components templates
+npx payload-components create-site restaurant-bistro --dry-run
+npx payload-components create-site restaurant-bistro
+cd restaurant-bistro
+pnpm install
+pnpm seed
+pnpm dev
+```
+
+`create-site <slug> [directory]` writes source files and a local `.env` with a
+random `PAYLOAD_SECRET`. Keep that file private. The destination defaults to
+`./<slug>`. To change it, run `npx payload-components create-site restaurant-bistro my-restaurant`
+and then `cd my-restaurant`. The parent must exist and the destination must be new.
+Add `--dry-run` to inspect the plan without writing anything.
+
+**Only `pnpm seed` writes the sample pages.** It publishes them in the app's
+local SQLite database and skips existing page slugs on a repeat run. Run it on
+your development machine. Keep the server private until you have created the
+first user at [localhost:3000/admin](http://localhost:3000/admin).
+
+### Make the site yours
+
+1. In **Pages**, open **Tansy — The menu**. Rename **Potted mackerel**
+   in the **To start** section and save a draft.
+   Refresh [the public menu](http://localhost:3000/menu) to see the previously
+   published version. Publish your change and refresh again.
+2. In **Site settings**, change a navigation label or replace a photograph
+   with an upload from **Media**. Saving settings updates the public site
+   immediately. Routes, fonts, layout styles and custom interactions live in the source.
+3. Check the links in **Pages** and test the form on [Find us](http://localhost:3000/visit) with sample
+   data. The bundled `/submit` handler saves entries in **Submissions**.
+   Connect your own provider for email delivery, bookings or payments.
+
+The generated README maps files to features and lists the checks to run before
+launch. You own the generated code. The [block update commands](#maintain-an-install)
+manage recorded installs in an existing project.
+
 ## Install a template
 
-A [template concept](/templates) is a block set plus a page plan. `add-template` installs
-and wires every block it composes, then prints which blocks each page uses:
+In an existing Payload app, `add-template` wires each distinct block once and
+prints the page plan. Your app supplies the navigation, artwork and theme.
+For the gallery's design in a standalone app, [create a site](#create-a-site-from-a-template).
 
 ```bash
 npx payload-components templates
@@ -238,7 +291,8 @@ npx payload-components add-template saas-launch
 
 ### Try one editable page
 
-Open [Restaurant Bistro Home](/templates/restaurant-bistro?draft=home#inspector).
+Open [Restaurant Bistro Home](/templates/restaurant-bistro?draft=home#inspector)
+and use **Existing project**.
 Compare the concept with the editable draft. The Home layout uses seven blocks.
 Its six link labels keep their appearances and start with `#` destinations.
 Replace those destinations in Payload before publishing.

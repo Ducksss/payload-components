@@ -1,3 +1,15 @@
+export const templateSiteArchiveHref = (slug: string) => `/sites/${slug}.zip`
+
+/** Full projects use a fresh directory. Only the operator runs the seed. */
+export function templateSiteCommands(slug: string) {
+  const create = `npx payload-components create-site ${slug}`
+  return {
+    create,
+    plan: `${create} --dry-run`,
+    start: `cd ${slug} && pnpm install && pnpm seed && pnpm dev`,
+  }
+}
+
 export const templateBlockSetCommand = (slug: string) =>
   `npx payload-components add-template ${slug}`
 

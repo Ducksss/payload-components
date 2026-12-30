@@ -1,16 +1,25 @@
 import { localizeHref, type SiteLocale } from '@/i18n/config'
 import { siteUrl } from '@/lib/site'
-import { templateCommands } from '@/lib/templates/commands'
+import {
+  templateCommands,
+  templateSiteArchiveHref,
+  templateSiteCommands,
+} from '@/lib/templates/commands'
 import { getCuratedPage } from '@/lib/templates/curated'
 import {
   templateDetailHref,
   templateInstallCommand,
   uniqueTemplateBlockSlugs,
 } from '@/lib/templates/registry'
-import { TEMPLATE_CONCEPT_DISCLOSURE, type TemplateShowcase } from '@/lib/templates/types'
+import {
+  TEMPLATE_CONCEPT_DISCLOSURE,
+  TEMPLATE_CONCEPT_STATUS_LABEL,
+  type TemplateShowcase,
+} from '@/lib/templates/types'
 
 /** Serialize the same recipe shown on the template detail and preview pages. */
 export function getTemplateLLMText(template: TemplateShowcase, locale: SiteLocale = 'en') {
+  const site = templateSiteCommands(template.slug)
   return [
     `# ${template.title} (${localizeHref(templateDetailHref(template.slug), locale)})`,
     '',
@@ -18,10 +27,27 @@ export function getTemplateLLMText(template: TemplateShowcase, locale: SiteLocal
     '',
     template.description,
     '',
-    `Status: Concept preview · Revision ${template.revision}`,
+    `${TEMPLATE_CONCEPT_STATUS_LABEL} · Revision ${template.revision}`,
     TEMPLATE_CONCEPT_DISCLOSURE,
     '',
-    '## Installation',
+    '## Create a new site',
+    '',
+    `Run both commands below or [get the project ZIP](${siteUrl}${templateSiteArchiveHref(template.slug)}), unzip it and run only the second command.`,
+    '',
+    'The new Next.js project includes Payload CMS v3, SQLite, the page blocks, navigation, theme, fonts and images. The second command installs dependencies, publishes the sample pages locally and starts the development server.',
+    '',
+    '```bash',
+    site.create,
+    site.start,
+    '```',
+    '',
+    `To check the destination and routes before creating files, run \`${site.plan}\`.`,
+    '',
+    'Open /admin to create your first administrator before sharing the site. Edit the blocks in Pages and navigation labels in Site settings. Connect bookings, payments and email separately.',
+    '',
+    '## Install blocks and editable page drafts in an existing project',
+    '',
+    'Your project supplies the theme, media and navigation.',
     '',
     'Choose a scope. Run a dry run in your project before installing. The CLI only writes scripts for drafts. Review them and run the printed Payload command yourself against a development database. Check links, media and actions before publishing.',
     '',

@@ -21,15 +21,15 @@ import type {
   TestimonialDemoContent,
 } from '@/lib/demo-content'
 
-/* Full-site template showcase contract — website-only "Concept preview" phase.
+/* Shared template data for the catalog and standalone Payload projects.
  *
  * A TemplateShowcase is pure serializable data: no React, no Payload, no
  * registry/manifest imports. Every section references an existing component
  * slug whose site demo twin (src/components/site/demos/registry.ts) renders it,
  * and every `content` value is checked against that twin's demo-content type
  * via TemplateSectionContentMap below. This keeps the concept model close to
- * editor-shaped Payload fields so a future installer RFC can reuse it, without
- * being an install manifest. */
+ * editor-shaped Payload fields. The CLI pairs it with the generated block
+ * manifest when creating a project. */
 
 export type TemplateStatus = 'concept'
 /* Every industry must be reachable from one of the gallery's browsing groups. */
@@ -186,4 +186,4 @@ export type TemplateShowcase = {
 export const TEMPLATE_CONCEPT_STATUS_LABEL = 'Concept preview'
 
 export const TEMPLATE_CONCEPT_DISCLOSURE =
-  'Install blocks and editable page drafts. Images, navigation and styling are preview only.'
+  'Start a new Payload site with the design, images and navigation, or add blocks and drafts to an existing project.'

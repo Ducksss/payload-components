@@ -123,7 +123,11 @@ describe('public shadcn registry publication', () => {
     expect(packageJson.scripts?.['registry:check']).toBe(
       'cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/check-public-registry.ts',
     )
-    expect(packageJson.scripts?.prebuild).toBe('pnpm source:build && pnpm registry:build')
+    expect(packageJson.scripts?.prebuild).toBe(
+      'pnpm source:build && pnpm registry:build && pnpm sites:build',
+    )
+    expect(packageJson.scripts?.predev).toBe('pnpm sites:build')
+    expect(packageJson.scripts?.['sites:build']).toContain('sites/build-downloads.ts')
   })
 
   /* shadcn ships each component for Radix, Base UI (its default since July 2026)

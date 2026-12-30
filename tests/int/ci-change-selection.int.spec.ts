@@ -3,11 +3,23 @@ import { needsConsumerChecks } from '../../tools/ci/classify-changes.mjs'
 
 it('skips consumer jobs only for known site-only changes', () => {
   expect(
-    needsConsumerChecks(['src/app/page.tsx', 'content/docs/index.mdx', 'public/favicon.svg']),
+    needsConsumerChecks([
+      'src/app/page.tsx',
+      'content/docs/index.mdx',
+      'public/favicon.svg',
+      'public/templates/gelato-shop/posters/home.jpg',
+    ]),
   ).toBe(false)
   for (const file of [
     'tools/payload-components/project.ts',
     'src/lib/install-recipe.ts',
+    'src/lib/demo-content.ts',
+    'src/app/globals.css',
+    'src/components/site/templates/gelato-shop/Shell.tsx',
+    'src/components/site/demos/HeroProductTiltDemo.tsx',
+    'src/components/ui/badge.tsx',
+    'src/utilities/ui.ts',
+    'public/templates/gelato-shop/cones.webp',
     'src/lib/demo-logo-names.ts',
     'src/lib/templates/commands.ts',
     'src/lib/templates/curated.ts',

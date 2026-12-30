@@ -89,7 +89,7 @@ for (const width of [390, 1280]) {
       await page.getByRole('button', { name: /Showcase work/ }).click()
     } else {
       await page
-        .getByRole('combobox', { name: 'Filter concepts by category' })
+        .getByRole('combobox', { name: 'Filter templates by category' })
         .selectOption('creative')
     }
     await expect(page.locator('main article')).toHaveCount(groupSize('creative'))
@@ -120,6 +120,10 @@ test('template search combines brand, industry and category and clears without l
   )
   await card.locator('summary').click()
   await expect(card.getByText('5 curated drafts')).toBeVisible()
+  await expect(card.getByRole('link', { name: 'Use template — Tansy' })).toHaveAttribute(
+    'href',
+    '/templates/restaurant-bistro',
+  )
   await search.fill('Relay')
   await expect(results).toHaveCount(0)
   await expect(page).toHaveURL(`${base}/templates?category=business`)
@@ -134,7 +138,7 @@ test('gallery groups and industry filters lead to the expected previews', async 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(`${base}/templates`)
-  const filter = page.getByRole('combobox', { name: 'Filter concepts by category' })
+  const filter = page.getByRole('combobox', { name: 'Filter templates by category' })
   const gallery = page.locator('main article')
   const previews = gallery.locator('a[href$="/preview"]')
   const industries = (await filter.locator('option').allTextContents()).slice(

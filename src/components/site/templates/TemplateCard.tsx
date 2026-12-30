@@ -91,12 +91,19 @@ export function TemplateCard({
           <ChevronDown aria-hidden="true" className="size-3.5 group-open/details:rotate-180" />
         </summary>
         <p className="mt-2 text-pretty leading-5">{template.summary}</p>
-        <p className="mt-2 font-medium text-foreground">
-          {t('curatedCount', { count: curatedPages })}
-        </p>
         <p className="mt-1">
           {t('visualTone')} · {template.visualTone.join(', ')}
         </p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-medium text-foreground">
+          {t('curatedCount', { count: curatedPages })}
+          <Link
+            href={detailHref}
+            className="inline-flex min-h-9 items-center rounded-md border border-border px-3 transition-colors hover:bg-secondary focus-visible:outline-ring"
+          >
+            {t('explore')}
+            <span className="sr-only"> — {brand}</span>
+          </Link>
+        </div>
       </details>
     </article>
   )

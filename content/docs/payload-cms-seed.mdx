@@ -24,6 +24,7 @@ This guide shows both sides of that job:
 | What you need | Best path | Result |
 | --- | --- | --- |
 | Your own baseline users, settings, or fixtures | Write a project-owned script | A script shaped around your collections and ownership rules |
+| A new site from the [template gallery](/templates) | Run `pnpm seed` in the [generated project](/docs/cli#create-a-site-from-a-template) | Five published sample pages in its local SQLite database |
 | A draft page for one installed Payload Components block | Generate a component demo seed | A reviewable TypeScript file plus private local ownership state |
 | A disposable test database for automated tests | Keep fixtures inside the test harness | Test-scoped data that does not share production credentials |
 
@@ -165,7 +166,7 @@ The standalone `seed` command checks the recorded install, component files, depe
 
 ## Start with one editable template page
 
-List page keys with `npx payload-components templates`. Use `home` for the root
+For an existing project, list page keys with `npx payload-components templates`. Use `home` for the root
 and the listed path for another page, such as `menu` or `private-dining`.
 An asterisk marks pages that support the preview's own copy. Leave the
 asterisk out of the command.

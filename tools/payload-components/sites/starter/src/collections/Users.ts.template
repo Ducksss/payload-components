@@ -1,0 +1,10 @@
+import type { CollectionConfig } from 'payload'
+
+// Payload restricts collection access to authenticated users by default.
+// Create the first administrator at /admin before exposing the site.
+export const Users: CollectionConfig = {
+  slug: 'users',
+  auth: true,
+  admin: { useAsTitle: 'email' },
+  fields: [],
+}

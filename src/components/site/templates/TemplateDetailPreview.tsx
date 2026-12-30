@@ -14,7 +14,7 @@ import type { InspectorData } from '@/lib/templates/inspector-data'
 import type { TemplateViewportPreset } from '@/lib/templates/types'
 import { cn } from '@/utilities/ui'
 
-import { TemplateChanges } from './TemplateChanges'
+import { SiteChanges, TemplateChanges } from './TemplateChanges'
 import { TemplateEditorFields } from './TemplateEditorFields'
 import { TemplateInspectorFrame } from './TemplateInspectorFrame'
 import { TemplateInstall } from './TemplateInstall'
@@ -56,6 +56,7 @@ function Inspector({
   const [preset, setPreset] = useState<TemplateViewportPreset>('desktop')
   const [selected, setSelected] = useState(0)
   const [panel, setPanel] = useState<Panel>(initial ? 'fields' : 'recipe')
+  const [newSite, setNewSite] = useState(!initial)
   const [draft, setDraft] = useState(!!initial)
   const [requestedScope, setScope] = useState<InstallScope>(
     initial ? (initial.curated ? 'curated' : 'page') : 'one',
@@ -79,7 +80,8 @@ function Inspector({
       : scope === 'all' || scope === 'drafts' || scope === 'curatedDrafts'
         ? `${commands.all} --dry-run`
         : commands.plan
-  const curated = scope === 'curated' || scope === 'curatedDrafts' ? page.curated : undefined
+  const curated =
+    newSite || scope === 'curated' || scope === 'curatedDrafts' ? page.curated : undefined
   const properties = {
     page: page.path,
     revision: data.revision,
@@ -240,6 +242,8 @@ function Inspector({
             block={block}
             command={commands[scope]}
             data={data}
+            newSite={newSite}
+            onNewSite={setNewSite}
             onScope={selectScope}
             page={page}
             scope={scope}
@@ -325,14 +329,19 @@ function Inspector({
                 }
               />
             )}
-            {panel === 'changes' && <TemplateChanges blocks={installing} plan={plan} />}
+            {panel === 'changes' &&
+              (newSite ? (
+                <SiteChanges slug={data.slug} />
+              ) : (
+                <TemplateChanges blocks={installing} plan={plan} />
+              ))}
             {draft && (
               <p className="mt-4 text-xs leading-5 text-muted-foreground">
                 <span className="font-medium text-foreground">
                   {t('draftSource')} · {curated ? t('authored') : t('sample')}
                 </span>
                 <br />
-                {t('draftStyle')}
+                {t(newSite ? 'siteDraftStyle' : 'draftStyle')}
               </p>
             )}
           </div>

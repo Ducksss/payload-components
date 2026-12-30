@@ -28,6 +28,7 @@ const installCommandPattern = /\bpayload-components\s+add\s+([a-z0-9-]+)\b/i
 // field contents, local paths, arbitrary options or URLs as a template action.
 const templateCommandPattern =
   /^npx payload-components add-template ([a-z0-9-]+)(?: --page ([a-z0-9-]+))?(?: (--dry-run|--demo)( --curated)?)?$/
+const siteCommandPattern = /^npx payload-components create-site ([a-z0-9-]+)$/
 const siteHostnames = new Set(['payload-components.xyz', 'www.payload-components.xyz'])
 const organicSearchReferrerHostnames = new Set([
   'baidu.com',
@@ -305,18 +306,21 @@ function templateCopyScope([, , page, mode, curated]: RegExpMatchArray) {
 export function trackInstallCommandCopy(command: string, templateSlug?: string) {
   const component = getComponentSlugFromCommand(command)
   const template = command.match(templateCommandPattern)
+  const site = command.match(siteCommandPattern)
   if (command.includes('add-template') && !template) return
+  if (command.includes('create-site') && !site) return
   const slug =
+    site?.[1] ??
     template?.[1] ??
     (component && templateSlug && /^[a-z0-9-]+$/.test(templateSlug) ? templateSlug : undefined)
-  const scope = template ? templateCopyScope(template) : 'block'
+  const scope = site ? 'site' : template ? templateCopyScope(template) : 'block'
   const entryPage = getOrganicEntryPage()
 
   trackEvent(
     'copy_install_command',
     {
       command,
-      component: component ?? (template ? 'template' : 'unknown'),
+      component: component ?? (site || template ? 'template' : 'unknown'),
       ...(slug ? { template: slug } : {}),
       ...(slug ? { scope: scope } : {}),
       source_path: getSourcePath(),

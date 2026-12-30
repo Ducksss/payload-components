@@ -1,0 +1,23 @@
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import path from 'node:path'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+
+import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
+import { Submissions } from './collections/Submissions'
+import { Users } from './collections/Users'
+import { SiteSettings } from './SiteSettings'
+
+const secret = process.env.PAYLOAD_SECRET
+if (!secret) throw new Error('Set PAYLOAD_SECRET in .env before starting Payload.')
+
+export default buildConfig({
+  admin: { user: Users.slug, importMap: { baseDir: path.resolve('src') } },
+  collections: [Users, Pages, Media, Submissions],
+  globals: [SiteSettings],
+  db: sqliteAdapter({ client: { url: 'file:./site.db' } }),
+  secret,
+  sharp,
+  typescript: { outputFile: path.resolve('src/payload-types.ts') },
+})

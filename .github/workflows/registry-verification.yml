@@ -372,6 +372,10 @@ jobs:
         if: matrix.scenario == 'website' && matrix.shard-index == 0
         run: pnpm test:curated:all
 
+      - name: Publish and edit each complete template in its own SQLite site
+        if: matrix.scenario == 'website' && matrix.shard-index == 0
+        run: pnpm test:sites
+
       - name: Upload failure artifacts
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,0 +1,52 @@
+import type { Field, GlobalConfig } from 'payload'
+import type { TemplateShowcase } from '@/lib/templates/types'
+import { navigationKey, artworkKey } from './site/keys'
+import design from './site/template.json'
+
+const { navigation, assets }: Pick<TemplateShowcase, 'navigation' | 'assets'> = design
+
+const fields: Field[] = [
+  {
+    type: 'group',
+    name: 'navigation',
+    label: 'Navigation labels',
+    admin: { description: 'Change the text on menu links. Destinations stay the same.' },
+    fields: navigation.map(({ path, label }) => ({
+      type: 'text',
+      name: navigationKey(path),
+      label: label + ' (/' + path + ')',
+      defaultValue: label,
+      maxLength: 40,
+    })),
+  },
+]
+
+if (assets.length) {
+  fields.push({
+    type: 'group',
+    name: 'artwork',
+    label: 'Artwork',
+    admin: {
+      description:
+        'Choose replacement images from Media. Clear a field to show the original again.',
+    },
+    fields: assets.map(({ path, width, height, alt }) => ({
+      type: 'upload',
+      relationTo: 'media',
+      name: artworkKey(path),
+      label: path.split('/').pop() + ' (' + width + ' × ' + height + ')',
+      admin: { description: alt },
+      filterOptions: { mimeType: { like: 'image/' } },
+    })),
+  })
+}
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  label: 'Site settings',
+  access: {
+    read: () => true,
+    update: ({ req }) => Boolean(req.user),
+  },
+  fields,
+}

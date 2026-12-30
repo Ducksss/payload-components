@@ -1,0 +1,17 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { pages } from './site-data.json'
+
+export async function getPublishedPage(slug: string) {
+  if (!pages.some((page) => page.slug === slug)) return null
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'pages',
+    draft: false,
+    overrideAccess: false,
+    depth: 1,
+    limit: 1,
+    where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
+  })
+  return docs[0] ?? null
+}

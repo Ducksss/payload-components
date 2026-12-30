@@ -599,8 +599,7 @@ export const templatesRecipeIntro =
    open, from real needs, with no waitlist or capture in between. */
 export const templatesContribution = {
   heading: englishMessages['Templates']['communityHeading'],
-  intro:
-    'These concepts exist to answer one question with the community: should full-site templates become installable? The recipes, the fictional brands, and the installer RFC all live in the public repository — nothing gated, no email capture.',
+  intro: englishMessages['Templates']['communityIntro'],
   links: [
     {
       description: englishMessages['Templates']['contributionRepositoryDescription'],

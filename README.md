@@ -56,6 +56,7 @@
     <li>
       <a href="#getting-started">Getting Started</a>
       <ul>
+        <li><a href="#create-a-site-from-a-template">Create A Site From A Template</a></li>
         <li><a href="#use-a-component">Use A Component</a></li>
         <li><a href="#run-this-repo-locally">Run This Repo Locally</a></li>
       </ul>
@@ -85,8 +86,9 @@
 
 ## About The Project
 
-Payload Components installs Payload CMS blocks into supported Payload v3 +
-Next.js projects.
+Payload Components can [create a new Payload site](#create-a-site-from-a-template)
+from a five-page template or [install blocks](#use-a-component) in an existing
+Next.js project.
 
 | Payload | Next.js         | Support                                      |
 | ------- | --------------- | -------------------------------------------- |
@@ -109,8 +111,8 @@ This repository has two jobs:
 - the Fumadocs-powered Next.js site for the landing page, docs, blog, component
   catalog, template showcases, search, Open Graph images, and AI-readable text
   surfaces;
-- the `payload-components` registry and CLI that install blocks into consumer
-  Payload projects.
+- the `payload-components` registry and CLI that generate independent Payload
+  sites and install blocks into existing projects.
 
 This repository is not a Payload CMS runtime app. The docs site does not need
 Payload admin routes, collections, globals, a database adapter, or
@@ -167,7 +169,8 @@ open source, no pricing tiers, no license keys, no gated component access.
 | `payload-components/source`        | Payload target source files shipped into consumer repos                   |
 | `payload-components/manifests`     | Install metadata, fragments, post-install tasks, recovery                 |
 | `payload-components/templates`     | Generated install contracts for the full-site templates                   |
-| `tools/payload-components`         | CLI implementation for `payload-components add`                           |
+| `tools/payload-components`         | CLI commands and project wiring                                           |
+| `tools/payload-components/sites`   | Standalone site generator and Payload starter                             |
 | `bin/payload-components.mjs`       | CLI entrypoint for working in this repo                                   |
 | `tests`                            | Playwright E2E and Vitest integration coverage                            |
 | `rfcs`, `docs`                     | Design proposals and dated maintainer records                             |
@@ -178,8 +181,38 @@ open source, no pricing tiers, no license keys, no gated component access.
 
 ## Getting Started
 
-There are two workflows: installing components into a Payload project, and
-working on this repository.
+### Create A Site From A Template
+
+Choose any of the [35 templates](https://www.payload-components.xyz/templates).
+Each generates a separate Next.js app with Payload v3, SQLite, an admin panel,
+the template’s navigation, fonts, artwork and styles. Use Node.js 24.22.3 or
+a newer 24.x and pnpm 10. Start in the directory where you keep your projects.
+
+```sh
+npx payload-components create-site restaurant-bistro --dry-run
+npx payload-components create-site restaurant-bistro
+cd restaurant-bistro
+pnpm install
+pnpm seed
+pnpm dev
+```
+
+`create-site` writes files into a new directory. **`pnpm seed` publishes five
+sample pages** to the app’s local database. Open [Admin](http://localhost:3000/admin)
+on your machine and create the first user before sharing the server. In **Pages**,
+edit a dish on the Menu page, publish, then refresh [the menu](http://localhost:3000/menu).
+
+You can also download a project ZIP from the template page. Extract it and start at the `cd` step. The first local seed creates a private `.env`.
+
+If your npm release lacks `create-site`, use the [local checkout](#run-this-repo-locally)
+with dependencies installed. From its root, run
+`pnpm payload-components create-site restaurant-bistro ../restaurant-bistro`
+and continue from `cd ../restaurant-bistro`.
+
+Read the [site setup guide](content/docs/cli.mdx#create-a-site-from-a-template)
+for custom directories, editable content and form handling. If you already run
+Payload, [`add-template`](#install-several-blocks-or-a-template) installs blocks
+and optional drafts while keeping your own frontend.
 
 ### Use A Component
 
@@ -284,7 +317,7 @@ its focused checks; `pnpm test:release` runs the full local release gate.
 
 ## Usage
 
-Run every command from the root of the target Payload project. The
+Run these block commands from the root of the target Payload project. The
 [CLI reference][cli-reference-url] documents each command and flag.
 
 ### Install Several Blocks Or A Template
@@ -296,8 +329,8 @@ catalog's composer builds the command for you as you tick components:
 npx payload-components add hero-basic faq-card pricing-cards
 ```
 
-Install every block a full-site template concept composes, then assemble its
-pages in the admin:
+To reuse a template in your existing project, install its blocks and
+assemble the pages in Admin.
 
 ```sh
 npx payload-components templates
@@ -314,8 +347,8 @@ npx payload run payload-components/seed-template-saas-launch.ts
 ```
 
 The script creates five unpublished Pages in layout order, using each block's
-sample content. The preview's copy and theme stay on the site. Rerun the same
-script after an interruption to resume without replacing verified Pages.
+sample content and your project's styling. Rerun the same script after an
+interruption to resume without replacing verified Pages.
 [Read how template demos work](content/docs/cli.mdx).
 
 To install one page with the concept’s writing, check the plan first. This example
