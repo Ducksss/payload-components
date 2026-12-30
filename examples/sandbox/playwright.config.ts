@@ -10,7 +10,14 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 12_000 },
   workers: 1,
-  use: { baseURL, browserName: 'chromium', reducedMotion: 'reduce' },
+  use: {
+    baseURL,
+    browserName: 'chromium',
+    reducedMotion: 'reduce',
+    // Linux Chromium adds RGB fringes to neutral glyphs with LCD antialiasing.
+    // Use grayscale text antialiasing so the pixel check measures the site's colors.
+    launchOptions: { args: ['--disable-lcd-text'] },
+  },
   webServer: {
     command: 'pnpm db:setup && pnpm exec next start -H 127.0.0.1 -p 3230',
     env: {
