@@ -30,3 +30,6 @@ content
 # `git status` stays quiet about it) but still on disk, which made `format:check`
 # fail locally on a file no commit can contain.
 .claude/settings.local.json
+
+# The standalone example has its own generated Payload files and format check.
+examples/sandbox

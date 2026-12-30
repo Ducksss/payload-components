@@ -11,7 +11,7 @@ This repository is **two things at once**:
 1. The **Fumadocs-powered Next.js site** — the marketing landing, docs, and component catalog (this is what's deployed).
 2. The **`payload-components` registry + CLI** — the tooling that distributes components into _other_ people's repos.
 
-It is **not** a Payload CMS runtime app: no admin, no database, no `PAYLOAD_SECRET` for the site.
+The docs site has no Payload admin, database, or `PAYLOAD_SECRET`. The standalone consumer under `examples/sandbox/` runs its own Next.js and Payload app. Use `pnpm sandbox` from the root. [Sandbox setup and verification](examples/sandbox/README.md) covers the separate dependency install and database. The sandbox generates its block sources, Pages registration, renderer and sample content from this checkout. Edit the inputs and run its own `pnpm verify` before shipping sandbox changes.
 
 ## Project positioning — community-first
 

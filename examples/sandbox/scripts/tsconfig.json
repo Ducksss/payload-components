@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": { "@/*": ["../../../src/*"] },
+    "incremental": false
+  },
+  "include": ["blocks.ts"],
+  "exclude": []
+}

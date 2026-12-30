@@ -64,6 +64,7 @@
     "registry:build": "cross-env NODE_OPTIONS=--no-deprecation pnpm exec shadcn build payload-components/registry.json --output public/r --cwd .",
     "registry:check": "cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/check-public-registry.ts",
     "registry:validate": "cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/validate-registry.ts",
+    "sandbox": "pnpm --dir examples/sandbox install --frozen-lockfile && pnpm --dir examples/sandbox dev",
     "showcase:capture": "cross-env NODE_OPTIONS=--no-deprecation tsx tools/showcase/capture.ts",
     "source:build": "cross-env NODE_OPTIONS=--no-deprecation fumadocs-mdx",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
