@@ -321,6 +321,25 @@ describe('Template showcase contract', () => {
     expect(violations, `Boundary violations:\n${violations.join('\n')}`).toEqual([])
   })
 
+  it('keeps local font families distinct across template shells', async () => {
+    // All shells share a stylesheet scope. Next derives @font-face names from
+    // the binding, so distinct CSS variables alone cannot isolate two faces.
+    const owners = new Map<string, string>()
+    for (const { file, source } of await templateSurfaceSources()) {
+      const code = withoutComments(source)
+      const loader = code.match(/import\s+(\w+)\s+from\s+['"]next\/font\/local['"]/u)?.[1]
+      if (!loader) continue
+
+      for (const [, name, callee] of code.matchAll(/\bconst\s+(\w+)\s*=\s*(\w+)\s*\(/gu)) {
+        if (callee !== loader) continue
+        const family = name.toLowerCase()
+        expect(owners.get(family), `${file} reuses the font family "${name}"`).toBeUndefined()
+        owners.set(family, file)
+      }
+    }
+    expect(owners.size).toBeGreaterThan(0)
+  })
+
   it("scopes every theme.css rule beneath its [data-template-theme='<slug>'] root", async () => {
     const templatesDir = path.join(repoRoot, 'src', 'components', 'site', 'templates')
     const themeFiles = (await readdir(templatesDir, { recursive: true }))

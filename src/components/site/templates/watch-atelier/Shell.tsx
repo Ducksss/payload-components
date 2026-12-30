@@ -5,7 +5,7 @@ import type { TemplateShellProps } from '../shells'
 import { Configurator } from './Configurator'
 import './theme.css'
 
-const display = localFont({
+const baskervville = localFont({
   src: './baskervville.woff2',
   variable: '--verrin-serif',
   weight: '400',
@@ -33,7 +33,7 @@ export function WatchAtelierShell({ activePath, children, template }: TemplateSh
     <div
       data-template-theme="watch-atelier"
       data-verrin-page={activePath || 'home'}
-      className={display.variable}
+      className={baskervville.variable}
     >
       <header>
         <Link href={href('')} className="verrin-sign" aria-label="Verrin home">

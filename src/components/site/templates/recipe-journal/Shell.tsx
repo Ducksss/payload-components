@@ -8,7 +8,7 @@ import type { TemplateShellProps } from '../shells'
 import { ShoppingList } from './ShoppingList'
 import './theme.css'
 
-const display = localFont({
+const dmSerifDisplay = localFont({
   src: [
     { path: './dm-serif-normal.woff2', weight: '400', style: 'normal' },
     { path: './dm-serif-italic.woff2', weight: '400', style: 'italic' },
@@ -99,7 +99,7 @@ export function RecipeJournalShell({ activePath, children, template }: TemplateS
     <div
       data-template-theme="recipe-journal"
       data-saucy-page={activePath || 'home'}
-      className={display.variable}
+      className={dmSerifDisplay.variable}
     >
       <header className="saucy-header">
         <Link href={href('')} aria-label="Saucy home" className="saucy-brand">

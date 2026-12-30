@@ -7,7 +7,7 @@ import type { TemplateShellProps } from '../shells'
 import { PassoNavigation, WalkSelector } from './WalkSelector'
 import './theme.css'
 
-const display = localFont({
+const bigShouldersDisplay = localFont({
   src: './big-shoulders-display-latin-900.woff2',
   variable: '--passo-display',
   preload: false,
@@ -32,7 +32,7 @@ export function OutdoorAdventureShell({ activePath, children, template }: Templa
   }))
   return (
     <div
-      className={display.variable}
+      className={bigShouldersDisplay.variable}
       data-template-theme="outdoor-adventure"
       data-passo-page={activePath || 'home'}
     >
