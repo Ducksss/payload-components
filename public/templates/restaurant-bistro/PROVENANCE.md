@@ -24,36 +24,31 @@ person. Email uses the reserved `.example` top-level domain
 (`joan@tansy.example`), and the Long Room enquiry placeholder
 (`you@yourhouse.example`) does too.
 
-## Runtime assets
+## Photography
 
-`assets: []` in `src/lib/templates/restaurant-bistro.ts` — this concept ships
-and hotlinks **no raster runtime assets at all**.
+The photographs below are served from this folder as optimized WebP files,
+under the [Unsplash License](https://unsplash.com/license). They illustrate
+the fictional setting and do not imply endorsement. No photograph represents
+a named team member. Sources link to the original photographs.
 
-- Every image surface is **token-derived**: the demo twins render their
-  backend-free `bg-muted` placeholders, repainted by
-  `src/components/site/templates/restaurant-bistro/theme.css` as candlelit
-  stills — a deep umber field, a candle glow pooled at per-section
-  coordinates, and a thin amber table-edge line, all mixed with `color-mix`
-  from the scoped Tansy tokens. **No likeness, real or synthetic, is depicted
-  anywhere**: the team "portraits" are abstract lit plates, and the town's
-  faces on the story page are repainted as small lit windows.
-- Testimonial avatars are the shared twins' monogram placeholders, restyled as
-  raised-cream place cards.
-- Typography uses only the fonts the root layout already loads via `next/font`
-  (Geist Sans plus the Instrument Serif accent face, which this theme promotes
-  to the headline voice).
-- Colour is entirely scoped CSS variables under
-  `[data-template-theme='restaurant-bistro']`, with every text pairing
-  measured against WCAG (the contrast ledger is documented at the top of
-  theme.css; the worst text case on the concept is 6.19:1 against a 4.5:1 AA
-  floor). The site itself stays forced-light; nothing here touches `:root`,
-  `.dark`, or `globals.css`.
+- `supper.webp` (1280 × 820) by [Yui Amari](https://unsplash.com/photos/a-bustling-restaurant-interior-with-a-bar-and-decorative-lighting-Rpw5dto_LP4)
+- `saucing.webp` (1030 × 1090) by [Alfonso Betancourt](https://unsplash.com/photos/chef-garnishing-a-small-dish-with-fresh-greens-Bq44jpoeFf4)
+- `tables.webp` (1910 × 1170) by [Joseph Sung](https://unsplash.com/photos/restaurant-dining-room-with-tables-and-chairs-4OcwZ7SwsJI)
+- `fish.webp` (860 × 650) by [Nima Naseri](https://unsplash.com/photos/a-white-plate-topped-with-fish-and-vegetables-RAUGKcReU8A)
+- `garnish.webp` (1060 × 930) by [Alfonso Betancourt](https://unsplash.com/photos/chef-garnishing-a-delicate-seafood-dish-with-herbs-8jdHX286teU)
+- `wine.webp` (1050 × 800) by [Alexandra Leru](https://unsplash.com/photos/a-glass-of-wine-sitting-on-top-of-a-table-KzYsDazw9Ks)
+- `main.webp` (1050 × 840) by [jirayu koontholjinda](https://unsplash.com/photos/person-holding-stainless-steel-fork-and-knife-slicing-meat-on-black-ceramic-plate-gfraywnI42s)
+- `greens.webp` (840 × 740) by [Alfonso Betancourt](https://unsplash.com/photos/chef-carefully-plating-a-gourmet-dish-with-tweezers-q4nWGwVM2Vk)
+- `wine-bar.webp` (1070 × 900) by [Peter Muniz](https://unsplash.com/photos/dining-table-set-in-restaurant-_j7dWgwhkPI)
+- `booth.webp` (900 × 800) by [Klara Kulikova](https://unsplash.com/photos/white-round-table-with-chairs-yjQDnOhGE34)
+
+## Artwork and type
+
+The botanical sprig in the masthead is original inline SVG artwork. The concept
+uses the site’s existing typefaces.
 
 ## Generated posters
 
-`public/templates/restaurant-bistro/posters/*.jpg` are **build artifacts** —
-deterministic screenshots produced by `tools/templates/capture.ts`
-(`pnpm templates:capture`) from this repository's own preview routes at the
-template's current `revision`. They carry the repository license. Regenerate
-them whenever the concept's visual direction changes, and bump `revision` in
-the same change.
+The images in `posters/` capture these pages at the current template revision.
+Run `pnpm templates:capture` after a visual change. The photography inside
+the screenshots remains covered by the Unsplash License.

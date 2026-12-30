@@ -1,38 +1,31 @@
 # Alder Practice — asset provenance
 
-The healthcare-clinic concept declares `assets: []` and ships **no runtime raster
-assets**. Every plate, glow, arch and avatar well on its five pages is derived
-from the concept's scoped theme tokens
-(`src/components/site/templates/healthcare-clinic/theme.css`) via CSS gradients,
-so the whole site re-tints from that one file.
+Alder Practice is a fictional family clinic. Its people, opening hours and
+address are examples. The photographs illustrate the setting, with no claim
+that a person pictured is a named clinician, patient or endorser. The staff
+directory uses type only. Nothing in this preview is medical advice.
 
-Two token-derived motifs are worth recording, because they replace what would
-otherwise be photography:
+## Photography
 
-- **The arch of daylight** — every backend-free upload placeholder (`bg-muted`)
-  is painted as a crisp pale-sky arch cut into a warm wall, with light spilling
-  across the wall and a soft pool on the floor. Built from four stacked
-  `radial-gradient` / `linear-gradient` layers over `--al-wall`, mixed from
-  `--al-sky-pale`, `--al-green` and `--al-ink`. Percentage-sized, so it stays a
-  well-proportioned arch in a 16/7 letterbox, a 4/3 row and a tall portrait
-  alike.
-- **The sunlit disc** — round wells (team-roster staff avatars, the
-  content-community team row) are too small for the arch silhouette, so they take
-  a two-layer sky-to-wall gradient instead.
+These images are stored locally as WebP for the concept preview. Each source
+is a free photograph under the [Unsplash License](https://unsplash.com/license).
+The clinic and its photographs are separate from the installable blocks.
 
-The shell wordmark (`AlderHeader.tsx`) is an inline two-path SVG of the same arch,
-authored for this concept. It carries no external source and needs no licence.
+| File                | Dimensions  | Photographer and original                                                                                       | Description                                               |
+| ------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `welcome.webp`      | 1440 × 1018 | [Age Cymru](https://unsplash.com/photos/woman-in-scrubs-talking-to-senior-qW3DLnehg9w)                          | A care worker smiling as she leans in to listen.          |
+| `consultation.webp` | 1440 × 810  | [Vitaly Gariev](https://unsplash.com/photos/doctor-consulting-with-elderly-man-and-child-eVrm8G3UhYQ)           | A doctor talking with a family in a consulting room.      |
+| `discussion.webp`   | 1440 × 810  | [Vitaly Gariev](https://unsplash.com/photos/doctor-consults-with-mother-and-child-in-office-ibZ2QiKkEsg)        | A doctor listening to a parent and child.                 |
+| `practice.webp`     | 1440 × 810  | [Vitaly Gariev](https://unsplash.com/photos/a-female-doctor-wearing-a-stethoscope-sits-at-her-desk-_zbqco3m7dA) | A doctor seated at a desk in a sunlit consulting room.    |
+| `stethoscope.webp`  | 1440 × 810  | [Vitaly Gariev](https://unsplash.com/photos/doctor-using-stethoscope-to-examine-patients-chest-lDH1fxwguxw)     | A stethoscope during an examination.                      |
+| `notes.webp`        | 1440 × 810  | [Vitaly Gariev](https://unsplash.com/photos/doctor-writing-on-clipboard-in-office-xDNwySMfR5I)                  | A clinician writing on a clipboard.                       |
+| `waiting-room.webp` | 1440 × 960  | [Amelia Lowell](https://unsplash.com/photos/modern-waiting-room-with-white-chairs-and-plants-VBzRklOb7JA)       | A row of chairs beside an indoor plant in a waiting room. |
+| `building.webp`     | 1440 × 957  | [Naturalist Boat](https://unsplash.com/photos/a-large-red-brick-house-with-a-green-front-door-y2xdA-I8Fio)      | A red brick building with a green door shaded by trees.   |
 
-There is nothing third-party here: no photographs, no icon sets beyond the
-`lucide-react` marks the demo twins already import, no fonts beyond the site's own
-`next/font` stack, and no copied CSS. If the concept ever does introduce a real
-asset, record each one here with its path, source or generation method, licence,
-creator where applicable, and human-readable alt text —
-`tests/int/template-showcases.int.spec.ts` requires every declared asset to exist
-under `public/templates/healthcare-clinic/` with provenance, licence, dimensions
-and alt text.
+## Original artwork and captures
 
-Poster images under `posters/` are generated build artefacts, captured
-deterministically by `tools/templates/capture.ts` (`pnpm templates:capture`) from
-the concept's own preview routes at the current `revision`. They are not
-third-party assets.
+The leaf mark in `AlderHeader.tsx` is original inline SVG under the repository
+license. The typography comes from the site's existing font stack.
+
+The JPG files in `posters/` are captures of these preview routes, generated by
+`pnpm templates:capture` at the current template revision.

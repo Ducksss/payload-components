@@ -15,7 +15,7 @@ import { cn } from '@/utilities/ui'
  * number, or insurer is named anywhere — the credentials this concept describes
  * are deliberately generic and illustrative.
  *
- * The mark is a signwriter's device, not a logo: a solid safety-orange square
+ * The mark is a signwriter's device, not a logo: a solid safety-yellow square
  * with the firm's initial cut out of it, the way it would be sprayed on a van
  * door. It is aria-hidden, so the wordmark text alone names the link. */
 

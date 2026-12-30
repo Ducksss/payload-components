@@ -25,7 +25,7 @@
     "testimonials-spotlight",
     "testimonials-wall"
   ],
-  "description": "Northfield School is a fictional school of practical typography — ink on chalk with one highlighter accent, and an information architecture nothing else in the gallery has. A numbered module ladder carries the syllabus, content rows carry the lessons inside a module, a marked-up checklist carries the prerequisites, and the comparator matrix compares cohort schedules rather than feature tiers. Five pages, composed entirely from blocks in the open registry.",
+  "description": "Northfield School teaches practical typography over one term. Follow the six modules, look through specimen sheets and meet the tutors, then compare all three schedules. The school and its graduates are fictional.",
   "pages": [
     {
       "components": [
@@ -44,9 +44,9 @@
           {
             "component": "hero-product-tilt",
             "content": {
-              "description": "Northfield is a small school for people who already set type at work and suspect they are guessing. Six modules, taken in sequence across one term: drawing letters by hand, spacing them, and setting them on a page — each module critiqued twice by people who do this for a living.",
-              "eyebrow": "Practical typography · since 2012",
-              "imageCaption": "The Northfield prospectus — module ladder, term timetable, and the first week of sheets.",
+              "description": "Draw your first letters by hand, set a page and bind a book. Spend one term at Northfield learning to see what makes type work.",
+              "eyebrow": "Michaelmas term / 5 October",
+              "imageCaption": "Fig. 01–04 / Letterform studies",
               "links": [
                 {
                   "link": {
@@ -69,7 +69,7 @@
               ],
               "proofItems": [
                 {
-                  "label": "Six modules, in order"
+                  "label": "Six modules"
                 },
                 {
                   "label": "Groups of nine"
@@ -78,10 +78,10 @@
                   "label": "Evenings or Saturdays"
                 },
                 {
-                  "label": "Michaelmas opens 5 October"
+                  "label": "22 weeks"
                 }
               ],
-              "title": "Typography, taught in the order it has to be learned.",
+              "title": "Practical typography.",
               "productImage": null
             }
           },
@@ -91,22 +91,22 @@
               "heading": "Graduates now set type at",
               "logos": [
                 {
-                  "name": "Northwind"
+                  "name": "Margin Press"
                 },
                 {
-                  "name": "Globex"
+                  "name": "Folios"
                 },
                 {
-                  "name": "Initech"
+                  "name": "Index Studio"
                 },
                 {
-                  "name": "Vandelay"
+                  "name": "Neue Buch"
                 },
                 {
-                  "name": "Soylent"
+                  "name": "Linework"
                 },
                 {
-                  "name": "Hooli"
+                  "name": "Open Serif"
                 }
               ]
             }
@@ -153,7 +153,7 @@
                   }
                 }
               ],
-              "title": "Six modules, and the order is the point."
+              "title": "The six modules."
             }
           },
           {
@@ -186,7 +186,7 @@
                   "text": "The archive downstairs holds every final sheet the school has taken in since 2012. Students are welcome to work through it, and most of them do."
                 }
               ],
-              "title": "You leave with sheets, not slides."
+              "title": "From the studio."
             }
           },
           {
@@ -492,7 +492,7 @@
                   "label": "Groups of nine"
                 }
               ],
-              "title": "The whole syllabus, in the order you take it."
+              "title": "From pen to page."
             }
           },
           {
@@ -570,7 +570,7 @@
                   "title": "Critique, out loud"
                 }
               ],
-              "title": "What one lesson actually looks like."
+              "title": "A morning at the bench."
             }
           },
           {
@@ -744,7 +744,7 @@
                   "label": "All still practising"
                 }
               ],
-              "title": "Eight people who set type for a living."
+              "title": "Meet your tutors."
             }
           },
           {
@@ -959,7 +959,7 @@
                   "label": "Teaching since 2012"
                 }
               ],
-              "title": "What the six modules are actually worth."
+              "title": "After Northfield."
             }
           },
           {
@@ -1200,7 +1200,7 @@
                   "label": "Pay per module or per term"
                 }
               ],
-              "title": "Three cohorts. The same six modules."
+              "title": "Choose your term."
             }
           },
           {
@@ -1635,9 +1635,9 @@
       "title": "Northfield School — Enroll"
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "slug": "education-course",
-  "summary": "A patient, structured site for a fictional school of practical typography, built around a numbered module ladder.",
+  "summary": "A print-school prospectus with original lettering, a six-module syllabus and an archive of student work.",
   "title": "Education Course",
   "version": 1
 }

@@ -24,7 +24,7 @@
     "testimonials-rating",
     "testimonials-spotlight"
   ],
-  "description": "Trestle is a fictional wholesale marketplace between people who make things and people who keep shops: 388 makers, 1,145 shops, sixty days to pay on every order, and one flat commission that has never changed. The concept owns the two-sided register — the home page splits its reader in half, the buyers and suppliers pages mirror each other, and the trust page must convince both sides at once — across five pages: Home, For shops, For makers, How it works, and Contact. Composed entirely from blocks in the open registry.",
+  "description": "Trestle brings 388 independent studios and 1,145 shops together. A photographic catalogue leads to separate shop and maker guides, an illustrated walkthrough of one order, and direct contact with each desk.",
   "pages": [
     {
       "components": [
@@ -42,13 +42,13 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "Trestle is the wholesale market between independent makers and independent shops: 388 studios, 1,145 shelves, one order ledger, and terms that treat both sides like adults. Say which one you are and we will take you to your half.",
-              "eyebrow": "Trestle · The wholesale market",
+              "description": "Ceramics, linens and pantry goods from 388 independent studios. Choose pieces in small batches for your shop.",
+              "eyebrow": "Independent wholesale",
               "links": [
                 {
                   "link": {
                     "appearance": "default",
-                    "label": "I keep a shop",
+                    "label": "For shops",
                     "type": "custom",
                     "newTab": false,
                     "url": "#"
@@ -57,7 +57,7 @@
                 {
                   "link": {
                     "appearance": "outline",
-                    "label": "I make things",
+                    "label": "For makers",
                     "type": "custom",
                     "newTab": false,
                     "url": "#"
@@ -66,16 +66,16 @@
               ],
               "proofItems": [
                 {
-                  "label": "Sixty days to pay, always"
+                  "label": "60-day terms"
                 },
                 {
-                  "label": "Makers paid on dispatch"
+                  "label": "Paid on dispatch"
                 },
                 {
                   "label": "One flat commission"
                 }
               ],
-              "title": "Wholesale between people, not catalogues."
+              "title": "Goods worth making room for."
             }
           },
           {
@@ -84,22 +84,22 @@
               "heading": "Stocked this season from",
               "logos": [
                 {
-                  "name": "Northwind"
+                  "name": "Fabbri Studio"
                 },
                 {
-                  "name": "Globex"
+                  "name": "Twill Works"
                 },
                 {
-                  "name": "Initech"
+                  "name": "Ash & Oak"
                 },
                 {
-                  "name": "Vandelay"
+                  "name": "Common Clay"
                 },
                 {
-                  "name": "Soylent"
+                  "name": "Linen House"
                 },
                 {
-                  "name": "Hooli"
+                  "name": "Polder"
                 }
               ]
             }
@@ -277,11 +277,11 @@
         "unresolvedLinks": [
           {
             "section": "hero",
-            "label": "I keep a shop"
+            "label": "For shops"
           },
           {
             "section": "hero",
-            "label": "I make things"
+            "label": "For makers"
           },
           {
             "section": "for-shops",
@@ -361,7 +361,7 @@
                   "label": "Minimums from twelve pieces"
                 }
               ],
-              "title": "Stock your shop from studios, not catalogues."
+              "title": "Straight from the studio."
             }
           },
           {
@@ -647,7 +647,7 @@
                   "label": "One flat commission"
                 }
               ],
-              "title": "Make the work. We’ll mind the ledger."
+              "title": "From your bench to their shelves."
             }
           },
           {
@@ -931,7 +931,7 @@
                   "label": "A person named Dolly"
                 }
               ],
-              "title": "One order, both sides looked after."
+              "title": "The journey of an order."
             }
           },
           {
@@ -1256,7 +1256,7 @@
                   "label": "The old till is in the office"
                 }
               ],
-              "title": "Talk to a person."
+              "title": "Talk to the team."
             }
           },
           {
@@ -1389,9 +1389,9 @@
       "title": "Trestle — Contact"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "slug": "marketplace-wholesale",
-  "summary": "A fictional two-sided wholesale marketplace between independent makers and independent shops — the split-audience register, with the trust page that must convince both sides at once.",
+  "summary": "An illustrated wholesale market connecting independent studios with the shops that stock their work.",
   "title": "Marketplace Wholesale",
   "version": 1
 }

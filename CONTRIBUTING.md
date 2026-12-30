@@ -222,6 +222,31 @@ Put commands and source excerpts in the article where readers can copy them.
 - Run `pnpm test:int tests/int/blog` and `pnpm test:e2e tests/e2e/blog.e2e.spec.ts`.
   Check the [visual baselines](#visual-baselines) when the index or article changes.
 
+### Template photography and posters
+
+- Keep each concept’s layout in its own shell and scoped theme. Preview photography,
+  styling and navigation stay on the site. The ordered blocks and editable copy
+  come from the same recipe as the Payload draft.
+- Store original or licensed artwork in `public/templates/<slug>/` with a
+  `PROVENANCE.md` entry for each source, creator and license. Register the local
+  path, alt text and actual dimensions in the recipe’s `assets` array. For a logo
+  strip, set `content.logos` to the fictional partners shown on that site. Those
+  names also populate the editable fields.
+- Bump the recipe’s `revision` for a visual change. This refreshes cached gallery
+  and page posters for returning visitors. Run `pnpm templates:build`
+  and `pnpm test:curated:all` after editing recipes. Check both desktop and phone
+  layouts, including subpages and the mobile menu.
+- Build and serve the latest previews with `pnpm build:e2e` and
+  `pnpm start --hostname localhost --port 3100`. In another terminal run
+  `pnpm templates:capture --base-url=http://localhost:3100 --only=agency-studio`
+  with the changed slugs separated by commas. Capture checks the artwork as it
+  loads, hides preview controls and encodes each frame once for both uses. Each
+  JPEG must fit 250 KiB and retain at least 1280 × 800 pixels.
+- Check the five posters and gallery thumbnail against the live pages. Run
+  `pnpm test:int tests/int/template` and refresh the matching Linux
+  [visual baselines](#visual-baselines). Include the manifests, posters,
+  credits and snapshots with the source changes.
+
 ### Visual baselines
 
 `components-visual`, `templates-visual`, `blog-visual`, and the landing screenshots

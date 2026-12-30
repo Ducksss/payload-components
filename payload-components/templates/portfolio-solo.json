@@ -19,7 +19,7 @@
     "stats-proof",
     "testimonials-wall"
   ],
-  "description": "Ilse Renko is a fictional solo designer-developer working alone from Tallinn. The concept spans Home, Work, About, Writing, and Contact — the quietest site in the gallery, art-directed as cool off-white paper, near-black ink, hairline rules, and one low-chroma slate accent, with a single narrow column, numbered sections, and generous empty margins. It opens on a kinetic first-person headline whose closing word lands in italic serif, and every section is composed from blocks in the open registry.",
+  "description": "Ilse Renko is a fictional designer and developer in Tallinn. Her five-page portfolio pairs a photograph of her drawing table with case studies, a personal introduction, a writing archive and a contact page.",
   "pages": [
     {
       "components": [
@@ -35,9 +35,9 @@
           {
             "component": "hero-kinetic",
             "content": {
-              "description": "I am a designer who writes the code, or a developer who draws the screens — it depends who is asking. I work with four or five teams a year, one project at a time, from the first sketch to the last deploy.",
-              "eyebrow": "Solo practice · Tallinn",
-              "imageCaption": "My desk at 06:40 — the only quiet hour I get.",
+              "description": "I design and build websites from a small studio in Tallinn. Lately I’ve been working with a type foundry and a team of glacier researchers.",
+              "eyebrow": "Designer & developer",
+              "imageCaption": "At my drawing table, Tallinn",
               "links": [
                 {
                   "link": {
@@ -87,15 +87,8 @@
                   "label": "Prototyping"
                 }
               ],
-              "proofItems": [
-                {
-                  "label": "One project at a time"
-                },
-                {
-                  "label": "I answer my own email"
-                }
-              ],
-              "title": "I build interfaces that stay legible."
+              "proofItems": [],
+              "title": "Hi, I’m Ilse Renko."
             }
           },
           {
@@ -126,10 +119,10 @@
               ],
               "paragraphs": [
                 {
-                  "text": "There is no team behind me. That means nothing gets lost between the design and the build, nobody junior quietly inherits your project, and there is exactly one person to hold responsible."
+                  "text": "I take on four or five projects a year. Most start with a sketch over coffee and end with me handing over a set of working components."
                 }
               ],
-              "title": "Design and code, by the same pair of hands."
+              "title": "From sketch to code"
             }
           },
           {
@@ -162,8 +155,8 @@
             "component": "stats-proof",
             "content": {
               "author": "Kaia Lund",
-              "body": "One project at a time means there are fewer of them. It also means none of them were handed to somebody else while I was busy with yours.",
-              "description": "I keep a plain-text log of every project since I went out on my own. These are the numbers in it — not rounded up, and not counting the ones that died in week two.",
+              "body": "The shortest entry is a three-day fix for a rail timetable. The longest is a year of field notes for Icefield.",
+              "description": "I’ve kept a plain-text log of every project I’ve finished since I left my in-house job in 2019.",
               "eyebrow": "The record",
               "metrics": [
                 {
@@ -185,7 +178,7 @@
               ],
               "quote": "Working with Ilse is the shortest path I know between a decision and a shipped screen. There is nobody to brief, nothing gets diluted, and she tells you when you are wrong.",
               "role": "Head of Product, Kaskad",
-              "title": "Small numbers, kept honestly."
+              "title": "Seven years on my own"
             }
           },
           {
@@ -195,11 +188,11 @@
               "eyebrow": "From the notes",
               "paragraphs": [
                 {
-                  "text": "Most interface problems are not visual problems. They are somebody upstream failing to decide what matters, and then asking design to hide the indecision. I would rather help make the decision."
+                  "text": "I spent a morning at a station watching people read the departure board. Everyone looked for the platform number first. We had put it in the smallest type on the screen."
                 }
               ],
-              "quote": "Clarity is not a style you apply at the end. It is a series of small refusals, made early, by someone willing to be unpopular for an afternoon.",
-              "title": "Legibility is the whole job."
+              "quote": "Before I change the type size, I try to stand where the reader will be standing.",
+              "title": "Reading from the platform"
             }
           },
           {
@@ -226,7 +219,7 @@
                   }
                 }
               ],
-              "title": "If you are building something small and careful, write to me."
+              "title": "Have a project in mind?"
             }
           }
         ],
@@ -283,7 +276,7 @@
                   "label": "One at a time"
                 }
               ],
-              "title": "Everything here, I made myself."
+              "title": "Selected commissions"
             }
           },
           {
@@ -292,7 +285,7 @@
               "eyebrow": "Case notes",
               "paragraphs": [
                 {
-                  "text": "Both of these were handed over to in-house teams the week they launched. The real measure is whether the work still holds up two years later without me in the room. It does."
+                  "text": "Both projects now belong to the teams I built them with. Two years on, I still get the occasional photo of a departure board."
                 }
               ],
               "rows": [
@@ -305,7 +298,7 @@
                   "title": "Plainform — Site and docs"
                 }
               ],
-              "title": "Two systems that had to survive without me."
+              "title": "Nordsund Rail and Plainform"
             }
           },
           {
@@ -442,7 +435,7 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "I am Ilse. I design interfaces and write the code that runs them, from one room in Tallinn with a window I mostly ignore. Five years in-house, seven on my own, no plans to hire.",
+              "description": "My first design job was at a bank in Riga. Five years later, I moved to Tallinn and set up a desk by the window. I still work there.",
               "eyebrow": "About",
               "links": [],
               "proofItems": [
@@ -453,7 +446,7 @@
                   "label": "Solo since 2019"
                 },
                 {
-                  "label": "No employees, no plans"
+                  "label": "Independent designer"
                 }
               ],
               "title": "One person, one desk, twelve years in."
@@ -482,7 +475,7 @@
                   "text": "The rest is craft and patience: a type scale you can count on, states drawn for the bad days as well as the good ones, and code plain enough that the next person does not quietly rewrite it."
                 }
               ],
-              "title": "Decide first. Draw second. Ship on the date."
+              "title": "A page starts on paper."
             }
           },
           {
@@ -496,7 +489,7 @@
                 }
               ],
               "quote": "Ilse brings work to Thursday that she already knows is wrong somewhere, and she wants to be told where. Most people bring work they want praised.",
-              "title": "Alone at the desk, never alone with the work."
+              "title": "Thursday critiques"
             }
           },
           {
@@ -575,7 +568,7 @@
                   "text": "When a project genuinely needs a second pair of hands, I bring in one of these six rather than pretending one person can do everything. They invoice you directly and I do not take a cut — I would rather keep the recommendation clean."
                 }
               ],
-              "title": "The people I call when it is bigger than me."
+              "title": "My address book"
             }
           },
           {
@@ -602,7 +595,7 @@
                   }
                 }
               ],
-              "title": "Still reading? Then we probably get along."
+              "title": "Write to me"
             }
           }
         ],
@@ -655,7 +648,7 @@
                   "label": "No newsletter"
                 }
               ],
-              "title": "Sixty-eight notes on making things carefully."
+              "title": "Notes from my desk"
             }
           },
           {
@@ -734,7 +727,7 @@
                   }
                 }
               ],
-              "title": "Nothing here to sign up for."
+              "title": "Follow the notebook"
             }
           }
         ],
@@ -784,7 +777,7 @@
                   "label": "No pitch theatre"
                 }
               ],
-              "title": "Two paragraphs is plenty."
+              "title": "Send me a note."
             }
           },
           {
@@ -810,7 +803,7 @@
                   "type": "text"
                 }
               ],
-              "description": "No shared inbox, no assistant, no routing rules. Whichever way you write, it lands on the same screen in front of the same person.",
+              "description": "Email is the quickest way to reach me. I’m also happy to arrange a call during the working week in Tallinn.",
               "eyebrow": "How to reach me",
               "formDescription": "Five fields and only the last one matters. I would rather have two honest paragraphs than a completed form.",
               "customFields": [
@@ -847,7 +840,7 @@
               ],
               "formTitle": "Tell me what you are making",
               "submitLabel": "Send it over",
-              "title": "One inbox, and it is mine."
+              "title": "How to reach me"
             }
           },
           {
@@ -884,7 +877,7 @@
                   }
                 }
               ],
-              "title": "What you probably want to know."
+              "title": "Rates, timing and availability"
             }
           }
         ],
@@ -907,9 +900,9 @@
       "title": "Ilse Renko — Contact"
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "slug": "portfolio-solo",
-  "summary": "A quiet, near-monochrome personal site for a fictional solo designer-developer — small precise type, hairline rules, and one grudging slate accent.",
+  "summary": "A designer’s notebook with a taped studio print, case studies and essays from Tallinn.",
   "title": "Portfolio Solo",
   "version": 1
 }

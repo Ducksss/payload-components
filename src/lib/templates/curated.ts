@@ -105,7 +105,7 @@ const adaptSection = (
       const count = section.componentSlug === 'logo-cloud-marquee' ? 8 : 6
       return {
         heading: section.content.heading,
-        logos: demoLogoNames.slice(0, count).map((name) => ({ name })),
+        logos: section.content.logos ?? demoLogoNames.slice(0, count).map((name) => ({ name })),
       }
     }
     case 'integration-cluster':

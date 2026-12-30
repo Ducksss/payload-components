@@ -1,39 +1,24 @@
 # Rivermouth Trust — asset provenance
 
-The nonprofit-cause concept declares `assets: []` and ships **no runtime raster
-assets**. Every photographic surface across its five pages is derived from the
-concept's scoped theme tokens in
-`src/components/site/templates/nonprofit-cause/theme.css`, so the whole site
-re-tints from that one file.
+The Corrow, its trust, volunteers, projects, readings and locations are fictional. The inline river mark and trout stamp are original drawings.
 
-## Token-derived art in this concept
+## Photographs
 
-- **Stratified landscape plates.** Every backend-free upload placeholder
-  (`bg-muted`) is painted as a river still: a mist gradient, a dark treeline, a
-  lit waterline, water deepening toward the viewer, and a faint ripple field over
-  the water only — stacked CSS gradients keyed to two custom properties,
-  `--rv-horizon` and `--rv-shore`. Sections override those two values to change
-  the composition, so the three "reach" rows on Our Work and the estuary plate on
-  Home read as different views of the same river.
-- **The letterbox hero plate** (`hero-video` on Home) is the same recipe with a
-  lower horizon, plus a vertical scrim replacing the twin's flat photograph veil.
-- **Portrait vignettes.** Team and volunteer avatar circles take a
-  shoulders-and-sky vignette rather than a landscape, which reads as noise at
-  56–80px.
-- **Mount board, bank study, and gauge chrome** — the framed-plate mat, the
-  four-block illustration inside the giving cards, and the staff-gauge mark in
-  the header — are likewise mixed from the named `--rv-*` tokens.
+The concept uses locally hosted WebP crops of the following photographs under the [Unsplash License](https://unsplash.com/license). They illustrate fictional places and activities. The original images retain their respective copyrights. They appear only in the site preview and its captured posters. The installer ships no photography.
 
-No third-party imagery, typeface, or icon set is introduced by this concept. The
-lucide marks in the partner marquee and the icon grids come from the shared demo
-twins, not from this template.
+- `meanders.webp` (1800 × 1100) by [Dan Roizer](https://unsplash.com/photos/winding-river-through-mangrove-forest-GygPFmXGD1o). A river bends through open green meadows, seen from above.
+- `kingfisher.webp` (1080 × 690) by [Vincent van Zalinge](https://unsplash.com/photos/selective-focus-photography-of-blue-kingfisher-vUNQaTtZeOo). A kingfisher perches with its bill angled down toward the water.
+- `estuary.webp` (1320 × 825) by [Valentina Sotnikova](https://unsplash.com/photos/body-of-water-near-body-of-water-7n1PG8eOOb0). A wide reach of tidal water between two hills.
+- `valley.webp` (1040 × 1230) by [Rob Wicks](https://unsplash.com/photos/a-river-running-through-a-valley-k2V1H5bEWwY). A river winds between autumn woods and grazing fields.
+- `beck.webp` (910 × 880) by [Captain Blur Photography](https://unsplash.com/photos/sunlight-streams-through-a-mossy-forest-river-U3-V2p_lnqA). Sunlight filters through trees onto fast water in a woodland stream.
+- `shallows.webp` (790 × 605) by [pure julia](https://unsplash.com/photos/brown-and-gray-rock-on-water-B8y6uvTnEvU). Clear water runs over gravel and stones on a shallow riverbed.
+- `mill.webp` (770 × 590) by [Ujjawal Gupta](https://unsplash.com/photos/a-river-with-buildings-along-it-otyiHdtYVkA). An old riverside mill and weir.
+- `planting.webp` (1160 × 768) by [Erwin Bosman](https://unsplash.com/photos/hands-in-gloves-planting-small-seedlings-in-dark-soil-6xMClJG5dW8). Gardeners in gloves plant young trees together.
+- `ford.webp` (960 × 645) by [Jez Timms](https://unsplash.com/photos/body-of-water-surrounded-with-grass-and-trees-during-daytime-SEJO1i-YwGU). A timber path ends in grasses at the edge of a river.
+- `sapling.webp` (940 × 700) by [Ana Jovanovski](https://unsplash.com/photos/hands-planting-a-small-green-seedling-in-rich-soil-MdA-AwgUYy0). A sapling being planted in newly dug earth.
+- `hands.webp` (960 × 740) by [Hammilton Ojijo](https://unsplash.com/photos/two-pairs-of-hands-planting-a-small-green-seedling-OQC1dP2fL80). Hands cup the soil around the base of a seedling.
+- `woods.webp` (1050 × 585) by [Juho Luomala](https://unsplash.com/photos/a-river-running-through-a-lush-green-forest-4Sr9TeXWTzE). Light falls on the river through the woodland canopy.
 
-If the concept ever introduces a real asset, record it here with its path,
-source or generation method, licence, creator where applicable, and
-human-readable alt text — `tests/int/template-showcases.int.spec.ts` requires
-every declared asset to exist under `public/templates/nonprofit-cause/` with
-provenance, licence, dimensions, and alt text.
+## Posters
 
-Poster images under `posters/` are generated build artefacts, captured
-deterministically by `tools/templates/capture.ts` (`pnpm templates:capture`) from
-the concept's own preview routes. They are not third-party assets.
+Run `pnpm templates:capture` to regenerate the gallery and page posters from these previews.

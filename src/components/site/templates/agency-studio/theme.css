@@ -1,323 +1,470 @@
-/* Northline (agency-studio) scoped theme — the editorial studio direction.
- *
- * Convention (frozen contract): every rule in this file lives beneath the
- * [data-template-theme='agency-studio'] root the shell renders. We override
- * the semantic variables the demo twins consume and add template-scoped
- * tokens; we never touch :root, .dark, another template's scope, or
- * src/app/globals.css. The site stays forced-light — the ink bands below are
- * intentional dark surfaces built from named template tokens, not a theme.
- *
- * Art direction: warm paper, ink foreground, one rust accent, italic serif
- * display type (the root layout's Instrument Serif variable — italic is the
- * only loaded style, so every --font-serif use sets font-style: italic),
- * sharp print-like corners, hairline rules, full-bleed tonal bands, and
- * generous negative space. Section chrome (the catalog's rounded card frames)
- * is deliberately dissolved so pages read as one composed editorial site
- * rather than a stack of specimens. */
-
+/* Northline. The white margins, heavy type and one spot colour are shared
+   across the cover spread, project sheets and studio directory. */
 [data-template-theme='agency-studio'] {
-  /* Template palette tokens. Apricot is the rust that survives ink — the
-   * warm accent used wherever rust itself would fail AA on dark surfaces. */
-  --nl-paper: oklch(96.2% 0.014 85deg);
-  --nl-paper-deep: oklch(92.6% 0.02 84deg);
-  --nl-ink: oklch(24% 0.016 60deg);
-  --nl-ink-band: oklch(22.5% 0.016 58deg);
-  --nl-rust: oklch(47% 0.132 38deg);
-  --nl-apricot: oklch(80% 0.06 50deg);
-
-  /* Semantic variables the twins consume */
+  --nl-print: #ff512b;
+  --nl-paper: #fafaf8;
+  --nl-ink: #131310;
+  --nl-gutter: clamp(1.25rem, 3.1vw, 4rem);
+  --nl-measure: 108rem;
   --background: var(--nl-paper);
   --foreground: var(--nl-ink);
-  --card: var(--nl-paper-deep);
+  --card: var(--nl-paper);
   --card-foreground: var(--nl-ink);
   --popover: var(--nl-paper);
   --popover-foreground: var(--nl-ink);
   --primary: var(--nl-ink);
   --primary-foreground: var(--nl-paper);
-  --secondary: oklch(90.5% 0.022 82deg);
+  --secondary: #ebebe7;
   --secondary-foreground: var(--nl-ink);
-  --muted: oklch(91.5% 0.02 83deg);
-  --muted-foreground: oklch(41% 0.024 55deg);
-  --accent: oklch(89.5% 0.032 68deg);
+  --muted: #e2e2de;
+  --muted-foreground: #42423d;
+  --accent: #e9e9e3;
   --accent-foreground: var(--nl-ink);
-  --brand: var(--nl-rust);
+  --brand: #ac260a;
   --brand-foreground: var(--nl-paper);
-  --border: oklch(84.5% 0.024 80deg);
-  --input: oklch(79% 0.026 78deg);
-  --ring: var(--nl-rust);
-
-  /* Print-sharp geometry: --radius feeds the sm–xl scale (their calc()
-   * values keep the var() reference through @theme inline); the named
-   * container radii are inlined literals, so those are zeroed by the
-   * class rule below. */
+  --border: #c8c8c1;
+  --input: #adada4;
+  --ring: #ac260a;
   --radius: 0px;
   --radius-2xl: 0px;
-
-  /* Larger, more confident display scale than the catalog default */
-  --text-4xl: 2.75rem;
-  --text-4xl--line-height: 1.12;
-  --text-5xl: 3.625rem;
-  --text-5xl--line-height: 1.06;
-  --text-6xl: 4.5rem;
-  --text-6xl--line-height: 1.03;
-
-  background-color: var(--background);
+  --tracking-eyebrow: 0.06em;
+  background: var(--background);
   color: var(--foreground);
-}
 
-[data-template-theme='agency-studio'] ::selection {
-  background-color: color-mix(in oklab, var(--nl-rust) 30%, transparent);
-}
-
-/* The named container radii (--radius-inset/card/panel/frame) are @theme
- * inline — their literal values are baked into the utilities — so the
- * print-sharp geometry is enforced at element level instead. rounded-full
- * (pills, avatar monograms) is deliberately left alone. */
-[data-template-theme='agency-studio']
-  :is(
-    .rounded-frame,
-    .rounded-panel,
-    .rounded-card,
-    .rounded-inset,
-    .rounded-2xl,
-    .rounded-xl,
-    .rounded-lg
-  ) {
-  border-radius: 0;
-}
-
-/* ————— Editorial typography —————
- * Display headlines (the twins' .tracking-display titles) switch to the
- * Instrument Serif accent the root layout already loads. The loaded face is
- * italic-only, so italic is declared to match it exactly. */
-[data-template-theme='agency-studio'] .tracking-display {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-
-/* Section-level .tracking-title headlines (testimonial wall, community) join
- * the serif voice; the size guard keeps card titles, FAQ questions, and
- * other small tracking-title elements in Geist. */
-[data-template-theme='agency-studio'] [data-template-canvas] .text-3xl.tracking-title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-/* Eyebrows become rust monospace index labels — square, wide-tracked,
- * closer to a printed folio mark than a pill badge. Scoped to the visual
- * canvas so the shell's own mono strips keep their explicit colors. */
-[data-template-theme='agency-studio'] [data-template-canvas] .tracking-eyebrow {
-  border-color: color-mix(in oklab, var(--nl-rust) 45%, transparent);
-  border-radius: 0;
-  color: var(--nl-rust);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.22em;
-}
-
-/* ————— Section canvas —————
- * The shell renders full-bleed; each section supplies its own gutters via the
- * twin's frame padding. The catalog frame chrome (border, wash, radius) is
- * dissolved so sections sit directly on the page like plates in a printed
- * portfolio, separated by hairline rules and tonal bands instead of cards. */
-[data-template-theme='agency-studio'] [data-template-section] > [aria-hidden='true'] {
-  margin-inline: auto;
-  max-width: 96rem;
-}
-
-[data-template-theme='agency-studio']
-  [data-template-section]
-  > [aria-hidden='true']
-  > div:first-child {
-  background-color: transparent;
-  border-color: transparent;
-  border-radius: 0;
-}
-
-/* Vertical rhythm belongs to the shell, not the twins. */
-[data-template-theme='agency-studio'] [data-template-section] {
-  padding-block: 1.75rem;
-}
-
-@media (min-width: 1024px) {
-  [data-template-theme='agency-studio'] [data-template-section] {
-    padding-block: 3rem;
+  & ::selection {
+    background: var(--nl-print);
+    color: var(--nl-ink);
   }
-}
 
-/* Hairline rules between plates on the same paper surface. */
-[data-template-theme='agency-studio']
-  [data-template-section][data-tone='base']
-  + [data-template-section][data-tone='base'] {
-  border-top: 1px solid var(--border);
-}
-
-/* ————— Tonal bands —————
- * muted: a deeper sheet of the same paper stock. Inner panels keep reading
- * as paper plates against it. */
-[data-template-theme='agency-studio'] [data-template-section][data-tone='muted'] {
-  --card: oklch(89.5% 0.024 82deg);
-  --border: oklch(81.5% 0.026 80deg);
-
-  background-color: var(--nl-paper-deep);
-}
-
-/* contrast: a full-bleed ink band. Every semantic variable is remapped so
- * the twins' paper-first markup (bg-background, text-foreground, border-
- * border) resolves to a coherent dark editorial surface with AA contrast. */
-[data-template-theme='agency-studio'] [data-template-section][data-tone='contrast'] {
-  --background: oklch(27% 0.018 60deg);
-  --foreground: oklch(95.5% 0.015 85deg);
-  --card: oklch(27% 0.018 60deg);
-  --card-foreground: oklch(95.5% 0.015 85deg);
-  --primary: oklch(95.5% 0.015 85deg);
-  --primary-foreground: var(--nl-ink);
-  --secondary: oklch(32% 0.018 60deg);
-  --secondary-foreground: oklch(95.5% 0.015 85deg);
-  --muted: oklch(31% 0.018 60deg);
-  --muted-foreground: oklch(78% 0.02 78deg);
-  --accent: oklch(33% 0.02 60deg);
-  --accent-foreground: oklch(95.5% 0.015 85deg);
-  --border: oklch(39% 0.02 62deg);
-  --input: oklch(44% 0.02 62deg);
-
-  background-color: var(--nl-ink-band);
-  color: var(--foreground);
-  padding-block: 3rem;
-}
-
-@media (min-width: 1024px) {
-  [data-template-theme='agency-studio'] [data-template-section][data-tone='contrast'] {
-    padding-block: 4.5rem;
+  & .northline-nav {
+    min-height: clamp(4.5rem, 6vw, 6.25rem);
+    margin: auto;
+    max-width: var(--nl-measure);
+    padding-inline: var(--nl-gutter);
   }
-}
 
-/* Rust eyebrows fail AA on ink, so contrast bands use the apricot mark. */
-[data-template-theme='agency-studio'] [data-tone='contrast'] .tracking-eyebrow {
-  border-color: color-mix(in oklab, var(--nl-apricot) 45%, transparent);
-  color: var(--nl-apricot);
-}
+  & header nav > div > a:last-child {
+    font-weight: 600;
+  }
 
-/* ————— The cover (home hero-kinetic title sequence) —————
- * The kinetic hero runs as Northline's own title sequence, printed on the
- * same paper as the masthead: the section sits flush beneath it (no band, no
- * padding of its own — the twin's frame padding is the whole rhythm), the ink
- * plate irises open like a film still tipped into the page, and the
- * discipline marquee runs along the bottom edge as a full-bleed index strip.
- * The twin's own frame chrome is already dissolved by the canvas rules. */
-[data-template-theme='agency-studio'] [data-template-section='cover'] {
-  padding-block: 0;
-}
+  & .northline-signature {
+    font-size: clamp(3rem, 19vw, 16rem);
+    letter-spacing: -0.073em;
+    margin-inline-start: -0.055em;
+    font-weight: 600;
+    line-height: 0.96;
+  }
 
-[data-template-theme='agency-studio'] [data-template-section='cover'] > [aria-hidden='true'] {
-  max-width: none;
-}
+  &
+    :is(
+      .rounded-frame,
+      .rounded-panel,
+      .rounded-card,
+      .rounded-inset,
+      .rounded-2xl,
+      .rounded-xl,
+      .rounded-lg,
+      .rounded-md
+    ) {
+    border-radius: 0;
+    box-shadow: none;
+  }
 
-/* The serif override above puts the whole manifesto in Instrument Serif
- * italic, which would swallow the component's own serif-italic closing word —
- * so the closing word lands in rust instead, with its tracking normalized to
- * the rest of the line (one voice, one accent). */
-[data-template-theme='agency-studio']
-  [data-template-section='cover']
-  .tracking-display
-  .font-serif.tracking-title {
-  color: var(--nl-rust);
-  letter-spacing: -0.015em;
-}
+  & .tracking-display {
+    font-size: clamp(2.15rem, 4.25vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.066em;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+  }
 
-/* One rust mark per zone: the eyebrow keeps the house rust-mono folio
- * treatment, so the proof items step back to ink (their mono numerals stay
- * rust) and the marquee reads as an ink index with rust diamonds. */
-[data-template-theme='agency-studio'] [data-template-section='cover'] .text-xs.tracking-eyebrow {
-  color: var(--muted-foreground);
-}
+  & [data-template-canvas] .tracking-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: 0;
+    padding: 0;
+    color: var(--foreground);
+    background: transparent;
+  }
 
-[data-template-theme='agency-studio'] [data-template-section='cover'] .text-lg.tracking-eyebrow {
-  color: color-mix(in oklab, var(--nl-ink) 82%, transparent);
-  font-weight: 400;
-}
+  & [data-template-canvas] .rounded-full.tracking-eyebrow::before {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--nl-print);
+    content: '';
+    margin-inline-end: 0.5rem;
+    flex-shrink: 0;
+  }
 
-/* The reduced-motion marquee fallback (a static wrapped index) follows the
- * same quiet ink treatment as the moving strip. */
-[data-template-theme='agency-studio'] [data-template-section='cover'] li.text-sm.tracking-eyebrow {
-  color: var(--muted-foreground);
-}
+  & [data-template-section] > [aria-hidden] {
+    margin-inline: auto;
+    max-width: var(--nl-measure);
+  }
 
-/* Full-bleed marquee: the twin's negative margins only escape its frame
- * padding, not the centered max-width column — this margin re-derives the
- * bleed from the viewport at every width. The frame's overflow-hidden clips
- * the scrollbar-width excess, so the strip can never widen the page. */
-[data-template-theme='agency-studio'] [data-template-section='cover'] div.border-t {
-  margin-inline: calc(50% - 50vw);
-}
+  & [data-template-section] > [aria-hidden] > .rounded-frame {
+    background: transparent;
+    border: 0;
+    padding: clamp(3.25rem, 7.5vw, 8rem) var(--nl-gutter);
+  }
 
-/* Print-flat plate: the hairline border does the framing work; the catalog's
- * drop shadow reads as screen chrome on paper. */
-[data-template-theme='agency-studio'] [data-template-section='cover'] .shadow-xl {
-  box-shadow: none;
-}
+  & [data-template-section] + [data-template-section] {
+    border-top: 1px solid var(--border);
+  }
 
-/* ————— The Work reel (hero-video) —————
- * The Work page is the only inner page whose header is an image: the twin
- * composes a full-bleed plate (bg-muted base → from-muted/via-accent/to-muted
- * rake → a foreground gradient at the foot → a flat foreground veil) and sets
- * the title over it in paper. Untuned that stack averages to one flat warm
- * brown, because the twin's veil is calibrated to sit on a photograph and this
- * site ships none. The inks below turn it into the same dusk-with-one-rust-
- * horizon still the home cover tips into the page, held for a whole band.
- * Selected on the frame's own bg-foreground, which only hero-video carries —
- * the other four inner heroes are hero-basic and keep this scope untouched. */
-[data-template-theme='agency-studio']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground {
-  /* The still's two inks: a warmed ink for the field, rust for the rake. */
-  --muted: color-mix(in oklab, var(--nl-ink) 84%, var(--nl-rust));
-  --accent: var(--nl-rust);
-}
+  & [data-tone='muted'] {
+    background-color: var(--secondary);
+  }
 
-/* The veil is a photograph-darkener with no photograph under it; at 70% it
- * erases the rake entirely. A third of that leaves the dusk visible and still
- * holds the paper headline above 12:1 (the apricot folio mark measures 7.6:1,
- * the proof chips 13.5:1). */
-[data-template-theme='agency-studio']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground
-  .bg-foreground\/70 {
-  background-color: color-mix(in oklab, var(--nl-ink) 32%, transparent);
-}
+  & [data-tone='contrast'] {
+    --background: #22221f;
+    --foreground: var(--nl-paper);
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --primary: var(--nl-paper);
+    --primary-foreground: var(--nl-ink);
+    --muted-foreground: #d2d2ca;
+    --border: #53534c;
+    --brand: var(--nl-print);
+    background: var(--nl-ink);
+    color: var(--foreground);
+  }
 
-/* One rust horizon, struck across the upper quarter — the cover plate's
- * device, printed on the reel and kept clear of the type below it. */
-[data-template-theme='agency-studio']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground
-  .absolute.inset-0.bg-muted {
-  background-image: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in oklab, var(--nl-rust) 85%, transparent) 14%,
-    color-mix(in oklab, var(--nl-rust) 85%, transparent) 86%,
-    transparent
-  );
-  background-position: 0 24%;
-  background-repeat: no-repeat;
-  background-size: 100% 1px;
-}
+  & [data-template-section='cover'] {
+    & > [aria-hidden] > .rounded-frame {
+      padding-block: clamp(1.25rem, 3.1vw, 3.5rem) 0;
+    }
 
-/* Rust fails AA on the reel's ink, so the folio mark switches to apricot —
- * the same swap the contrast bands make. */
-[data-template-theme='agency-studio']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground
-  .tracking-eyebrow {
-  border-color: color-mix(in oklab, var(--nl-apricot) 45%, transparent);
-  color: var(--nl-apricot);
+    & .max-w-6xl {
+      max-width: none;
+      display: grid;
+      align-items: end;
+      grid-template-columns: minmax(0, 2.04fr) minmax(0, 1fr);
+      gap: clamp(1.4rem, 3vw, 3.5rem) clamp(1rem, 3vw, 3rem);
+    }
+
+    & .max-w-6xl > div:first-child {
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    & .tracking-eyebrow .rounded-full {
+      background: var(--nl-print);
+      border-radius: 0;
+    }
+    & .tracking-display {
+      font-size: min(15.6vw, 16.8rem);
+      margin-inline-start: -0.055em;
+      line-height: 0.9;
+      letter-spacing: -0.073em;
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+
+    /* The final word in the kinetic block is the entire wordmark. */
+    & .tracking-display .font-serif {
+      font-family: inherit;
+      font-style: normal;
+      letter-spacing: inherit;
+    }
+    & .max-w-6xl > div:nth-child(2) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding-block-end: 0.5vw;
+    }
+    & .max-w-6xl > div:nth-child(2) > p {
+      min-width: 0;
+      max-width: 21ch;
+      font-size: clamp(1.2rem, 2.15vw, 2.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    & .max-w-6xl > div:nth-child(2) .gap-3 {
+      flex-flow: row wrap;
+      gap: 0.75rem 1.5rem;
+    }
+    & .inline-flex.h-10 {
+      color: var(--foreground);
+      background: transparent;
+      border-width: 0 0 1px;
+      border-color: currentColor;
+      padding: 0 0 0.2rem;
+      height: auto;
+    }
+    & .inline-flex.h-10::after {
+      content: ' ↗' / '';
+      margin-inline-start: 0.3rem;
+    }
+    & figure {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(0.4rem, 1vw, 1.25rem);
+    }
+    & figure > div {
+      border: 0;
+      aspect-ratio: auto;
+      isolation: isolate;
+      background: #0d393c;
+    }
+
+    /* Keep the animated plate and its parallax layer. Only the synthetic
+       film still is replaced by the Tidewater campaign photograph. */
+    & figure .bg-foreground > div {
+      background: url('/templates/agency-studio/tidewater.webp') center / cover;
+    }
+    & figure .bg-foreground > div > div,
+    & figure > div > span {
+      display: none;
+    }
+
+    & figure > div::after {
+      content: 'Tidewater';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      color: white;
+      font-size: min(8.95vw, 9.6rem);
+      letter-spacing: -0.08em;
+      font-weight: 600;
+      background: linear-gradient(0deg, transparent, #04242691 47%, #04242691 53%, transparent);
+    }
+    & figure::after {
+      content: '';
+      grid-column: 2;
+      grid-row: 1;
+      background: var(--nl-print) url('/templates/agency-studio/cobalt.svg') center/contain
+        no-repeat;
+      aspect-ratio: 8/9;
+      width: 100%;
+    }
+    & figcaption {
+      grid-column: 1/-1;
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--foreground);
+    }
+    & figcaption span {
+      display: none;
+    }
+    & .max-w-6xl > .border-t {
+      grid-column: 1/-1;
+      margin: 0;
+      & ul {
+        padding-inline: 0;
+      }
+      & .tracking-eyebrow {
+        font-size: 0.9rem;
+        letter-spacing: 0;
+      }
+    }
+  }
+
+  /* The studio and services pages open like programme sheets. The work
+     index instead opens on a full-bleed detail of the print commission. */
+  & [data-template-section='hero'] {
+    & .tracking-display {
+      font-size: clamp(2.75rem, 6.25vw, 6.25rem);
+    }
+    & .max-w-4xl {
+      max-width: none;
+    }
+    & .max-w-4xl .max-w-3xl {
+      max-width: none;
+      gap: 2rem;
+    }
+    & .max-w-4xl .rounded-full.text-sm {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 0;
+    }
+    & > [aria-hidden] > .bg-foreground {
+      padding: 0;
+    }
+    & .bg-foreground > .bg-muted {
+      background:
+        linear-gradient(90deg, #0d0d0cbf, #0d0d0c70),
+        url('/templates/agency-studio/tidewater.webp') center/cover;
+      & > div {
+        display: none;
+      }
+    }
+    & .bg-foreground .tracking-eyebrow {
+      color: var(--background);
+    }
+  }
+
+  &[data-northline-page='services'] {
+    --nl-opener: url('/templates/agency-studio/atrium.webp');
+  }
+  &[data-northline-page='about'] {
+    --nl-opener: url('/templates/agency-studio/studio.webp');
+  }
+  &[data-northline-page='contact'] {
+    --nl-opener: url('/templates/agency-studio/facade.webp');
+  }
+  & [data-template-section='hero'] .rounded-frame:not(.bg-foreground) {
+    display: grid;
+    align-items: center;
+    gap: 3vw;
+    grid-template-columns: 1.35fr 1fr;
+    padding-block: clamp(1.25rem, 3.5vw, 4rem);
+    &::after {
+      content: '';
+      aspect-ratio: 1.07;
+      width: 100%;
+      background: var(--nl-opener) center/cover;
+    }
+  }
+
+  & [data-template-section='practice'] {
+    & .max-w-5xl {
+      max-width: none;
+    }
+    & .max-w-2xl {
+      margin: 0;
+      text-align: start;
+      align-items: flex-start;
+    }
+    & .rounded-panel .bg-muted {
+      background: url('/templates/agency-studio/studio.webp') center/cover;
+    }
+  }
+  & [data-template-section='founders'] .w-full.bg-muted {
+    background: url('/templates/agency-studio/atrium.webp') center/cover;
+  }
+  &
+    :is(
+      [data-template-section='approach'],
+      [data-template-section='disciplines'],
+      [data-template-section='method']
+    )
+    [data-slot='card'] {
+    background: transparent;
+    border-width: 1px 0 0;
+    border-color: currentColor;
+    & > div {
+      padding-inline: 0;
+    }
+  }
+  & [data-template-section='disciplines'] [data-slot='card'] {
+    counter-increment: nl-discipline;
+    & > div:first-child {
+      display: none;
+    }
+    &::before {
+      content: counter(nl-discipline, decimal-leading-zero) / '';
+      display: block;
+      font: normal 1rem/1 var(--font-mono);
+      padding-top: 1rem;
+      color: var(--brand);
+    }
+  }
+  & [data-template-section='disciplines'] .grid {
+    counter-reset: nl-discipline;
+  }
+  & [data-template-section='clients'] .rounded-frame {
+    padding-block: 2.75rem;
+  }
+  & [data-template-section='voices'] blockquote {
+    font-size: clamp(1.7rem, 3.3vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  & :is([data-template-section='principals'], [data-template-section='roster']) {
+    & .grid > div {
+      gap: 0.25rem;
+    }
+    & .grid .size-20 {
+      display: none;
+    }
+    & .grid .text-sm {
+      font-size: 1.25rem;
+      letter-spacing: -0.04em;
+      font-weight: 550;
+      line-height: 1.15;
+    }
+    & .grid .text-xs {
+      font-size: 0.875rem;
+    }
+  }
+  & [data-template-section='community'] .flex-wrap {
+    background: url('/templates/agency-studio/facade.webp') center 55% / cover;
+    aspect-ratio: 2;
+    width: 100%;
+    & > div {
+      display: none;
+    }
+  }
+  & [data-template-section='lead'] .rounded-inset > .bg-muted,
+  & [data-template-section='deliverables'] .aspect-video {
+    background: url('/templates/agency-studio/letterpress.webp') center/cover;
+  }
+  & [data-template-section='deliverables'] .aspect-video > div {
+    display: none;
+  }
+  & [data-template-section='deliverables'] .aspect-video {
+    background: var(--nl-print) url('/templates/agency-studio/cobalt.svg') center 24% / cover;
+  }
+  & [data-template-section='deliverables'] .grid > div:last-child > .aspect-video {
+    background-image: url('/templates/agency-studio/tidewater.webp');
+  }
+  & [data-template-section='case-studies'] .grid .rounded-card .bg-muted {
+    background: url('/templates/agency-studio/facade.webp') center/cover;
+  }
+  & [data-template-section='case-studies'] .grid:last-child .rounded-card .bg-muted {
+    background-image: url('/templates/agency-studio/tidewater.webp');
+  }
+  & [data-template-section='feature'] .w-full.bg-muted {
+    background: url('/templates/agency-studio/atrium.webp') center/cover;
+  }
+  & [data-template-section='philosophy'] .w-full.bg-muted {
+    background: url('/templates/agency-studio/letterpress.webp') center/cover;
+  }
+  & [data-template-section='cta'] {
+    background: var(--nl-print);
+    --background: var(--nl-print);
+    --muted-foreground: var(--nl-ink);
+    --border: var(--nl-ink);
+    & .rounded-2xl {
+      background: transparent;
+      border: 0;
+    }
+  }
+  @media (max-width: 800px) {
+    & [data-template-section='cover'] {
+      & .max-w-6xl {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      & .tracking-display {
+        font-size: 23vw;
+      }
+      & .max-w-6xl > div:nth-child(2) > p {
+        max-width: 29ch;
+      }
+      & figure {
+        grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      }
+      & figure > div::after {
+        font-size: 9.1vw;
+      }
+      & figcaption {
+        font-size: 0.72rem;
+      }
+    }
+    & [data-template-section='hero'] .rounded-frame:not(.bg-foreground) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      &::after {
+        aspect-ratio: 1.5;
+      }
+    }
+  }
 }

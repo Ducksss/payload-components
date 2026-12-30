@@ -146,6 +146,7 @@ export type ContactRoutingFormDemoContent = {
    `@/components/site/demos/DemoLogos` rather than carrying logo data here. */
 export type LogoCloudDemoContent = {
   heading: string
+  logos?: { name: string }[]
   links?: { link: DemoLinkData }[]
 }
 

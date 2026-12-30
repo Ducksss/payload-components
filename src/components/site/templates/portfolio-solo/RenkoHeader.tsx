@@ -9,15 +9,7 @@ import type { TemplateShowcase } from '@/lib/templates/types'
 import { templatePreviewHref } from '@/lib/templates/registry'
 import { cn } from '@/utilities/ui'
 
-/* Ilse Renko's masthead — one thin deck, aligned to the same 64rem measure the
- * sections use, so the wordmark sits exactly above the content edge.
- *
- * Deliberately still: no entrance animation, no scroll behaviour, no second
- * deck. The only moving part in the whole shell is the footer sign-off. The one
- * mark of state is a slate hairline under the current page — the accent's first
- * of about five appearances per page.
- *
- * Interactive semantics live here, never inside the visual canvas. The mobile
+/* Interactive semantics live here, never inside the visual canvas. The mobile
  * disclosure follows the house pattern from src/components/site/SiteHeader.tsx:
  * a real <button> carrying aria-expanded + aria-controls, Escape closes and
  * returns focus to the trigger, pointerdown outside closes, route changes
@@ -62,22 +54,31 @@ export function RenkoHeader({
   }, [pathname])
 
   return (
-    <header data-ir-menu className="sticky top-0 z-40 border-b border-border bg-background">
+    <header data-ir-menu className="sticky top-0 z-40 bg-background">
       <nav
         aria-label="Ilse Renko site navigation"
-        className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-12"
+        className="ir-nav mx-auto flex items-center justify-between gap-6"
       >
         <Link
           href={templatePreviewHref(template.slug)}
-          className="flex items-baseline gap-3 text-foreground"
+          className="flex items-center gap-2 text-foreground"
         >
-          <span className="text-sm font-medium tracking-tight">Ilse Renko</span>
-          <span aria-hidden="true" className="hidden text-muted-foreground sm:inline">
-            ·
-          </span>
-          <span className="hidden font-mono text-xs lowercase text-muted-foreground sm:inline">
-            designer &amp; developer
-          </span>
+          <svg aria-hidden="true" viewBox="0 0 40 40" width="32" height="32">
+            <g fill="currentColor">
+              {Array.from({ length: 8 }, (_, i) => (
+                <ellipse
+                  key={i}
+                  cx="20"
+                  cy="9"
+                  rx="4.2"
+                  ry="9"
+                  transform={`rotate(${i * 45} 20 20)`}
+                />
+              ))}
+            </g>
+            <circle cx="20" cy="20" r="4" fill="var(--background)" />
+          </svg>
+          <span className="text-lg font-semibold tracking-tight">Ilse Renko</span>
         </Link>
 
         <div className="hidden items-center gap-6 md:flex">
@@ -114,9 +115,9 @@ export function RenkoHeader({
           aria-controls="portfolio-solo-navigation"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-8 items-center border border-border px-2.5 font-mono text-xs lowercase text-foreground transition-colors hover:border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+          className="inline-flex h-11 items-center px-2.5 text-base font-medium text-foreground transition-colors hover:border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
         >
-          {open ? 'close' : 'menu'}
+          {open ? 'Close' : 'Menu'}
         </button>
       </nav>
 

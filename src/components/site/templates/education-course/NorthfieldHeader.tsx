@@ -13,36 +13,7 @@ import { cn } from '@/utilities/ui'
 
 import { NorthfieldMark } from './NorthfieldMark'
 
-/* Northfield chrome — a masthead over a term strip.
- *
- * Deck one is the masthead: the specimen mark, the wordmark, the page index, and
- * one filled action. Deck two is the term strip, which is the shell's share of
- * the concept's information architecture: the six modules as six ticks, with the
- * one currently in session marked in highlighter. It is static — no pulse, no
- * infinite animation — and hidden below md, where the sticky masthead has to stay
- * short.
- *
- * The masthead slides down from behind the top edge rather than fading. An
- * opacity entrance would alpha-composite the filled ink action toward the chalk
- * beneath it and transiently drop it below AA, which axe scans catch.
- *
- * The mobile disclosure follows the house pattern from
- * src/components/site/SiteHeader.tsx — a real <button> carrying aria-expanded and
- * aria-controls, Escape closes and returns focus to the trigger, pointerdown
- * outside closes, route changes close, no focus trap. */
-
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1]
-
-/* Six modules; the third is the one in session this term. Fictional, like every
-   other figure in the concept. */
-const MODULE_TICKS = [
-  { state: 'done' },
-  { state: 'done' },
-  { state: 'now' },
-  { state: 'ahead' },
-  { state: 'ahead' },
-  { state: 'ahead' },
-] as const
 
 export function NorthfieldHeader({
   activePath,
@@ -56,6 +27,7 @@ export function NorthfieldHeader({
   const triggerRef = useRef<HTMLButtonElement>(null)
   const reduceMotion = useReducedMotion() ?? false
   const enrollHref = templatePreviewHref(template.slug, 'enroll')
+  const sections = template.navigation.filter((item) => item.path !== 'enroll')
 
   useEffect(() => {
     if (!open) return
@@ -93,22 +65,19 @@ export function NorthfieldHeader({
     >
       <nav
         aria-label="Northfield School site navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
+        className="mx-auto flex h-[4.75rem] max-w-[84rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12"
       >
         <Link
           aria-label="Northfield School home"
-          className="flex shrink-0 items-baseline gap-2.5 text-foreground"
+          className="flex shrink-0 items-center gap-2.5 text-foreground"
           href={templatePreviewHref(template.slug)}
         >
           <NorthfieldMark />
-          <span className="text-base font-medium tracking-title">Northfield School</span>
-          <span aria-hidden="true" className="nf-masthead-sub hidden xl:inline">
-            School of practical typography
-          </span>
+          <span className="nf-school-name">Northfield School</span>
         </Link>
 
         <div className="hidden items-baseline gap-1 md:flex">
-          {template.navigation.map((item, index) => {
+          {sections.map((item, index) => {
             const active = activePath === item.path
 
             return (
@@ -148,10 +117,11 @@ export function NorthfieldHeader({
 
         <div className="flex items-center gap-3">
           <Link
-            className="nf-action hidden h-9 items-center px-4 text-sm font-medium lg:inline-flex"
+            className="nf-action hidden h-11 items-center gap-5 px-4 text-sm font-medium md:inline-flex"
             href={enrollHref}
+            aria-current={activePath === 'enroll' ? 'page' : undefined}
           >
-            Enroll
+            Enroll <span aria-hidden="true">↗</span>
           </Link>
 
           <div className="relative md:hidden" data-nf-menu>
@@ -159,7 +129,7 @@ export function NorthfieldHeader({
               aria-controls="education-course-navigation"
               aria-expanded={open}
               aria-label={open ? 'Close navigation' : 'Open navigation'}
-              className="nf-trigger inline-flex h-9 items-center gap-2 px-2.5 text-xs uppercase tracking-eyebrow text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="nf-trigger inline-flex h-11 items-center gap-2 px-2.5 text-xs uppercase tracking-eyebrow text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => setOpen((value) => !value)}
               ref={triggerRef}
               type="button"
@@ -179,11 +149,11 @@ export function NorthfieldHeader({
             </button>
 
             <div
-              className="nf-menu absolute right-0 top-11 z-50 flex w-64 flex-col"
+              className="nf-menu absolute right-0 top-12 z-50 flex w-64 flex-col"
               hidden={!open}
               id="education-course-navigation"
             >
-              {template.navigation.map((item, index) => {
+              {sections.map((item, index) => {
                 const active = activePath === item.path
 
                 return (
@@ -207,6 +177,7 @@ export function NorthfieldHeader({
               <Link
                 className="nf-action m-2 inline-flex h-9 items-center justify-center px-3 text-sm font-medium"
                 href={enrollHref}
+                aria-current={activePath === 'enroll' ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
                 Enroll
@@ -215,21 +186,6 @@ export function NorthfieldHeader({
           </div>
         </div>
       </nav>
-
-      <div className="nf-term-strip hidden md:block">
-        <div className="mx-auto flex h-9 max-w-6xl items-center justify-between gap-6 px-5 text-xs uppercase tracking-eyebrow text-muted-foreground sm:px-8">
-          <span className="inline-flex items-center gap-3">
-            Michaelmas term
-            <span aria-hidden="true" className="inline-flex items-center gap-1">
-              {MODULE_TICKS.map((tick, index) => (
-                <span className="nf-tick" data-state={tick.state} key={index} />
-              ))}
-            </span>
-            <span className="hidden lg:inline">Module three in session</span>
-          </span>
-          <span>Enrolment for the next cohort closes 12 September</span>
-        </div>
-      </div>
     </motion.header>
   )
 }

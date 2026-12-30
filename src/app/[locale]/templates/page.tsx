@@ -3,7 +3,7 @@ import Link from '@/i18n/Link'
 import { getTranslations } from 'next-intl/server'
 
 import { JsonLd } from '@/components/seo/JsonLd'
-import { Eyebrow, Section, SectionHeading } from '@/components/site/section'
+import { Section, SectionHeading } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { TranslationNotice } from '@/components/site/TranslationNotice'
@@ -105,31 +105,29 @@ export default async function TemplatesPage() {
         id="main"
         className="flex-1"
       >
-        <section className="border-b border-border bg-muted/25">
-          <div className="container grid gap-2.5 py-3.5 sm:py-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-8 lg:py-6">
-            <div className="max-w-3xl">
-              <Eyebrow>{t('eyebrow')}</Eyebrow>
-              <h1 className="mt-1.5 text-balance font-sans text-[1.5rem] font-semibold leading-[1.12] tracking-heading text-foreground sm:text-3xl lg:text-[2.125rem]">
-                {t('title')}
-              </h1>
-            </div>
-
-            <p className="rounded-lg border border-border bg-background px-2.5 py-2 text-xs leading-[1.45] text-muted-foreground sm:px-3 sm:text-[13px] sm:leading-5">
-              <span className="me-2 inline-flex align-baseline whitespace-nowrap rounded-full border border-brand-200 bg-brand-50 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-eyebrow text-brand">
-                {t('status')}
-              </span>
-              {t('disclosure')}
-            </p>
-          </div>
-        </section>
+        <header className="container pt-6 sm:pt-10 lg:pt-12">
+          <h1 className="text-balance text-[clamp(1.5rem,7.7vw,1.875rem)] font-semibold leading-[1.1] tracking-heading text-foreground sm:text-4xl lg:text-[2.75rem]">
+            {t('title')}
+          </h1>
+          <p className="mt-2 max-w-3xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <span className="sr-only">{t('status')}. </span>
+            {t('disclosure')}
+          </p>
+        </header>
 
         <section aria-label={t('showcases')}>
-          <div className="container py-4 sm:py-6 lg:py-8">
+          <div className="container pb-10 pt-5 sm:pb-14 sm:pt-7">
             <TemplateGalleryFilter
               categories={localizedCategories}
               items={templateShowcases.map((template, index) => ({
                 card: <TemplateCard priority={index < 3} template={template} />,
                 category: template.category,
+                keywords: [
+                  template.title,
+                  t(`categories.${template.category}`),
+                  template.pages[0].title,
+                  ...template.visualTone,
+                ].join(' '),
                 slug: template.slug,
               }))}
             />

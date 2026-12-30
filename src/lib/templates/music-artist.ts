@@ -1,60 +1,79 @@
 import type { TemplateShowcase } from './types'
 
-/* Music — "Pale Meridian", a fictional four-piece band on tour behind their
- * fourth record, "Sodium Lights".
- *
- * Art direction: the gig poster — the gallery's flyposted dark. Sodium-lamp
- * amber on near-black indigo, bone-white type, heavy tight-set headlines,
- * ticket-perforation rules, and every image surface token-derived (wet walls,
- * blind-slat light, painted record sleeves — no raster assets, no likenesses).
- * Deliberately NOT the gallery's other dark: Frameworks '26 (event-conference)
- * is institutional and lanyarded — electric violet, monospace track labels, a
- * printed programme. Pale Meridian is flyposted and personality-led — amber
- * sticker eyebrows, a tour-date table, one zine pull quote, and a band who
- * write their own letters.
- *
- * The register this concept owns: nocturnal, loud, human. The information
- * architecture is a date table and a discography; the one recurring action is
- * joining the mailing list ("the letters") — the band's own channel, warm and
- * plain-spoken, never funnel-shaped.
- *
- *   Home     the poster wall: the record, the next four nights, one clipping,
- *            a letter excerpt, and the list
- *   Tour     the working heart: every night of the autumn run as a date
- *            table, the road ledger, and the before-doors questions
- *   Music    the discography as four token-drawn sleeves, the liner-note
- *            story, where to listen, and the clippings wall
- *   About    the room above the laundrette: the story, the six faces, the
- *            wall, and the scene
- *   Contact  four channels that all reach a person, and the form that goes up
- *            the stairs
- *
- * Canonical facts, kept consistent across every page: four members — Vesper
- * Lindqvist (voice, guitar), Row Okafor (bass), Juno Marsh (drums), Kit
- * Aldercott (keys, tape loops); formed nine years ago above a laundrette on
- * Meridian Street in Fennworth, which named the band; four records — Meridian
- * Street, Passing Places, The Slow Hours, Sodium Lights — all on their own
- * label, Laundrette Tapes; the autumn tour runs eighteen nights, Old Casino
- * open most of them, strings on the seated nights; Mabel Finch manages them;
- * Dot Szabó does front of house.
- *
- * Everything is fictional: the band, the members, the label, the support act,
- * the venues, the cities, the zines and radio shows quoted, and every figure.
- * No charting body, awards show, streaming platform, performing-rights
- * society, or real publication is named or invented as an authority — press
- * quotes come from explicitly invented zines and the copy says so on the
- * surface. Tickets are always "from each venue's own box office" — this site
- * sells nothing. Email uses the reserved `.example` domain. There are NO
- * currency amounts anywhere; records are "at the shows", "on the shelf at the
- * label", or "wherever you listen". All copy stays editor-shaped
- * (demo-content types); layout belongs to the twins and to the Pale Meridian
- * shell and theme. */
+/* Pale Meridian is a fictional band on its own label, Laundrette Tapes. Keep
+ * the eleven dates aligned with the marquee and the two tour tables. The
+ * stage stills and sleeves belong to the preview, never the installed data.
+ * No real venue, act, publication or streaming service is endorsed here. */
 
 export const musicArtistTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'Silhouette at a keyboard beneath a red stage light',
+      height: 2240,
+      license: 'Unsplash License',
+      path: '/templates/music-artist/stage.webp',
+      provenance:
+        'Ilona K. · https://unsplash.com/photos/musician-playing-instruments-on-a-dimly-lit-stage-ymxgWl4iIVc',
+      width: 1680,
+    },
+    {
+      alt: 'An audience silhouetted against a red concert stage',
+      height: 1120,
+      license: 'Unsplash License',
+      path: '/templates/music-artist/hall.webp',
+      provenance:
+        'David Magalhães · https://unsplash.com/photos/concert-stage-with-red-lights-and-silhouetted-crowd-hunYJNQZAio',
+      width: 1680,
+    },
+    {
+      alt: 'A singer against a halo of orange stage lights',
+      height: 1500,
+      license: 'Unsplash License',
+      path: '/templates/music-artist/spot.webp',
+      provenance:
+        'Karsten Winegeart · https://unsplash.com/photos/a-silhouette-sings-on-stage-amidst-light-dXflF0hACpI',
+      width: 1000,
+    },
+    {
+      alt: 'A singer with a fist raised under amber lights',
+      height: 1536,
+      license: 'Unsplash License',
+      path: '/templates/music-artist/encore.webp',
+      provenance:
+        'Олег Мороз · https://unsplash.com/photos/man-singing-on-the-stage-photograph-nZ8FYTjsv_E',
+      width: 1024,
+    },
+    {
+      alt: 'A keytar player standing in the haze',
+      height: 1020,
+      license: 'Unsplash License',
+      path: '/templates/music-artist/keys.webp',
+      provenance:
+        'Romain Gal · https://unsplash.com/photos/a-silhouetted-musician-plays-a-keytar-on-a-smoky-stage-bKkaGcirLKw',
+      width: 680,
+    },
+    {
+      alt: 'A guitarist under purple stage lights',
+      height: 907,
+      license: 'Unsplash License',
+      path: '/templates/music-artist/guitar.webp',
+      provenance:
+        'Kay Liedl · https://unsplash.com/photos/silhouette-of-a-person-playing-guitar-on-stage--rTYGKl2Oww',
+      width: 680,
+    },
+    {
+      alt: 'A singer at the microphone under a blue light',
+      height: 1209,
+      license: 'Unsplash License',
+      path: '/templates/music-artist/voice.webp',
+      provenance:
+        'Porus Nagare · https://unsplash.com/photos/silhouette-of-a-singer-performing-on-stage-UG8ThdtTTRA',
+      width: 680,
+    },
+  ],
   category: 'music',
   description:
-    'Pale Meridian is a fictional four-piece touring behind their fourth record, Sodium Lights, on their own label out of the laundrette that named them. The concept owns the gig-poster register — sodium-lamp amber on near-black indigo, bone-white type, flyposted and personality-led — across five pages: Home, Tour, Music, About, and Contact, with the tour-date table as the working heart of the site and the mailing list as the band’s own channel. Every image surface is token-derived, from the blind-slat light on the record sleeve to the lamp-lit stage doors in the date table. Composed entirely from blocks in the open registry.',
+    'A gig poster for Pale Meridian, a fictional four-piece from Fennworth. Stage photographs and condensed lettering introduce Sodium Lights. The tour pages pair dates with venues, and the music archive collects every sleeve from the band’s own label.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Tour', path: 'tour' },
@@ -70,22 +89,12 @@ export const musicArtistTemplate: TemplateShowcase = {
       path: '',
       sections: [
         {
-          /* The flypost. hero-kinetic's letterbox still and marquee diamonds
-           * mix from --brand, tuned in theme.css to sodium amber — the plate
-           * is repainted as the lit stage door of a small venue and the
-           * marquee reads as the tour route chalked along the poster's foot.
-           * All eleven cities of the run ride the marquee, so the home page
-           * carries the whole tour before the fold. The word cascade lands on
-           * "autumn." in the accent slot — kept serif italic and painted
-           * amber-bright, the one scrawled word on a heavy-set poster. CTAs
-           * map to real routes: tour and music. */
           componentSlug: 'hero-kinetic',
           content: {
             description:
-              'The fourth Pale Meridian record, out now on Laundrette Tapes — eleven songs about streetlights, night buses, and staying. On tour with it all autumn: eighteen nights, no two setlists the same.',
-            eyebrow: 'Pale Meridian · Sodium Lights',
-            imageCaption:
-              'The stage door at the Trades Hall, half past ten. Someone’s coat still on stage.',
+              'Our fourth record is out on Laundrette Tapes. We’re taking it to eleven rooms this autumn.',
+            eyebrow: 'Out now / LP 04',
+            imageCaption: 'Pale Meridian live / Autumn tour',
             links: [
               { link: { appearance: 'default', label: 'See the tour dates' } },
               { link: { appearance: 'outline', label: 'Hear the record' } },
@@ -103,22 +112,12 @@ export const musicArtistTemplate: TemplateShowcase = {
               { label: 'Aldenholt' },
               { label: 'Grayswick' },
             ],
-            proofItems: [
-              { label: 'Sodium Lights, out now' },
-              { label: 'Eighteen nights this autumn' },
-              { label: 'On Laundrette Tapes' },
-            ],
-            title: 'Sodium Lights. On tour all autumn.',
+            proofItems: [{ label: '11 tracks' }, { label: '33⅓ RPM' }, { label: 'Stereo' }],
+            title: 'Sodium Lights',
           },
           id: 'marquee-hero',
         },
         {
-          /* The record, on the deepest band. The 16/7 plate is repainted in
-           * theme.css as the Sodium Lights sleeve itself — sodium light
-           * through a venetian blind, the exact scene the liner notes
-           * describe — and the same recipe paints the fourth sleeve in the
-           * Music page's discography, so the record keeps one face
-           * everywhere it appears. */
           componentSlug: 'content-image-lead',
           content: {
             eyebrow: 'The record',
@@ -137,11 +136,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'contrast',
         },
         {
-          /* The signature move: content-rows restyled from a media list into
-           * a tour poster's date block — small venue-stamp plates, uppercase
-           * city names, hairline rules, tight tabular rhythm (see the
-           * date-table rules in theme.css). Four nights only; the full run
-           * lives on the tour page this section points to. */
           componentSlug: 'content-rows',
           content: {
             eyebrow: 'Next up',
@@ -175,10 +169,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'dates-soon',
         },
         {
-          /* One zine clipping, set as a serif pull quote on a raised band —
-           * a poster quotes one review, not a wall of them (the wall lives on
-           * the Music page). The quote credits an explicitly invented zine,
-           * named as fictional in its own role line. */
           componentSlug: 'testimonials-quote',
           content: {
             testimonial: {
@@ -192,16 +182,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'muted',
         },
         {
-          /* SWAPPED from logo-cloud-inline-wrap. The strip's marks are fixed,
-           * shared demo lockups that read as invented tech companies — the
-           * wrong register for a band — and a "played this year at" wall
-           * skirts inventing festival authorities, which the fiction rules
-           * ban. What a band actually posts between the dates and the list is
-           * its own voice, so this is a letter excerpt instead: content-quote
-           * with the plate painted as the lit window above the laundrette,
-           * teeing up the signup band directly below. logoLabel is
-           * deliberately omitted — a letter is signed by a person, not a
-           * lockup. */
           componentSlug: 'content-quote',
           content: {
             citation: 'Vesper Lindqvist, from letter eighty-four',
@@ -218,10 +198,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'the-letters',
         },
         {
-          /* The recurring action. Every signup band in this concept sits on
-           * the same stage-door tone (contrast), so "the letters" keep one
-           * recognisable face across the site. Warm and human, never
-           * funnel-shaped: what you get, how often, and nothing else. */
           componentSlug: 'call-to-action-signup',
           content: {
             action: '/mailing-list',
@@ -244,23 +220,17 @@ export const musicArtistTemplate: TemplateShowcase = {
       path: 'tour',
       sections: [
         {
-          /* Interior pages open on hero-basic styled as a poster header: one
-           * sodium wash from the top corner, an amber sticker eyebrow, and
-           * proof chips restyled as perforated ticket stubs. The description
-           * carries the concept's ticket rule — the venue's own box office,
-           * never us — stated the way a band would actually word the
-           * warning. */
           componentSlug: 'hero-basic',
           content: {
             description:
-              'Eighteen nights behind Sodium Lights, small rooms on purpose. Tickets come from each venue’s own box office, never from us — if a page asks you for more than the venue does, it is not ours.',
+              'Eleven nights behind Sodium Lights, small rooms on purpose. Tickets come from each venue’s own box office, never from us — if a page asks you for more than the venue does, it is not ours.',
             eyebrow: 'Autumn tour',
             links: [
               { link: { appearance: 'default', label: 'Join the mailing list' } },
               { link: { appearance: 'outline', label: 'Hear the record' } },
             ],
             proofItems: [
-              { label: 'Eighteen nights' },
+              { label: 'Eleven nights' },
               { label: 'Old Casino opens most of them' },
               { label: 'Strings on the seated nights' },
             ],
@@ -269,11 +239,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'hero',
         },
         {
-          /* The date table proper — the concept's signature IA move. Each row
-           * is one night: uppercase city, one line of venue detail, and a
-           * small stamp plate lit from a different angle per row so the
-           * column reads as six different doors rather than one repeated
-           * tile (per-row lamp variables in theme.css). */
           componentSlug: 'content-rows',
           content: {
             eyebrow: 'October',
@@ -304,9 +269,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'october-leg',
         },
         {
-          /* The second leg on a raised band, so the two months read as two
-           * sheets pasted one over the other rather than one twelve-row
-           * table. Same date-block styling as October. */
           componentSlug: 'content-rows',
           content: {
             eyebrow: 'November',
@@ -331,11 +293,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'muted',
         },
         {
-          /* The one metrics band a band can honestly have: counted from the
-           * van, and the copy says so. The numerals get poster weight in
-           * theme.css; the quote panel carries the label's lockup (logoLabel)
-           * restyled as a small tracked stamp — the only place the "brand"
-           * speaks on the whole site; everywhere else, people do. */
           componentSlug: 'stats-proof',
           content: {
             author: 'Mabel Finch',
@@ -345,7 +302,7 @@ export const musicArtistTemplate: TemplateShowcase = {
             eyebrow: 'The road ledger',
             logoLabel: 'LAUNDRETTE TAPES',
             metrics: [
-              { label: 'nights this autumn', value: '18' },
+              { label: 'nights this autumn', value: '11' },
               { label: 'different songs played last tour', value: '41' },
               { label: 'years in the same van', value: '9' },
               { label: 'setlists repeated, ever', value: '0' },
@@ -359,9 +316,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'contrast',
         },
         {
-          /* Before-doors practicalities, answered in the band's own voice —
-           * including the earplugs answer, because a loud band that cares is
-           * exactly the register this concept sells. */
           componentSlug: 'faq-card',
           content: {
             description: 'Asked before doors, most nights.',
@@ -394,9 +348,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'show-questions',
         },
         {
-          /* The list, argued from the tour page's own angle: dates change,
-           * and the letters hear first. Centered CTA rather than the signup
-           * band so the page closes on a pointer, not a second form. */
           componentSlug: 'call-to-action-centered',
           content: {
             description:
@@ -433,19 +384,11 @@ export const musicArtistTemplate: TemplateShowcase = {
               { label: 'One label, our own' },
               { label: 'All recorded off Meridian Street' },
             ],
-            title: 'The records, in order.',
+            title: 'The records.',
           },
           id: 'hero',
         },
         {
-          /* The discography as objects: content-rows' 4/3 plates squared into
-           * record sleeves, each painted a different token-derived cover in
-           * theme.css — a diagonal amber slash for the loud debut, road
-           * dashes for the van record, a near-dark plate with one pale disc
-           * for The Slow Hours, and the venetian-blind light for Sodium
-           * Lights (the same recipe as the home page's billboard, so the new
-           * record keeps its face). Oldest first, because that is the order
-           * the street heard them. */
           componentSlug: 'content-rows',
           content: {
             eyebrow: 'Discography',
@@ -481,10 +424,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'the-records',
         },
         {
-          /* The liner notes, on the stage-door band. The 4/3 plate takes the
-           * default wet-wall recipe with the lamp pulled low — the room above
-           * the laundrette at four in the morning, which is where the quote
-           * says the title track was cut. */
           componentSlug: 'content-quote',
           content: {
             citation: 'Vesper Lindqvist, from the liner notes',
@@ -502,11 +441,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'contrast',
         },
         {
-          /* Where to listen, without naming a platform: integration-cluster
-           * renders anonymous icon tiles (no service names), which is exactly
-           * as specific as the fiction rules allow — and honestly as specific
-           * as a band's "everywhere" claim ever is. The centre tile glows
-           * amber in theme.css: the record, surrounded by places it lives. */
           componentSlug: 'integration-cluster',
           content: {
             heading: 'Wherever you listen, we are there.',
@@ -518,10 +452,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'muted',
         },
         {
-          /* The clippings wall — the masonry testimonial wall as a corkboard
-           * of cut-out reviews. Every publication is invented and the intro
-           * line says so out loud, which is both the safety rule and a joke
-           * the register can afford. */
           componentSlug: 'testimonials-wall',
           content: {
             description:
@@ -570,8 +500,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'clippings',
         },
         {
-          /* The letters again, argued from the music page's angle: demos and
-           * early versions. Same stage-door band as every signup. */
           componentSlug: 'call-to-action-signup',
           content: {
             action: '/mailing-list',
@@ -608,15 +536,11 @@ export const musicArtistTemplate: TemplateShowcase = {
               { label: 'Above the laundrette' },
               { label: 'Label of our own' },
             ],
-            title: 'The band above the laundrette.',
+            title: 'Above the laundrette.',
           },
           id: 'hero',
         },
         {
-          /* The origin story in two paragraphs, with the one detail that does
-           * the work of a whole biography: Mrs Okonkwo, the only critic the
-           * band is afraid of. Personality-led is the register — the copy
-           * carries it, the layout stays plain. */
           componentSlug: 'content-columns',
           content: {
             eyebrow: 'The story',
@@ -634,12 +558,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'the-story',
         },
         {
-          /* team-grid pins its hover-revealed roles visible in theme.css (the
-           * roles ARE the content on a band page — and in every static
-           * capture), keeps the "Profile" affordance hidden because no member
-           * routes exist, and shortens the portrait plates into six lamp-lit
-           * doorway portraits, no two lit alike. Six on the grid: the four of
-           * them plus the two the title says matter. */
           componentSlug: 'team-grid',
           content: {
             description:
@@ -659,11 +577,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'muted',
         },
         {
-          /* content-image-frame's nested plates become the flyposted wall
-           * itself in theme.css: the outer mount is the wet wall with two
-           * older posters ghosting through the paste, and the inner print is
-           * the practice-room wall under its lamp — nine years of laminates
-           * and setlists as one warm rectangle of light. */
           componentSlug: 'content-image-frame',
           content: {
             eyebrow: 'The wall',
@@ -680,10 +593,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'the-wall',
         },
         {
-          /* The scene, credited by name: the support act, the zines, the
-           * list. The avatar row is repainted in theme.css as a string of
-           * warm lamps rather than portrait discs — no likenesses, and a
-           * better metaphor anyway. */
           componentSlug: 'content-community',
           content: {
             avatars: [
@@ -704,9 +613,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'the-scene',
         },
         {
-          /* Booking, on the stage-door band, boxed like a notice pinned to
-           * the door — the panel gets an amber tape-edge in theme.css. One
-           * route: everything goes through Mabel. */
           componentSlug: 'call-to-action-boxed',
           content: {
             description:
@@ -746,12 +652,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'hero',
         },
         {
-          /* Four channels, four humans, each with the detail that proves a
-           * person reads it (demos get listened to in the van on Fridays).
-           * The lead channel's amber address is the one place amber appears
-           * as body-adjacent text — amber-bright in theme.css, measured AA on
-           * the night base. The submit label is the best line on the page and
-           * earns the filled button. */
           componentSlug: 'contact-routing-form',
           content: {
             channels: [
@@ -800,10 +700,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           id: 'booking',
         },
         {
-          /* The pre-writing questions, split layout so the answers read as a
-           * notice pinned beside the form. The licensing answer ("we have
-           * said yes to strange things and no to sensible ones") carries the
-           * band's whole decision process in one line. */
           componentSlug: 'faq-split',
           content: {
             description: 'Asked often enough to write down.',
@@ -837,9 +733,6 @@ export const musicArtistTemplate: TemplateShowcase = {
           tone: 'muted',
         },
         {
-          /* The letters close the contact page too — with the exit stated up
-           * front, because a channel you can leave without hard feelings is
-           * the whole difference between a letter and a funnel. */
           componentSlug: 'call-to-action-signup',
           content: {
             action: '/mailing-list',
@@ -856,18 +749,18 @@ export const musicArtistTemplate: TemplateShowcase = {
       title: 'Pale Meridian — Contact',
     },
   ],
-  revision: 1,
+  revision: 2,
   schemaVersion: 1,
   slug: 'music-artist',
   status: 'concept',
   summary:
-    'A fictional four-piece on tour behind their fourth record — the gig-poster register, built around a tour-date table, a discography of painted sleeves, and a mailing list called the letters.',
+    'A fictional four-piece on tour behind their fourth record — an autumn tour calendar, four record sleeves and letters from the road.',
   theme: {
     description:
-      'Sodium-lamp amber on near-black indigo with bone-white type — flyposted, nocturnal, and analog, like a poster wheat-pasted to a wet wall outside the venue.',
+      'Red stage lights, cream poster lettering and black vinyl. A strip of orange tour dates runs under the opening photograph.',
     id: 'music-artist',
-    swatches: ['#14121d', '#f0ece0', '#e8a13a'],
+    swatches: ['#110f0e', '#fff5dc', '#ff612b'],
   },
   title: 'Music Artist',
-  visualTone: ['Nocturnal', 'Flyposted', 'Analog'],
+  visualTone: ['Nocturnal', 'Photographic', 'Analog'],
 }

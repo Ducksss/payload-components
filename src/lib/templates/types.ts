@@ -162,4 +162,4 @@ export type TemplateShowcase = {
 export const TEMPLATE_CONCEPT_STATUS_LABEL = 'Concept preview'
 
 export const TEMPLATE_CONCEPT_DISCLOSURE =
-  'Install one block, a page or the full block set. Supported pages include editable copy. The preview’s navigation, imagery and styling stay here.'
+  'Install blocks and editable page drafts. Images, navigation and styling are preview only.'

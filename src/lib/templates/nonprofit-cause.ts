@@ -56,23 +56,33 @@ import type { TemplateShowcase } from './types'
 
 const homeCatchment: HeroVideoDemoContent = {
   description:
-    'We are a small river trust working the Corrow from the peat springs on Kilnmoss down to the tide. Trees on the south banks, gravel back in the shallows, fences where cattle used to stand in the beck — and a written count of every one.',
+    'Help us restore nine miles of the River Corrow, from the springs at Kilnmoss to the tide at Hollow Weir.',
   eyebrow: 'The Corrow catchment',
   links: [
     { link: { appearance: 'default', label: 'Donate' } },
     { link: { appearance: 'outline', label: 'See our work' } },
   ],
   proofItems: [
-    { label: 'Working the Corrow since 2009' },
+    { label: 'Founded in 2009' },
     { label: 'Six reaches' },
     { label: 'First Saturday, every month' },
   ],
-  title: 'Nine miles of river, mended reach by reach.',
+  title: 'Make room for the river.',
 }
 
 /* The marquee sets this heading in a narrow left-hand column against a rule, so
    it has to survive wrapping to two short lines. */
 const homePartners: LogoCloudDemoContent = {
+  logos: [
+    { name: 'Corrow Catchment' },
+    { name: 'Upper Vale' },
+    { name: 'Riverwatch' },
+    { name: 'Hollow Weir' },
+    { name: 'Sedge Bank' },
+    { name: 'Fenland Fund' },
+    { name: 'Willow Beck' },
+    { name: 'Moss End' },
+  ],
   heading: 'Funders and partners',
 }
 
@@ -108,15 +118,15 @@ const homeTheWork: ContentSectionDemoContent = {
       text: 'None of it is clever. It is tree guards, gravel, fence posts and a notebook, repeated in the same places for long enough to show up in the counts.',
     },
   ],
-  title: 'Four kinds of work, repeated until the river answers.',
+  title: 'How we bring a river back.',
 }
 
 const homeImpact: StatsProofDemoContent = {
   author: 'Marion Ashcroft',
   body: 'Where a figure moved the wrong way we have said so in that year’s review and explained what we changed.',
   description:
-    'Every number here comes from our own monitoring on the Corrow — thirty-one points, read every month — and is spot-checked each spring by the Northwind Catchment Partnership, the landowners, clubs and commoners who share this river with us.',
-  eyebrow: 'Measured, not claimed',
+    'Every number here comes from our own monitoring on the Corrow — thirty-one points, read every month — and is spot-checked each spring by the Corrow Catchment Partnership, the landowners, clubs and commoners who share this river with us.',
+  eyebrow: 'Monitoring the Corrow',
   metrics: [
     { label: 'native trees planted on the banks', value: '11,400' },
     { label: 'of margin fenced against stock', value: '6.2 km' },
@@ -126,7 +136,7 @@ const homeImpact: StatsProofDemoContent = {
   quote:
     'Rivermouth publish the counts that make them look bad as readily as the ones that don’t. On this catchment, that is the whole basis for trust.',
   logoLabel: 'NORTHWIND CATCHMENT',
-  role: 'Chair, Northwind Catchment Partnership',
+  role: 'Chair, Corrow Catchment Partnership',
   title: 'Nine years of counts, published whole.',
 }
 
@@ -194,7 +204,7 @@ const homeCta: CtaDemoContent = {
 
 const workHero: HeroBasicDemoContent = {
   description:
-    'We do not spread thin. A reach gets a full year of survey, a plan marked up by the people who own its banks, three years of work and ten of monitoring — and we say out loud what we will not be able to fix.',
+    'We spend a year surveying each stretch with its landowners. We then work on the bank for three years and track what changes for ten.',
   eyebrow: 'Our work',
   links: [],
   proofItems: [
@@ -202,7 +212,7 @@ const workHero: HeroBasicDemoContent = {
     { label: 'Three-year commitments' },
     { label: 'Ten years of monitoring' },
   ],
-  title: 'Six reaches, worked in order.',
+  title: 'Six stretches of river.',
 }
 
 const workApproach: ContentSectionDemoContent = {
@@ -352,7 +362,7 @@ const impactHero: HeroBasicDemoContent = {
     { label: 'Read monthly since 2016' },
     { label: 'Raw readings published' },
   ],
-  title: 'What nine years of Saturdays actually changed.',
+  title: 'Nine years on the bank.',
 }
 
 const impactNumbers: ContentSectionDemoContent = {
@@ -395,7 +405,7 @@ const impactProof: StatsProofDemoContent = {
   author: 'Marion Ashcroft',
   body: 'We publish the protocol, the raw readings, and the springs where the two sets of numbers disagreed.',
   description:
-    'Our monitoring is done by trained volunteers to a written protocol, then spot-checked each spring by the Northwind Catchment Partnership — the landowners, angling clubs and commoners who share this river with us.',
+    'Our monitoring is done by trained volunteers to a written protocol, then spot-checked each spring by the Corrow Catchment Partnership — the landowners, angling clubs and commoners who share this river with us.',
   eyebrow: 'Checked by our neighbours',
   metrics: [
     { label: 'years of unbroken monthly readings', value: '9' },
@@ -405,7 +415,7 @@ const impactProof: StatsProofDemoContent = {
   ],
   quote:
     'We came in expecting the usual optimism. What we found was a spreadsheet with the bad springs left in it, and a protocol we could follow ourselves.',
-  role: 'Chair, Northwind Catchment Partnership',
+  role: 'Chair, Corrow Catchment Partnership',
   title: 'The counts, and who checks them.',
 }
 
@@ -495,7 +505,7 @@ const impactCta: CtaDemoContent = {
 
 const involvedHero: HeroBasicDemoContent = {
   description:
-    'There are four ways in. The first one takes a Saturday morning and a pair of boots you do not mind ruining; the rest we will teach you on the bank.',
+    'Bring a pair of boots and a free Saturday morning. We’ll lend you the tools and show you how to use them.',
   eyebrow: 'Get involved',
   links: [],
   proofItems: [
@@ -503,7 +513,7 @@ const involvedHero: HeroBasicDemoContent = {
     { label: 'Ferney Ford, half past eight' },
     { label: 'Every tool lent' },
   ],
-  title: 'Nobody has ever been turned away for not knowing about rivers.',
+  title: 'Meet us at Ferney Ford.',
 }
 
 const involvedHowToHelp: FeatureSectionDemoContent = {
@@ -615,7 +625,7 @@ const involvedCta: CtaDemoContent = {
 
 const donateHero: HeroBasicDemoContent = {
   description:
-    'We do not publish suggested amounts, because the honest answer depends on what the reach needs that year. Choose the kind of giving that suits you, tell us what you want it to do, and we will write back with the reach it went to.',
+    'Your gift can buy a young alder, a stretch of fencing or a season of water testing. Tell us what you’d like to fund and we’ll write back to tell you where it went.',
   eyebrow: 'Donate',
   links: [],
   proofItems: [
@@ -623,7 +633,7 @@ const donateHero: HeroBasicDemoContent = {
     { label: 'Every gift assigned to a reach' },
     { label: 'Accounts published in full' },
   ],
-  title: 'What your giving buys, in metres and trees.',
+  title: 'Put down roots on the Corrow.',
 }
 
 const donateWaysToGive: FeatureCardsMediaDemoContent = {
@@ -759,10 +769,119 @@ const donateFaq: FaqDemoContent = {
 }
 
 export const nonprofitCauseTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'A river bends through open green meadows, seen from above.',
+      height: 1100,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/meanders.webp',
+      provenance:
+        'Dan Roizer — https://unsplash.com/photos/winding-river-through-mangrove-forest-GygPFmXGD1o',
+      width: 1800,
+    },
+    {
+      alt: 'A kingfisher perches with its bill angled down toward the water.',
+      height: 690,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/kingfisher.webp',
+      provenance:
+        'Vincent van Zalinge — https://unsplash.com/photos/selective-focus-photography-of-blue-kingfisher-vUNQaTtZeOo',
+      width: 1080,
+    },
+    {
+      alt: 'A wide reach of tidal water between two hills.',
+      height: 825,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/estuary.webp',
+      provenance:
+        'Valentina Sotnikova — https://unsplash.com/photos/body-of-water-near-body-of-water-7n1PG8eOOb0',
+      width: 1320,
+    },
+    {
+      alt: 'A river winds between autumn woods and grazing fields.',
+      height: 1230,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/valley.webp',
+      provenance:
+        'Rob Wicks — https://unsplash.com/photos/a-river-running-through-a-valley-k2V1H5bEWwY',
+      width: 1040,
+    },
+    {
+      alt: 'Sunlight filters through trees onto fast water in a woodland stream.',
+      height: 880,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/beck.webp',
+      provenance:
+        'Captain Blur Photography — https://unsplash.com/photos/sunlight-streams-through-a-mossy-forest-river-U3-V2p_lnqA',
+      width: 910,
+    },
+    {
+      alt: 'Clear water runs over gravel and stones on a shallow riverbed.',
+      height: 605,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/shallows.webp',
+      provenance:
+        'pure julia — https://unsplash.com/photos/brown-and-gray-rock-on-water-B8y6uvTnEvU',
+      width: 790,
+    },
+    {
+      alt: 'An old riverside mill and weir.',
+      height: 590,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/mill.webp',
+      provenance:
+        'Ujjawal Gupta — https://unsplash.com/photos/a-river-with-buildings-along-it-otyiHdtYVkA',
+      width: 770,
+    },
+    {
+      alt: 'Gardeners in gloves plant young trees together.',
+      height: 768,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/planting.webp',
+      provenance:
+        'Erwin Bosman — https://unsplash.com/photos/hands-in-gloves-planting-small-seedlings-in-dark-soil-6xMClJG5dW8',
+      width: 1160,
+    },
+    {
+      alt: 'A timber path ends in grasses at the edge of a river.',
+      height: 645,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/ford.webp',
+      provenance:
+        'Jez Timms — https://unsplash.com/photos/body-of-water-surrounded-with-grass-and-trees-during-daytime-SEJO1i-YwGU',
+      width: 960,
+    },
+    {
+      alt: 'A sapling being planted in newly dug earth.',
+      height: 700,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/sapling.webp',
+      provenance:
+        'Ana Jovanovski — https://unsplash.com/photos/hands-planting-a-small-green-seedling-in-rich-soil-MdA-AwgUYy0',
+      width: 940,
+    },
+    {
+      alt: 'Hands cup the soil around the base of a seedling.',
+      height: 740,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/hands.webp',
+      provenance:
+        'Hammilton Ojijo — https://unsplash.com/photos/two-pairs-of-hands-planting-a-small-green-seedling-OQC1dP2fL80',
+      width: 960,
+    },
+    {
+      alt: 'Light falls on the river through the woodland canopy.',
+      height: 585,
+      license: 'Unsplash License',
+      path: '/templates/nonprofit-cause/woods.webp',
+      provenance:
+        'Juho Luomala — https://unsplash.com/photos/a-river-running-through-a-lush-green-forest-4Sr9TeXWTzE',
+      width: 1050,
+    },
+  ],
   category: 'nonprofit',
   description:
-    'Rivermouth Trust is a fictional river trust mending nine miles of the invented River Corrow. Five pages — Home, Our Work, Impact, Get Involved and Donate — carry the one register the rest of the gallery does not: the ask is give and volunteer, the persuasion is done by published monitoring rather than promises, and the Donate page names four giving paths instead of amounts. Composed entirely from blocks in the open registry.',
+    'Rivermouth Trust is a fictional charity restoring nine miles of the River Corrow. Its field journal follows each stretch of water, reports on wildlife and invites visitors to join the Saturday work party or give to a specific project.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Our Work', path: 'work' },
@@ -894,7 +1013,7 @@ export const nonprofitCauseTemplate: TemplateShowcase = {
       title: 'Rivermouth Trust — Donate',
     },
   ],
-  revision: 2,
+  revision: 3,
   schemaVersion: 1,
   slug: 'nonprofit-cause',
   status: 'concept',
@@ -902,10 +1021,10 @@ export const nonprofitCauseTemplate: TemplateShowcase = {
     'A place-led site for a fictional river trust, where the ask is give and volunteer and the proof is published monitoring.',
   theme: {
     description:
-      'River green and silt over oat paper. Every backend-free plate is a stratified landscape still built from the brand tints — mist, treeline, waterline, deepening water — mounted square behind a hairline, and the impact numerals carry the display weight.',
+      'Aerial photography, a hand-drawn trout stamp and bold campaign headlines open onto field notes, river surveys and a guide to volunteering.',
     id: 'nonprofit-cause',
-    swatches: ['#f4f3ea', '#1c2b23', '#3f7a67'],
+    swatches: ['#f4f3ea', '#0a332c', '#e2ef88'],
   },
   title: 'Nonprofit Cause',
-  visualTone: ['Sincere', 'Place-led', 'Measured'],
+  visualTone: ['Immersive', 'Outdoors', 'Campaign-led'],
 }

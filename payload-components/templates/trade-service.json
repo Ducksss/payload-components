@@ -24,7 +24,7 @@
     "testimonials-spotlight",
     "testimonials-wall"
   ],
-  "description": "Halloran & Sons is a fictional second-generation heating and plumbing firm in the fictional town of Ashcombe: deliberately the plainest concept in the gallery, built to be believed and phoned rather than admired. Safety orange and steel on off-white paper, heavy type, hard edges, signwriter label bars, and corrugated-steel plates carry five pages — Home, Services, Areas, Reviews, and Contact — with reviews as the entire proof engine and every rate stated the way a tradesman says it out loud. Composed entirely from blocks in the open registry.",
+  "description": "A family heating and plumbing firm in Ashcombe. A dedicated emergency line sits above five pages of repair photography, service descriptions, neighbourhood coverage, reviews and contact details.",
   "pages": [
     {
       "components": [
@@ -42,9 +42,9 @@
           {
             "component": "hero-kinetic",
             "content": {
-              "description": "A family firm in Ashcombe since 1991. Dad started it with one van; we run it now, and he still does the Friday services. Four engineers, three vans, one number — and no callout fee.",
-              "eyebrow": "Halloran & Sons · Est. 1991",
-              "imageCaption": "The roller door at Unit 4, Tannery Row. Half six on a Tuesday.",
+              "description": "From a cold radiator to a burst pipe. Four local engineers cover Ashcombe and the surrounding twelve miles, with no callout fee.",
+              "eyebrow": "Ashcombe, since 1991",
+              "imageCaption": "On the tools  /  Ashcombe",
               "links": [
                 {
                   "link": {
@@ -105,7 +105,7 @@
                   "label": "Family firm since 1991"
                 }
               ],
-              "title": "Boilers, leaks, drains. Sorted today."
+              "title": "Local plumbing. Reliable heating."
             }
           },
           {
@@ -114,22 +114,22 @@
               "heading": "On the books for",
               "logos": [
                 {
-                  "name": "Northwind"
+                  "name": "Elm Lettings"
                 },
                 {
-                  "name": "Globex"
+                  "name": "Ashcombe Hall"
                 },
                 {
-                  "name": "Initech"
+                  "name": "West End School"
                 },
                 {
-                  "name": "Vandelay"
+                  "name": "Vale Homes"
                 },
                 {
-                  "name": "Soylent"
+                  "name": "The Bell"
                 },
                 {
-                  "name": "Hooli"
+                  "name": "Orchard Row"
                 }
               ]
             }
@@ -212,7 +212,7 @@
               ],
               "quote": "We look after ninety-odd rented properties and Halloran do the heating on all of them. They turn up when they say, they ring the tenant themselves, and I have never once had to chase an invoice or an argument.",
               "logoLabel": "NORTHWIND LETTINGS",
-              "role": "Property manager, Northwind Lettings",
+              "role": "Property manager, Elm Lettings",
               "title": "The numbers, including the bad one."
             }
           },
@@ -1272,9 +1272,9 @@
       "title": "Halloran & Sons — Get hold of us"
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "slug": "trade-service",
-  "summary": "The plainest site in the gallery, on purpose: a fictional family heating and plumbing firm built to be believed and phoned.",
+  "summary": "A local heating and plumbing firm with a 24-hour emergency line, repair guides and a street-by-street look at its service area.",
   "title": "Trade Service",
   "version": 1
 }

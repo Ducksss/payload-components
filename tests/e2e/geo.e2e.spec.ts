@@ -271,7 +271,7 @@ test.describe('AI-readable documentation surfaces', () => {
     }
     const template = await request.get(`${baseURL}/templates/saas-launch.md`)
     expect(await template.text()).toContain('## Page plan')
-    expect(await template.text()).toContain('Supported pages include editable copy')
+    expect(await template.text()).toContain('Install blocks and editable page drafts')
     const preview = await request.get(`${baseURL}/templates/saas-launch/preview`, {
       headers: { accept: 'text/markdown' },
     })

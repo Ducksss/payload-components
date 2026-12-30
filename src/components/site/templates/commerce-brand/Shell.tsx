@@ -67,6 +67,7 @@ export function CommerceBrandShell({ activePath, children, template }: TemplateS
   return (
     <div
       data-template-theme="commerce-brand"
+      data-page={activePath || 'home'}
       className="flex min-h-screen flex-col bg-background text-foreground antialiased"
     >
       <FieldnoteCounter activePath={activePath} template={template} />
@@ -76,7 +77,7 @@ export function CommerceBrandShell({ activePath, children, template }: TemplateS
       <footer className="fieldnote-footer">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-14 sm:px-8 lg:py-20">
           <div className="flex flex-col gap-8 border-b border-border pb-12 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-2xl font-serif text-3xl italic leading-tight text-foreground sm:text-4xl">
+            <p className="max-w-2xl text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
               Twelve kilos at a time, and a date on every bag.
             </p>
             <span className="flex items-center gap-3 text-xs uppercase tracking-eyebrow text-muted-foreground">

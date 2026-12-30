@@ -23,7 +23,7 @@
     "testimonials-spotlight",
     "testimonials-wall"
   ],
-  "description": "Moorhouse & Kent is a fictional two-name estate agency in the fictional market town of Abbotsmoor: one office on Sheep Street, six people, and about ninety homes a year across the town and the five villages of the Vale. The concept owns the listing register — homes as cards, particulars as tables, \"just agreed\" as proof — set in warm stone, slate ink, and one brick-red accent, with every image surface drawn as a surveyor's artefact: floor-plan hatching, window grids, the ruled pages of the buyers' book. Five pages — Home, Properties, Selling, About, and Contact — court sellers and route buyers through one nav, with a valuation booking as the single seller-facing action. Composed entirely from blocks in the open registry.",
+  "description": "Moorhouse & Kent is an independent estate agency in the fictional town of Abbotsmoor. Browse six homes and compare their particulars, follow an agreed sale or meet the people who will value your house.",
   "pages": [
     {
       "components": [
@@ -40,8 +40,8 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "Moorhouse & Kent has sold homes in Abbotsmoor and the Vale since 1987 — one office, six people, and a list we know house by house. If you are selling, we will tell you the honest guide. If you are buying, we will tell you the honest house.",
-              "eyebrow": "Moorhouse & Kent · Est. 1987",
+              "description": "From the terraces of Abbotsmoor to the five villages beyond, we’ve been matching people with homes here for nearly forty years.",
+              "eyebrow": "Independent estate agents · Est. 1987",
               "links": [
                 {
                   "link": {
@@ -64,22 +64,22 @@
               ],
               "proofItems": [
                 {
-                  "label": "No sale, no fee"
+                  "label": "The Old Dairy, Lower Cray"
                 },
                 {
-                  "label": "Nine viewings to a sale, on average"
+                  "label": "Four bedrooms"
                 },
                 {
-                  "label": "One office since 1987"
+                  "label": "Guide on request"
                 }
               ],
-              "title": "The right buyer for a house like yours."
+              "title": "At home in the Vale."
             }
           },
           {
             "component": "feature-cards-media",
             "content": {
-              "description": "Three of the homes we brought to market this week. Guides on request — ring the office and ask for the particulars.",
+              "description": "Call the office for a guide or to arrange a viewing.",
               "eyebrow": "New this week",
               "items": [
                 {
@@ -109,7 +109,7 @@
                   }
                 }
               ],
-              "title": "On the market this week."
+              "title": "Selected homes"
             }
           },
           {
@@ -390,7 +390,7 @@
                   "image": null
                 },
                 {
-                  "description": "Three bedrooms, single storey, level from the lane, in the paddock corner of a village that rarely sells. Chain free.",
+                  "description": "Three bedrooms and a kitchen opening onto the paddock. Chain free, in a village that rarely sells.",
                   "title": "The Bield, Fenny Cross",
                   "image": null
                 }
@@ -406,7 +406,7 @@
                   }
                 }
               ],
-              "title": "The list, in full."
+              "title": "Current listings"
             }
           },
           {
@@ -415,7 +415,7 @@
               "eyebrow": "Just agreed",
               "paragraphs": [
                 {
-                  "text": "Agreed this month. We publish these because they are the honest advertisement: what actually sells, and how fast, matters more than what is merely listed."
+                  "text": "Three offers accepted this month, from a first viewing to a chain of two sales."
                 }
               ],
               "rows": [
@@ -946,7 +946,7 @@
                   "label": "Town and the five villages"
                 }
               ],
-              "title": "Thirty-eight years on Sheep Street."
+              "title": "On Sheep Street since 1987."
             }
           },
           {
@@ -978,7 +978,7 @@
           {
             "component": "team-grid",
             "content": {
-              "description": "The six of us. Whoever answers the phone can actually help — nobody here is a receptionist for somebody else.",
+              "description": "Ring the office and you’ll speak directly to one of us.",
               "eyebrow": "The office",
               "members": [
                 {
@@ -1306,9 +1306,9 @@
       "title": "Moorhouse & Kent — Contact the office"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "slug": "real-estate-listing",
-  "summary": "A fictional market-town estate agency built around the listing register — homes as cards, particulars as tables, and \"just agreed\" as the proof engine.",
+  "summary": "An independent estate agency with a photographic property register, comparison tables and valuation enquiries.",
   "title": "Real Estate Listing",
   "version": 1
 }

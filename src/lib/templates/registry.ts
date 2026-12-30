@@ -20,21 +20,21 @@ import { tradeServiceTemplate } from './trade-service'
 /* Canonical, curated order for /templates. Definitions stay pure data; React
  * lookups (demo twins, shells) live in src/components/site/templates/. */
 export const templateShowcases: readonly TemplateShowcase[] = [
-  saasLaunchTemplate,
   agencyStudioTemplate,
-  commerceBrandTemplate,
-  eventConferenceTemplate,
-  fintechTrustTemplate,
-  portfolioSoloTemplate,
-  nonprofitCauseTemplate,
-  educationCourseTemplate,
-  healthcareClinicTemplate,
-  tradeServiceTemplate,
   restaurantBistroTemplate,
-  realEstateListingTemplate,
+  educationCourseTemplate,
+  saasLaunchTemplate,
   musicArtistTemplate,
   marketplaceWholesaleTemplate,
+  portfolioSoloTemplate,
+  nonprofitCauseTemplate,
+  commerceBrandTemplate,
+  fintechTrustTemplate,
+  healthcareClinicTemplate,
   civicCouncilTemplate,
+  realEstateListingTemplate,
+  eventConferenceTemplate,
+  tradeServiceTemplate,
 ]
 
 export const templatesBySlug: Record<string, TemplateShowcase> = Object.fromEntries(

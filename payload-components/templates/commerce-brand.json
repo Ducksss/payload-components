@@ -23,7 +23,7 @@
     "team-grid",
     "testimonials-wall"
   ],
-  "description": "Fieldnote is a fictional specialty-coffee roastery: a warm, tactile, product-forward DTC marketing site concept spanning Home, Collection, Our Story, Journal, and Contact — cream paper and deep espresso ink with one burnt-orange ember accent, token-derived product plates, soft rounded geometry, and a roast-to-order promise carried through every page, composed entirely from blocks in the open registry.",
+  "description": "Fieldnote is a fictional small-batch coffee roastery. Visitors can compare four coffees, choose a grind, read the brewers’ notes and see what happens at the mill on roast day.",
   "pages": [
     {
       "components": [
@@ -41,9 +41,9 @@
           {
             "component": "hero-kinetic",
             "content": {
-              "description": "A small roastery in the old ribbon mill on Kestrel Street. Nine origins, twelve kilos at a time, and the roast date printed on the front of the bag — the most useful thing on it.",
-              "eyebrow": "Fieldnote Roastery",
-              "imageCaption": "Bench No. 2 — twelve kilos, drum door open, Tuesday morning.",
+              "description": "We roast twelve kilos at a time in the old ribbon mill. Your coffee leaves the next morning.",
+              "eyebrow": "Specialty coffee • Est. 2016",
+              "imageCaption": "Ironwood, our house espresso",
               "links": [
                 {
                   "link": {
@@ -95,13 +95,13 @@
               ],
               "proofItems": [
                 {
-                  "label": "Roasted to order"
+                  "label": "Fresh roast"
                 },
                 {
                   "label": "Nine origins"
                 },
                 {
-                  "label": "Ground for your brewer"
+                  "label": "Any grind"
                 }
               ],
               "title": "Roasted on Tuesday. Brewed by Thursday."
@@ -113,28 +113,28 @@
               "heading": "Poured weekly at",
               "logos": [
                 {
-                  "name": "Northwind"
+                  "name": "Kestrel Café"
                 },
                 {
-                  "name": "Globex"
+                  "name": "June Bakery"
                 },
                 {
-                  "name": "Initech"
+                  "name": "The Arcade"
                 },
                 {
-                  "name": "Vandelay"
+                  "name": "Pear Tree"
                 },
                 {
-                  "name": "Soylent"
+                  "name": "Mill Lane"
                 },
                 {
-                  "name": "Hooli"
+                  "name": "Dawn Kitchen"
                 },
                 {
-                  "name": "Umbra"
+                  "name": "Paper Cup"
                 },
                 {
-                  "name": "Stark"
+                  "name": "Three Windows"
                 }
               ]
             }
@@ -237,7 +237,7 @@
                 }
               ],
               "quote": "They roast on Tuesday and it is on our grinder by Thursday. Ten years, and I have never once had to call about a stale bag.",
-              "role": "Owner, Northwind Coffee Bar",
+              "role": "Owner, Kestrel Café",
               "title": "The numbers we would want to read."
             }
           },
@@ -1312,7 +1312,7 @@
       "title": "Fieldnote — Contact"
     }
   ],
-  "revision": 4,
+  "revision": 5,
   "slug": "commerce-brand",
   "summary": "A warm, product-forward DTC marketing site for a fictional specialty-coffee roastery.",
   "title": "Commerce Brand",

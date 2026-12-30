@@ -1,69 +1,22 @@
-/* Marleford District Council (civic-council) scoped theme — the plain-language one.
- *
- * Convention (frozen contract): every rule in this file lives beneath the
- * [data-template-theme='civic-council'] root the shell renders. It overrides
- * the semantic variables the demo twins consume and adds named Marleford
- * tokens; it never touches :root, .dark, another template's scope, or
- * src/app/globals.css. The site stays forced-light — the committee slate band,
- * the crownbar, and the footer are intentional dark surfaces built from the
- * tokens below, not a theme.
- *
- * Art direction: the front-desk register. A council site is a counter, not a
- * brochure, so every decision is a forms-clerk's decision rather than a
- * designer's:
- *   · paper white — actual white, not off-white — under near-black ink and ONE
- *     civic teal; nothing else is allowed a colour except the bins section,
- *     where the colours ARE the content;
- *   · everything ranges LEFT. The twins center their FAQ headers and CTAs for
- *     marketing pages; here every centered header is un-centered, because a
- *     form is read from the left margin down;
- *   · headings run heavy (700) at a slightly reduced scale — a council
- *     announces, it does not shout — and eyebrows become form captions: a
- *     thick teal dash, then a small tracked ink label;
- *   · zero radius on everything, including the roster's avatar circles: hard
- *     corners read as print, and one stray pill reads as an oversight;
- *   · form fields take the 2px ink border of a government form at 3rem
- *     height; buttons are solid teal or 2px-ink-outlined paper;
- *   · the only pictures are working documents painted from tokens — survey-map
- *     tiles, bin-colour plates, calendar leaves, a ruled minutes page — every
- *     one of them the picture its section actually needs. No raster assets.
- *   · stillness is the design: this concept ships NO chrome motion of its own,
- *     and under reduced motion every hover transition resolves instantly
- *     (healthcare-clinic precedent, applied harder — a counter does not move).
- *
- * Contrast, measured from rendered sRGB rather than guessed at:
- *   · ink (--mdc-ink) is 18.44:1 on paper, 16.55:1 on the muted band, and
- *     15.78:1 on the teal wash;
- *   · quiet body text (--mdc-quiet) holds AAA everywhere it can land: 9.16:1
- *     on paper, 8.22:1 on the band, 7.84:1 on the wash;
- *   · the one teal is really three cuts of one hue. --mdc-teal (L 43%) is the
- *     cut that survives paper as TYPE: 7.79:1 on paper, 6.99:1 on the band.
- *     --mdc-teal-fill (L 44%) is the action fill: white on it is 7.23:1.
- *     --mdc-teal-lift (L 78%) is the cut that survives the slate: 8.88:1 on
- *     the band, 7.84:1 on its raised panels — and every custom rule that
- *     paints teal does so through --mdc-task, which the contrast band and the
- *     footer remap to the lift, so no re-cut element can miss the step-up;
- *   · the slate band's foreground is 15.60:1, its muted text 9.91:1 on the
- *     band and 8.75:1 on raised panels — all AAA;
- *   · the 3px focus ring (5.58:1 on paper) clears the 3:1 non-text floor with
- *     room, and is the register's one non-negotiable ornament. */
-
+/* Marleford. The riverfront, wayfinding colours and council mark
+   stay inside this preview. Only the photograph-free blocks install. */
 [data-template-theme='civic-council'] {
-  /* ————— Marleford palette ————— */
-  --mdc-paper: oklch(100% 0 0deg); /* the page: actual paper white */
-  --mdc-ink: oklch(19% 0.012 235deg); /* near-black ink, 18.44:1 */
-  --mdc-quiet: oklch(40% 0.018 230deg); /* muted text, AAA on every surface */
-  --mdc-band: oklch(96.2% 0.006 200deg); /* the muted tone band */
-  --mdc-wash: oklch(94.5% 0.014 192deg); /* chips and tinted wells */
+  --mdc-paper: #fff;
+  --mdc-ink: #123554;
+  --mdc-quiet: #31475a;
+  --mdc-sky: #d9f1fa;
+  --mdc-sun: #ffbb3f;
+  --mdc-band: #f0f6f8;
+  --mdc-wash: #e1f1ed;
+  --mdc-landscape: url('/templates/civic-council/marleford.svg');
 
-  /* One teal, three cuts (see the contrast ledger above). */
-  --mdc-teal: oklch(43% 0.075 192deg);
+  --mdc-teal: #00645f;
   --mdc-teal-fill: oklch(44% 0.078 192deg);
   --mdc-teal-lift: oklch(78% 0.07 185deg);
 
   /* The committee slate: the one dark band, and the footer. */
-  --mdc-slate: oklch(22% 0.02 225deg);
-  --mdc-slate-raised: oklch(26.5% 0.022 225deg);
+  --mdc-slate: #123554;
+  --mdc-slate-raised: #163e60;
 
   /* Indirection the whole file paints teal through: on paper it is the ink
      cut; the contrast band and the footer remap it to the lift. Custom rules
@@ -198,12 +151,12 @@
   font-weight: 650;
 }
 
-/* The front desk's question is the largest thing on the site — the one place
-   the scale steps UP instead of down. Ink on bare paper at 18.44:1. */
-[data-template-theme='civic-council'] [data-template-section='front-desk'] .tracking-display {
-  font-size: clamp(2.5rem, 5vw, 3.25rem);
-  letter-spacing: -0.026em;
-  line-height: 1.05;
+[data-template-theme='civic-council']
+  [data-template-canvas]
+  :is(.tracking-display, .text-3xl.tracking-title) {
+  font-family: var(--font-archivo), var(--font-sans);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
 }
 
 /* ———————————————————— Eyebrows become form captions ———————————————————— */
@@ -256,15 +209,37 @@
   border-width: 2px;
 }
 
-/* hero-basic's proof chips become counter tickets: a wash field with a thick
-   teal notch down the left edge, each one a promise with an hour or a number
-   in it. */
-[data-template-theme='civic-council'] [data-template-canvas] .rounded-full.px-3.py-1.text-sm {
-  background-color: var(--mdc-wash);
-  box-shadow: inset 0.3125rem 0 0 var(--mdc-task);
-  color: var(--foreground);
-  font-weight: 600;
-  padding: 0.5rem 0.875rem 0.5rem 1.25rem;
+/* The strip underneath the skyline holds access and timing information. */
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .flex-wrap {
+  grid-column: 1/-1;
+  background: var(--mdc-slate);
+  padding: 1.35rem var(--mdc-gutter);
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+}
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .rounded-full.px-3.py-1.text-sm {
+  background: transparent;
+  color: var(--mdc-paper);
+  border: 0;
+  font-weight: 500;
+  gap: 0.8rem;
+  padding: 0;
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .rounded-full.px-3.py-1.text-sm::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.48rem;
+  border-bottom: 3px solid var(--mdc-sun);
+  border-left: 3px solid var(--mdc-sun);
+  transform: translateY(-0.1rem) rotate(-45deg);
+  flex: none;
 }
 
 /* ———————————————————— Section rhythm ———————————————————— */
@@ -287,15 +262,162 @@
   box-shadow: inset 0 1px 0 var(--border);
 }
 
-/* The heroes: bare paper, more air, and NOTHING else — no wash, no gradient,
-   no atmosphere. A council's hero is a desk, and what keeps it from reading
-   unfinished is the caption dash, the heavy question, and the ticket row —
-   type doing the work decoration would fake. */
+[data-template-theme='civic-council'][data-district-page='services'] {
+  --mdc-landscape: url('/templates/civic-council/services.svg');
+}
+[data-template-theme='civic-council'][data-district-page='report'] {
+  --mdc-landscape: url('/templates/civic-council/report.svg');
+}
+[data-template-theme='civic-council'][data-district-page='contact'] {
+  --mdc-landscape: url('/templates/civic-council/contact.svg');
+}
+[data-template-theme='civic-council'] [data-template-section='hero'] .max-w-4xl::before {
+  max-width: 46rem;
+  width: 100%;
+  justify-self: start;
+}
+
+/* The illustration has transparent sky and a full-width shoreline. Keep
+   it below the text on small screens and alongside it on wider screens. */
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero']) {
+  --mdc-gutter: max(5%, (100% - 68rem) / 2);
+  background-color: var(--mdc-sky);
+}
+
 [data-template-theme='civic-council']
   :is([data-template-section='front-desk'], [data-template-section='hero'])
   > [aria-hidden='true']
   > div {
-  padding-block: clamp(3.75rem, 7.5vw, 6rem) clamp(3.25rem, 6vw, 4.75rem);
+  padding: 0;
+  border: 0;
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl
+  > .flex-col {
+  margin-inline: var(--mdc-gutter);
+}
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl
+  > .flex-col:first-child {
+  padding-top: clamp(2rem, 5vw, 5.5rem);
+  align-self: end;
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl
+  > .gap-3.flex-col {
+  flex-flow: row wrap;
+  padding-block: 1.6rem 0.5rem;
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl
+  > .gap-3.flex-col
+  span {
+  font-size: 0.9rem;
+  padding-inline: clamp(0.7rem, 2.2vw, 1.5rem);
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  span.bg-primary {
+  background: var(--mdc-ink);
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  span.border-border {
+  background: transparent;
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl::before {
+  content: '';
+  background: var(--mdc-landscape) right bottom / contain no-repeat;
+  aspect-ratio: 5/3;
+  grid-row: 3;
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl
+  .tracking-display {
+  font-size: clamp(2.875rem, 5.1vw, 4.65rem);
+  line-height: 0.99;
+  letter-spacing: -0.052em;
+  font-weight: 750;
+}
+[data-template-theme='civic-council']
+  [data-template-section='front-desk']
+  .max-w-4xl
+  .tracking-display {
+  font-size: clamp(3.25rem, 5.8vw, 5.3rem);
+}
+
+[data-template-theme='civic-council']
+  :is([data-template-section='front-desk'], [data-template-section='hero'])
+  .max-w-4xl
+  p {
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 39ch;
+}
+
+@media (min-width: 50rem) {
+  [data-template-theme='civic-council']
+    :is([data-template-section='front-desk'], [data-template-section='hero'])
+    .max-w-4xl {
+    grid-template-columns: var(--mdc-gutter) minmax(0, min(40%, 31rem)) 1fr;
+    padding-top: 1.75rem;
+  }
+  [data-template-theme='civic-council']
+    :is([data-template-section='front-desk'], [data-template-section='hero'])
+    .max-w-4xl
+    > .flex-col {
+    grid-column: 2;
+    margin: 0;
+  }
+  [data-template-theme='civic-council']
+    :is([data-template-section='front-desk'], [data-template-section='hero'])
+    .max-w-4xl
+    > .gap-3.flex-col {
+    padding-bottom: clamp(4rem, 6.25vw, 6.5rem);
+    align-self: start;
+  }
+  [data-template-theme='civic-council']
+    :is([data-template-section='front-desk'], [data-template-section='hero'])
+    .max-w-4xl::before {
+    grid-row: 1/3;
+    grid-column: 3;
+    align-self: end;
+    width: 100%;
+    max-width: 58rem;
+    background-position: center bottom;
+  }
+}
+@media (max-width: 49.99rem) {
+  [data-template-theme='civic-council']
+    :is([data-template-section='front-desk'], [data-template-section='hero'])
+    .flex-wrap {
+    flex-direction: column;
+    align-items: start;
+  }
 }
 
 /* ———————————————————— Tone bands ———————————————————— */
@@ -369,192 +491,117 @@
   box-shadow: none;
 }
 
-/* ———————————————————— The survey-map tiles ———————————————————— */
-
-/* Every backend-free upload placeholder (bg-muted) is painted as a tile off
-   the district survey map: pale plan paper under a fine survey grid, the
-   river Marle crossing as a banked teal band — darker edge lines are what
-   make a water band read cartographic instead of a diagonal sash — and a
-   green open space pooled in one corner; a map of the affected street is the
-   one picture a council notice actually needs. Per-section variables move
-   the river and the green, so no two tiles are the same sheet. No raster
-   assets. */
-[data-template-theme='civic-council'] [data-template-canvas] .bg-muted {
-  background-color: oklch(97.8% 0.006 130deg);
-  background-image:
-    linear-gradient(
-      var(--mdc-river-angle, 112deg),
-      transparent calc(var(--mdc-river-at, 46%) - 3.5%),
-      color-mix(in oklab, var(--mdc-teal) 52%, transparent) calc(var(--mdc-river-at, 46%) - 3.5%),
-      color-mix(in oklab, var(--mdc-teal) 52%, transparent)
-        calc(var(--mdc-river-at, 46%) - 3.5% + 2px),
-      color-mix(in oklab, var(--mdc-teal) 24%, transparent)
-        calc(var(--mdc-river-at, 46%) - 3.5% + 2px),
-      color-mix(in oklab, var(--mdc-teal) 24%, transparent)
-        calc(var(--mdc-river-at, 46%) + 3.5% - 2px),
-      color-mix(in oklab, var(--mdc-teal) 52%, transparent)
-        calc(var(--mdc-river-at, 46%) + 3.5% - 2px),
-      color-mix(in oklab, var(--mdc-teal) 52%, transparent) calc(var(--mdc-river-at, 46%) + 3.5%),
-      transparent calc(var(--mdc-river-at, 46%) + 3.5%)
-    ),
-    radial-gradient(
-      34% 42% at var(--mdc-park-x, 78%) var(--mdc-park-y, 24%),
-      color-mix(in oklab, oklch(62% 0.09 145deg) 26%, transparent),
-      transparent 72%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--mdc-ink) 9%, transparent) 0 1px,
-      transparent 1px 22px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--mdc-ink) 9%, transparent) 0 1px,
-      transparent 1px 22px
-    );
+/* Compact notice and meeting lists. Numbers are decorative and their
+   order follows the block data, so a date edit cannot stale the picture. */
+[data-template-theme='civic-council']
+  :is(
+    [data-template-section='this-month'],
+    [data-template-section='meetings'],
+    [data-template-section='the-bins']
+  )
+  .flex-col
+  > .flex-col.gap-12 {
+  counter-reset: entry;
+  gap: 0;
+}
+[data-template-theme='civic-council']
+  :is(
+    [data-template-section='this-month'],
+    [data-template-section='meetings'],
+    [data-template-section='the-bins']
+  )
+  .grid {
+  counter-increment: entry;
+  grid-template-columns: clamp(3.25rem, 10vw, 7rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  border-top: 1px solid var(--border);
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+}
+[data-template-theme='civic-council']
+  :is(
+    [data-template-section='this-month'],
+    [data-template-section='meetings'],
+    [data-template-section='the-bins']
+  )
+  .grid
+  > .overflow-hidden {
+  border: 0;
+}
+[data-template-theme='civic-council']
+  :is([data-template-section='this-month'], [data-template-section='meetings'])
+  .bg-muted {
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+[data-template-theme='civic-council']
+  :is([data-template-section='this-month'], [data-template-section='meetings'])
+  .bg-muted::before {
+  content: counter(entry, decimal-leading-zero);
+  font:
+    700 clamp(1.8rem, 4vw, 3.3rem)/1 var(--font-archivo),
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--mdc-task);
 }
 
-/* The three notices are three different corners of the district. Each
-   content-rows row is the section's only div.grid, so :nth-child counts rows
-   without touching the header stack. */
-[data-template-theme='civic-council'] [data-template-section='this-month'] div.grid:nth-child(2) {
-  --mdc-park-x: 20%;
-  --mdc-park-y: 72%;
-  --mdc-river-angle: 64deg;
-  --mdc-river-at: 30%;
+/* Wheelie bins in the council's three collection colours. */
+[data-template-theme='civic-council'] [data-template-section='the-bins'] .grid:nth-child(1) {
+  --mdc-bin: #267448;
+}
+[data-template-theme='civic-council'] [data-template-section='the-bins'] .grid:nth-child(2) {
+  --mdc-bin: #28619c;
+}
+[data-template-theme='civic-council'] [data-template-section='the-bins'] .grid:nth-child(3) {
+  --mdc-bin: #59656d;
 }
 
-[data-template-theme='civic-council'] [data-template-section='this-month'] div.grid:nth-child(3) {
-  --mdc-park-x: 66%;
-  --mdc-park-y: 80%;
-  --mdc-river-angle: 128deg;
-  --mdc-river-at: 62%;
+[data-template-theme='civic-council'] [data-template-section='the-bins'] .bg-muted {
+  position: relative;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 31% 84%, var(--mdc-ink) 6%, transparent 7%),
+    radial-gradient(circle at 69% 84%, var(--mdc-ink) 6%, transparent 7%);
+}
+[data-template-theme='civic-council'] [data-template-section='the-bins'] .bg-muted::before {
+  content: '';
+  position: absolute;
+  inset: 12% 15% 16%;
+  background:
+    linear-gradient(90deg, transparent 70%, #0002 70%),
+    linear-gradient(var(--mdc-bin) 0 20%, #0003 20% 25%, transparent 25%), var(--mdc-bin);
+  clip-path: polygon(
+    0 20%,
+    0 13%,
+    8% 7%,
+    33% 7%,
+    33% 0,
+    67% 0,
+    67% 7%,
+    92% 7%,
+    100% 13%,
+    100% 20%,
+    93% 20%,
+    84% 100%,
+    16% 100%,
+    7% 20%
+  );
 }
 
-/* ———————————————————— The bin plates (Services) ———————————————————— */
-
-/* The one section allowed colours beyond the teal, because here the colours
-   ARE the instruction: each row's plate is the bin it describes — the field
-   is the body, the darker band across the top is the moulded lid, and the
-   small paper patch is the address label. Legible from across a room, the
-   way the bins themselves are. */
-[data-template-theme='civic-council'] [data-template-section='the-bins'] div.grid .bg-muted {
-  background-color: var(--mdc-bin, oklch(50% 0.11 150deg));
-  background-image:
-    linear-gradient(var(--mdc-paper), var(--mdc-paper)),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--mdc-ink) 32%, var(--mdc-bin, oklch(50% 0.11 150deg))) 0 24%,
-      transparent 24%
-    );
-  background-position:
-    50% 66%,
-    0 0;
-  background-repeat: no-repeat, no-repeat;
-  background-size:
-    30% 17%,
-    100% 100%;
-}
-
-[data-template-theme='civic-council'] [data-template-section='the-bins'] div.grid:nth-child(1) {
-  --mdc-bin: oklch(50% 0.11 150deg);
-}
-
-[data-template-theme='civic-council'] [data-template-section='the-bins'] div.grid:nth-child(2) {
-  --mdc-bin: oklch(48% 0.09 250deg);
-}
-
-[data-template-theme='civic-council'] [data-template-section='the-bins'] div.grid:nth-child(3) {
-  --mdc-bin: oklch(52% 0.012 240deg);
-}
-
-/* ———————————————————— The calendar leaves (Council) ———————————————————— */
-
-/* Each meeting's plate becomes a month leaf: a wash header band, a ruled
-   7×6 grid, and the meeting day filled solid teal. The filled day moves
-   across the three leaves — first Tuesday, second Thursday, third Tuesday —
-   so the row quietly draws the committee cycle itself. */
-[data-template-theme='civic-council'] [data-template-section='meetings'] div.grid .bg-muted {
-  background-color: var(--mdc-paper);
-  background-image:
-    linear-gradient(var(--mdc-teal), var(--mdc-teal)),
-    linear-gradient(180deg, var(--mdc-wash) 0 16%, transparent 16%),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--mdc-ink) 12%, transparent) 0 1px,
-      transparent 1px calc(100% / 7)
-    ),
-    repeating-linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--mdc-ink) 12%, transparent) 0 1px,
-      transparent 1px 14%
-    );
-  background-position:
-    var(--mdc-day-x, 30%) var(--mdc-day-y, 36%),
-    0 0,
-    0 0,
-    0 0;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
-  background-size:
-    9.5% 12%,
-    100% 100%,
-    auto,
-    auto;
-}
-
-[data-template-theme='civic-council'] [data-template-section='meetings'] div.grid:nth-child(2) {
-  --mdc-day-x: 64%;
-  --mdc-day-y: 52%;
-}
-
-[data-template-theme='civic-council'] [data-template-section='meetings'] div.grid:nth-child(3) {
-  --mdc-day-x: 30%;
-  --mdc-day-y: 68%;
-}
-
-/* ———————————————————— The minutes page (Council) ———————————————————— */
-
-/* The plain-words promise sits beside the document it lives in: a ruled
-   minutes page — teal letterhead band, a margin rule, hairline text rules —
-   painted from the same tokens. */
 [data-template-theme='civic-council'] [data-template-section='the-promise'] .bg-muted {
-  background-color: var(--mdc-paper);
-  background-image:
-    linear-gradient(180deg, var(--mdc-teal) 0 7%, transparent 7%),
-    linear-gradient(
-      90deg,
-      transparent 0 12%,
-      color-mix(in oklab, var(--mdc-teal) 45%, transparent) 12% calc(12% + 2px),
-      transparent calc(12% + 2px)
-    ),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 21px,
-      color-mix(in oklab, var(--mdc-ink) 16%, transparent) 21px 22px
-    );
-  background-position: 0 0;
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-size:
-    100% 100%,
-    100% 100%,
-    auto;
+  background: var(--mdc-sky) var(--mdc-landscape) 56% center / auto 126% no-repeat;
 }
 
-/* ———————————————————— The nameplates (Council roster) ———————————————————— */
-
-/* Sixteen identical portrait wells would read as a broken image grid, and no
-   likeness — drawn or implied — is allowed anywhere on this concept. Squared
-   by the radius rule above, each well becomes a nameplate: a quiet wash tile
-   over a solid teal base rule. Names take label weight. */
-[data-template-theme='civic-council'] [data-template-section='members'] .bg-muted {
-  background-color: var(--mdc-wash);
-  background-image: linear-gradient(180deg, transparent 74%, var(--mdc-teal) 74%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+[data-template-theme='civic-council'] [data-template-section='members'] .size-20 {
+  display: none;
 }
-
 [data-template-theme='civic-council'] [data-template-section='members'] span.text-sm {
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+[data-template-theme='civic-council'] [data-template-section='members'] span.text-xs {
+  font-size: 0.93rem;
 }
 
 /* ———————————————————— The task tiles (home) ———————————————————— */
@@ -762,48 +809,46 @@
   font-weight: 600;
 }
 
-/* The masthead closes with the site's thickest task rule: 4px of teal that
-   the active tab's bar sits on. */
 [data-template-theme='civic-council'] .mdc-masthead {
-  background-color: var(--mdc-paper);
-  box-shadow: inset 0 -4px 0 var(--mdc-teal);
+  background: var(--mdc-paper);
 }
 
-/* The crest: a shield cut from the teal with the river Marle crossing it in
-   paper white — plain CSS, no SVG, no image file, and no real heraldry. */
+/* The district mark repeats the landscape's afternoon sun, hills and water. */
 [data-template-theme='civic-council'] .mdc-crest {
-  background-color: var(--mdc-teal-fill);
-  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
   display: inline-block;
   flex: none;
-  height: 2.5rem;
-  position: relative;
-  width: 2.125rem;
-}
-
-[data-template-theme='civic-council'] .mdc-crest::after {
-  background: linear-gradient(
-    174deg,
-    transparent 42%,
-    oklch(97% 0.006 200deg) 42% 56%,
-    transparent 56%
-  );
-  content: '';
-  inset: 0;
-  position: absolute;
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      168deg,
+      transparent 64%,
+      #fff 64% 70%,
+      #148074 70% 84%,
+      #fff 84% 89%,
+      #148074 89%
+    ),
+    linear-gradient(20deg, var(--mdc-ink) 47%, transparent 47%),
+    radial-gradient(circle at 60% 36%, var(--mdc-sun) 27%, transparent 28%), var(--mdc-sky);
 }
 
 [data-template-theme='civic-council'] .mdc-wordmark-name {
-  font-size: 1.0625rem;
-  font-weight: 800;
-  letter-spacing: -0.012em;
-  line-height: 1.25;
+  font:
+    800 clamp(1.28rem, 2.25vw, 1.65rem)/1 var(--font-archivo),
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+[data-template-theme='civic-council'] .mdc-wordmark-sub {
+  font-weight: 600;
+  color: var(--mdc-quiet);
+  font-size: 0.88rem;
+  line-height: 1.3;
 }
 
-[data-template-theme='civic-council'] .mdc-wordmark-sub {
-  color: var(--mdc-quiet);
-  font-size: 0.75rem;
-  line-height: 1.4;
+[data-template-theme='civic-council'] .mdc-sheet {
+  overflow-y: auto;
+  max-height: calc(100dvh - 9rem);
 }
 
 /* Nav: label-weight links; the active page carries a solid 4px teal bar that
@@ -887,8 +932,7 @@
 }
 
 [data-template-theme='civic-council'] .mdc-footer .mdc-crest {
-  height: 2.125rem;
-  width: 1.8125rem;
+  width: 2.5rem;
 }
 
 [data-template-theme='civic-council'] .mdc-footer-name {
@@ -913,20 +957,29 @@
 
 /* ———————————————————— Narrow chrome ———————————————————— */
 
-/* At 390px the masthead has to fit a crest, the council's name, and the menu
-   trigger. The village line goes first, then the name tightens. */
-@media (max-width: 639px) {
-  [data-template-theme='civic-council'] .mdc-header .mdc-wordmark-sub {
-    display: none;
-  }
-
-  [data-template-theme='civic-council'] .mdc-header .mdc-wordmark-name {
-    font-size: 0.9375rem;
-  }
-
+@media (max-width: 399px) {
   [data-template-theme='civic-council'] .mdc-header .mdc-crest {
-    height: 2.125rem;
-    width: 1.8125rem;
+    width: 2.4rem;
+  }
+  [data-template-theme='civic-council'] .mdc-masthead nav {
+    gap: 0.5rem;
+  }
+  [data-template-theme='civic-council'] .mdc-crownbar > div {
+    padding-inline: 0.8rem;
+  }
+  [data-template-theme='civic-council']
+    :is([data-template-section='front-desk'], [data-template-section='hero'])
+    .max-w-4xl
+    > .gap-3.flex-col {
+    gap: 0.4rem;
+  }
+  [data-template-theme='civic-council']
+    :is([data-template-section='front-desk'], [data-template-section='hero'])
+    .max-w-4xl
+    > .gap-3.flex-col
+    span {
+    padding-inline: 0.55rem;
+    font-size: 0.85rem;
   }
 }
 

@@ -85,6 +85,10 @@ test.describe('Templates gallery (/templates)', () => {
     for (const template of templateShowcases) {
       const card = page.locator('article').filter({ hasText: template.title })
       await expect(card).toHaveCount(1)
+      const cover = await card.locator('img').getAttribute('src')
+      expect(decodeURIComponent(cover ?? '')).toContain(
+        `/templates/${template.slug}/posters/home-desktop.jpg?v=${template.revision}`,
+      )
       await expect(card.getByText(TEMPLATE_CONCEPT_STATUS_LABEL).first()).toBeVisible()
       await expect(
         card.locator(`a[href="${templateDetailHref(template.slug)}"]`).first(),

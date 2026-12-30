@@ -10,20 +10,8 @@ import type { TemplateShowcase } from '@/lib/templates/types'
 import { templatePreviewHref } from '@/lib/templates/registry'
 import { cn } from '@/utilities/ui'
 
-/* Northline masthead — an editorial double-deck header: a monospace studio
- * strip that scrolls away above a sticky serif wordmark + wide-tracked index
- * navigation (the newspaper pattern: the dateline leaves, the nameplate
- * stays). Interactive semantics (real links, aria-current, the keyboard-
- * operable disclosure) live here, never inside the visual canvas. The mobile
- * menu follows the house pattern from src/components/site/SiteHeader.tsx:
- * Escape closes and returns focus to the trigger, pointerdown outside closes,
- * route changes close.
- *
- * Choreography (reduced-motion gated by useReducedMotion + motion-reduce
- * pins, so the pre-hydration frame is already final): the studio strip and
- * wordmark stagger in once on load, the active index item draws a rust
- * underline (scaleX), and — the one scroll detail — the masthead's bottom
- * hairline tints rust once the reader is into the page. */
+/* The studio mark and location stay in the masthead on every page. All
+ * interaction lives here, outside the non-interactive demo canvas. */
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -78,39 +66,83 @@ export function NorthlineHeader({
   }, [])
 
   return (
-    <>
-      <div className="border-b border-border/60 bg-background">
-        <motion.div
-          className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 font-mono text-xs uppercase tracking-eyebrow text-muted-foreground sm:px-8 motion-reduce:opacity-100! motion-reduce:transform-none!"
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={enter(0)}
+    <header className="sticky top-0 z-40 bg-background">
+      <nav
+        aria-label="Northline site navigation"
+        className="northline-nav flex items-center justify-between gap-4"
+      >
+        <Link
+          href={templatePreviewHref(template.slug)}
+          className="inline-flex items-center gap-3 text-base font-semibold tracking-tight"
         >
-          <span>Amsterdam — New York</span>
-          <span className="hidden sm:inline">Brand &amp; Digital Studio, est. 2017</span>
-        </motion.div>
-      </div>
-
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <nav
-          aria-label="Northline site navigation"
-          className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8"
-        >
-          <Link
-            href={templatePreviewHref(template.slug)}
-            className="font-serif text-3xl italic leading-none text-foreground"
+          <motion.span
+            className="inline-flex motion-reduce:opacity-100! motion-reduce:transform-none!"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={enter(0)}
           >
-            <motion.span
-              className="inline-block motion-reduce:opacity-100! motion-reduce:transform-none!"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={enter(0.12)}
-            >
-              Northline<span className="text-brand">.</span>
-            </motion.span>
-          </Link>
+            <svg viewBox="0 0 42 32" width="42" height="32" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M0 32 8 0h8L8 32zm12 0 8-32h2.5L30 32h-8l-2.2-10L17 32zm14-32h8l8 32h-8Z"
+              />
+            </svg>
+          </motion.span>
+          {activePath ? 'Northline' : 'Design Studio'}
+        </Link>
+        <span className="hidden text-sm font-medium tracking-tight lg:block">
+          Independent since 2017
+        </span>
+        <div className="hidden items-center gap-7 md:flex">
+          {template.navigation.map((item) => {
+            const active = activePath === item.path
 
-          <div className="hidden items-center gap-7 md:flex">
+            return (
+              <Link
+                key={item.path}
+                href={templatePreviewHref(template.slug, item.path)}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'relative py-1 text-sm font-medium tracking-tight transition-colors',
+                  active
+                    ? 'text-foreground'
+                    : "text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-border after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:text-foreground hover:after:scale-x-100 motion-reduce:after:transition-none",
+                )}
+              >
+                {item.label}
+                {active ? (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand motion-reduce:transform-none!"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={
+                      reduce ? { duration: 0 } : { delay: 0.3, duration: 0.6, ease: EASE }
+                    }
+                  />
+                ) : null}
+              </Link>
+            )
+          })}
+        </div>
+
+        <div className="relative md:hidden" data-northline-menu>
+          <button
+            ref={triggerRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="northline-mobile-navigation"
+            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setOpen((value) => !value)}
+            className="inline-flex h-11 items-center justify-center border border-foreground px-4 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {open ? 'Close' : 'Menu'}
+          </button>
+          <div
+            id="northline-mobile-navigation"
+            hidden={!open}
+            className="absolute right-0 top-11 z-50 flex w-52 flex-col border border-border bg-background shadow-lg"
+          >
             {template.navigation.map((item) => {
               const active = activePath === item.path
 
@@ -119,81 +151,31 @@ export function NorthlineHeader({
                   key={item.path}
                   href={templatePreviewHref(template.slug, item.path)}
                   aria-current={active ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
                   className={cn(
-                    'relative pb-1 font-mono text-xs uppercase tracking-eyebrow transition-colors',
+                    'border-b border-border px-4 py-3 text-sm font-medium transition-colors last:border-b-0',
                     active
-                      ? 'text-brand'
-                      : "text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-border after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:text-foreground hover:after:scale-x-100 motion-reduce:after:transition-none",
+                      ? 'bg-secondary text-brand'
+                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
                   )}
                 >
                   {item.label}
-                  {active ? (
-                    <motion.span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-px origin-left bg-brand motion-reduce:transform-none!"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={
-                        reduce ? { duration: 0 } : { delay: 0.3, duration: 0.6, ease: EASE }
-                      }
-                    />
-                  ) : null}
                 </Link>
               )
             })}
           </div>
+        </div>
+      </nav>
 
-          <div className="relative md:hidden" data-northline-menu>
-            <button
-              ref={triggerRef}
-              type="button"
-              aria-expanded={open}
-              aria-controls="northline-mobile-navigation"
-              aria-label={open ? 'Close navigation' : 'Open navigation'}
-              onClick={() => setOpen((value) => !value)}
-              className="inline-flex h-9 items-center justify-center border border-border px-3 font-mono text-xs uppercase tracking-eyebrow text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {open ? 'Close' : 'Index'}
-            </button>
-            <div
-              id="northline-mobile-navigation"
-              hidden={!open}
-              className="absolute right-0 top-11 z-50 flex w-52 flex-col border border-border bg-background shadow-lg"
-            >
-              {template.navigation.map((item) => {
-                const active = activePath === item.path
-
-                return (
-                  <Link
-                    key={item.path}
-                    href={templatePreviewHref(template.slug, item.path)}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      'border-b border-border/60 px-4 py-3 font-mono text-xs uppercase tracking-eyebrow transition-colors last:border-b-0',
-                      active
-                        ? 'bg-secondary text-brand'
-                        : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-        </nav>
-
-        {/* The one scroll detail: the masthead hairline tints rust once the
+      {/* The masthead picks up a thin rule when the
             reader is into the page. */}
-        <span
-          aria-hidden="true"
-          className={cn(
-            'pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-brand transition-transform duration-500 ease-out motion-reduce:transition-none',
-            scrolled ? 'scale-x-100' : 'scale-x-0',
-          )}
-        />
-      </header>
-    </>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-brand transition-transform duration-500 ease-out motion-reduce:transition-none',
+          scrolled ? 'scale-x-100' : 'scale-x-0',
+        )}
+      />
+    </header>
   )
 }

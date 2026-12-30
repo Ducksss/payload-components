@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <title>Capital R. A serif with a curved leg.</title>
+  <rect width="480" height="480" fill="#ff572f"/>
+  <path fill="#141313" fill-rule="evenodd" d="M40 45H239C343 45 398 75 398 137C398 199 348 227 271 236V238C360 248 368 275 382 343C396 413 403 421 434 421H449V435H391C314 435 287 426 271 336C259 265 248 244 205 244H184V421H234V435H40V421H84V59H40ZM184 59V230H210C270 230 291 203 291 142C291 79 271 59 222 59Z"/>
+  <g stroke="#151313" stroke-width="1.2" fill="none">
+    <path d="M0 45H480M0 435H480M0 237H174M259 237H480" opacity=".5"/>
+    <path d="M13 45h14m-7-7v14m433 383h14m-7-7v14"/>
+  </g>
+</svg>

@@ -7,25 +7,7 @@ import { templatePreviewHref } from '@/lib/templates/registry'
 import { TrestleHeader } from './TrestleHeader'
 import './theme.css'
 
-/* Trestle (marketplace-wholesale) template shell — two sides of one ledger.
- *
- * The shell stamps two data attributes theme.css keys the mirror grammar on:
- * data-tr-page (deepens the home hero) and data-tr-side — 'shops' on the
- * buyers route, 'makers' on suppliers, 'both' everywhere else — which anchors
- * each page header's wash and spruce edge rule to its own side of the ledger,
- * so the two audience pages render as mirror images of one another.
- *
- * The footer closes every page the way the ledger closes: the two-sided
- * promise as a pull line, then four ruled columns — the pages, the SHOPS DESK
- * and the MAKERS DESK side by side (the footer's own recto/verso), and the
- * office — over a rail carrying the fiction disclosure.
- *
- * Contract (frozen): everything renders beneath
- * data-template-theme='marketplace-wholesale'; internal navigation goes
- * through templatePreviewHref with aria-current on the active page; every
- * interactive element lives in this chrome, never inside the aria-hidden
- * visual canvas. Scoped colour lives in theme.css; nothing here touches
- * :root, .dark, or globals.css. */
+/* The stylesheet chooses a still life for each page. All real links stay in the shell. */
 
 const desks = [
   {
@@ -41,13 +23,11 @@ const desks = [
 ] as const
 
 export function MarketplaceWholesaleShell({ activePath, children, template }: TemplateShellProps) {
-  const side = activePath === 'buyers' ? 'shops' : activePath === 'suppliers' ? 'makers' : 'both'
-
   return (
     <div
       data-template-theme="marketplace-wholesale"
       data-tr-page={activePath === '' ? 'home' : activePath}
-      data-tr-side={side}
+
       className="flex min-h-screen flex-col bg-background text-foreground antialiased"
     >
       <TrestleHeader activePath={activePath} template={template} />
@@ -56,10 +36,7 @@ export function MarketplaceWholesaleShell({ activePath, children, template }: Te
 
       <footer className="tr-footer">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-14 sm:px-8 lg:py-16">
-          <p className="tr-footer-line max-w-2xl">
-            Two sides, one ledger — sixty days to pay for the shops, paid on dispatch for the
-            makers, one flat commission in the middle.
-          </p>
+          <p className="tr-footer-line max-w-2xl">From the potter’s wheel to the shop window.</p>
 
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             <div className="tr-footer-col flex flex-col gap-3.5">

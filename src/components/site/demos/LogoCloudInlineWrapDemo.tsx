@@ -17,7 +17,7 @@ export function LogoCloudInlineWrapDemo({
   className?: string
   content?: LogoCloudDemoContent
 }) {
-  const { heading } = content
+  const { heading, logos } = content
 
   return (
     <div aria-hidden="true" className={className}>
@@ -26,9 +26,9 @@ export function LogoCloudInlineWrapDemo({
           <p className="text-muted-foreground">{heading}</p>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            {demoLogos.slice(0, 6).map((logo) => (
-              <div className="flex items-center" key={logo.name}>
-                <DemoLogoMark Icon={logo.Icon} name={logo.name} />
+            {(logos ?? demoLogos.slice(0, 6)).map((logo, index) => (
+              <div className="flex items-center" key={index}>
+                <DemoLogoMark Icon={demoLogos[index % demoLogos.length].Icon} name={logo.name} />
               </div>
             ))}
           </div>

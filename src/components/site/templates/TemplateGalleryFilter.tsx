@@ -1,11 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useId, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import type { ReactNode } from 'react'
 
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Search } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import { cn } from '@/utilities/ui'
@@ -40,15 +40,17 @@ import './template-surface-motion.css'
  * - the chips are plain buttons with aria-pressed and keep focus through the
  *   reflow (they live outside the animated grid);
  * - a role="status" line announces the new result count;
- * - the first paint is TRANSFORM-ONLY. The cards contain a filled primary CTA,
- *   and axe scans mid-animation: an opacity fade alpha-composites that button
- *   toward the page background and fails AA transiently. Fading is reserved for
- *   post-interaction enter/exit, which axe never observes.
+ * - only fade on subsequent filter changes to keep first-paint contrast stable;
  * - reduced motion zeroes every transition and template-surface-motion.css
  *   pins the finished frame before hydration. */
 
 export type TemplateFilterCategory = { count: number; label: string; value: string }
-export type TemplateFilterItem = { card: ReactNode; category: string; slug: string }
+export type TemplateFilterItem = {
+  card: ReactNode
+  category: string
+  keywords?: string
+  slug: string
+}
 
 const ALL = 'all'
 const jobs = {
@@ -78,7 +80,9 @@ export function TemplateGalleryFilter({
 }) {
   const t = useTranslations('Templates')
   const selectId = useId()
+  const searchInput = useRef<HTMLInputElement>(null)
   const reduceMotion = useReducedMotion() ?? false
+  const [search, setSearch] = useState('')
   const [active, setActive] = useState<string>(ALL)
   /* Before the first filter change the gallery is arriving, not changing —
      that entrance is a rise. Afterwards, cards genuinely appear and disappear,
@@ -140,13 +144,19 @@ export function TemplateGalleryFilter({
     window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname)
   }, [])
 
-  const visible =
-    active === ALL ? items : items.filter((item) => categoriesFor(active).includes(item.category))
+  // Keep free-text searches local. Only the selected category has a public permalink.
+  const terms = search.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const allowed = categoriesFor(active)
+  const visible = items.filter((item) => {
+    if (active !== ALL && !allowed.includes(item.category)) return false
+    const text = [item.slug, item.keywords].join(' ').toLowerCase()
+    return terms.every((term) => text.includes(term))
+  })
 
   return (
     <>
-      <div className="flex flex-col gap-1.5 md:flex-row md:items-start md:justify-between md:gap-4">
-        <div className="relative md:hidden">
+      <div className="flex items-center justify-between gap-2.5 lg:gap-6 lg:border-b lg:border-border">
+        <div className="relative w-[59%] max-w-46 lg:hidden">
           <label className="sr-only" htmlFor={selectId}>
             {t('filter')}
           </label>
@@ -154,7 +164,7 @@ export function TemplateGalleryFilter({
             id={selectId}
             value={active}
             onChange={(event) => select(event.target.value)}
-            className="h-11 w-full appearance-none rounded-lg border border-border bg-background ps-3 pe-10 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="h-11 w-full appearance-none rounded-lg border border-border bg-background ps-2.5 pe-7 text-[13px] sm:text-sm font-medium text-foreground transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {[options[0], ...jobOptions, ...categories].map((option) => {
               const showCount = option.value === ALL || showCategoryCounts
@@ -167,14 +177,14 @@ export function TemplateGalleryFilter({
           </select>
           <ChevronDown
             aria-hidden="true"
-            className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute end-2 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
           />
         </div>
 
         <div
           role="group"
           aria-label={t('filter')}
-          className="hidden md:flex md:flex-wrap md:items-center md:gap-1.5"
+          className="hidden lg:flex lg:flex-wrap lg:items-center lg:gap-x-6"
         >
           {filters.map((option) => {
             const selected = active === option.value
@@ -186,40 +196,60 @@ export function TemplateGalleryFilter({
                 aria-pressed={selected}
                 onClick={() => select(option.value)}
                 className={cn(
-                  'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px] leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                  'inline-flex min-h-12 items-center gap-1.5 border-b-2 text-sm font-medium transition-colors focus-visible:outline-ring',
                   selected
-                    ? 'border-foreground bg-foreground text-background'
-                    : 'border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground',
+                    ? 'border-foreground text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground',
                 )}
               >
                 {option.label}
                 {showCount ? (
-                  <span
-                    className={cn(
-                      'font-mono text-[11px] tabular-nums',
-                      selected ? 'text-background/70' : 'text-muted-foreground/70',
-                    )}
-                  >
-                    {option.count}
-                  </span>
+                  <span className="text-xs tabular-nums text-muted-foreground">{option.count}</span>
                 ) : null}
               </button>
             )
           })}
         </div>
 
-        {/* Announces the reflow for anyone who cannot see it happen. */}
-        <p
-          role="status"
-          className="text-end font-mono text-xs tabular-nums text-muted-foreground md:shrink-0 md:pt-1.5"
-        >
-          {t('showing', { total: items.length, visible: visible.length })}
-        </p>
+        <label className="flex h-11 min-w-0 flex-1 items-center gap-1.5 rounded-lg border border-border px-2 sm:gap-2 sm:px-3 focus-within:ring-2 focus-within:ring-ring lg:mb-2 lg:h-10 lg:max-w-64">
+          <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <input
+            ref={searchInput}
+            type="search"
+            aria-label={t('search')}
+            placeholder={t('searchHint')}
+            value={search}
+            onChange={(event) => {
+              setInteracted(true)
+              setSearch(event.target.value)
+            }}
+            className="h-full w-full min-w-0 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none lg:text-sm"
+          />
+        </label>
       </div>
 
+      <p role="status" className="sr-only">
+        {t('showing', { total: items.length, visible: visible.length })}
+      </p>
+      {visible.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 py-16 text-sm">
+          <p>{t('noMatches')}</p>
+          <button
+            type="button"
+            className="min-h-10 font-medium text-brand underline underline-offset-4 focus-visible:outline-ring"
+            onClick={() => {
+              setSearch('')
+              select(ALL)
+              searchInput.current?.focus()
+            }}
+          >
+            {t('resetFilters')}
+          </button>
+        </div>
+      ) : null}
       <div
         className={cn(
-          'relative mt-3.5 grid gap-5 md:mt-5',
+          'relative mt-5 grid gap-x-6 gap-y-7 lg:mt-7 lg:gap-y-9',
           visible.length === 1
             ? 'grid-cols-1 md:max-w-2xl'
             : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3',

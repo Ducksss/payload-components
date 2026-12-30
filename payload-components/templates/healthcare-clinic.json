@@ -22,7 +22,7 @@
     "team-roster",
     "testimonials-quote"
   ],
-  "description": "Alder Practice is a fictional family clinic on Alder Road: the calmest, plainest concept in the gallery, written for someone who is unwell or in a hurry. Five pages — Home, Services, Our Team, Visiting Us and Book — composed entirely from blocks in the open registry, on soft alder green and sky over warm white, with body copy and muted text held well above the AA floor.",
+  "description": "Alder Practice is a fictional family clinic in Fern Hollow. Its photo-led home page puts same-day booking and opening hours first, with dedicated pages for services, the team, visiting the practice and requesting an appointment.",
   "pages": [
     {
       "components": [
@@ -40,8 +40,8 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "Alder Practice looks after families on and around Alder Road. Ring reception when the lines open at 8:00 if you need to be seen today, or ask for an appointment online and we will ring you back. If this is an emergency, contact your local emergency number.",
-              "eyebrow": "A family clinic in Fern Hollow",
+              "description": "We save appointments every morning for people who need to be seen that day. Call reception from 8:00. In an emergency, contact your local emergency number.",
+              "eyebrow": "Fern Hollow, Alder Road",
               "links": [
                 {
                   "link": {
@@ -67,13 +67,13 @@
                   "label": "Weekdays 8:00 – 18:00"
                 },
                 {
-                  "label": "Saturday mornings 9:00 – 12:00"
+                  "label": "Saturdays 9:00 – 12:00"
                 },
                 {
                   "label": "Step-free from the street"
                 }
               ],
-              "title": "Open six days a week. Same-day slots held back every morning."
+              "title": "Family care, six days a week."
             }
           },
           {
@@ -1143,9 +1143,9 @@
       "title": "Alder Practice — Book an appointment"
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "slug": "healthcare-clinic",
-  "summary": "A calm, plainspoken site for a fictional family clinic.",
+  "summary": "A neighbourhood practice with a photo-led introduction, a staff directory and a simple appointment request.",
   "title": "Healthcare Clinic",
   "version": 1
 }

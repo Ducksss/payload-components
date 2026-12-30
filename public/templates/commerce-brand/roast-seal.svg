@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>Fieldnote 12 kg roast seal</title>
+  <defs>
+    <path id="top" d="M 33,100 A 67,67 0 0,1 167,100" />
+    <path id="base" d="M 22,100 A 78,78 0 0,0 178,100" />
+  </defs>
+  <polygon fill="#b83219" points="100,1 110.1,10.6 122,3.5 129.7,15.1 143,10.8 147.9,23.8 161.7,22.6 163.6,36.4 177.4,38.3 176.2,52.1 189.2,57 184.9,70.3 196.5,78 189.4,89.9 199,100 189.4,110.1 196.5,122 184.9,129.7 189.2,143 176.2,147.9 177.4,161.7 163.6,163.6 161.7,177.4 147.9,176.2 143,189.2 129.7,184.9 122,196.5 110.1,189.4 100,199 89.9,189.4 78,196.5 70.3,184.9 57,189.2 52.1,176.2 38.3,177.4 36.4,163.6 22.6,161.7 23.8,147.9 10.8,143 15.1,129.7 3.5,122 10.6,110.1 1,100 10.6,89.9 3.5,78 15.1,70.3 10.8,57 23.8,52.1 22.6,38.3 36.4,36.4 38.3,22.6 52.1,23.8 57,10.8 70.3,15.1 78,3.5 89.9,10.6"/>
+  <g fill="#fff3ba" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold">
+    <text font-size="15" letter-spacing="2"><textPath href="#top" startOffset="50%">FIELDNOTE</textPath></text>
+    <text font-size="13" letter-spacing="1.8"><textPath href="#base" startOffset="50%">ROASTED TO ORDER</textPath></text>
+    <circle cx="27" cy="96" r="3"/><circle cx="173" cy="96" r="3"/>
+    <circle cx="100" cy="100" r="56" fill="none" stroke="#fff3ba" stroke-width="1.25"/>
+    <g transform="rotate(25 100 100)">
+      <path d="M98 56C63 64 64 140 98 144C116 110 73 103 98 56Z"/>
+      <path d="M104 56C139 60 136 136 104 144C124 110 82 97 104 56Z"/>
+    </g>
+    <text x="59" y="89" font-size="13">12</text><text x="140" y="120" font-size="13">KG</text>
+  </g>
+</svg>

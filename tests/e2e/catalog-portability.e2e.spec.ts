@@ -73,7 +73,7 @@ for (const width of [390, 1280]) {
     await page.goto(`${base}/templates`)
     const visible = page.locator('main article img')
     await expect(visible.first()).toBeInViewport({ ratio: 0.5 })
-    const explore = page.getByRole('link', { name: 'Explore template', exact: true }).first()
+    const explore = page.getByRole('link', { name: /Explore the .+ template/ }).first()
     await expect(explore).toBeInViewport({ ratio: 1 })
     await expect(explore).toBeEnabled()
     await explore.click({ trial: true })
@@ -95,3 +95,30 @@ for (const width of [390, 1280]) {
     await expectNoHorizontalOverflow(page, 'gallery')
   })
 }
+
+test('template search combines brand, industry and category and clears without losing focus', async ({
+  page,
+}) => {
+  await page.goto(`${base}/templates?category=business`)
+  const search = page.getByRole('searchbox', { name: 'Search templates' })
+  const results = page.locator('main article')
+  await expect(results).toHaveCount(4)
+  await search.fill('  restaurant   TANSY ')
+  await expect(results).toHaveCount(1)
+  const card = results.first()
+  await expect(card.getByRole('heading', { name: 'Tansy' })).toBeVisible()
+  await expect(card.getByRole('link', { name: /Concept preview/ })).toHaveAttribute(
+    'href',
+    '/templates/restaurant-bistro/preview',
+  )
+  await card.locator('summary').click()
+  await expect(card.getByText('5 curated drafts')).toBeVisible()
+  await search.fill('Relay')
+  await expect(results).toHaveCount(0)
+  await expect(page).toHaveURL(`${base}/templates?category=business`)
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue('')
+  await expect(page).toHaveURL(`${base}/templates`)
+  await expect(results).toHaveCount(15)
+})

@@ -26,40 +26,33 @@ All addresses use the reserved `.example` top-level domain
 (`hello@palemeridian.example`, `mabel@laundrettetapes.example`). No phone number
 appears on this concept.
 
-## Runtime assets
+## Photography and type
 
-`assets: []` in `src/lib/templates/music-artist.ts` — this concept ships and
-hotlinks **no raster runtime assets at all**.
+These are illustrative live photographs, stored locally and served as WebP
+under the [Unsplash License](https://unsplash.com/license). The people in
+these photos are not members of a real band called Pale Meridian. All names
+in the copy are fictional. The gallery and poster images include these photos
+under the same license.
 
-- Every image surface is **token-derived**, painted by
-  `src/components/site/templates/music-artist/theme.css` over the demo twins'
-  backend-free `bg-muted` placeholders: the record's face is sodium light
-  through a venetian blind (used on the home billboard and the fourth
-  discography sleeve alike), the other three sleeves are original painted
-  covers (an amber slash, road dashes, one pale disc), the tour-date stamps
-  and band portraits are wet walls under a lamp lit from a different angle
-  each time, the letters' plate is a lit window, and the practice-room wall is
-  a flyposted mount. **No likeness, real or synthetic, is depicted anywhere**,
-  and no album art from any real record is reproduced or imitated.
-- The "where to listen" cluster renders the shared demo twin's anonymous icon
-  tiles (`src/components/site/demos/DemoLogos.tsx` icons, no names shown) — no
-  streaming platform is named, imitated, or implied. The Wave 0 skeleton's
-  "Played this year at" logo strip was removed in the art-direction pass: its
-  fixed shared lockups read as tech companies, and a venue/festival wall would
-  skirt inventing authorities.
-- Avatars are the shared twins' monogram placeholders; the About page's
-  community row is repainted as abstract lamp discs, not faces.
-- Typography uses only the fonts the root layout already loads via `next/font`.
-- Colour is entirely scoped CSS variables under
-  `[data-template-theme='music-artist']`. The site itself stays forced-light;
-  this concept's night-time base is its own named palette, not a dark mode, and
-  nothing here touches `:root`, `.dark`, or `globals.css`.
+- `stage.webp` (1680 × 2240) by [Ilona K.](https://unsplash.com/photos/musician-playing-instruments-on-a-dimly-lit-stage-ymxgWl4iIVc)
+- `hall.webp` (1680 × 1120) by [David Magalhães](https://unsplash.com/photos/concert-stage-with-red-lights-and-silhouetted-crowd-hunYJNQZAio)
+- `spot.webp` (1000 × 1500) by [Karsten Winegeart](https://unsplash.com/photos/a-silhouette-sings-on-stage-amidst-light-dXflF0hACpI)
+- `encore.webp` (1024 × 1536) by [Олег Мороз](https://unsplash.com/photos/man-singing-on-the-stage-photograph-nZ8FYTjsv_E)
+- `keys.webp` (680 × 1020) by [Romain Gal](https://unsplash.com/photos/a-silhouetted-musician-plays-a-keytar-on-a-smoky-stage-bKkaGcirLKw)
+- `guitar.webp` (680 × 907) by [Kay Liedl](https://unsplash.com/photos/silhouette-of-a-person-playing-guitar-on-stage--rTYGKl2Oww)
+- `voice.webp` (680 × 1209) by [Porus Nagare](https://unsplash.com/photos/silhouette-of-a-singer-performing-on-stage-UG8ThdtTTRA)
+
+[Anton, Latin regular](https://cdn.jsdelivr.net/npm/@fontsource/anton@5.2.7/files/anton-latin-400-normal.woff2) from Fontsource 5.2.7 is copyright 2020 The Anton Project Authors. The unmodified WOFF2 and its [SIL Open Font License 1.1](../../../src/components/site/templates/shared/Anton-OFL.txt) are shared by the music and trade previews.
+
+The label
+lockup, record sleeves, sun and vinyl grooves are original CSS and SVG made
+for this concept.
 
 ## Generated posters
 
 `public/templates/music-artist/posters/*.jpg` are **build artifacts** —
 deterministic screenshots produced by `tools/templates/capture.ts`
 (`pnpm templates:capture`) from this repository's own preview routes at the
-template's current `revision`. They carry the repository license. Regenerate
+template's current `revision`. The photos and type keep the licenses above. Regenerate
 them whenever the concept's visual direction changes, and bump `revision` in
 the same change.

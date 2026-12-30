@@ -1,48 +1,15 @@
-/* Fieldnote (commerce-brand) scoped theme — the warm shop direction.
- *
- * Convention (frozen contract): every rule in this file lives beneath the
- * [data-template-theme='commerce-brand'] root the shell renders. It overrides
- * the semantic variables the demo twins consume and adds named Fieldnote
- * tokens; it never touches :root, .dark, another template's scope, or
- * src/app/globals.css. The site stays forced-light — the espresso bands below
- * are intentional dark surfaces built from named tokens, not a theme.
- *
- * Art direction: warm cream paper, deep espresso ink, one burnt-orange ember
- * accent. Soft, generous geometry (--radius 1rem, pill actions) against
- * Northline's print-sharp corners and Relay's tight tech radii. Relaxed
- * display tracking instead of the catalog's tight -0.06em, so headlines read
- * unhurried rather than technical. Eyebrows drop the catalog pill for an ember
- * rule-and-label mark, actions become pills, and every backend-free image
- * placeholder is repainted as a token-derived "product plate" — warm light
- * from the top left, ember warmth bottom right, espresso shade — so the
- * concept is product-forward without shipping a single raster asset.
- *
- * The twins arrive wrapped in the catalog's specimen frame (rounded-frame
- * border bg-card/35); the rhythm rules below dissolve it so each section reads
- * as a full-bleed band of one designed shop instead of a stacked specimen. */
-
+/* Fieldnote brings the yellow of the packaging to the masthead and shop. */
 [data-template-theme='commerce-brand'] {
-  /* ————— Fieldnote palette ————— */
-  --fn-cream: oklch(96.6% 0.018 72deg);
-  --fn-cream-deep: oklch(93.2% 0.026 70deg);
-  /* Raised paper: every inner card/panel surface resolves to this (see the
-     bg-background/NN remap below), so cards lift on cream AND on the deeper
-     band without needing a per-section tone. */
-  --fn-linen: oklch(99.3% 0.007 78deg);
-  --fn-tan: oklch(88.5% 0.03 68deg);
-  /* The plate: a mid warm brown that every backend-free image placeholder is
-     painted on, so the imagery reads as photography with weight rather than a
-     pale wash on cream. Nothing in these recipes sets text over it. */
-  --fn-plate: oklch(63% 0.055 52deg);
-  --fn-espresso: oklch(25% 0.032 44deg);
-  --fn-espresso-band: oklch(21.5% 0.03 42deg);
-  --fn-espresso-raised: oklch(26.5% 0.032 44deg);
-  /* The one accent. 5.55:1 on cream, 5.01:1 on the deeper band — AA for the
-     small-caps eyebrows, the mono proof numerals, and the pill CTA label. */
-  --fn-ember: oklch(51% 0.15 44deg);
-  /* Ember cannot clear AA on espresso; this is the ember that survives ink. */
-  --fn-ember-soft: oklch(80% 0.105 62deg);
-  --fn-bench-ink: oklch(86% 0.02 74deg);
+  --fn-yellow: #ffda4d;
+  --fn-cream: #fff9e8;
+  --fn-cream-deep: #f6edda;
+  --fn-linen: #fffdf6;
+  --fn-espresso: #25180e;
+  --fn-espresso-band: #25180e;
+  --fn-espresso-raised: #38261b;
+  --fn-ember: #a82d13;
+  --fn-ember-soft: var(--fn-yellow);
+  --fn-bench-ink: var(--fn-cream);
 
   /* ————— Semantic variables the twins consume ————— */
   --background: var(--fn-cream);
@@ -58,9 +25,7 @@
   --primary-foreground: var(--fn-cream);
   --secondary: oklch(91% 0.028 70deg);
   --secondary-foreground: var(--fn-espresso);
-  --muted: var(--fn-plate);
-  /* 47%: warm brown-grey muted text stays AA on all three paper surfaces —
-     cream 6.2:1, deeper band 5.6:1, raised linen 6.8:1. */
+  --muted: var(--fn-cream-deep);
   --muted-foreground: oklch(47% 0.028 50deg);
   --accent: oklch(92.5% 0.036 66deg);
   --accent-foreground: var(--fn-espresso);
@@ -126,63 +91,142 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Token-derived product plates                                      */
-/* ---------------------------------------------------------------- */
-
-/* Every backend-free upload placeholder (bg-muted) becomes a lit still life:
-   a warm key light from the top left, an ember pool low right, espresso shade
-   falling away bottom left, and a roast gradient across the diagonal. No raster
-   assets, and the concept still reads product-forward. */
-[data-template-theme='commerce-brand'] [data-template-canvas] .bg-muted {
-  background-color: var(--fn-plate);
-  background-image:
-    radial-gradient(
-      92% 72% at 24% 6%,
-      color-mix(in oklab, var(--fn-linen) 86%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      72% 62% at 86% 94%,
-      color-mix(in oklab, var(--fn-ember) 46%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(
-      84% 74% at 4% 106%,
-      color-mix(in oklab, var(--fn-espresso) 52%, transparent),
-      transparent 66%
-    ),
-    linear-gradient(
-      158deg,
-      transparent 34%,
-      color-mix(in oklab, var(--fn-espresso) 28%, transparent)
-    );
+/* Photography follows the story in each block. Community and staff images
+   are details from the mill, not portraits of the fictional staff. */
+[data-template-theme='commerce-brand'] [data-template-canvas] {
+  & .w-full.bg-muted,
+  & .aspect-video.bg-muted {
+    background: var(--fn-photo) center / cover;
+  }
+  & .aspect-video.bg-muted > .grid {
+    display: none;
+  }
+  & [data-template-section='range'] {
+    --fn-photo: url('/templates/commerce-brand/cupping.webp');
+  }
+  & [data-template-section='craft'] {
+    & .grid > :nth-child(1) {
+      --fn-photo: url('/templates/commerce-brand/mill.webp');
+    }
+    & .grid > :nth-child(2) {
+      --fn-photo: url('/templates/commerce-brand/paper.webp');
+    }
+    & .grid > :nth-child(3) {
+      --fn-photo: url('/templates/commerce-brand/roast.webp');
+    }
+    & .grid > :nth-child(4) {
+      --fn-photo: url('/templates/commerce-brand/lot.webp');
+    }
+  }
+  & [data-template-section='products'] {
+    & .grid:nth-child(1) {
+      --fn-photo: url('/templates/commerce-brand/paper.webp');
+    }
+    & .grid:nth-child(2) {
+      --fn-photo: url('/templates/commerce-brand/cup.webp');
+    }
+    & .grid:nth-child(3) {
+      --fn-photo: url('/templates/commerce-brand/beans.webp');
+    }
+    & .grid:nth-child(4) {
+      --fn-photo: url('/templates/commerce-brand/brew.webp');
+    }
+  }
+  & [data-template-section='grinds'] {
+    & .grid > :nth-child(1) {
+      --fn-photo: url('/templates/commerce-brand/beans.webp');
+    }
+    & .grid > :nth-child(2) {
+      --fn-photo: url('/templates/commerce-brand/paper.webp');
+    }
+    & .grid > :nth-child(3) {
+      --fn-photo: url('/templates/commerce-brand/espresso.webp');
+    }
+    & .grid > :nth-child(4) {
+      --fn-photo: url('/templates/commerce-brand/cupping.webp');
+    }
+  }
+  & [data-template-section='origin'] {
+    --fn-photo: url('/templates/commerce-brand/lot.webp');
+  }
+  & [data-template-section='mission'] {
+    --fn-photo: url('/templates/commerce-brand/roast.webp');
+  }
+  & [data-template-section='quote'] {
+    --fn-photo: url('/templates/commerce-brand/lot.webp');
+  }
+  & [data-template-section='roasters'],
+  & [data-template-section='community'] {
+    & .grid > :first-child,
+    & .size-14:nth-child(1) {
+      --fn-photo: url('/templates/commerce-brand/mill.webp');
+    }
+    & .grid > :nth-child(2),
+    & .size-14:nth-child(2) {
+      --fn-photo: url('/templates/commerce-brand/lot.webp');
+    }
+    & .grid > :nth-child(3),
+    & .size-14:nth-child(3) {
+      --fn-photo: url('/templates/commerce-brand/cupping.webp');
+    }
+    & .size-14:nth-child(4) {
+      --fn-photo: url('/templates/commerce-brand/paper.webp');
+    }
+    & .size-14:nth-child(5) {
+      --fn-photo: url('/templates/commerce-brand/cup.webp');
+    }
+    & .size-14:nth-child(6) {
+      --fn-photo: url('/templates/commerce-brand/espresso.webp');
+    }
+    & .size-14:nth-child(7) {
+      --fn-photo: url('/templates/commerce-brand/milk.webp');
+    }
+    & .size-14:nth-child(8) {
+      --fn-photo: url('/templates/commerce-brand/beans.webp');
+    }
+    & .h-96 {
+      aspect-ratio: 4/3;
+      height: auto;
+    }
+    & .translate-y-6 {
+      opacity: 1;
+      translate: none;
+    }
+    & .translate-y-8 {
+      display: none;
+    }
+  }
+  & [data-template-section='articles'] {
+    & .grid:nth-child(1) {
+      --fn-photo: url('/templates/commerce-brand/brew.webp');
+    }
+    & .grid:nth-child(2) {
+      --fn-photo: url('/templates/commerce-brand/lot.webp');
+    }
+    & .grid:nth-child(3) {
+      --fn-photo: url('/templates/commerce-brand/roast.webp');
+    }
+  }
+  & [data-template-section='guides'] {
+    --fn-photo: url('/templates/commerce-brand/cupping.webp');
+  }
+  & [data-template-section='feature'] {
+    --fn-photo: url('/templates/commerce-brand/milk.webp');
+  }
+  &
+    :is([data-template-section='articles'], [data-template-section='products'])
+    .grid:nth-child(even) {
+    @media (min-width: 40rem) {
+      & > .rounded-card {
+        order: 1;
+      }
+    }
+  }
+  & .rounded-panel.bg-muted {
+    background-color: var(--fn-yellow);
+  }
 }
 
-/* content-image-frame nests a plate inside a plate (a mat around the picture).
-   The outer one steps back to a flat paper mat so the pair reads as a framed
-   print rather than two identical washes. */
-[data-template-theme='commerce-brand'] [data-template-canvas] .rounded-panel.bg-muted {
-  background-color: var(--fn-cream-deep);
-  background-image: none;
-}
-
-/* The feature-cards illustration is a four-block still life mixed from
-   --accent/--primary/--muted alphas. Left alone on cream it reads as four pale
-   smudges; these fills turn it into a warm shelf study with one espresso
-   element (the bag) holding the composition together. */
-[data-template-theme='commerce-brand'] [data-template-canvas] .bg-accent\/30 {
-  background-color: color-mix(in oklab, var(--fn-tan) 45%, var(--fn-linen));
-}
-
-[data-template-theme='commerce-brand'] [data-template-canvas] .bg-primary\/15 {
-  background-color: color-mix(in oklab, var(--fn-espresso) 86%, var(--fn-ember));
-}
-
-[data-template-theme='commerce-brand'] [data-template-canvas] .bg-muted\/70 {
-  background-color: color-mix(in oklab, var(--fn-ember) 26%, var(--fn-tan));
-}
-
-/* ---------------------------------------------------------------- */
 /* Eyebrows: an ember rule-and-label, not a pill                      */
 /* ---------------------------------------------------------------- */
 
@@ -241,10 +285,6 @@
 /* The serif voice, used three times                                 */
 /* ---------------------------------------------------------------- */
 
-/* The root layout loads Instrument Serif italic-only, so every --font-serif
-   use declares italic. It appears exactly three times in this concept: the
-   hero's closing word (the component's own treatment), the large proof quote
-   below, and the footer sign-off in the shell. */
 [data-template-theme='commerce-brand'] [data-template-canvas] blockquote.text-xl {
   font-family: var(--font-serif);
   font-style: italic;
@@ -332,169 +372,284 @@
   background-color: color-mix(in oklab, var(--fn-ember-soft) 60%, transparent);
 }
 
-/* Plates on the espresso band keep the same composition, printed dark: the key
-   light and the ember pool survive, the shade deepens into the band. */
-[data-template-theme='commerce-brand'] [data-tone='contrast'] .bg-muted {
-  background-color: oklch(34% 0.038 46deg);
-  background-image:
-    radial-gradient(
-      92% 72% at 24% 6%,
-      color-mix(in oklab, var(--fn-ember-soft) 26%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      72% 62% at 86% 94%,
-      color-mix(in oklab, var(--fn-ember) 42%, transparent),
-      transparent 68%
-    ),
-    linear-gradient(
-      158deg,
-      transparent 30%,
-      color-mix(in oklab, var(--fn-espresso-band) 78%, transparent)
-    );
-}
-
-/* ---------------------------------------------------------------- */
-/* The shopfront (home hero-kinetic)                                 */
-/* ---------------------------------------------------------------- */
-
-/* A whisper of ember light from the top left, over a warm paper wash. Espresso
-   headline type keeps ~13:1 across the whole gradient, so the cascade never
-   loses contrast as it lands. */
+/* The shopfront uses the actual kinetic hero. The original word masks,
+   image reveal, parallax and roast index keep their own timelines. */
 [data-template-theme='commerce-brand'] [data-template-section='shopfront'] {
-  background:
-    radial-gradient(
-      62rem 30rem at 18% -8rem,
-      color-mix(in oklab, var(--fn-ember) 11%, transparent),
-      transparent 68%
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--fn-cream-deep) 78%, transparent),
-      transparent 62%
-    );
-}
+  --background: var(--fn-yellow);
+  --primary: var(--fn-espresso);
+  --muted-foreground: var(--fn-espresso);
+  --border: var(--fn-espresso);
+  --fn-gutter: clamp(1.25rem, 4vw, 5rem);
+  background: var(--fn-yellow);
 
-/* The plate + marquee want more air above and an exact bottom inset: the
-   marquee's own -mb-10 / lg:-mb-16 then lands the index strip flush with the
-   band's bottom edge, where it doubles as the rule into the next section. */
-[data-template-theme='commerce-brand']
-  [data-template-section='shopfront']
-  > [aria-hidden='true']
-  > div {
-  padding-block: clamp(3rem, 7vw, 5rem) 2.5rem;
-}
-
-@media (min-width: 1024px) {
-  [data-template-theme='commerce-brand']
-    [data-template-section='shopfront']
-    > [aria-hidden='true']
-    > div {
-    padding-bottom: 4rem;
+  & > [aria-hidden='true'] > div {
+    padding: 0;
+    border: 0;
+  }
+  & .max-w-6xl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    gap: 0;
+  }
+  & .max-w-6xl > div:first-child {
+    padding: clamp(2rem, 3.5vw, 5rem) var(--fn-gutter) 0;
+    gap: 1.25rem;
+    justify-content: end;
+  }
+  & .max-w-6xl > div:nth-child(2) {
+    padding: 1.375rem var(--fn-gutter) clamp(2rem, 2.75vw, 4rem);
+    align-items: start;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  & .max-w-6xl > div:nth-child(2) > div {
+    align-items: start;
+    width: 100%;
+    gap: 1.5rem;
+  }
+  & .max-w-6xl > div:nth-child(2) > div > div {
+    flex-flow: row wrap;
+    gap: 0.375rem 1.25rem;
+  }
+  & p.tracking-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  & .tracking-display {
+    font-size: clamp(2.6rem, 13.6vw, 6.75rem);
+    letter-spacing: -0.052em;
+    line-height: 0.94;
+    font-weight: 820;
+    text-transform: uppercase;
+  }
+  & .tracking-display .font-serif {
+    font-family: inherit;
+    font-style: normal;
+    letter-spacing: inherit;
+    color: var(--fn-ember);
+  }
+  & p.max-w-xl {
+    max-width: 28rem;
+    min-width: 0;
+    flex: initial;
+    line-height: 1.5;
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    text-wrap: pretty;
+  }
+  & span.h-10.rounded-md {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    padding-inline: 1.5rem;
+    height: 3.25rem;
+    border-radius: 999px;
+  }
+  & span.h-10.rounded-md.bg-primary::after {
+    content: '↗';
+    margin-inline-start: 0.875rem;
+    font-size: 1.25rem;
+  }
+  & span.h-10.rounded-md.border {
+    padding-inline: 0;
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+  & .max-w-6xl > div:nth-child(2) ul {
+    justify-content: start;
+    column-gap: 1.125rem;
+  }
+  & li.text-xs {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    gap: 0.375rem;
+  }
+  & figure {
+    position: relative;
+    min-width: 0;
+    min-height: clamp(21rem, 85vw, 38rem);
+    overflow: hidden;
+  }
+  & figure > div {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+    background: var(--fn-espresso);
+    box-shadow: none;
+  }
+  & figure .bg-foreground [aria-hidden] {
+    background: url('/templates/commerce-brand/espresso.webp') center 45% / cover;
+  }
+  & figure .bg-foreground [aria-hidden] > div,
+  & figure > div > span {
+    display: none;
+  }
+  & figure::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    width: clamp(6rem, 11vw, 11rem);
+    aspect-ratio: 1;
+    transform: rotate(13deg);
+    background: url('/templates/commerce-brand/roast-seal.svg') center / contain no-repeat;
+  }
+  & figcaption {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    padding: 0.625rem 0.875rem;
+    color: var(--fn-espresso);
+    background: var(--fn-cream);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+  & figcaption span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  & div.border-t {
+    grid-column: 1/-1;
+    margin: 0;
+    background: var(--fn-espresso);
+    --foreground: var(--fn-cream);
+    --muted-foreground: var(--fn-cream);
+    --brand: var(--fn-yellow);
+  }
+  & div.border-t > ul {
+    justify-content: center;
+    font-family: var(--font-mono);
+  }
+  & div.border-t .tracking-eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.075em;
+  }
+  @media (min-width: 45rem) {
+    & .max-w-6xl {
+      grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
+    }
+    & figure {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      min-height: clamp(35rem, 48vw, 55rem);
+    }
+    & .tracking-display {
+      font-size: min(6.6vw, 9rem);
+    }
+  }
+  @media (max-width: 22rem) {
+    & .max-w-6xl > div:nth-child(2) > div > div {
+      column-gap: 0.75rem;
+    }
+    & span.h-10.rounded-md.bg-primary::after {
+      margin-inline-start: 0.25rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    & .max-w-6xl > div:nth-child(2) {
+      padding: 1.25rem var(--fn-gutter) 1.75rem;
+      gap: 1.25rem;
+    }
+    & .max-w-6xl > div:nth-child(2) ul {
+      column-gap: 0.625rem;
+    }
+    & span.h-10.rounded-md {
+      padding-inline: 1.125rem;
+      font-size: 0.8125rem;
+      height: 2.875rem;
+    }
+    & .max-w-6xl > div:nth-child(2) > div {
+      gap: 1rem;
+    }
+    & li.text-xs {
+      font-size: 0.625rem;
+    }
+    & div.border-t > ul {
+      column-gap: 1rem;
+    }
+    & div.border-t .tracking-eyebrow {
+      font-size: 0.6875rem;
+    }
   }
 }
 
-/* Full-bleed index strip: the twin's negative inline margins only escape the
-   frame padding, not the centred max-width column, so the bleed is re-derived
-   from the viewport at every width. The frame's own overflow-hidden clips the
-   scrollbar-width excess, so the strip can never widen the page. */
-[data-template-theme='commerce-brand'] [data-template-section='shopfront'] div.border-t {
-  margin-inline: calc(50% - 50vw);
+/* Each inside cover shows a different step, from the mill to the café. */
+[data-template-theme='commerce-brand'][data-page='story'] {
+  --fn-cover: url('/templates/commerce-brand/mill.webp');
+}
+[data-template-theme='commerce-brand'][data-page='journal'] {
+  --fn-cover: url('/templates/commerce-brand/paper.webp');
+}
+[data-template-theme='commerce-brand'][data-page='contact'] {
+  --fn-cover: url('/templates/commerce-brand/table.webp');
 }
 
-/* The film-still plate sits on paper — the catalog's drop shadow reads as
-   screen chrome, so it softens to a warm bloom instead. */
-[data-template-theme='commerce-brand'] [data-template-section='shopfront'] .shadow-xl {
-  box-shadow: 0 32px 60px -40px color-mix(in oklab, var(--fn-espresso) 55%, transparent);
-}
-
-/* Interior heroes (hero-basic) get the same light, dialled back. */
 [data-template-theme='commerce-brand'] [data-template-section='hero'] {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--fn-cream-deep) 62%, transparent),
-    transparent 74%
-  );
+  & .tracking-display {
+    font-size: clamp(3.25rem, 5.5vw, 6.5rem);
+    letter-spacing: -0.06em;
+    line-height: 0.99;
+    font-weight: 750;
+  }
+  & > [aria-hidden='true'] > .rounded-frame:not(.bg-foreground) {
+    display: grid;
+    gap: clamp(1.5rem, 5vw, 6rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 5rem);
+    background-color: var(--fn-yellow);
+    border: 0;
+    --muted-foreground: var(--fn-espresso);
+    --secondary: var(--fn-cream);
+  }
+  & > [aria-hidden='true'] > .rounded-frame:not(.bg-foreground)::after {
+    content: '';
+    background: var(--fn-cover) center / cover;
+    height: 65vw;
+    border-radius: 1.25rem;
+  }
+  @media (min-width: 50rem) {
+    & > [aria-hidden='true'] > .rounded-frame:not(.bg-foreground) {
+      grid-template-columns: 1.1fr 1fr;
+    }
+    & > [aria-hidden='true'] > .rounded-frame:not(.bg-foreground)::after {
+      min-height: clamp(26rem, 40vw, 45rem);
+      height: 100%;
+    }
+  }
+  & > [aria-hidden='true'] > .bg-foreground {
+    padding: 0;
+    border: 0;
+    --primary: var(--fn-yellow);
+    --primary-foreground: var(--fn-espresso);
+    --muted: var(--fn-espresso);
+  }
+  & .bg-foreground > .bg-muted {
+    background:
+      linear-gradient(90deg, #160c03e8, #160c03a0 62%, #160c0350),
+      url('/templates/commerce-brand/roast.webp') center / cover;
+  }
+  & .bg-foreground > .bg-muted > * {
+    display: none;
+  }
+  & .bg-foreground .text-background\/80 {
+    color: var(--fn-cream);
+  }
+  & .bg-foreground .rounded-full.tracking-eyebrow {
+    color: var(--fn-yellow);
+  }
+  & .bg-foreground .rounded-full.tracking-eyebrow::before {
+    background: var(--fn-yellow);
+  }
 }
-
-[data-template-theme='commerce-brand'] [data-template-section='hero'] > [aria-hidden='true'] > div {
-  padding-block: clamp(3.25rem, 7vw, 5.25rem);
-}
-
-/* ---------------------------------------------------------------- */
-/* The Collection header (hero-video)                                */
-/* ---------------------------------------------------------------- */
-
-/* Collection is the page that sells the coffee, so its header is a roast-day
- * still rather than a paragraph: hero-video's plate, run full-bleed as its own
- * band. The twin composes that plate from bg-muted (this theme's product-plate
- * recipe) under a foreground veil calibrated for a photograph — with no
- * photograph the veil at 70% flattens the whole still to one brown, so it is
- * pulled back below and the espresso band's action pairing is restored on top.
- * Selected on the frame's own bg-foreground, which only hero-video carries;
- * the other three inner heroes are hero-basic and keep the paper treatment. */
-[data-template-theme='commerce-brand']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground {
-  /* The plate IS the band — the paper padding above would print a cream
-     margin around a full-bleed still. */
-  padding-block: 0;
-
-  /* The espresso band's action pairing: a cream pill for the primary, and the
-     ghost rule below for the secondary. */
-  --primary: var(--fn-cream);
-  --primary-foreground: var(--fn-espresso);
-}
-
-/* The veil becomes a raking scrim instead of a flat 70% wash: deep roast down
-   the type column (which is what holds the ember eyebrow at AA), thinning
-   across to the right so the plate's key light and ember pool survive. */
-[data-template-theme='commerce-brand']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground
-  .bg-foreground\/70 {
-  background-color: transparent;
-  background-image: linear-gradient(
-    100deg,
-    color-mix(in oklab, var(--fn-espresso) 88%, transparent),
-    color-mix(in oklab, var(--fn-espresso) 66%, transparent) 46%,
-    color-mix(in oklab, var(--fn-espresso) 38%, transparent)
-  );
-}
-
-[data-template-theme='commerce-brand']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground
-  span.h-10.rounded-md.bg-background {
-  background-color: transparent;
-  border-color: color-mix(in oklab, var(--fn-cream) 48%, transparent);
-  color: var(--fn-cream);
-}
-
-/* Ember cannot clear AA on a roasted plate — the eyebrow takes the soft ember
-   the espresso bands use. */
-[data-template-theme='commerce-brand']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground
-  .rounded-full.tracking-eyebrow {
-  color: var(--fn-ember-soft);
-}
-
-[data-template-theme='commerce-brand']
-  [data-template-section='hero']
-  > [aria-hidden='true']
-  > .bg-foreground
-  .rounded-full.tracking-eyebrow::before {
-  background-color: color-mix(in oklab, var(--fn-ember-soft) 60%, transparent);
-}
-
-/* ---------------------------------------------------------------- */
-/* Shell chrome                                                      */
-/* ---------------------------------------------------------------- */
 
 /* The notice strip above the sticky header: a shop's chalkboard, in ink. Ember
    cannot clear ink, so the strip and the closing rail step --brand up to the
@@ -508,6 +663,33 @@
 
 [data-template-theme='commerce-brand'] .fieldnote-header {
   background-color: var(--fn-cream);
+  border-bottom: 1.5px solid var(--fn-espresso);
+
+  & nav {
+    max-width: none;
+    padding-inline: clamp(1.25rem, 4vw, 5rem);
+  }
+  & .fieldnote-name {
+    font-size: 1.85rem;
+    font-weight: 850;
+    letter-spacing: -0.07em;
+    line-height: 1;
+  }
+  & nav > a:first-child {
+    gap: 0.5rem;
+  }
+  & nav > div > a {
+    font-weight: 600;
+  }
+}
+[data-template-theme='commerce-brand'] .fieldnote-bench > div {
+  max-width: none;
+  padding-inline: clamp(1.25rem, 4vw, 5rem);
+  font-family: var(--font-mono);
+}
+[data-template-theme='commerce-brand'] .fieldnote-bench .tracking-eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.075em;
 }
 
 /* Opacity-only veil: it brings the hairline and a warm shelf shadow once the
@@ -520,16 +702,18 @@
 }
 
 [data-template-theme='commerce-brand'] .fieldnote-mark {
-  background-color: var(--fn-linen);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fn-ember) 42%, transparent);
+  color: var(--fn-espresso);
+  background-color: var(--fn-yellow);
+  box-shadow: inset 0 0 0 1.5px var(--fn-espresso);
 }
-
 [data-template-theme='commerce-brand'] .fieldnote-mark-bloom {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--fn-ember) 26%, transparent);
+  box-shadow: 0 0 0 1px var(--fn-espresso);
 }
 
 [data-template-theme='commerce-brand'] .fieldnote-footer {
-  background-color: var(--fn-cream-deep);
+  --muted-foreground: var(--fn-espresso);
+  --border: var(--fn-espresso);
+  background-color: var(--fn-yellow);
   border-top: 1px solid var(--border);
 }
 

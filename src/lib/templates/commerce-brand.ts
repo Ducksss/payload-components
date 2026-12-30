@@ -28,10 +28,117 @@ import type { TemplateShowcase } from './types'
  * the Fieldnote shell and theme. */
 
 export const commerceBrandTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'Golden streams of espresso falling from the spouts of a portafilter.',
+      height: 1360,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/espresso.webp',
+      provenance:
+        'Nathan Dumlao — https://unsplash.com/photos/espresso-pouring-from-portafilter-So7cyDtlmls',
+      width: 1140,
+    },
+    {
+      alt: 'Ground coffee, whole beans and a cup laid out for tasting.',
+      height: 640,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/cupping.webp',
+      provenance:
+        'Nathan Dumlao — https://unsplash.com/photos/coffee-beans-beside-coffee-powder-on-brown-wooden-board-KixfBEdyp64',
+      width: 1040,
+    },
+    {
+      alt: 'Ripe coffee cherries hanging from their branches.',
+      height: 920,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/lot.webp',
+      provenance:
+        'Eduardo Gorghetto — https://unsplash.com/photos/red-round-fruits-on-green-leaves-vJ3KldG86Eo',
+      width: 1200,
+    },
+    {
+      alt: 'A hand sampling beans in the cooling tray of a roaster.',
+      height: 830,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/roast.webp',
+      provenance:
+        'Tim Mossholder — https://unsplash.com/photos/coffee-roasting-in-playa-del-carmen-YC6RVdoTtIk',
+      width: 1110,
+    },
+    {
+      alt: 'Light falling over the roaster and its cooling tray.',
+      height: 900,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/mill.webp',
+      provenance:
+        'Yanapi Senaud — https://unsplash.com/photos/person-pouring-coffee-beans-on-a-machine-6HR8vpjYUHo',
+      width: 1290,
+    },
+    {
+      alt: 'Filtered water falling into a paper cone of coffee grounds.',
+      height: 1020,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/paper.webp',
+      provenance:
+        'Kevin Canlas — https://unsplash.com/photos/white-and-brown-liquid-in-stainless-steel-cup-WbdkFHDFbTg',
+      width: 1200,
+    },
+    {
+      alt: 'A barista lifting a pitcher from a finished drink.',
+      height: 810,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/milk.webp',
+      provenance:
+        'Nathan Dumlao — https://unsplash.com/photos/man-pouring-milk-in-coffee-2z3MOB3kfJU',
+      width: 860,
+    },
+    {
+      alt: 'Window light falling across a glass of espresso and milk.',
+      height: 1050,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/cup.webp',
+      provenance:
+        'Jarek Ceborski — https://unsplash.com/photos/clear-drinking-glass-with-coffee-on-top-of-white-table-IhqDpFz7I8Q',
+      width: 1200,
+    },
+    {
+      alt: 'An open book and a cup on a wooden café table.',
+      height: 950,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/table.webp',
+      provenance:
+        'Rizky Subagja — https://unsplash.com/photos/latte-croissant-and-book-on-cafe-table-1k7TnX5GAww',
+      width: 1150,
+    },
+    {
+      alt: 'Afternoon light catching the surface of a fresh espresso.',
+      height: 970,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/brew.webp',
+      provenance:
+        'Faris Ristiansyah — https://unsplash.com/photos/espresso-shot-pouring-into-a-dark-cup-creating-ripples-_cZE9aqThds',
+      width: 1080,
+    },
+    {
+      alt: 'A close view of a batch of roasted beans.',
+      height: 530,
+      license: 'Unsplash License',
+      path: '/templates/commerce-brand/beans.webp',
+      provenance: 'Mike Kenneally — https://unsplash.com/photos/coffee-bean-lot-TD4DBagg2wE',
+      width: 760,
+    },
+    {
+      alt: 'Fieldnote’s 12 kg roast seal.',
+      height: 200,
+      license: 'MIT',
+      path: '/templates/commerce-brand/roast-seal.svg',
+      provenance: 'Original Fieldnote packaging artwork created for this concept.',
+      width: 200,
+    },
+  ],
   category: 'commerce',
   description:
-    'Fieldnote is a fictional specialty-coffee roastery: a warm, tactile, product-forward DTC marketing site concept spanning Home, Collection, Our Story, Journal, and Contact — cream paper and deep espresso ink with one burnt-orange ember accent, token-derived product plates, soft rounded geometry, and a roast-to-order promise carried through every page, composed entirely from blocks in the open registry.',
+    'Fieldnote is a fictional small-batch coffee roastery. Visitors can compare four coffees, choose a grind, read the brewers’ notes and see what happens at the mill on roast day.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Collection', path: 'collection' },
@@ -41,25 +148,17 @@ export const commerceBrandTemplate: TemplateShowcase = {
   ],
   pages: [
     {
-      description:
-        'Opens on the kinetic shopfront — the roast-day headline, the film-still plate, and a running shop index — then works down through the shelf, the craft, the proof on an espresso band, and the standing orders.',
+      description: 'Introduces Tuesday’s roast, the four house coffees and standing orders.',
       label: 'Home',
       path: '',
       sections: [
         {
-          /* The shopfront. The headline splits 19/19 characters, so the word
-           * cascade lands its closing "Thursday." in the serif accent — the
-           * whole brand promise in six words. The plate's film still and the
-           * marquee's diamonds are mixed from --brand, which this theme tunes
-           * to the burnt-orange ember, so the "still" reads as a roast-drum
-           * dusk rather than a product shot. CTAs map to real routes:
-           * Browse the coffees → collection, Read our story → story. */
           componentSlug: 'hero-kinetic',
           content: {
             description:
-              'A small roastery in the old ribbon mill on Kestrel Street. Nine origins, twelve kilos at a time, and the roast date printed on the front of the bag — the most useful thing on it.',
-            eyebrow: 'Fieldnote Roastery',
-            imageCaption: 'Bench No. 2 — twelve kilos, drum door open, Tuesday morning.',
+              'We roast twelve kilos at a time in the old ribbon mill. Your coffee leaves the next morning.',
+            eyebrow: 'Specialty coffee • Est. 2016',
+            imageCaption: 'Ironwood, our house espresso',
             links: [
               { link: { appearance: 'default', label: 'Browse the coffees' } },
               { link: { appearance: 'outline', label: 'Read our story' } },
@@ -76,9 +175,9 @@ export const commerceBrandTemplate: TemplateShowcase = {
               { label: 'Cold brew' },
             ],
             proofItems: [
-              { label: 'Roasted to order' },
+              { label: 'Fresh roast' },
               { label: 'Nine origins' },
-              { label: 'Ground for your brewer' },
+              { label: 'Any grind' },
             ],
             title: 'Roasted on Tuesday. Brewed by Thursday.',
           },
@@ -86,7 +185,19 @@ export const commerceBrandTemplate: TemplateShowcase = {
         },
         {
           componentSlug: 'logo-cloud-marquee',
-          content: { heading: 'Poured weekly at' },
+          content: {
+            logos: [
+              { name: 'Kestrel Café' },
+              { name: 'June Bakery' },
+              { name: 'The Arcade' },
+              { name: 'Pear Tree' },
+              { name: 'Mill Lane' },
+              { name: 'Dawn Kitchen' },
+              { name: 'Paper Cup' },
+              { name: 'Three Windows' },
+            ],
+            heading: 'Poured weekly at',
+          },
           id: 'stockists',
           tone: 'muted',
         },
@@ -94,9 +205,6 @@ export const commerceBrandTemplate: TemplateShowcase = {
           componentSlug: 'content-showcase',
           content: {
             eyebrow: 'The shelf',
-            /* No feature icons: the twin's allowlist is a platform set (cpu,
-             * lock, shield) and a coffee shelf reads better as four plain
-             * tasting notes under one large plate. */
             features: [
               {
                 description:
@@ -179,7 +287,7 @@ export const commerceBrandTemplate: TemplateShowcase = {
             ],
             quote:
               'They roast on Tuesday and it is on our grinder by Thursday. Ten years, and I have never once had to call about a stale bag.',
-            role: 'Owner, Northwind Coffee Bar',
+            role: 'Owner, Kestrel Café',
             title: 'The numbers we would want to read.',
           },
           id: 'proof',
@@ -312,13 +420,6 @@ export const commerceBrandTemplate: TemplateShowcase = {
       path: 'collection',
       sections: [
         {
-          /* The only inner page that opens on a plate. Collection is the page
-           * that sells the coffee, and hero-basic left it arguing in words for
-           * four sections before the first bag appeared — so the header
-           * becomes a roast-day still, lit the way the product plates are, with
-           * the shelf promise set over it. The other three inner pages stay on
-           * hero-basic: Our Story and Journal both put a plate in their second
-           * section already, and Contact should just open the door. */
           componentSlug: 'hero-video',
           content: {
             description:
@@ -853,16 +954,16 @@ export const commerceBrandTemplate: TemplateShowcase = {
       title: 'Fieldnote — Contact',
     },
   ],
-  revision: 4,
+  revision: 5,
   schemaVersion: 1,
   slug: 'commerce-brand',
   status: 'concept',
   summary: 'A warm, product-forward DTC marketing site for a fictional specialty-coffee roastery.',
   theme: {
     description:
-      'Warm cream paper and deep espresso ink with a single burnt-orange ember accent, soft rounded geometry, token-derived product plates, and a relaxed editorial rhythm.',
+      'Sunflower yellow, espresso ink and a red roast seal give the shop its identity. Large lettering sits beside close-ups of the first pour and photographs from the roastery.',
     id: 'commerce-brand',
-    swatches: ['#fcf2e7', '#2f1d15', '#a84100'],
+    swatches: ['#ffda4d', '#25180e', '#b83219'],
   },
   title: 'Commerce Brand',
   visualTone: ['Warm', 'Tactile', 'Product-forward'],

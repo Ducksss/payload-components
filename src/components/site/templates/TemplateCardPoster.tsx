@@ -56,12 +56,12 @@ export function TemplateCardPoster({
     <Link
       href={href}
       aria-label={label}
-      className="relative block overflow-hidden border-b border-border bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      className="relative block overflow-hidden rounded-lg bg-muted/40 ring-1 ring-inset ring-border after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
     >
       <motion.span
         className="block"
         transition={LIFT_SPRING}
-        whileHover={lifts ? { scale: 1.035 } : undefined}
+        whileHover={lifts ? { scale: 1.018 } : undefined}
       >
         <Image
           alt={alt}

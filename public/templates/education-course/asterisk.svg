@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <title>Asterisk. Rotation around a common centre.</title>
+  <rect width="480" height="480" fill="#141313"/>
+  <g fill="#ffed82">
+    <path id="stroke" d="M211 30H269L254 240L269 450H211L226 240Z"/>
+    <use href="#stroke" transform="rotate(30 240 240)"/>
+    <use href="#stroke" transform="rotate(60 240 240)"/>
+    <use href="#stroke" transform="rotate(90 240 240)"/>
+    <use href="#stroke" transform="rotate(120 240 240)"/>
+    <use href="#stroke" transform="rotate(150 240 240)"/>
+  </g>
+  <g stroke="#ffed82" fill="none">
+    <circle cx="240" cy="240" r="211.9" stroke-dasharray="5 6" opacity=".5"/>
+    <path d="M20 28h16m-8-8v16m416-8h16m-8-8v16M20 452h16m-8-8v16m416-8h16m-8-8v16"/>
+  </g>
+</svg>

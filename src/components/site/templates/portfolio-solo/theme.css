@@ -1,510 +1,496 @@
-/* Ilse Renko (portfolio-solo) scoped theme — the restrained personal direction.
- *
- * Convention (frozen contract): every rule in this file lives beneath the
- * [data-template-theme='portfolio-solo'] root the shell renders. We override
- * the semantic variables the demo twins consume and add template-scoped
- * tokens; we never touch :root, .dark, another template's scope, or
- * src/app/globals.css. The site stays forced-light — the single ink band on
- * the home page is an intentional dark surface built from named template
- * tokens, not a theme.
- *
- * Art direction — the quietest concept in the gallery:
- *   · cool off-white paper, near-black ink, ONE low-chroma slate accent that
- *     appears perhaps five times per page and never fills a shape;
- *   · hairline rules instead of card chrome — every specimen frame, panel
- *     border, pill and shadow is dissolved, and sections are separated by a
- *     single 1px rule;
- *   · a single narrow column (64rem) with big empty margins, and a monospace
- *     section index printed in the left gutter on wide screens;
- *   · small precise type: the display scale is REDUCED against the catalog
- *     default and tracking is loosened to suit it (Northline, the other
- *     type-led concept, goes the other way — big serif italic on warm paper);
- *   · Geist Sans throughout, Geist Mono for indices and labels, and exactly
- *     one italic serif word on the whole site: the closing word of the home
- *     headline. Personality comes from precision, not decoration.
- */
-
+/* Ilse Renko. A personal notebook with blue-black ink, margin drawings and
+   a stack of taped prints. The project index opens each entry like a spread. */
 [data-template-theme='portfolio-solo'] {
-  /* Template palette. Every hue sits on 274deg so greys, ink and accent are
-   * one family — the accent is the same colour as the ink, further from
-   * black. Slate-soft is the accent that survives the ink band; slate-glow is
-   * the slightly-lifted version used only inside the hero's ink plate, where a
-   * 45% accent over 18.5% ink would be invisible. */
-  --ir-paper: oklch(97.6% 0.002 274deg);
-  --ir-paper-deep: oklch(95.1% 0.004 274deg);
-  --ir-ink: oklch(18.5% 0.009 274deg);
-  --ir-ink-band: oklch(16.5% 0.009 274deg);
-  --ir-slate: oklch(45% 0.07 274deg);
-  --ir-slate-soft: oklch(74% 0.05 274deg);
-  --ir-slate-glow: oklch(60% 0.062 274deg);
-
-  /* The measure. One column width for the whole site — the consistency IS the
-   * design — plus the gutter offset the section index is printed into. */
-  --ir-measure: 64rem;
-  --ir-section-pad: clamp(4rem, 7.5vw, 6.5rem);
-
-  /* Semantic variables the twins consume. Contrast is verified against every
-   * surface a token can land on: --muted-foreground clears AA 4.5:1 on paper
-   * (5.6:1), on --card (5.9:1), on the deeper muted band (5.2:1) and on the
-   * image plates (4.95:1). */
+  --ir-paper: #fbf6e9;
+  --ir-stock: #f1e9d7;
+  --ir-ink: #1c2742;
+  --ir-pencil: #e94727;
+  --ir-measure: 75rem;
+  --ir-gutter: clamp(1.25rem, 6vw, 5.25rem);
   --background: var(--ir-paper);
   --foreground: var(--ir-ink);
-  --card: oklch(99.2% 0.001 274deg);
+  --card: var(--ir-paper);
   --card-foreground: var(--ir-ink);
-  --popover: oklch(99.2% 0.001 274deg);
+  --popover: var(--ir-paper);
   --popover-foreground: var(--ir-ink);
   --primary: var(--ir-ink);
-  --primary-foreground: oklch(98.5% 0.001 274deg);
-  --secondary: oklch(94.4% 0.004 274deg);
+  --primary-foreground: var(--ir-paper);
+  --secondary: var(--ir-stock);
   --secondary-foreground: var(--ir-ink);
-  --muted: oklch(93.4% 0.005 274deg);
-  --muted-foreground: oklch(50% 0.012 274deg);
-  --accent: oklch(94% 0.008 274deg);
+  --muted: var(--ir-stock);
+  --muted-foreground: #494c57;
+  --accent: var(--ir-stock);
   --accent-foreground: var(--ir-ink);
-  --brand: var(--ir-slate);
-  --brand-foreground: oklch(98.5% 0.001 274deg);
-  --brand-50: oklch(97.4% 0.006 274deg);
-  --brand-100: oklch(94.2% 0.014 274deg);
-  --brand-200: oklch(88% 0.028 274deg);
-  --brand-600: oklch(38% 0.066 274deg);
-  --border: oklch(89.5% 0.005 274deg);
-  --input: oklch(86% 0.006 274deg);
-  --ring: var(--ir-slate);
-
-  /* Engineered, not printed: a 2px radius reads considered where Northline's
-   * 0px reads letterpress. --radius feeds the sm–xl scale through calc(); the
-   * named container radii are @theme inline literals and are flattened at
-   * element level below. */
+  --brand: #a3331d;
+  --brand-foreground: var(--ir-paper);
+  --brand-50: var(--ir-paper);
+  --brand-100: var(--ir-stock);
+  --brand-200: #dfd3bd;
+  --brand-600: #a3331d;
+  --border: #cec6b6;
+  --input: #aaa496;
+  --ring: #a3331d;
   --radius: 2px;
-
-  /* Small precise type. The catalog default is 2.25 / 3 / 3.75 / 4.5 / 6rem;
-   * everything here steps down so headings read as set copy rather than
-   * announcements, and tracking loosens to match the smaller sizes. */
-  --text-4xl: 2rem;
-  --text-4xl--line-height: 1.18;
-  --text-5xl: 2.5rem;
-  --text-5xl--line-height: 1.12;
-  --text-6xl: 2.875rem;
-  --text-6xl--line-height: 1.08;
-  --text-7xl: 3.375rem;
-  --text-7xl--line-height: 1.04;
-  --text-8xl: 4.25rem;
-  --text-8xl--line-height: 1;
-
-  --tracking-display: -0.025em;
-  --tracking-title: -0.02em;
-  --tracking-heading: -0.015em;
-  --tracking-eyebrow: 0.1em;
-
-  background-color: var(--background);
+  background: var(--background);
   color: var(--foreground);
-}
 
-[data-template-theme='portfolio-solo'] ::selection {
-  background-color: color-mix(in oklab, var(--ir-slate) 22%, transparent);
-}
+  & ::selection {
+    background: #f6c6b6;
+    color: var(--ir-ink);
+  }
 
-/* Flatten every named container radius to the 2px geometry. rounded-full
- * (avatar wells, the hero's eyebrow dot) is deliberately left alone. */
-[data-template-theme='portfolio-solo']
-  :is(
-    .rounded-frame,
-    .rounded-panel,
-    .rounded-card,
-    .rounded-inset,
-    .rounded-2xl,
-    .rounded-xl,
-    .rounded-lg
-  ) {
-  border-radius: var(--radius);
-}
+  & .ir-nav {
+    max-width: var(--ir-measure);
+    padding-inline: var(--ir-gutter);
+    min-height: clamp(4.25rem, 7.5vw, 6rem);
+    & > a {
+      letter-spacing: -0.03em;
+    }
+    & > .items-center > a {
+      font-weight: 500;
+    }
+  }
 
-/* No shadows anywhere. Depth is a hairline's job here. */
-[data-template-theme='portfolio-solo'] :is(.shadow-xl, .shadow-card, .shadow-frame) {
-  box-shadow: none;
-}
+  & [data-ir-nav-rule] {
+    background: var(--ir-pencil);
+    height: 2px;
+    rotate: -3deg;
+  }
+  & footer [data-ir-rise] {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
 
-/* ————— Labels —————
- * Every wide-tracked micro label on the site speaks monospace — the systematic
- * voice that carries the section indices and the shell's own labels. */
-[data-template-theme='portfolio-solo'] [data-template-canvas] .tracking-eyebrow {
-  font-family: var(--font-mono);
-  font-weight: 400;
-}
+  & [data-template-section] > [aria-hidden] > .rounded-frame {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    max-width: var(--ir-measure);
+    margin-inline: auto;
+    padding: clamp(3.5rem, 7vw, 6.5rem) var(--ir-gutter);
+  }
 
-/* Section eyebrows specifically arrive as outline Badge pills. They become
- * borderless index labels with a short slate leading rule: quieter than a
- * pill, and distinct from Northline's wide-tracked rust folio marks. The
- * .rounded-full pairing keeps this off the hero's proof items and marquee,
- * which are wide-tracked but are not labels. */
-[data-template-theme='portfolio-solo'] [data-template-canvas] .rounded-full.tracking-eyebrow {
-  border-color: transparent;
-  border-radius: 0;
-  color: var(--muted-foreground);
-  gap: 0.625rem;
-  padding: 0;
-}
+  & [data-template-section] + [data-template-section] {
+    border-top: 1px solid var(--border);
+  }
+  & [data-tone='muted'] {
+    background: var(--ir-stock);
+  }
+  & [data-tone='contrast'] {
+    --background: var(--ir-ink);
+    --foreground: var(--ir-paper);
+    --muted-foreground: #e6dfce;
+    --border: #536179;
+    --brand: #ff997f;
+    background: var(--ir-ink);
+    color: var(--foreground);
+  }
 
-[data-template-theme='portfolio-solo']
-  [data-template-canvas]
-  .rounded-full.tracking-eyebrow::before {
-  background-color: var(--ir-slate);
-  content: '';
-  display: inline-block;
-  flex: none;
-  height: 1px;
-  width: 1.25rem;
-}
-
-/* hero-basic's proof items arrive as filled secondary pills. They become flat
- * hairline spec labels in monospace — a specification, not a badge. */
-[data-template-theme='portfolio-solo'] [data-template-canvas] .rounded-full.text-sm {
-  background-color: transparent;
-  border-color: var(--border);
-  border-radius: var(--radius);
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  padding: 0.3125rem 0.625rem;
-}
-
-/* ————— Section canvas —————
- * The catalog specimen frame (rounded border + card wash) is dissolved, and
- * the frame takes over as the site's single centred column. Its horizontal
- * padding stays as the gutter, so the whole site reads as one narrow measure
- * on a wide sheet of paper. */
-[data-template-theme='portfolio-solo'] [data-template-section] > [aria-hidden='true'] > div {
-  background-color: transparent;
-  border-color: transparent;
-  border-radius: 0;
-  margin-inline: auto;
-  max-width: var(--ir-measure);
-  padding-block: var(--ir-section-pad);
-}
-
-/* Hairline rules between every consecutive section — the whole rhythm. */
-[data-template-theme='portfolio-solo'] [data-template-section] + [data-template-section] {
-  border-top: 1px solid var(--border);
-}
-
-/* ————— The section index —————
- * A monospace numeral printed in the left gutter, once there is room for it
- * outside the column. The cover is unnumbered (it is the cover), so counting
- * starts at 01 on the first section below it. The alternative text is empty
- * ("… / ''") so assistive technology never announces the decoration. */
-[data-template-theme='portfolio-solo'] [data-template-canvas] {
-  counter-reset: ir-section;
-}
-
-[data-template-theme='portfolio-solo'] [data-template-canvas] > [data-template-section] {
-  counter-increment: ir-section;
-  position: relative;
-}
-
-[data-template-theme='portfolio-solo']
-  [data-template-canvas]
-  > [data-template-section]:first-of-type {
-  counter-increment: none;
-}
-
-@media (min-width: 1200px) {
-  [data-template-theme='portfolio-solo'] [data-template-canvas] > [data-template-section]::before {
-    color: color-mix(in oklab, var(--muted-foreground) 62%, transparent);
-    content: counter(ir-section, decimal-leading-zero) / '';
+  & :is(.rounded-panel, .rounded-inset, .rounded-card, .rounded-2xl) {
+    border-radius: 2px;
+    box-shadow: none;
+  }
+  & .tracking-display {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-size: clamp(2.55rem, 5vw, 4.1rem);
+  }
+  & [data-template-canvas] .tracking-eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    left: calc(50% - (var(--ir-measure) / 2) - 2.5rem);
-    letter-spacing: 0.12em;
-    position: absolute;
-    top: calc(var(--ir-section-pad) + 0.375rem);
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    font-weight: 400;
+    font-size: 0.8rem;
+    text-transform: none;
+    border: 0;
+    padding: 0;
+    color: var(--brand);
+    background: none;
+  }
+  & [data-template-canvas] .tracking-eyebrow.rounded-full::before {
+    content: '( ' / '';
+  }
+  & [data-template-canvas] .tracking-eyebrow.rounded-full::after {
+    content: ' )' / '';
   }
 
-  [data-template-theme='portfolio-solo']
-    [data-template-canvas]
-    > [data-template-section]:first-of-type::before {
-    content: none;
+  /* The kinetic hero uses the same three parts as the draft. A grid puts
+     the figure alongside the title and copy, then stacks it on phones. */
+  & [data-template-section='opening'] {
+    & > [aria-hidden] > .rounded-frame {
+      padding-block: clamp(2.5rem, 6vw, 5rem) 0;
+    }
+    & .max-w-6xl {
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+      gap: clamp(1.75rem, 2.8vw, 2.5rem) 5%;
+      align-items: start;
+    }
+    & .max-w-6xl > div:first-child {
+      align-self: end;
+      gap: clamp(1.2rem, 2vw, 2rem);
+    }
+    & .tracking-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    & .tracking-eyebrow .rounded-full {
+      width: 0.42rem;
+      height: 0.42rem;
+      background: var(--ir-pencil);
+    }
+    & .tracking-eyebrow + .h-px {
+      display: none;
+    }
+    & .tracking-display {
+      font-size: min(10.2vw, 8.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-inline-start: -0.015em;
+    }
+    & .tracking-display .tracking-title {
+      letter-spacing: inherit;
+    }
+    & .tracking-display > .block > span {
+      padding: 0.15em 0.18em;
+      margin: -0.15em -0.18em;
+    }
+    & .max-w-6xl > div:nth-child(2) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    & .max-w-6xl > div:nth-child(2) > p {
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--foreground);
+      max-width: 36ch;
+      min-width: 0;
+    }
+    & .max-w-6xl > div:nth-child(2) .gap-3 {
+      flex-flow: row wrap;
+      align-items: center;
+      gap: 1rem 1.75rem;
+    }
+    & .h-10 {
+      height: 2.7rem;
+      border-radius: 2rem;
+    }
+    & .h-10.border {
+      border: 0;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+    & .h-10.border::after {
+      content: ' ↗' / '';
+      margin-inline-start: 0.3em;
+    }
+
+    & figure {
+      position: relative;
+      isolation: isolate;
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: center;
+      justify-self: center;
+      width: 89%;
+      padding: clamp(0.6rem, 1.4vw, 1.15rem);
+      background: #fffdf8;
+      box-shadow:
+        0 1px 2px #38271c20,
+        0 8px 20px #38271c18;
+      rotate: 5deg;
+    }
+    & figure::before {
+      position: absolute;
+      inset: -2.5% 26% auto;
+      z-index: 2;
+      height: 8%;
+      content: '';
+      rotate: -8deg;
+      background:
+        repeating-linear-gradient(96deg, #e8d6ae99, #e8d6ae99 1px, #f2deae99 2px, #f2deae99 4px),
+        #f1ddad88;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        99% 25%,
+        100% 40%,
+        99% 60%,
+        100% 80%,
+        99% 100%,
+        1% 100%,
+        0 78%,
+        1% 56%,
+        0 42%,
+        1% 15%
+      );
+    }
+    & figure::after {
+      position: absolute;
+      content: '';
+      width: 31%;
+      aspect-ratio: 1;
+      inset: auto auto 1% -16%;
+      background: url('/templates/portfolio-solo/pencil.svg') center/contain no-repeat;
+      rotate: -12deg;
+    }
+    & figure > div {
+      aspect-ratio: 0.89;
+      background: var(--ir-stock);
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    & figure .bg-foreground > div {
+      background: url('/templates/portfolio-solo/sketching.webp') center / cover;
+    }
+    & figure .bg-foreground > div > div,
+    & figure > div > span {
+      display: none;
+    }
+    & figcaption {
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      line-height: 1.25;
+      color: var(--foreground);
+      margin: 0.6em auto 0.15em;
+      text-align: center;
+    }
+    & figcaption span {
+      display: none;
+    }
+    & .max-w-6xl > .border-t {
+      grid-column: 1/-1;
+      margin: clamp(1.75rem, 4vw, 4.5rem) 0 0;
+      & .tracking-eyebrow {
+        color: var(--muted-foreground);
+        font-size: 0.85rem;
+      }
+      & ul {
+        padding-inline: 0;
+        gap: 0.5rem 1.25rem;
+      }
+    }
   }
-}
 
-/* ————— Tonal bands —————
- * muted: a slightly deeper sheet of the same stock. No borders gained, no
- * chrome — only tone. */
-[data-template-theme='portfolio-solo'] [data-template-section][data-tone='muted'] {
-  --card: oklch(97.6% 0.002 274deg);
-  --muted: oklch(91.2% 0.006 274deg);
-  --border: oklch(87.5% 0.006 274deg);
-
-  background-color: var(--ir-paper-deep);
-}
-
-/* contrast: the one ink band on the whole site (the home page's record). Every
- * semantic variable is remapped so the twins' paper-first markup resolves to a
- * coherent dark surface with AA contrast, and the accent steps up to
- * slate-soft, which clears 8:1 on ink. */
-[data-template-theme='portfolio-solo'] [data-template-section][data-tone='contrast'] {
-  --background: oklch(20.5% 0.01 274deg);
-  --foreground: oklch(96.8% 0.003 274deg);
-  --card: oklch(20.5% 0.01 274deg);
-  --card-foreground: oklch(96.8% 0.003 274deg);
-  --popover: oklch(20.5% 0.01 274deg);
-  --popover-foreground: oklch(96.8% 0.003 274deg);
-  --primary: oklch(96.8% 0.003 274deg);
-  --primary-foreground: var(--ir-ink-band);
-  --secondary: oklch(25% 0.012 274deg);
-  --secondary-foreground: oklch(96.8% 0.003 274deg);
-  --muted: oklch(23% 0.011 274deg);
-  --muted-foreground: oklch(76% 0.012 274deg);
-  --accent: oklch(26% 0.014 274deg);
-  --accent-foreground: oklch(96.8% 0.003 274deg);
-  --brand: var(--ir-slate-soft);
-  --brand-foreground: var(--ir-ink-band);
-  --border: oklch(34% 0.012 274deg);
-  --input: oklch(38% 0.014 274deg);
-  --ring: var(--ir-slate-soft);
-
-  background-color: var(--ir-ink-band);
-  color: var(--foreground);
-  padding-block: 1rem;
-}
-
-@media (min-width: 1024px) {
-  [data-template-theme='portfolio-solo'] [data-template-section][data-tone='contrast'] {
-    padding-block: 1.5rem;
+  /* Page openers use a contact print picked for the subject of each page. */
+  &[data-renko-page='work'] {
+    --ir-print: url('/templates/portfolio-solo/icefield.webp');
   }
-}
-
-[data-template-theme='portfolio-solo']
-  [data-tone='contrast']
-  .rounded-full.tracking-eyebrow::before {
-  background-color: var(--ir-slate-soft);
-}
-
-@media (min-width: 1200px) {
-  [data-template-theme='portfolio-solo'] [data-tone='contrast']::before {
-    color: color-mix(in oklab, var(--ir-slate-soft) 72%, transparent);
+  &[data-renko-page='about'] {
+    --ir-print: url('/templates/portfolio-solo/sketching.webp');
   }
-}
-
-/* ————— Image plates —————
- * The twins render backend-free bg-muted placeholders, and this concept ships
- * no raster assets at all — so every image well is token-derived art rather
- * than a hole where a photograph should be. Each plate is composed from four
- * color-mix() layers over the theme's own tokens: a slate horizon line at 72%,
- * the same device the kinetic hero's film still uses, so a reserved plate reads
- * as a still waiting to be exposed; a soft directional sheen; a fine rule
- * field; and an inset hairline.
- *
- * Scoped to the wide plates (.w-full without .h-full) so the community
- * section's small round avatar wells keep a plain stock. */
-[data-template-theme='portfolio-solo'] [data-template-canvas] .w-full.bg-muted:not(.h-full) {
-  background-image:
-    linear-gradient(
-      to bottom,
-      transparent 0 72%,
-      color-mix(in oklab, var(--ir-slate) 34%, transparent) 72%,
-      transparent calc(72% + 1px)
-    ),
-    linear-gradient(
-      148deg,
-      color-mix(in oklab, var(--foreground) 8%, transparent),
-      transparent 42%,
-      color-mix(in oklab, var(--foreground) 6%, transparent)
-    ),
-    radial-gradient(
-      120% 90% at 50% 34%,
-      transparent 52%,
-      color-mix(in oklab, var(--foreground) 7%, transparent)
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 9px,
-      color-mix(in oklab, var(--foreground) 3%, transparent) 9px 10px
-    );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 11%, transparent);
-}
-
-/* content-image-frame mounts its plate on a second bg-muted mat. Two identical
- * stocks read as a mistake, so the mat sits flat and a touch deeper — the print
- * inside it is the thing being shown. */
-[data-template-theme='portfolio-solo'] [data-template-canvas] .rounded-panel.bg-muted {
-  background-color: var(--ir-paper-deep);
-  background-image: none;
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
-/* ————— The cover (home hero-kinetic) —————
- * The kinetic hero is the one loud moment, and even it is kept quiet: the
- * section sits flush (its own frame padding is the entire rhythm) and the
- * discipline marquee lands exactly on the bottom edge, so the next section's
- * hairline doubles as the strip's bottom rule — an index strip, ruled top and
- * bottom, still inside the column. Northline bleeds the same strip to the
- * viewport; staying inside the measure is the point here. */
-[data-template-theme='portfolio-solo'] [data-template-section='opening'] {
-  padding-block: 0;
-}
-
-[data-template-theme='portfolio-solo']
-  [data-template-section='opening']
-  > [aria-hidden='true']
-  > div {
-  padding-block: clamp(3.25rem, 6.5vw, 5.5rem) 2.5rem;
-}
-
-@media (min-width: 1024px) {
-  [data-template-theme='portfolio-solo']
-    [data-template-section='opening']
-    > [aria-hidden='true']
-    > div {
-    padding-block: 5.5rem 4rem;
+  &[data-renko-page='writing'] {
+    --ir-print: url('/templates/portfolio-solo/index.webp');
   }
-}
-
-/* The plate is the only place the accent is allowed to glow. --brand is
- * lifted inside the ink plate (and only there) so the component's
- * color-mix(--brand …) bloom and horizon hairline register at all against
- * near-black; on paper the accent stays the deep, grudging slate. */
-[data-template-theme='portfolio-solo'] [data-template-section='opening'] .bg-foreground {
-  --brand: var(--ir-slate-glow);
-}
-
-/* The closing word of the headline — the one italic serif word on the site.
- * The rest of the manifesto stays Geist Sans, which is precisely the opposite
- * of Northline's all-serif cover, and the word lands in slate. */
-[data-template-theme='portfolio-solo']
-  [data-template-section='opening']
-  .tracking-display
-  .font-serif.tracking-title {
-  color: var(--ir-slate);
-  letter-spacing: -0.01em;
-}
-
-/* The marquee is an index, not a headline: smaller, lighter, wider-set than
- * the component's text-lg/xl default. */
-[data-template-theme='portfolio-solo']
-  [data-template-section='opening']
-  span.text-lg.tracking-eyebrow {
-  color: color-mix(in oklab, var(--foreground) 72%, transparent);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-}
-
-[data-template-theme='portfolio-solo']
-  [data-template-section='opening']
-  li.text-sm.tracking-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-/* ————— Interior page headers (hero-basic) —————
- * Spare by design: no CTAs in the data, and the same measure as everything
- * else, with the header block sitting a little tighter to its page. */
-[data-template-theme='portfolio-solo'] [data-template-section='hero'] > [aria-hidden='true'] > div {
-  padding-block: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
-}
-
-/* ————— Quote surfaces —————
- * The customer logo on stats-proof and content-quote is optional content, and
- * this concept simply leaves it unset (see src/lib/templates/portfolio-solo.ts)
- * rather than hiding it here — a one-person site does not badge other people's
- * words with their employer's mark.
- *
- * stats-proof's quote panel loses its card: a hairline on the left is enough
- * to mark a quotation. */
-[data-template-theme='portfolio-solo'] [data-template-section='proof'] figure {
-  background-color: transparent;
-  border: 0;
-  border-inline-start: 1px solid var(--border);
-  border-radius: 0;
-  padding: 0 0 0 1.75rem;
-}
-
-/* The record's two columns end at very different heights (four metrics against
- * one quote). Centring the quote in the row splits the difference above and
- * below it, so the ink band reads as a deliberate offset rather than a column
- * that ran out. */
-@media (min-width: 1024px) {
-  [data-template-theme='portfolio-solo'] [data-tone='contrast'] figure {
-    align-self: center;
+  &[data-renko-page='contact'] {
+    --ir-print: url('/templates/portfolio-solo/notebook.webp');
   }
-}
+  & [data-template-section='hero'] .max-w-4xl {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 1.75rem 8%;
+    &::after {
+      content: '';
+      background: white var(--ir-print) center/cover;
+      width: 100%;
+      aspect-ratio: 0.9;
+      align-self: center;
+      border: 0.85rem solid white;
+      rotate: -4deg;
+      box-shadow:
+        1px 2px 4px #34241425,
+        0 8px 16px #34241414;
+      grid-area: 1 / 2 / 4 / 3;
+    }
+    & > div:first-child {
+      align-self: end;
+    }
+    & .tracking-display {
+      font-size: clamp(3rem, 6.6vw, 6rem);
+    }
+    & .rounded-full.text-sm {
+      background: none;
+      border: 0;
+      color: var(--brand);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0;
+    }
+  }
 
-/* content-quote's rule sits in the accent — one of the five slate moments. */
-[data-template-theme='portfolio-solo'] [data-template-canvas] blockquote.border-l-2 {
-  border-color: var(--ir-slate);
-  border-inline-start-width: 1px;
-}
+  & [data-template-section='practice'] {
+    background: var(--ir-stock);
+    & .rounded-panel .bg-muted {
+      background: url('/templates/portfolio-solo/notebook.webp') center/cover;
+    }
+  }
+  & [data-template-section='thesis'] .w-full.bg-muted {
+    background: url('/templates/portfolio-solo/platform.webp') center/cover;
+  }
+  & [data-template-section='quote'] .w-full.bg-muted {
+    background: url('/templates/portfolio-solo/type.webp') center/cover;
+  }
+  & [data-template-section='philosophy'] .w-full.bg-muted {
+    background: url('/templates/portfolio-solo/notebook.webp') center/cover;
+  }
+  & [data-template-section='community'] .flex-wrap {
+    width: 100%;
+    aspect-ratio: 2.25;
+    background: url('/templates/portfolio-solo/index.webp') center/cover;
+    & > div {
+      display: none;
+    }
+  }
+  &
+    :is(
+      [data-template-section='selected-work'],
+      [data-template-section='projects'],
+      [data-template-section='essays']
+    ) {
+    & .max-w-5xl > div:first-child {
+      max-width: 42rem;
+    }
+    & .grid .rounded-card {
+      border: 0;
+    }
+    & .grid .w-full.bg-muted {
+      background: var(--ir-project) center/cover;
+    }
+    & .tracking-heading {
+      font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+    @media (min-width: 640px) {
+      & .grid:nth-child(even) .rounded-card {
+        order: 1;
+      }
+    }
+  }
+  & [data-template-section='selected-work'] {
+    & .grid:first-child {
+      --ir-project: url('/templates/portfolio-solo/cargo.webp');
+    }
+    & .grid:nth-child(2) {
+      --ir-project: url('/templates/portfolio-solo/type.webp');
+    }
+    & .grid:last-child {
+      --ir-project: url('/templates/portfolio-solo/icefield.webp');
+    }
+  }
+  & [data-template-section='projects'] {
+    & .grid:first-child {
+      --ir-project: url('/templates/portfolio-solo/platform.webp');
+    }
+    & .grid:last-child {
+      --ir-project: url('/templates/portfolio-solo/index.webp');
+    }
+  }
+  & [data-template-section='essays'] {
+    & .grid:first-child {
+      --ir-project: url('/templates/portfolio-solo/type.webp');
+    }
+    & .grid:nth-child(2) {
+      --ir-project: url('/templates/portfolio-solo/notebook.webp');
+    }
+    & .grid:last-child {
+      --ir-project: url('/templates/portfolio-solo/platform.webp');
+    }
+  }
+  & [data-template-section='case-study'] .w-full.bg-muted {
+    background: url('/templates/portfolio-solo/cargo.webp') center/cover;
+  }
+  & [data-template-section='lead-project'] .rounded-inset > .bg-muted {
+    display: grid;
+    place-content: center;
+    background:
+      linear-gradient(#1015208c, #1015208c),
+      url('/templates/portfolio-solo/type.webp') center/cover;
+    &::after {
+      content: 'Lume Type';
+      color: white;
+      font: italic min(12vw, 9rem)/1 var(--font-serif);
+      letter-spacing: -0.04em;
+    }
+  }
 
-/* ————— The testimonial wall —————
- * Masonry cards become hairline-topped columns of quotes: no border, no wash,
- * no radius. The wall reads as a set page rather than a stack of receipts. */
-[data-template-theme='portfolio-solo'] [data-template-section='proof'] figure.mb-4 {
-  background-color: transparent;
-  border: 0;
-  border-radius: 0;
-  border-top: 1px solid var(--border);
-  margin-bottom: 2.25rem;
-  padding: 1.25rem 0 0;
-}
+  & [data-template-section='proof'] figure {
+    background: transparent;
+    border: 0;
+    border-inline-start: 1px solid var(--border);
+    border-radius: 0;
+    padding: 0 0 0 1.75rem;
+  }
+  & [data-template-section='proof'] figure.mb-4 {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 2.25rem;
+    padding: 1.25rem 0 0;
+  }
+  & [data-template-section='proof'] figure.mb-4 figcaption > div:first-child {
+    display: none;
+  }
+  & [data-template-canvas] blockquote.border-s-2 {
+    border-color: var(--ir-pencil);
+  }
+  & [data-template-section='contact'] .rounded-panel {
+    border-width: 1px 0 0;
+    padding-inline: 0;
+    background: transparent;
+  }
+  & [data-template-section='cta'] {
+    background: var(--ir-stock);
+    & .rounded-2xl {
+      background: transparent;
+      border: 0;
+    }
+  }
 
-/* The wall's monogram avatar wells are chrome the quotes do not need. */
-[data-template-theme='portfolio-solo']
-  [data-template-section='proof']
-  figure.mb-4
-  figcaption
-  > div:first-child {
-  display: none;
-}
-
-/* ————— Panels elsewhere —————
- * contact-routing-form's channel cards and form panel, and the boxed CTA, all
- * arrive as bordered boxes. They keep a single hairline and lose the wash and
- * the radius, so the contact page reads as one ruled sheet. */
-[data-template-theme='portfolio-solo'] [data-template-section='contact'] .rounded-panel {
-  background-color: transparent;
-  border-color: var(--border);
-  border-radius: 0;
-  border-width: 0;
-  border-top-width: 1px;
-  padding-inline: 0;
-}
-
-[data-template-theme='portfolio-solo'] [data-template-section='cta'] .rounded-2xl {
-  background-color: transparent;
-  border-color: transparent;
-  border-radius: 0;
-  border-top: 1px solid var(--border);
-  padding-inline: 0;
-}
-
-/* The form's fields keep their hairline and lose the fill, matching the rules
- * that structure the rest of the page. */
-[data-template-theme='portfolio-solo'] [data-template-section='contact'] .border-input {
-  background-color: transparent;
-  border-color: var(--input);
-  border-radius: var(--radius);
-}
-
-/* ————— Shell chrome —————
- * The header and footer both stay on paper: this site never inverts its
- * chrome. Only the one ink band does. */
-[data-template-theme='portfolio-solo'] [data-ir-nav-rule] {
-  background-color: var(--ir-slate);
-}
-
-[data-template-theme='portfolio-solo'] [data-ir-rise] {
-  will-change: transform;
-}
-
-/* Reduced-motion net for the shell's own choreography (the footer sign-off
- * rise and its accent rule draw). Both are transform-only, and both must be
- * in their final frame before hydration — Playwright captures and the poster
- * tool run with reduced motion and have to see the finished page. */
-@media (prefers-reduced-motion: reduce) {
-  [data-template-theme='portfolio-solo'] [data-ir-rise],
-  [data-template-theme='portfolio-solo'] [data-ir-draw] {
-    transform: none !important;
+  @media (max-width: 760px) {
+    & [data-template-section='opening'] {
+      & .max-w-6xl {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      & .tracking-display {
+        font-size: clamp(4rem, 18.5vw, 6rem);
+      }
+      & .max-w-6xl > div:nth-child(2) {
+        gap: 1.4rem;
+      }
+      & figure {
+        grid-area: auto;
+        max-width: 23rem;
+        margin-block-start: 1rem;
+        width: 81%;
+      }
+    }
+    & [data-template-section='hero'] .max-w-4xl {
+      grid-template-columns: minmax(0, 1fr);
+      &::after {
+        grid-area: auto;
+        aspect-ratio: 1.5;
+        width: 85%;
+        justify-self: center;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & [data-ir-rise],
+    & [data-ir-draw] {
+      transform: none !important;
+    }
   }
 }

@@ -26,7 +26,7 @@
     "testimonials-quote",
     "testimonials-wall"
   ],
-  "description": "Rivermouth Trust is a fictional river trust mending nine miles of the invented River Corrow. Five pages — Home, Our Work, Impact, Get Involved and Donate — carry the one register the rest of the gallery does not: the ask is give and volunteer, the persuasion is done by published monitoring rather than promises, and the Donate page names four giving paths instead of amounts. Composed entirely from blocks in the open registry.",
+  "description": "Rivermouth Trust is a fictional charity restoring nine miles of the River Corrow. Its field journal follows each stretch of water, reports on wildlife and invites visitors to join the Saturday work party or give to a specific project.",
   "pages": [
     {
       "components": [
@@ -44,7 +44,7 @@
           {
             "component": "hero-video",
             "content": {
-              "description": "We are a small river trust working the Corrow from the peat springs on Kilnmoss down to the tide. Trees on the south banks, gravel back in the shallows, fences where cattle used to stand in the beck — and a written count of every one.",
+              "description": "Help us restore nine miles of the River Corrow, from the springs at Kilnmoss to the tide at Hollow Weir.",
               "eyebrow": "The Corrow catchment",
               "links": [
                 {
@@ -68,7 +68,7 @@
               ],
               "proofItems": [
                 {
-                  "label": "Working the Corrow since 2009"
+                  "label": "Founded in 2009"
                 },
                 {
                   "label": "Six reaches"
@@ -77,7 +77,7 @@
                   "label": "First Saturday, every month"
                 }
               ],
-              "title": "Nine miles of river, mended reach by reach.",
+              "title": "Make room for the river.",
               "poster": null
             }
           },
@@ -87,28 +87,28 @@
               "heading": "Funders and partners",
               "logos": [
                 {
-                  "name": "Northwind"
+                  "name": "Corrow Catchment"
                 },
                 {
-                  "name": "Globex"
+                  "name": "Upper Vale"
                 },
                 {
-                  "name": "Initech"
+                  "name": "Riverwatch"
                 },
                 {
-                  "name": "Vandelay"
+                  "name": "Hollow Weir"
                 },
                 {
-                  "name": "Soylent"
+                  "name": "Sedge Bank"
                 },
                 {
-                  "name": "Hooli"
+                  "name": "Fenland Fund"
                 },
                 {
-                  "name": "Umbra"
+                  "name": "Willow Beck"
                 },
                 {
-                  "name": "Stark"
+                  "name": "Moss End"
                 }
               ]
             }
@@ -144,7 +144,7 @@
                   "text": "None of it is clever. It is tree guards, gravel, fence posts and a notebook, repeated in the same places for long enough to show up in the counts."
                 }
               ],
-              "title": "Four kinds of work, repeated until the river answers."
+              "title": "How we bring a river back."
             }
           },
           {
@@ -152,8 +152,8 @@
             "content": {
               "author": "Marion Ashcroft",
               "body": "Where a figure moved the wrong way we have said so in that year’s review and explained what we changed.",
-              "description": "Every number here comes from our own monitoring on the Corrow — thirty-one points, read every month — and is spot-checked each spring by the Northwind Catchment Partnership, the landowners, clubs and commoners who share this river with us.",
-              "eyebrow": "Measured, not claimed",
+              "description": "Every number here comes from our own monitoring on the Corrow — thirty-one points, read every month — and is spot-checked each spring by the Corrow Catchment Partnership, the landowners, clubs and commoners who share this river with us.",
+              "eyebrow": "Monitoring the Corrow",
               "metrics": [
                 {
                   "label": "native trees planted on the banks",
@@ -174,7 +174,7 @@
               ],
               "quote": "Rivermouth publish the counts that make them look bad as readily as the ones that don’t. On this catchment, that is the whole basis for trust.",
               "logoLabel": "NORTHWIND CATCHMENT",
-              "role": "Chair, Northwind Catchment Partnership",
+              "role": "Chair, Corrow Catchment Partnership",
               "title": "Nine years of counts, published whole."
             }
           },
@@ -339,7 +339,7 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "We do not spread thin. A reach gets a full year of survey, a plan marked up by the people who own its banks, three years of work and ten of monitoring — and we say out loud what we will not be able to fix.",
+              "description": "We spend a year surveying each stretch with its landowners. We then work on the bank for three years and track what changes for ten.",
               "eyebrow": "Our work",
               "links": [],
               "proofItems": [
@@ -353,7 +353,7 @@
                   "label": "Ten years of monitoring"
                 }
               ],
-              "title": "Six reaches, worked in order."
+              "title": "Six stretches of river."
             }
           },
           {
@@ -593,7 +593,7 @@
                   "label": "Raw readings published"
                 }
               ],
-              "title": "What nine years of Saturdays actually changed."
+              "title": "Nine years on the bank."
             }
           },
           {
@@ -648,7 +648,7 @@
             "content": {
               "author": "Marion Ashcroft",
               "body": "We publish the protocol, the raw readings, and the springs where the two sets of numbers disagreed.",
-              "description": "Our monitoring is done by trained volunteers to a written protocol, then spot-checked each spring by the Northwind Catchment Partnership — the landowners, angling clubs and commoners who share this river with us.",
+              "description": "Our monitoring is done by trained volunteers to a written protocol, then spot-checked each spring by the Corrow Catchment Partnership — the landowners, angling clubs and commoners who share this river with us.",
               "eyebrow": "Checked by our neighbours",
               "metrics": [
                 {
@@ -669,7 +669,7 @@
                 }
               ],
               "quote": "We came in expecting the usual optimism. What we found was a spreadsheet with the bad springs left in it, and a protocol we could follow ourselves.",
-              "role": "Chair, Northwind Catchment Partnership",
+              "role": "Chair, Corrow Catchment Partnership",
               "title": "The counts, and who checks them."
             }
           },
@@ -801,7 +801,7 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "There are four ways in. The first one takes a Saturday morning and a pair of boots you do not mind ruining; the rest we will teach you on the bank.",
+              "description": "Bring a pair of boots and a free Saturday morning. We’ll lend you the tools and show you how to use them.",
               "eyebrow": "Get involved",
               "links": [],
               "proofItems": [
@@ -815,7 +815,7 @@
                   "label": "Every tool lent"
                 }
               ],
-              "title": "Nobody has ever been turned away for not knowing about rivers."
+              "title": "Meet us at Ferney Ford."
             }
           },
           {
@@ -1042,7 +1042,7 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "We do not publish suggested amounts, because the honest answer depends on what the reach needs that year. Choose the kind of giving that suits you, tell us what you want it to do, and we will write back with the reach it went to.",
+              "description": "Your gift can buy a young alder, a stretch of fencing or a season of water testing. Tell us what you’d like to fund and we’ll write back to tell you where it went.",
               "eyebrow": "Donate",
               "links": [],
               "proofItems": [
@@ -1056,7 +1056,7 @@
                   "label": "Accounts published in full"
                 }
               ],
-              "title": "What your giving buys, in metres and trees."
+              "title": "Put down roots on the Corrow."
             }
           },
           {
@@ -1271,7 +1271,7 @@
       "title": "Rivermouth Trust — Donate"
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "slug": "nonprofit-cause",
   "summary": "A place-led site for a fictional river trust, where the ask is give and volunteer and the proof is published monitoring.",
   "title": "Nonprofit Cause",

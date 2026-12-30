@@ -24,7 +24,7 @@
     "testimonials-quote",
     "testimonials-spotlight"
   ],
-  "description": "Tansy is a fictional 38-seat dining room in the fictional harbour town of Porthmere: a menu written at four each afternoon after the boats come in, a zinc counter, and a phone number you ring before six. The concept owns the hospitality register — candlelit warm cream, deep umber ink, one burnt-copper accent, and headlines set in a menu serif — across five pages: Home, Menu, Private dining, Our story, and Find us, with the reservation as the one action everything points at. Composed entirely from blocks in the open registry.",
+  "description": "Tansy is a fictional dining room in Porthmere. Photographs follow the evening from the kitchen to the counter. Guests can read the day’s menu, meet the team, explore private dining and find a number to call for a table.",
   "pages": [
     {
       "components": [
@@ -41,8 +41,8 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "A small room on Weir Street, ten years old this autumn. Etta cooks whatever the boats and the morning market hand her; Joan will find you a table if there is one to find. Dinner from six, Wednesday to Sunday.",
-              "eyebrow": "Tansy · Porthmere",
+              "description": "Our menu follows the morning catch. We write it at four and serve dinner from six.",
+              "eyebrow": "Porthmere, on the coast",
               "links": [
                 {
                   "link": {
@@ -65,13 +65,13 @@
               ],
               "proofItems": [
                 {
-                  "label": "Dinner from six"
+                  "label": "Wednesday to Sunday"
                 },
                 {
-                  "label": "38 seats, 8 at the counter"
+                  "label": "4 Weir Street, Porthmere"
                 },
                 {
-                  "label": "The menu is written at four"
+                  "label": "Reservations 01632 960 447"
                 }
               ],
               "title": "A dining room by the harbour wall."
@@ -1265,9 +1265,9 @@
       "title": "Tansy — Find us"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "slug": "restaurant-bistro",
-  "summary": "A fictional 38-seat harbour-town dining room where the menu is written at four each afternoon — the hospitality register: candlelit, unhurried, food-first, built around a menu and a phone number.",
+  "summary": "A 38-seat dining room in a fictional harbour town. Guests can see the food, read the menu and call for a table.",
   "title": "Restaurant Bistro",
   "version": 1
 }

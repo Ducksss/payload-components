@@ -21,7 +21,7 @@
     "testimonials-quote",
     "testimonials-wall"
   ],
-  "description": "Pale Meridian is a fictional four-piece touring behind their fourth record, Sodium Lights, on their own label out of the laundrette that named them. The concept owns the gig-poster register — sodium-lamp amber on near-black indigo, bone-white type, flyposted and personality-led — across five pages: Home, Tour, Music, About, and Contact, with the tour-date table as the working heart of the site and the mailing list as the band’s own channel. Every image surface is token-derived, from the blind-slat light on the record sleeve to the lamp-lit stage doors in the date table. Composed entirely from blocks in the open registry.",
+  "description": "A gig poster for Pale Meridian, a fictional four-piece from Fennworth. Stage photographs and condensed lettering introduce Sodium Lights. The tour pages pair dates with venues, and the music archive collects every sleeve from the band’s own label.",
   "pages": [
     {
       "components": [
@@ -37,9 +37,9 @@
           {
             "component": "hero-kinetic",
             "content": {
-              "description": "The fourth Pale Meridian record, out now on Laundrette Tapes — eleven songs about streetlights, night buses, and staying. On tour with it all autumn: eighteen nights, no two setlists the same.",
-              "eyebrow": "Pale Meridian · Sodium Lights",
-              "imageCaption": "The stage door at the Trades Hall, half past ten. Someone’s coat still on stage.",
+              "description": "Our fourth record is out on Laundrette Tapes. We’re taking it to eleven rooms this autumn.",
+              "eyebrow": "Out now / LP 04",
+              "imageCaption": "Pale Meridian live / Autumn tour",
               "links": [
                 {
                   "link": {
@@ -97,16 +97,16 @@
               ],
               "proofItems": [
                 {
-                  "label": "Sodium Lights, out now"
+                  "label": "11 tracks"
                 },
                 {
-                  "label": "Eighteen nights this autumn"
+                  "label": "33⅓ RPM"
                 },
                 {
-                  "label": "On Laundrette Tapes"
+                  "label": "Stereo"
                 }
               ],
-              "title": "Sodium Lights. On tour all autumn."
+              "title": "Sodium Lights"
             }
           },
           {
@@ -239,7 +239,7 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "Eighteen nights behind Sodium Lights, small rooms on purpose. Tickets come from each venue’s own box office, never from us — if a page asks you for more than the venue does, it is not ours.",
+              "description": "Eleven nights behind Sodium Lights, small rooms on purpose. Tickets come from each venue’s own box office, never from us — if a page asks you for more than the venue does, it is not ours.",
               "eyebrow": "Autumn tour",
               "links": [
                 {
@@ -263,7 +263,7 @@
               ],
               "proofItems": [
                 {
-                  "label": "Eighteen nights"
+                  "label": "Eleven nights"
                 },
                 {
                   "label": "Old Casino opens most of them"
@@ -358,7 +358,7 @@
               "metrics": [
                 {
                   "label": "nights this autumn",
-                  "value": "18"
+                  "value": "11"
                 },
                 {
                   "label": "different songs played last tour",
@@ -519,7 +519,7 @@
                   "label": "All recorded off Meridian Street"
                 }
               ],
-              "title": "The records, in order."
+              "title": "The records."
             }
           },
           {
@@ -731,7 +731,7 @@
                   "label": "Label of our own"
                 }
               ],
-              "title": "The band above the laundrette."
+              "title": "Above the laundrette."
             }
           },
           {
@@ -1082,9 +1082,9 @@
       "title": "Pale Meridian — Contact"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "slug": "music-artist",
-  "summary": "A fictional four-piece on tour behind their fourth record — the gig-poster register, built around a tour-date table, a discography of painted sleeves, and a mailing list called the letters.",
+  "summary": "A fictional four-piece on tour behind their fourth record — an autumn tour calendar, four record sleeves and letters from the road.",
   "title": "Music Artist",
   "version": 1
 }

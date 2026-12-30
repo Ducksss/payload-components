@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
+  <title>Cobalt Editions, Volume 06</title>
+  <defs>
+    <path id="disc" d="M205 -175A270 270 0 1 0 205 175L90 75A117 117 0 1 1 90 -75Z"/>
+  </defs>
+  <rect width="800" height="900" fill="#ff512b"/>
+  <g fill="#13130f" font-family="Arial, Helvetica, sans-serif">
+    <text x="33" y="101" font-size="99" font-weight="bold" letter-spacing="-7">Cobalt Editions</text>
+    <path d="M38 132H762" stroke="#13130f" stroke-width="3"/>
+    <g font-size="25" letter-spacing="-1">
+      <text x="38" y="172">Works on paper</text>
+      <text x="762" y="172" text-anchor="end">Volume 06</text>
+    </g>
+    <g transform="translate(392 550) rotate(-24)">
+      <use href="#disc" transform="translate(72 32)" />
+      <use href="#disc" transform="translate(47 20)" fill="#ff512b" stroke="#13130f" stroke-width="3"/>
+      <use href="#disc" transform="translate(22 8)" fill="#ff512b" stroke="#13130f" stroke-width="3"/>
+      <use href="#disc" transform="translate(-3 -4)" fill="#ff512b" stroke="#13130f" stroke-width="3"/>
+      <use href="#disc" transform="translate(-28 -16)" fill="#ff512b" stroke="#13130f" stroke-width="3"/>
+      <use href="#disc" transform="translate(-53 -28)" />
+    </g>
+  </g>
+</svg>

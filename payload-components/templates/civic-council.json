@@ -19,7 +19,7 @@
     "stats-proof",
     "team-roster"
   ],
-  "description": "Marleford District Council is a fictional local authority for a fictional district of just under forty thousand people: one phone line, a Guildhall on Bridge Street, and a website that is a front desk rather than a brochure. The concept owns the plain-language public-service register — short sentences, verbs first, top tasks before institutions — across five pages: Home, Services, Report a problem, The council, and Contact, with reporting a problem as the task everything else defers to. Composed entirely from blocks in the open registry.",
+  "description": "Marleford District Council serves a fictional town and four villages along the River Marle. An illustrated guide to the district brings together local services, problem reporting, council meetings and the Guildhall contact desk.",
   "pages": [
     {
       "components": [
@@ -35,8 +35,8 @@
           {
             "component": "hero-basic",
             "content": {
-              "description": "This site is for doing things: report a problem, find your bin day, book the recycling centre, see what the council decided. If you get stuck, ring 01632 960 700 — a person answers, weekdays 8:30 to 5.",
-              "eyebrow": "The front desk",
+              "description": "Check your bin day, report a street problem or find out what’s happening in your neighbourhood.",
+              "eyebrow": "Welcome to Marleford",
               "links": [
                 {
                   "link": {
@@ -59,23 +59,23 @@
               ],
               "proofItems": [
                 {
-                  "label": "Phone answered 8:30–5"
+                  "label": "Weekdays 8:30–5"
                 },
                 {
-                  "label": "Fix dates within two working days"
+                  "label": "Fix dates in two working days"
                 },
                 {
                   "label": "Minutes public in five days"
                 }
               ],
-              "title": "What do you need to do today?"
+              "title": "How can we help today?"
             }
           },
           {
             "component": "feature-icon-grid",
             "content": {
-              "description": "The six things most people come here to do. Each one states what you need before you start and how long it takes.",
-              "eyebrow": "Do it now",
+              "description": "Find collection times, check a planning application or get help with your council tax.",
+              "eyebrow": "In your area",
               "items": [
                 {
                   "description": "Potholes, broken street lights, fly-tipping, and blocked drains. You get a reference at once and a fix date within two working days.",
@@ -119,7 +119,7 @@
                   }
                 }
               ],
-              "title": "Six tasks, stated plainly."
+              "title": "Popular services"
             }
           },
           {
@@ -128,7 +128,7 @@
               "eyebrow": "This month",
               "paragraphs": [
                 {
-                  "text": "Notices are listed newest first and written in plain words. If a notice affects your street, the dates are in the first line, not the last."
+                  "text": "Road closures, public consultations and changes to opening hours around the district."
                 }
               ],
               "rows": [
@@ -145,7 +145,7 @@
                   "title": "Recycling centre winter hours from the 1st"
                 }
               ],
-              "title": "Notices, newest first."
+              "title": "Local notices"
             }
           },
           {
@@ -176,7 +176,7 @@
               ],
               "quote": "What changed my mind was the fix date. You report the pothole, you get a date, and the date is usually kept. It stopped feeling like posting into a void, and that is worth more than any leaflet.",
               "role": "Panel member, Combe Ash",
-              "title": "The year, counted honestly."
+              "title": "Our year in numbers"
             }
           },
           {
@@ -213,7 +213,7 @@
                   }
                 }
               ],
-              "title": "Asked most, answered plainly"
+              "title": "Common questions"
             }
           },
           {
@@ -324,7 +324,7 @@
                   "label": "Interpreters on request"
                 }
               ],
-              "title": "Every service, in plain words."
+              "title": "Local services"
             }
           },
           {
@@ -380,7 +380,7 @@
                   "value": "None"
                 }
               ],
-              "title": "The big six."
+              "title": "Services by topic"
             }
           },
           {
@@ -639,7 +639,7 @@
                   "label": "A photo helps, not required"
                 }
               ],
-              "title": "Tell us what’s broken."
+              "title": "Tell us what’s broken"
             }
           },
           {
@@ -901,7 +901,7 @@
                   "label": "Minutes in five working days"
                 }
               ],
-              "title": "Who decides, in public."
+              "title": "Meet your council"
             }
           },
           {
@@ -1122,7 +1122,7 @@
                   "label": "Step-free from Bridge Street"
                 }
               ],
-              "title": "Reach the council."
+              "title": "Get in touch"
             }
           },
           {
@@ -1285,9 +1285,9 @@
       "title": "Marleford District Council — Contact"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "slug": "civic-council",
-  "summary": "A fictional district council in the plain-language public-service register — top-task design, verbs first, and a front desk instead of a brochure.",
+  "summary": "An illustrated home for local services, public meetings and neighbourhood notices.",
   "title": "Civic Council",
   "version": 1
 }
