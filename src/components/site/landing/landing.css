@@ -1267,9 +1267,9 @@
 
 /* Phone ------------------------------------------------------------ */
 
-/* All four links and the button need about 690px; the hero repeats the button. */
+/* Keep the sandbox visible. Blog and GitHub are also in the footer. */
 @media (width <= 720px) {
-  .lp-top .lp-button {
+  .lp-nav a:nth-child(n + 3) {
     display: none;
   }
 }
@@ -1287,17 +1287,13 @@
     display: none;
   }
 
-  .lp-nav {
-    margin-inline-start: auto;
-  }
-
   .lp-nav a {
     padding: 10px 8px;
   }
 
-  /* Blog and GitHub stay one tap away in the footer. */
-  .lp-nav a:nth-child(n + 3) {
-    display: none;
+  .lp-top .lp-button {
+    padding-inline: 12px;
+    font-size: 14px;
   }
 
   .lp-lead {
@@ -1429,13 +1425,19 @@
   }
 }
 
-/* The narrowest phones have room for one link; Docs is in the footer. */
-@media (width <= 360px) {
+/* The hero links to Blocks and the footer keeps Docs reachable. */
+@media (width <= 480px) {
+  .lp-nav a:first-child {
+    display: none;
+  }
+}
+
+@media (width <= 390px) {
   .lp-logo {
     font-size: 15px;
   }
 
-  .lp-nav a:nth-child(n + 2) {
+  .lp-nav {
     display: none;
   }
 }

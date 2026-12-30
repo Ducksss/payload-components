@@ -8,6 +8,7 @@ import { Menu, X } from 'lucide-react'
 
 import { GitHubMark } from '@/components/site/GitHubMark'
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher'
+import { SandboxLink } from '@/components/site/SandboxLink'
 import { Wordmark } from '@/components/site/Wordmark'
 import { localizeHref, normalizeSiteLocale, splitLocalePathname } from '@/i18n/config'
 import { githubRepoUrl } from '@/lib/site'
@@ -25,6 +26,15 @@ const navLinks = [
    shape across links, the GitHub button and the mobile trigger. */
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+
+const sandboxLink = (
+  <SandboxLink
+    className={cn(
+      'inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground',
+      focusRing,
+    )}
+  />
+)
 
 export function SiteHeader({
   activePath,
@@ -124,6 +134,7 @@ export function SiteHeader({
             )
           })}
 
+          {sandboxLink}
           <LanguageSwitcher className="ml-1" />
 
           <a
@@ -182,6 +193,7 @@ export function SiteHeader({
                   {t(`nav.${item.label}`)}
                 </Link>
               ))}
+              {sandboxLink}
               {/* "GitHub" is a brand name and reads the same in every locale, so
                 the visible label stays put; the accessible name is localized to
                 match the desktop control, which is icon-only and has nothing

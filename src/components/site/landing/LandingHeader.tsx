@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 
 import { Logomark } from '@/components/site/Logomark'
+import { SandboxLink } from '@/components/site/SandboxLink'
 import Link from '@/i18n/Link'
 import { githubRepoUrl } from '@/lib/site'
 
@@ -29,9 +30,7 @@ export function LandingHeader() {
           GitHub
         </a>
       </nav>
-      <Link className="lp-button lp-button-small" href="/components">
-        Browse blocks
-      </Link>
+      <SandboxLink className="lp-button lp-button-small gap-1" />
     </header>
   )
 }
