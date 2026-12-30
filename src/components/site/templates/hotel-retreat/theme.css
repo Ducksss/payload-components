@@ -1,0 +1,533 @@
+[data-template-theme='hotel-retreat'] {
+  --noria-paper: #fbf8ef;
+  --noria-blue: #103e49;
+  --noria-clay: #a1472d;
+  --noria-display: var(--font-noria), Georgia, serif;
+  --background: var(--noria-paper);
+  --foreground: var(--noria-blue);
+  --muted-foreground: #3f5555;
+  --card: #fffdf6;
+  --primary: var(--noria-blue);
+  --primary-foreground: var(--noria-paper);
+  --border: #b9c0ad;
+  --muted: #ebe8db;
+  --brand: var(--noria-clay);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* The header and footer stay outside the illustrative block canvas. */
+[data-template-theme='hotel-retreat'] {
+  --noria-edge: clamp(0.625rem, 1.6vw, 2.25rem);
+  --noria-gutter: clamp(1.25rem, 5vw, 7rem);
+  --noria-nav-height: clamp(5rem, 7.25vw, 7.75rem);
+  --ring: var(--noria-clay);
+
+  & :is(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  & .noria-masthead {
+    height: var(--noria-nav-height);
+    padding-inline: var(--noria-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: relative;
+    z-index: 10;
+  }
+  & .noria-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font: 500 clamp(1.85rem, 2.7vw, 2.875rem)/1 var(--noria-display);
+    white-space: nowrap;
+    letter-spacing: -0.06em;
+  }
+  & .noria-mark svg {
+    color: var(--noria-clay);
+    width: 1.35em;
+    height: auto;
+  }
+  & .noria-nav {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  & .noria-sections {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3.1vw, 4rem);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  & .noria-sections a,
+  & .noria-directory a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-underline-offset: 0.5em;
+  }
+  & .noria-sections a:is([aria-current], :hover),
+  & .noria-directory a:is([aria-current], :hover) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  & .noria-stay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.875rem;
+    gap: 1.125rem;
+    padding-inline: 1.375rem;
+    background-color: var(--noria-blue);
+    color: var(--noria-paper);
+    white-space: nowrap;
+    border-radius: 100vw;
+  }
+  & .noria-stay:hover {
+    background-color: var(--noria-clay);
+  }
+  & .noria-stay:focus-visible {
+    outline-color: var(--noria-blue);
+  }
+  & .noria-nav button,
+  & .noria-sheet {
+    display: none;
+  }
+
+  & .noria-footer {
+    color: var(--noria-paper);
+    background: var(--noria-blue);
+    padding-inline: var(--noria-gutter);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  & .noria-directory {
+    display: grid;
+    grid-template-columns: 2fr 1fr minmax(8rem, 0.65fr);
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 7vw, 7rem);
+  }
+  & .noria-directory > div:first-child p {
+    font: 500 clamp(3.5rem, 6vw, 7rem)/1.15 var(--noria-display);
+    letter-spacing: -0.06em;
+    margin-block: 1rem;
+  }
+  & .noria-directory h2 {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-block: 0.65rem 1.5rem;
+  }
+  & .noria-directory p + p {
+    margin-top: 1rem;
+  }
+  & .noria-directory address {
+    font-style: normal;
+  }
+  & .noria-directory a {
+    width: fit-content;
+  }
+  & .noria-colophon {
+    font-size: 0.8rem;
+    border-top: 1px solid #ffffff45;
+    padding-block: 1.25rem;
+  }
+
+  @media (max-width: 61.99rem) {
+    & .noria-sections {
+      display: none;
+    }
+    & .noria-nav {
+      gap: 0.625rem;
+    }
+    & .noria-nav button {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      cursor: pointer;
+    }
+    & .noria-sheet:not([hidden]) {
+      display: grid;
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100svh - var(--noria-nav-height));
+      overflow-y: auto;
+      background: var(--noria-paper);
+      padding: 0 var(--noria-gutter) 1.125rem;
+      box-shadow: 0 18px 22px #103e491c;
+    }
+    & .noria-sheet a {
+      border-top: 1px solid var(--border);
+      padding-block: 0.875rem;
+      font: 500 1.75rem/1.16 var(--noria-display);
+    }
+    & .noria-sheet a[aria-current] {
+      color: var(--noria-clay);
+    }
+  }
+
+  @media (max-width: 42rem) {
+    --noria-nav-height: 4.5rem;
+    & .noria-masthead {
+      gap: 0.25rem;
+      padding-inline: 1rem 0.625rem;
+    }
+    & .noria-mark {
+      gap: 0.4rem;
+      font-size: clamp(1.5rem, 6.5vw, 1.88rem);
+    }
+    & .noria-stay {
+      gap: 0.38rem;
+      font-size: 0.8rem;
+      padding-inline: 0.875rem;
+      min-height: 2.75rem;
+    }
+    & .noria-footer {
+      padding-inline: 1.5rem;
+    }
+    & .noria-directory {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.25rem 1.25rem;
+      font-size: 0.875rem;
+    }
+    & .noria-directory > div:first-child {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 22.5rem) {
+    & .noria-nav {
+      gap: 0.25rem;
+    }
+    & .noria-stay svg {
+      display: none;
+    }
+    & .noria-directory {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* The paper, tinted page and blue guest-book sections share the same type scale. */
+[data-template-theme='hotel-retreat'] [data-template-canvas] {
+  & [data-template-section] > [aria-hidden] > .rounded-frame {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: clamp(3.5rem, 8vw, 8.75rem) var(--noria-gutter);
+  }
+  & [data-tone='muted'] {
+    background: #f0ecdf;
+  }
+  & [data-tone='contrast'] {
+    --background: var(--noria-blue);
+    --foreground: var(--noria-paper);
+    --primary: var(--noria-paper);
+    --primary-foreground: var(--noria-blue);
+    --muted-foreground: #f1edde;
+    --card: var(--noria-blue);
+    --border: #9eaeaa;
+    --brand: #ffd5ab;
+    color: var(--foreground);
+    background: var(--background);
+  }
+  & .max-w-5xl {
+    max-width: 74rem;
+  }
+  & .tracking-display {
+    font: 500 clamp(2.75rem, 5.2vw, 5rem)/1.025 var(--noria-display);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  & .tracking-heading {
+    font: 500 clamp(2.125rem, 3.6vw, 3.5rem)/1.05 var(--noria-display);
+    letter-spacing: -0.04em;
+  }
+  & .tracking-eyebrow {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--brand);
+    padding: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    white-space: normal;
+  }
+  & p {
+    text-wrap: pretty;
+    font-size: clamp(1rem, 1.23vw, 1.14rem);
+    line-height: 1.68;
+  }
+  & .tracking-micro {
+    font: 500 1.75rem/1.15 var(--noria-display);
+    letter-spacing: -0.03em;
+  }
+  & .grid-cols-2 p,
+  & .grid-cols-3 p,
+  & .text-sm.leading-6 {
+    font-size: 0.936rem;
+  }
+  & .rounded-panel,
+  & .rounded-inset,
+  & .rounded-card,
+  & .rounded-2xl {
+    border-radius: 0;
+  }
+  & .rounded-panel:has(.w-full.bg-muted),
+  & .rounded-card:has(.w-full.bg-muted) {
+    border: 0;
+  }
+  & .rounded-2xl {
+    outline: 1px solid var(--border);
+    outline-offset: -0.5rem;
+  }
+  & span.h-10 {
+    height: 3rem;
+    padding-inline: 1.75rem;
+    border-radius: 100vw;
+  }
+  & span.h-10.border {
+    border-color: currentColor;
+    background: transparent;
+  }
+  & blockquote,
+  & blockquote p {
+    font: 500 clamp(1.75rem, 2.55vw, 2.625rem)/1.15 var(--noria-display);
+    letter-spacing: -0.03em;
+  }
+  & figure {
+    border: 0;
+    padding-inline: 0;
+    text-align: center;
+    max-width: 56rem;
+  }
+  & figure blockquote {
+    font-size: clamp(2rem, 3.6vw, 3.375rem);
+  }
+  & figcaption {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  & .w-full.bg-muted {
+    background: var(--noria-image) center / cover var(--muted);
+  }
+  & [data-template-section='courtyard'] {
+    --noria-image: url('/templates/hotel-retreat/courtyard.webp');
+    & .w-full.bg-muted {
+      aspect-ratio: 9/10;
+    }
+  }
+  & [data-template-section='terraces'] {
+    --noria-image: url('/templates/hotel-retreat/pool.webp');
+  }
+  & [data-template-section='windows'] {
+    --noria-image: url('/templates/hotel-retreat/suite.webp');
+  }
+  & [data-template-section='morning'] {
+    --noria-image: url('/templates/hotel-retreat/breakfast.webp');
+  }
+  & [data-template-section='lunch'] {
+    --noria-image: url('/templates/hotel-retreat/catch.webp');
+  }
+  & [data-template-section='groves'] {
+    --noria-image: url('/templates/hotel-retreat/hills.webp');
+  }
+  & [data-template-section='room-list'] {
+    & .grid:nth-child(1) {
+      --noria-image: url('/templates/hotel-retreat/courtyard-room.webp');
+    }
+    & .grid:nth-child(2) {
+      --noria-image: url('/templates/hotel-retreat/double.webp');
+    }
+    & .grid:nth-child(3) {
+      --noria-image: url('/templates/hotel-retreat/suite.webp');
+    }
+  }
+  & [data-template-section='two-swims'] {
+    & .grid:nth-child(1) {
+      --noria-image: url('/templates/hotel-retreat/beach.webp');
+    }
+    & .grid:nth-child(2) {
+      --noria-image: url('/templates/hotel-retreat/jetty.webp');
+    }
+  }
+  @media (min-width: 40rem) {
+    &
+      :is([data-template-section='room-list'], [data-template-section='two-swims'])
+      .grid:nth-child(even)
+      > :first-child {
+      order: 1;
+    }
+  }
+  @media (max-width: 39.99rem) {
+    & .w-full.bg-muted {
+      aspect-ratio: 5/4;
+    }
+    & [data-template-section='courtyard'] .grid-cols-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* The house and island guide open on landscape photographs. The title and
+   caption stay on the shaded foreground so the horizon can remain bright. */
+[data-template-theme='hotel-retreat'] [data-template-section='bay'] {
+  --noria-position: 13%;
+  --noria-image: url('/templates/hotel-retreat/beach.webp');
+  --noria-cover-height: clamp(
+    36rem,
+    calc(100svh - var(--noria-nav-height) - var(--noria-edge)),
+    67rem
+  );
+}
+
+[data-template-theme='hotel-retreat'] [data-template-section='island-cover'] {
+  --noria-image: url('/templates/hotel-retreat/cala.webp');
+  --noria-cover-height: clamp(31rem, 72svh, 52rem);
+}
+[data-template-theme='hotel-retreat']
+  [data-template-canvas]
+  :is([data-template-section='bay'], [data-template-section='island-cover']) {
+  margin-inline: var(--noria-edge);
+  --background: #fffcef;
+  & > [aria-hidden] > .rounded-frame {
+    padding: 0;
+    min-height: var(--noria-cover-height);
+    background: var(--noria-blue);
+  }
+  & .bg-muted.absolute {
+    background:
+      linear-gradient(to top, #061f27df, #061f27a6 32%, #061f2700 65%),
+      var(--noria-image) center 58% / cover;
+  }
+  & .bg-muted.absolute > div {
+    display: none;
+  }
+  & .max-w-5xl {
+    min-height: var(--noria-cover-height);
+    max-width: none;
+    padding: clamp(1.5rem, 4vw, 5.5rem) calc(var(--noria-gutter) - var(--noria-edge));
+  }
+  & .max-w-3xl {
+    max-width: none;
+    gap: clamp(0.9rem, 2vw, 2.25rem);
+  }
+  & .tracking-eyebrow {
+    color: var(--background);
+    letter-spacing: 0.22em;
+    font-size: clamp(0.6875rem, 1vw, 0.875rem);
+    font-weight: 500;
+  }
+  & .max-w-3xl > .flex {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 24vw);
+    align-items: end;
+    gap: 3vw;
+  }
+  & .tracking-display {
+    font-size: clamp(5rem, 13.3vw, 17rem);
+    line-height: 0.89;
+    letter-spacing: -0.045em;
+    margin-inline-start: -0.055em;
+  }
+  & p {
+    color: var(--background);
+    font: 500 clamp(1.55rem, 2.55vw, 3.125rem)/1.07 var(--noria-display);
+    text-wrap: balance;
+    letter-spacing: -0.026em;
+    padding-bottom: 0.18em;
+  }
+  &[data-template-section='island-cover'] .tracking-display {
+    font-size: clamp(4rem, 7vw, 8rem);
+  }
+  @media (max-width: 51.99rem) {
+    & .bg-muted.absolute {
+      background:
+        linear-gradient(to top, #061f27de, #061f2799 31%, transparent 67%),
+        var(--noria-image) var(--noria-position, center) bottom / cover;
+    }
+    & .max-w-5xl {
+      padding: 2.25rem clamp(1.125rem, 5vw, 3rem);
+    }
+    & .max-w-3xl > .flex {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    & .tracking-display {
+      font-size: 18.6vw;
+    }
+    & p {
+      max-width: 20rem;
+      font-size: clamp(1.5rem, 5.4vw, 2rem);
+    }
+  }
+}
+
+/* Room, table and reservations covers are set as a facing pair. */
+[data-template-theme='hotel-retreat'] [data-template-section='room-cover'] {
+  --noria-image: url('/templates/hotel-retreat/lounge.webp');
+}
+[data-template-theme='hotel-retreat'] [data-template-section='table-cover'] {
+  --noria-image: url('/templates/hotel-retreat/terrace.webp');
+}
+[data-template-theme='hotel-retreat'] [data-template-section='stay-cover'] {
+  --noria-image: url('/templates/hotel-retreat/loggia.webp');
+}
+[data-template-theme='hotel-retreat']
+  [data-template-canvas]
+  :is(
+    [data-template-section='room-cover'],
+    [data-template-section='table-cover'],
+    [data-template-section='stay-cover']
+  ) {
+  margin-inline: var(--noria-edge);
+  background: #f0ecdf;
+  & > [aria-hidden] > .rounded-frame {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0;
+  }
+  & > [aria-hidden] > .rounded-frame::after {
+    content: '';
+    height: 100%;
+    min-height: clamp(29rem, 46vw, 51rem);
+    background: var(--noria-image) center / cover;
+  }
+  & .max-w-4xl {
+    padding: var(--noria-gutter);
+    margin: 0;
+  }
+  & .tracking-display {
+    font-size: clamp(3.5rem, 6.7vw, 7.75rem);
+    line-height: 0.98;
+  }
+  & .max-w-3xl {
+    gap: 1.5rem;
+  }
+  & p {
+    max-width: 26rem;
+  }
+  @media (max-width: 48rem) {
+    & > [aria-hidden] > .rounded-frame {
+      grid-template-columns: 1fr;
+    }
+    & > [aria-hidden] > .rounded-frame::after {
+      min-height: clamp(17rem, 75vw, 32rem);
+    }
+    & .max-w-4xl {
+      padding: 2.75rem 1.25rem;
+    }
+    & .tracking-display {
+      font-size: clamp(3.125rem, 11vw, 4.875rem);
+    }
+  }
+}

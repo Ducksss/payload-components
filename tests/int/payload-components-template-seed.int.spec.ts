@@ -27,8 +27,7 @@ import { createInstallFixtureForComponents } from './payload-components-fixture'
  * naive fan-out would have them all claim the same one. */
 
 const fixtureDirs: string[] = []
-/* portfolio-solo is the smallest template (17 blocks, 5 pages) and its pages
- * share hero and content blocks, so it exercises the collision case. */
+/* Portfolio pages share hero and content blocks, exercising the collision case. */
 const TEMPLATE_SLUG = 'portfolio-solo'
 
 afterEach(async () => {
@@ -100,7 +99,12 @@ describe('template seed targets', () => {
         expect(changed.id).toBe(target.ownership!.id)
         expect(changed.version).not.toBe(target.ownership!.version)
         expect(changed.compatibleVersions).toBeUndefined()
-        expect(ownership([...repeated].reverse()).version).not.toBe(changed.version)
+        // A symmetric layout (e.g. the magazine archive) is unchanged by
+        // reversal. Move a distinct block between the ends to test order.
+        const other = page.components[0] === 'hero-basic' ? 'content-columns' : 'hero-basic'
+        expect(ownership([other, ...repeated]).version).not.toBe(
+          ownership([...repeated, other]).version,
+        )
       }
     }
   })

@@ -1,0 +1,436 @@
+{
+  "category": "editorial",
+  "components": [
+    "content-columns",
+    "content-image-frame",
+    "content-image-lead",
+    "content-quote",
+    "content-rows"
+  ],
+  "description": "Afterhours is an independent print quarterly about the people working after dark. An illustrated contents page opens onto a cinema essay, a photographic walk, a studio interview and an archive of past issues.",
+  "pages": [
+    {
+      "components": [
+        "content-image-lead",
+        "content-image-lead",
+        "content-image-lead",
+        "content-columns",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "01  /  Essay   ·   Mira Vale",
+              "title": "After the last showing",
+              "paragraphs": [
+                {
+                  "text": "When the audience goes home, a second performance begins. One night in the projection booth of the Oriole, a neighbourhood cinema with a single screen."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "02  /  Photo story",
+              "title": "Reading the street in neon",
+              "paragraphs": [
+                {
+                  "text": "Four frames from a walk between dusk and the last train."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "03  /  Interview",
+              "title": "The shape of a missing letter",
+              "paragraphs": [
+                {
+                  "text": "Printer Kit Voss on the trouble with a drawer full of lowercase a’s."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "From the editor",
+              "title": "The second shift",
+              "paragraphs": [
+                {
+                  "text": "It started with a strip of light under a door. I was leaving the cinema by the back stairs when I noticed it. Through the door came the sound of someone laughing, then the rattle of a teaspoon against a cup."
+                },
+                {
+                  "text": "Up there, the night was only halfway through. This issue follows that light into a booth, along a shopping street and finally into the print room where our own pages were still wet at sunrise."
+                },
+                {
+                  "text": "Leni March, editor"
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Colophon  /  08",
+              "title": "In this edition",
+              "paragraphs": [
+                {
+                  "text": "Words by Mira Vale, Noa Reed and Leni March. Art direction by Ivo Bell. Proofs read at the shop table by June Winter."
+                },
+                {
+                  "text": "Autumn edition, 96 pages. Sewn in six sections on warm white stock, with a vermilion cover and a folded insert between pages 48 and 49."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Current issue",
+      "path": "",
+      "title": "Afterhours — Issue 08, The second shift"
+    },
+    {
+      "components": [
+        "content-image-frame",
+        "content-columns",
+        "content-quote",
+        "content-image-lead"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Essay   /   Mira Vale   /   pp. 06–23",
+              "title": "After the last showing",
+              "paragraphs": [
+                {
+                  "text": "The Oriole has one screen, a red curtain and a small room upstairs where every film ends twice."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "22:46",
+              "title": "A little more dark",
+              "paragraphs": [
+                {
+                  "text": "From row H you can hear the curtain coming before you see it. Somewhere behind the plaster a motor coughs, the gold braid at the bottom draws itself up half an inch, and then a great mass of red velvet travels across the names of the people who made the picture."
+                },
+                {
+                  "text": "Tonight it stops halfway. The dozen people left in the room take this as an invitation to sit a little longer. A woman in front of me goes back to the business of finding a glove. Then the man at the end of the row stands up and the glove, which he has been sitting on, falls at his feet."
+                },
+                {
+                  "text": "Upstairs, Sal can tell by the sound that the curtain has caught on a join in the track. She writes it down in a school exercise book. The facing page has a shopping list, a sketch of a pulley and three attempts at the spelling of a Hungarian surname."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "23:04",
+              "title": "The second ending",
+              "paragraphs": [
+                {
+                  "text": "In the booth the film still has some distance to travel. The last curl of leader slaps against the reel until Sal catches it in her palm. On the bench, beneath a lamp with a green enamel shade, she checks the edges for damage and threads the tail through the rewind."
+                },
+                {
+                  "text": "In the little square window above her elbow I can see a man moving along row H with a broom. From this height, the empty cinema looks almost small enough to take home."
+                }
+              ],
+              "quote": "“You get to know a film by the marks people leave on the ends.”",
+              "citation": "Sal Avery, projectionist"
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "00:18",
+              "title": "A seat for the morning",
+              "paragraphs": [
+                {
+                  "text": "We carry the cans downstairs two at a time. Sal takes a stepladder from behind the screen and I hold it while she eases the curtain runner across the join with the handle of a fork. The room smells faintly of orange peel."
+                },
+                {
+                  "text": "Tomorrow a class of seven-year-olds is coming to see a silent comedy. On the way out, Sal folds a cushion onto the seat nearest the piano. The youngest of the class came last year with his brother and spent the entire film trying to see over the lid."
+                },
+                {
+                  "text": "She stands for a moment in the aisle, counting the rows from the front. Then she moves the cushion one seat to the left."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Essay",
+      "path": "essay",
+      "title": "Afterhours — After the last showing"
+    },
+    {
+      "components": [
+        "content-image-frame",
+        "content-image-lead",
+        "content-image-lead",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Photo story   /   Notes by Noa Reed   /   pp. 24–47",
+              "title": "Reading the street in neon",
+              "paragraphs": [
+                {
+                  "text": "I took the same walk four times. On the last night I left the map at home and turned only where a sign changed the colour of the pavement."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Plate 01   /   18:16",
+              "title": "The first light",
+              "paragraphs": [
+                {
+                  "text": "At this hour a sign barely holds its own against the sky. Below the blue ribbon of the street, the lamps over the doorways have started to make tiny, separate rooms."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Plate 02   /   19:08",
+              "title": "A room on the corner",
+              "paragraphs": [
+                {
+                  "text": "Two streets lend the same wall different colours. On the narrow side, warm light from a restaurant. Above the shutters, the cold white of a lamp left on for the delivery driver."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Plate 03   /   21:32",
+              "title": "The vertical city",
+              "paragraphs": [
+                {
+                  "text": "Each floor has a name of its own. Read from the roof down and the building becomes a list of things you could do with an evening. The smallest sign belongs to the largest room."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Plate 04   /   23:41",
+              "title": "The last passer-by",
+              "paragraphs": [
+                {
+                  "text": "The picture at the beginning of this story came last. I waited for the pavement to clear. A man stepped into the frame, crossed in front of the restaurant and gave the photograph the one thing it had been missing. A measure of how quickly the light goes by."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Photo story",
+      "path": "photo-story",
+      "title": "Afterhours — Reading the street in neon"
+    },
+    {
+      "components": [
+        "content-image-frame",
+        "content-columns",
+        "content-quote",
+        "content-image-lead"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Interview   /   Leni March   /   pp. 48–65",
+              "title": "The shape of a missing letter",
+              "paragraphs": [
+                {
+                  "text": "In a former bicycle shop, Kit Voss prints the title pages of Afterhours. We spoke as the last sheets of this issue came off the press."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Leni March",
+              "title": "Why start at six in the evening?",
+              "paragraphs": [
+                {
+                  "text": "Kit Voss — Because at six the people upstairs go home. They cut cloth for coats. When the big cutting table is going, the floor moves just enough to make a second, very fine edge on every letter I print."
+                },
+                {
+                  "text": "For a year I blamed the packing on the press. Then I worked one Sunday and everything was sharp. I brought the proof upstairs on Monday and we stood there together watching a pencil roll back and forth across the floor."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "Leni March",
+              "title": "What happens when you run out of a letter?",
+              "paragraphs": [
+                {
+                  "text": "Kit Voss — There are seventeen lowercase a’s in this case. Sixteen are in good shape. The seventeenth has a nick in its foot. So if your title needs seventeen, we have a conversation about whether we can lose a word."
+                },
+                {
+                  "text": "Sometimes I put the damaged one somewhere you’ll see it. The first letter of a page is a good place. It gives you something to recognise when you come back."
+                }
+              ],
+              "quote": "“I can tell which copy was on top of the pile by the little white chip in the a.”",
+              "citation": "Kit Voss, letterpress printer"
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Leni March",
+              "title": "Do you keep the first sheet?",
+              "paragraphs": [
+                {
+                  "text": "Kit Voss — Always. I write the weather on it. A sheet of damp paper behaves differently from a dry one, and six months later I won’t remember that it rained all week."
+                },
+                {
+                  "text": "I used to write down the ink mix too. These days I just leave a thumbprint in the margin. That tells me more."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Interview",
+      "path": "interview",
+      "title": "Afterhours — The shape of a missing letter"
+    },
+    {
+      "components": [
+        "content-rows",
+        "content-columns",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "The back shelf   /   2025–26",
+              "title": "Issue archive",
+              "paragraphs": [
+                {
+                  "text": "Three recent editions from the reading room. Each issue takes a single subject and follows it through a season."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "07   /   The long way home",
+                  "description": "Summer 2026. A night bus driver keeps a box of lost books. A sign painter returns to a street she last saw from the top of a ladder."
+                },
+                {
+                  "title": "06   /   In circulation",
+                  "description": "Spring 2026. A print of a forgotten western travels between island cinemas in a biscuit tin, collecting a new splice at each stop."
+                },
+                {
+                  "title": "05   /   First impressions",
+                  "description": "Winter 2025. The last day of a neighbourhood print shop, told through the test sheets pinned to the wall behind the press."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "From issue 01   /   Winter 2024",
+              "title": "A table by the window",
+              "paragraphs": [
+                {
+                  "text": "There were four of us at the table when the first edition arrived. We had agreed that no one would open a box until everyone was there. The fifth member of the magazine was on a train somewhere outside the city."
+                },
+                {
+                  "text": "For two hours we drank coffee and took turns sitting on the lid. By the time Jo walked in the door, we had worn a pale circle through the cardboard. She put her hand straight through it and pulled out the first copy."
+                },
+                {
+                  "text": "From “The first night” by Leni March"
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "The library",
+              "title": "Inside the reading room",
+              "paragraphs": [
+                {
+                  "text": "Each issue has a place in the long cabinet below the studio windows. The marked proofs live in the bottom drawer, along with the envelopes, sketches and handwritten corrections that went into them."
+                },
+                {
+                  "text": "For a caption correction or a question about an issue, write to the editorial desk at letters@afterhours.example. Include the issue number and page so the editor can find the right copy."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Archive",
+      "path": "archive",
+      "title": "Afterhours — Issue archive"
+    }
+  ],
+  "revision": 1,
+  "slug": "editorial-magazine",
+  "summary": "A print quarterly with a cinema essay, a night walk in photographs and a studio interview.",
+  "title": "Editorial Magazine",
+  "version": 1
+}

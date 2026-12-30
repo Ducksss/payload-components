@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <title>West Oval. One 400 metre lap with a common start and finish.</title>
+  <rect width="560" height="420" fill="#234bdf"/>
+  <g transform="rotate(-19 280 210)" fill="none" stroke="#859dff" stroke-width="1.5">
+    <rect x="32" y="54" width="496" height="312" rx="156"/>
+    <rect x="45" y="67" width="470" height="286" rx="143"/>
+    <rect x="58" y="80" width="444" height="260" rx="130"/>
+    <rect x="71" y="93" width="418" height="234" rx="117"/>
+    <rect x="84" y="106" width="392" height="208" rx="104"/>
+    <rect x="97" y="119" width="366" height="182" rx="91"/>
+    <rect x="110" y="132" width="340" height="156" rx="78" stroke="#d2ff32" stroke-width="10"/>
+    <path d="M188 288V366M372 132V54M280 150V270M157 210H403"/>
+    <circle cx="188" cy="288" r="12" fill="#172820" stroke="white" stroke-width="6"/>
+    <path fill="white" stroke="none" d="M282 119L255 132L282 145ZM300 275L327 288L300 301Z"/>
+  </g>
+</svg>

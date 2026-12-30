@@ -1,6 +1,6 @@
 # RFC 0001 — Installable templates: seeding the curated concept content
 
-- **Status:** Phase 1 implemented for all 75 pages across 15 concepts. Further discussion — comment via [GitHub issues](https://github.com/Ducksss/payload-components/issues)
+- **Status:** Phase 1 implemented for all 100 pages across 20 concepts. Further discussion — comment via [GitHub issues](https://github.com/Ducksss/payload-components/issues)
 - **Audience:** anyone who has browsed [/templates](https://www.payload-components.xyz/templates) and wondered how much of what they saw they can actually have
 - **Decides:** whether the curated copy on the template previews becomes installable, and through which mechanism
 

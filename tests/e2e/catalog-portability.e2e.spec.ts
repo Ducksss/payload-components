@@ -85,10 +85,10 @@ for (const width of [390, 1280]) {
         .getByRole('combobox', { name: 'Filter concepts by category' })
         .selectOption('creative')
     }
-    await expect(page.locator('main article')).toHaveCount(3)
+    await expect(page.locator('main article')).toHaveCount(5)
     await expect(page).toHaveURL(/category=creative/)
     await page.reload()
-    await expect(page.locator('main article')).toHaveCount(3)
+    await expect(page.locator('main article')).toHaveCount(5)
     await page.goto(`${base}/templates?category=restaurant`)
     await expect(page.locator('main article')).toHaveCount(1)
     await expect(page.locator('main article')).toContainText('Restaurant Bistro')
@@ -102,7 +102,7 @@ test('template search combines brand, industry and category and clears without l
   await page.goto(`${base}/templates?category=business`)
   const search = page.getByRole('searchbox', { name: 'Search templates' })
   const results = page.locator('main article')
-  await expect(results).toHaveCount(4)
+  await expect(results).toHaveCount(5)
   await search.fill('  restaurant   TANSY ')
   await expect(results).toHaveCount(1)
   const card = results.first()
@@ -120,5 +120,35 @@ test('template search combines brand, industry and category and clears without l
   await expect(search).toBeFocused()
   await expect(search).toHaveValue('')
   await expect(page).toHaveURL(`${base}/templates`)
-  await expect(results).toHaveCount(15)
+  await expect(results).toHaveCount(20)
+})
+
+test('new collections are discoverable through their group and individual filters', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(`${base}/templates`)
+  const filter = page.getByRole('combobox', { name: 'Filter concepts by category' })
+  const gallery = page.locator('main article')
+  for (const [group, category, slug] of [
+    ['business', 'hotel', 'hotel-retreat'],
+    ['creative', 'architecture', 'architecture-office'],
+    ['community', 'fitness', 'running-club'],
+    ['products', 'fashion', 'fashion-label'],
+    ['creative', 'editorial', 'editorial-magazine'],
+  ]) {
+    await filter.selectOption(group)
+    await expect(gallery).toHaveCount(5)
+    const preview = gallery.locator(`a[href="/templates/${slug}/preview"]`)
+    await expect(preview).toBeVisible()
+    await filter.selectOption(category)
+    await expect(gallery).toHaveCount(1)
+    await expect(preview).toBeVisible()
+    await expect(page).toHaveURL(`${base}/templates?category=${category}`)
+  }
+  await filter.selectOption('all')
+  await page.getByRole('searchbox', { name: 'Search templates' }).fill('casa noria')
+  await expect(gallery).toHaveCount(1)
+  await expect(gallery.getByRole('heading', { name: 'Casa Nòria' })).toBeVisible()
+  await expectNoHorizontalOverflow(page, 'hotel gallery search')
 })

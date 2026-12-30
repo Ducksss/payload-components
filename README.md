@@ -329,7 +329,8 @@ npx payload run payload-components/seed-template-restaurant-bistro--page-home--c
 ```
 
 Edit the headline and FAQ in Payload. Repeat the same runner to keep verified edits.
-All 75 pages across 15 templates support authored copy and generic samples.
+All 100 pages across 20 templates support authored copy and generic samples.
+
 Omit `--page home` to prepare all five drafts with the template’s writing.
 
 ```sh
@@ -343,6 +344,17 @@ Connect a same-origin action before taking bookings. Video heroes start with a
 poster and accept a real video later. Review link targets and uploads before publishing.
 Maintainers can run `pnpm test:curated` for the edit-and-retry check or
 `pnpm test:curated:all` for the complete catalog in a fresh SQLite website.
+
+Explore the [template gallery](https://www.payload-components.xyz/templates)
+or try one of these five-page recipes in your project.
+
+| Template             | Preview                                                                                         | Inspect the block plan                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Coastal hotel        | [Visit the hotel](https://www.payload-components.xyz/templates/hotel-retreat/preview)           | `npx payload-components add-template hotel-retreat --dry-run`       |
+| Architecture office  | [Browse the projects](https://www.payload-components.xyz/templates/architecture-office/preview) | `npx payload-components add-template architecture-office --dry-run` |
+| Running club         | [Explore the club](https://www.payload-components.xyz/templates/running-club/preview)           | `npx payload-components add-template running-club --dry-run`        |
+| Fashion label        | [View the collection](https://www.payload-components.xyz/templates/fashion-label/preview)       | `npx payload-components add-template fashion-label --dry-run`       |
+| Independent magazine | [Read the magazine](https://www.payload-components.xyz/templates/editorial-magazine/preview)    | `npx payload-components add-template editorial-magazine --dry-run`  |
 
 - [Export themes and reuse recipes](content/docs/recipes.mdx). Download CSS or a versioned JSON selection from the catalog.
 - [Review a React section conversion](content/docs/convert.mdx). Generate a local block config and renderer from supported TSX props.

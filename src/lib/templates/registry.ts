@@ -1,25 +1,35 @@
 import type { TemplatePage, TemplateShowcase } from './types'
 
 import { agencyStudioTemplate } from './agency-studio'
-import { templateBlockSetCommand } from './commands'
+import { architectureOfficeTemplate } from './architecture-office'
 import { civicCouncilTemplate } from './civic-council'
+import { templateBlockSetCommand } from './commands'
 import { commerceBrandTemplate } from './commerce-brand'
+import { editorialMagazineTemplate } from './editorial-magazine'
 import { educationCourseTemplate } from './education-course'
 import { eventConferenceTemplate } from './event-conference'
+import { fashionLabelTemplate } from './fashion-label'
 import { fintechTrustTemplate } from './fintech-trust'
 import { healthcareClinicTemplate } from './healthcare-clinic'
+import { hotelRetreatTemplate } from './hotel-retreat'
 import { marketplaceWholesaleTemplate } from './marketplace-wholesale'
 import { musicArtistTemplate } from './music-artist'
 import { nonprofitCauseTemplate } from './nonprofit-cause'
 import { portfolioSoloTemplate } from './portfolio-solo'
 import { realEstateListingTemplate } from './real-estate-listing'
 import { restaurantBistroTemplate } from './restaurant-bistro'
+import { runningClubTemplate } from './running-club'
 import { saasLaunchTemplate } from './saas-launch'
 import { tradeServiceTemplate } from './trade-service'
 
 /* Canonical, curated order for /templates. Definitions stay pure data; React
  * lookups (demo twins, shells) live in src/components/site/templates/. */
 export const templateShowcases: readonly TemplateShowcase[] = [
+  hotelRetreatTemplate,
+  editorialMagazineTemplate,
+  runningClubTemplate,
+  fashionLabelTemplate,
+  architectureOfficeTemplate,
   agencyStudioTemplate,
   restaurantBistroTemplate,
   educationCourseTemplate,

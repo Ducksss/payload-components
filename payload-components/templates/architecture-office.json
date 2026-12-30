@@ -1,0 +1,558 @@
+{
+  "category": "architecture",
+  "components": [
+    "call-to-action-centered",
+    "contact-routing-form",
+    "content-columns",
+    "content-image-frame",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "faq-split",
+    "feature-steps",
+    "hero-basic",
+    "team-roster"
+  ],
+  "description": "Falk Ott Architekten is a fictional practice in Bremen. A photographic index pairs an exterior with a detail from each commission. Separate pages collect built work, the people in the office, notes from site visits and contact details.",
+  "pages": [
+    {
+      "components": [
+        "content-rows",
+        "content-columns",
+        "content-image-lead",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Selected works",
+              "paragraphs": [
+                {
+                  "text": "Bremen, Germany"
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Weser Archive",
+                  "description": "Bremen, 2025"
+                },
+                {
+                  "title": "Library at the Bend",
+                  "description": "Oldenburg, 2023"
+                },
+                {
+                  "title": "Canal Court",
+                  "description": "Hamburg, 2021"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "The practice",
+              "title": "Rooms for public life",
+              "paragraphs": [
+                {
+                  "text": "Our office sits above a boat repair shop on the Weser. Since 2011 we have worked on libraries, homes and public buildings across northern Germany."
+                },
+                {
+                  "text": "We spend the first week of each project on site, drawing where people wait, sit, shelter from rain and cross the street. Those drawings usually find their way into the ground floor plan."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Inside the office",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Drawing 041 / 02",
+              "title": "A passage through the archive",
+              "paragraphs": [
+                {
+                  "text": "A covered walk crosses the old freight yard in Bremen. Keeping it open meant splitting the archive in two, with a public reading room bridging the gap."
+                },
+                {
+                  "text": "Visitors can follow the line of columns to the river even when the reading room is closed."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "See the buildings",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "Open model table",
+              "description": "On the first Friday of each month, the office opens its workshop from 15:00 to 18:00. Bring a drawing if you have one.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Plan a visit",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "practice",
+            "label": "Inside the office"
+          },
+          {
+            "section": "plan",
+            "label": "See the buildings"
+          },
+          {
+            "section": "open-table",
+            "label": "Plan a visit"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Overview",
+      "path": "",
+      "title": "Falk Ott — Architecture in Bremen"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "content-rows",
+        "content-rows",
+        "content-quote"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "2018–2025",
+              "title": "Built work",
+              "paragraphs": [
+                {
+                  "text": "Four commissions along the Weser and Elbe, beginning in the Bremen docklands. Each entry records a decision made on site and its effect on the finished building."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "01 / Public buildings",
+              "title": "Archive and library",
+              "paragraphs": [
+                {
+                  "text": "Both projects gave an existing public path a roof."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "041   Weser Archive",
+                  "description": "Bremen, 2025. Layers of shuttered concrete protect the paper collection from direct sun. The upper reading room faces north across the river."
+                },
+                {
+                  "title": "032   Library at the Bend",
+                  "description": "Oldenburg, 2023. The curve of the old tram route sets out the façade. A deep ledge outside each reading room carries the shade of the floor above."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "02 / Domestic buildings",
+              "title": "Two edges of the canal",
+              "paragraphs": [
+                {
+                  "text": "One house for a boatbuilder and a shared courtyard for eighteen families."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "026   Canal Court",
+                  "description": "Hamburg, 2021. Each landing serves three homes. A broad stair doubles as a place to sit and look into the planted court."
+                },
+                {
+                  "title": "019   Boathouse",
+                  "description": "Bremen, 2018. A narrow stair leads from the workshop to a one-room flat. The tall landing window catches the last of the evening light."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "041 / Detail",
+              "title": "Light on the gallery wall",
+              "paragraphs": [
+                {
+                  "text": "The reading room has one continuous window. On the way up, a narrow opening brings a moving line of sunlight into the gallery."
+                }
+              ],
+              "quote": "By three in the afternoon the light has reached the handrail, just as it did in the model.",
+              "citation": "Eva Ott, site journal, September 2025"
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Projects",
+      "path": "projects",
+      "title": "Falk Ott — Projects"
+    },
+    {
+      "components": [
+        "content-image-lead",
+        "team-roster",
+        "content-image-frame",
+        "feature-steps"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Falk Ott Architekten",
+              "title": "Above the boatyard",
+              "paragraphs": [
+                {
+                  "text": "In 2011, Hanne Falk and Eva Ott rented the sail loft above a repair shop in Bremen. The long cutting table became a place to test the first commission, a small lending library."
+                },
+                {
+                  "text": "Six of us share the room today. Our models still have to fit through the old loading doors."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "team-roster",
+            "content": {
+              "eyebrow": "Office directory",
+              "title": "People",
+              "groups": [
+                {
+                  "label": "Partners",
+                  "members": [
+                    {
+                      "name": "Hanne Falk",
+                      "role": "Public buildings"
+                    },
+                    {
+                      "name": "Eva Ott",
+                      "role": "Housing and reuse"
+                    }
+                  ]
+                },
+                {
+                  "label": "Project team",
+                  "members": [
+                    {
+                      "name": "Nils Brandt",
+                      "role": "Project architect"
+                    },
+                    {
+                      "name": "Mina Arendt",
+                      "role": "Project architect"
+                    },
+                    {
+                      "name": "Lou Evers",
+                      "role": "Materials and models"
+                    },
+                    {
+                      "name": "Kaya Rehm",
+                      "role": "Office and archives"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-frame",
+            "content": {
+              "eyebrow": "Model room",
+              "title": "Working at one to fifty",
+              "paragraphs": [
+                {
+                  "text": "We cut the first models from the grey board that arrives with paper deliveries. At one to fifty, a hand can move a wall and a small camera can take the place of a visitor."
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "eyebrow": "Commissions",
+              "title": "From drawing to occupation",
+              "description": "The same project architect follows a commission from the first visit to the first winter in use.",
+              "items": [
+                {
+                  "title": "Survey",
+                  "description": "We spend a day with the people who use the building and record the structure, doors, surfaces and trees worth keeping."
+                },
+                {
+                  "title": "Test",
+                  "description": "Two or three models go on the table together. We compare the cost, daylight and movement through each proposal."
+                },
+                {
+                  "title": "Return",
+                  "description": "After the first winter we walk the building again with its occupants, taking notes for adjustments and future work."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "outline",
+                    "label": "Discuss a site",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "process",
+            "label": "Discuss a site"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "people"
+        ]
+      },
+      "label": "Office",
+      "path": "office",
+      "title": "Falk Ott — Office"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-quote",
+        "content-image-lead",
+        "content-quote"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Journal / 2026",
+              "title": "Notes from the site",
+              "description": "Short observations from the office notebooks. We return to the same buildings in different weather and at different times of day.",
+              "links": [],
+              "proofItems": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "17 June 2026  /  Oldenburg",
+              "title": "The hour of the stair",
+              "paragraphs": [
+                {
+                  "text": "In early summer the shadow of the library parapet reaches the pavement in two clean steps. At noon, the edges line up with the risers for about eight minutes."
+                }
+              ],
+              "quote": "We came to measure the nosing and stayed to watch the shadow.",
+              "citation": "Nils Brandt, notebook 18"
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "08 April 2026  /  Hamburg",
+              "title": "The fifth spring",
+              "paragraphs": [
+                {
+                  "text": "The planting plan for Canal Court allowed five years for the tree crowns to touch. This morning the gardener pointed to the first branches meeting over the small stone bench."
+                },
+                {
+                  "text": "The bench was a late addition. A neighbour brought a folding chair down every day during the first summer and left it in the same corner."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "eyebrow": "19 January 2026  /  Bremen",
+              "title": "A quiet threshold",
+              "paragraphs": [
+                {
+                  "text": "A thick curtain divides the archive entrance from the public stair. On a wet day a visitor can hear a change in the room before the reading desks come into view."
+                }
+              ],
+              "quote": "Rain on the steel canopy, a few steps, then the soft knock of a book on wood.",
+              "citation": "Hanne Falk, notebook 32"
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Journal",
+      "path": "journal",
+      "title": "Falk Ott — Journal"
+    },
+    {
+      "components": [
+        "content-columns",
+        "contact-routing-form",
+        "faq-split"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Bremen / Germany",
+              "title": "Visit the office",
+              "paragraphs": [
+                {
+                  "text": "Falk Ott Architekten, 8 Segelmacherhof, Bremen. Walk through the arch beside the boatyard. The entrance to the sail loft is on the left, opposite the slipway."
+                },
+                {
+                  "text": "The step-free entrance faces the river. Ring the office bell and a member of the team will meet you at the lift."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "contact-routing-form",
+            "content": {
+              "channels": [
+                {
+                  "label": "New work",
+                  "value": "office@falkott.example",
+                  "description": "Include the location, intended use and your preferred time for a first visit.",
+                  "type": "email"
+                },
+                {
+                  "label": "Images and publications",
+                  "value": "archive@falkott.example",
+                  "description": "Tell us which project, the publication and your deadline.",
+                  "type": "email"
+                }
+              ],
+              "description": "Kaya looks after the office inbox and passes each project enquiry to one of the partners.",
+              "eyebrow": "Correspondence",
+              "formDescription": "An outline of the site and what you hope to do there is enough to begin.",
+              "customFields": [
+                {
+                  "label": "Name",
+                  "inputType": "text",
+                  "fieldName": "name",
+                  "isRequired": false
+                },
+                {
+                  "label": "Email",
+                  "inputType": "email",
+                  "fieldName": "email",
+                  "isRequired": false
+                },
+                {
+                  "label": "Site location",
+                  "inputType": "text",
+                  "fieldName": "field3",
+                  "isRequired": false
+                },
+                {
+                  "label": "Preferred timing",
+                  "inputType": "text",
+                  "fieldName": "field4",
+                  "isRequired": false
+                },
+                {
+                  "label": "About the project",
+                  "inputType": "textarea",
+                  "fieldName": "message",
+                  "isRequired": false
+                }
+              ],
+              "formTitle": "Project enquiry",
+              "submitLabel": "Send enquiry",
+              "title": "Write to us"
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "eyebrow": "Visitor information",
+              "title": "Before you arrive",
+              "description": "Appointments are available on weekdays. The open workshop takes place on the first Friday of each month.",
+              "items": [
+                {
+                  "question": "Do I need to book the workshop?",
+                  "answer": "Individuals can come by between 15:00 and 18:00 on the first Friday. For groups of four or more, please arrange a time by email."
+                },
+                {
+                  "question": "Can I bring drawings to a first meeting?",
+                  "answer": "Yes. A sketch, an old survey or a handful of photographs will help us understand the site. Please leave original archival documents at home."
+                },
+                {
+                  "question": "Are there places to leave a bicycle?",
+                  "answer": "There are covered stands on the river side of the arch. Leave the boatyard gates clear for deliveries."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [
+          {
+            "section": "enquiries",
+            "label": "Project enquiry"
+          }
+        ],
+        "placeholderMedia": []
+      },
+      "label": "Contact",
+      "path": "contact",
+      "title": "Falk Ott — Contact"
+    }
+  ],
+  "revision": 1,
+  "slug": "architecture-office",
+  "summary": "A Bremen architecture practice seen through paired photographs, floor plans and field notes.",
+  "title": "Architecture Office",
+  "version": 1
+}

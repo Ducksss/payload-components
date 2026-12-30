@@ -1,0 +1,753 @@
+[data-template-theme='running-club'] {
+  --orc-lime: #d2ff32;
+  --orc-ink: #14211a;
+  --orc-paper: #fbfbf5;
+  --orc-blue: #2244d5;
+  --orc-width: 94rem;
+  --orc-edge: clamp(1rem, 4vw, 4rem);
+  --background: var(--orc-paper);
+  --foreground: var(--orc-ink);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --muted: #e8eadf;
+  --muted-foreground: #414b43;
+  --border: #c6cfc3;
+  --primary: var(--orc-ink);
+  --primary-foreground: var(--orc-lime);
+  --brand: var(--orc-blue);
+  --ring: var(--orc-blue);
+  --radius: 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* A single navigation row keeps all four destinations one tap away. */
+[data-template-theme='running-club'] {
+  .orc-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--orc-lime);
+    border-bottom: 1px solid var(--orc-ink);
+  }
+  .orc-nav,
+  .orc-colophon {
+    max-width: var(--orc-width);
+    margin-inline: auto;
+    padding-inline: var(--orc-edge);
+  }
+  .orc-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.75rem;
+    gap: clamp(0.5rem, 3.2vw, 4rem);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .orc-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+  .orc-brand {
+    margin-right: auto;
+    gap: 0.2rem;
+    font:
+      900 1.9rem/0.95 var(--font-archivo),
+      sans-serif;
+    letter-spacing: -0.075em;
+    span {
+      transform: skewX(-12deg);
+    }
+  }
+  .orc-mark {
+    width: 4rem;
+  }
+  .orc-nav-item:is([aria-current], :hover),
+  .orc-directory a:is([aria-current], :hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+    text-decoration-thickness: 2px;
+  }
+  .orc-join {
+    background: var(--orc-ink);
+    color: var(--orc-lime);
+    gap: 1.3rem;
+    padding-inline: 1.25rem;
+    border-radius: 3rem;
+    transition: background 0.2s ease-out;
+    span {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+  }
+  .orc-join:is([aria-current], :hover) {
+    background: var(--orc-blue);
+    color: white;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  .orc-footer {
+    background: var(--orc-ink);
+    color: var(--orc-paper);
+    --ring: var(--orc-lime);
+  }
+  .orc-colophon {
+    padding-block: clamp(3rem, 7vw, 6rem) 2rem;
+  }
+  .orc-ribbon {
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+    color: var(--orc-lime);
+    font:
+      900 clamp(1.35rem, 7.05vw, 6.9rem)/1 var(--font-archivo),
+      sans-serif;
+    font-stretch: 88%;
+    letter-spacing: -0.045em;
+    word-spacing: 0.06em;
+    text-transform: uppercase;
+    span {
+      transform: skewX(-10deg);
+    }
+    .orc-mark {
+      width: 18%;
+      flex: none;
+    }
+  }
+  .orc-directory {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+    margin-block: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid #62756b;
+    padding-top: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  .orc-directory nav {
+    display: grid;
+    justify-items: start;
+  }
+  .orc-directory a {
+    padding-block: 0.15rem;
+  }
+  .orc-directory strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font:
+      500 0.78rem/1.7 var(--font-geist-mono),
+      monospace;
+    color: var(--orc-lime);
+    text-transform: uppercase;
+  }
+  .orc-note {
+    font-size: 0.82rem;
+    color: #c3cfc4;
+  }
+  @media (max-width: 950px) {
+    .orc-directory {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .orc-nav {
+      min-height: 4rem;
+      gap: clamp(0.6rem, 3vw, 1.4rem);
+      font-size: clamp(0.78rem, 3.5vw, 0.95rem);
+    }
+    .orc-brand {
+      margin-right: 0;
+    }
+    .orc-brand .orc-mark {
+      width: clamp(2.5rem, 12vw, 3.75rem);
+    }
+    .orc-brand span,
+    .orc-join span {
+      display: none;
+    }
+    .orc-join {
+      padding-inline: 0.9rem;
+    }
+    .orc-directory {
+      grid-template-columns: 1fr;
+    }
+    .orc-directory nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.1rem 1.2rem;
+    }
+    .orc-directory a {
+      min-height: 2.75rem;
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+/* The same race type and edge guides run through the entire block recipe. */
+[data-template-theme='running-club'] :where([data-template-canvas]) {
+  --orc-street: url('/templates/running-club/street.webp');
+  --orc-pace: url('/templates/running-club/pace.webp');
+  --orc-laps: url('/templates/running-club/laps.webp');
+  --orc-bridge: url('/templates/running-club/bridge.webp');
+  --orc-crew: url('/templates/running-club/crew.webp');
+  --orc-partners: url('/templates/running-club/partners.webp');
+  [data-template-section] {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  [data-template-section] > [aria-hidden] > div {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    padding: clamp(3.75rem, 7.5vw, 7.5rem) var(--orc-edge);
+  }
+  [data-tone='muted'] {
+    --background: var(--orc-lime);
+    --card: var(--orc-lime);
+    --muted-foreground: var(--orc-ink);
+    --border: #9bba27;
+  }
+  [data-tone='contrast'] {
+    --background: var(--orc-blue);
+    --foreground: #fff;
+    --muted-foreground: #eff3ff;
+    --primary: var(--orc-lime);
+    --primary-foreground: var(--orc-ink);
+    --border: #91a6ff;
+  }
+  .tracking-display {
+    font:
+      900 clamp(2.75rem, 5.9vw, 6rem)/0.98 var(--font-archivo),
+      sans-serif;
+    font-stretch: 85%;
+    letter-spacing: -0.04em;
+    word-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: skewX(-7deg);
+    overflow-wrap: anywhere;
+    padding-inline: 0.065em;
+  }
+  .rounded-full.tracking-eyebrow {
+    font:
+      550 0.8rem/1.25 var(--font-geist-mono),
+      monospace;
+    border: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    padding: 0;
+    color: var(--foreground);
+    background: none;
+  }
+  .tracking-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.35rem;
+    height: 0.85rem;
+    transform: skewX(-24deg);
+    margin-inline: 0.12rem 0.4rem;
+    background: repeating-linear-gradient(90deg, currentColor 0 22%, transparent 22% 38%);
+  }
+  :is(.rounded-frame, .rounded-panel, .rounded-card, .rounded-2xl, [data-slot='card']) {
+    border-radius: 0;
+  }
+  [data-slot='card'] {
+    padding: 0;
+    border: 0;
+    gap: 0;
+    box-shadow: none;
+    background: transparent;
+    color: var(--foreground);
+  }
+  [data-slot='card-header'],
+  [data-slot='card-content'] {
+    padding: 1rem 0 0;
+  }
+  [data-slot='card-title'] {
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+  [data-slot='card-description'],
+  .text-start + .text-sm {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .text-start.tracking-title {
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    font-size: 1.1rem;
+  }
+  span.h-10.rounded-md {
+    border-radius: 3rem;
+    font-weight: 600;
+    height: 3rem;
+    padding-inline: 1.4rem;
+  }
+  :is([data-template-section='join-mail'], [data-template-section='schedule-mail'])
+    .rounded-frame.border {
+    border: 1px solid var(--border);
+  }
+}
+
+/* Masthead from the hero's own title. The meet times sit on the photograph
+   in a separate timing strip, preserving the draft's actual proof items. */
+[data-template-theme='running-club'] [data-template-section='start-line'] {
+  --orc-height: clamp(27rem, 38vw, 42rem);
+  --orc-cover: url('/templates/running-club/stride.webp');
+  --background: var(--orc-lime);
+  > [aria-hidden] > div {
+    padding: 0;
+  }
+  .max-w-4xl::before {
+    content: '';
+    grid-area: 2 / 1 / 3 / -1;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(7 14 10 / 71%), rgb(7 14 10 / 28%) 38%, transparent 63%),
+      linear-gradient(18deg, rgb(7 14 10 / 56%), transparent 42%),
+      var(--orc-cover) center 52% / cover;
+  }
+  .max-w-4xl {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto var(--orc-height);
+    gap: 0;
+    align-items: end;
+    position: relative;
+    isolation: isolate;
+  }
+  .max-w-4xl > .gap-4,
+  .max-w-3xl {
+    display: contents;
+  }
+  .tracking-display {
+    grid-area: 1 / 1 / 2 / -1;
+    color: var(--orc-ink);
+    text-align: center;
+    padding: 1.5vw 0 2.1vw;
+    font-size: 9.96vw;
+    font-weight: 900;
+    word-spacing: 0.07em;
+    font-stretch: 80%;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-wrap: nowrap;
+    transform: skewX(-10deg);
+  }
+  .rounded-full.tracking-eyebrow {
+    grid-area: 2 / 1;
+    align-self: start;
+    margin: 2rem var(--orc-edge);
+    color: var(--orc-lime);
+  }
+  p {
+    grid-area: 2 / 1;
+    margin: 0 0 clamp(2rem, 3vw, 3rem) var(--orc-edge);
+    max-width: 19em;
+    font-size: clamp(1.45rem, 2.15vw, 2.2rem);
+    font-weight: 550;
+    line-height: 1.16;
+    letter-spacing: -0.045em;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .flex-wrap {
+    grid-area: 2 / 2;
+    background: var(--orc-lime);
+    color: var(--orc-ink);
+    gap: 0;
+    transform: skewX(-10deg);
+    margin: 0 var(--orc-edge) clamp(2rem, 3vw, 3rem) 1.5rem;
+    padding: 0.6rem 0;
+  }
+  .rounded-full.text-sm {
+    background: none;
+    padding: 0.2rem 1.15rem;
+    font:
+      600 1rem/1.25 var(--font-geist-mono),
+      monospace;
+    border: 0;
+    color: inherit;
+    text-transform: uppercase;
+    border-radius: 0;
+  }
+  .rounded-full.text-sm + .rounded-full.text-sm {
+    border-left: 1px solid currentColor;
+  }
+  @media (max-width: 1000px) {
+    .flex-wrap {
+      flex-direction: column;
+      transform: none;
+      padding: 0.4rem 0.85rem;
+    }
+    .rounded-full.text-sm {
+      padding: 0.58rem 0.25rem;
+    }
+    .rounded-full.text-sm + .rounded-full.text-sm {
+      border-left: 0;
+      border-top: 1px solid currentColor;
+    }
+  }
+  @media (max-width: 760px) {
+    --orc-height: clamp(24rem, 90vw, 31rem);
+    .max-w-4xl {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto var(--orc-height) auto;
+    }
+    .max-w-4xl::before {
+      background:
+        linear-gradient(
+          0deg,
+          rgb(5 15 9 / 91%),
+          rgb(5 15 9 / 60%) 25%,
+          transparent 55%,
+          rgb(5 15 9 / 42%)
+        ),
+        var(--orc-cover) 67% 52% / cover;
+    }
+    .tracking-display {
+      text-wrap: balance;
+      font-size: 18vw;
+      line-height: 0.85;
+      padding-block: 6vw;
+    }
+    .rounded-full.tracking-eyebrow {
+      margin-top: 1.5rem;
+    }
+    p {
+      margin: 0 var(--orc-edge) 1.75rem;
+      max-width: 19em;
+      font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+    }
+    .flex-wrap {
+      grid-area: 3 / 1;
+      margin: 0;
+      justify-content: space-evenly;
+      flex-direction: row;
+      padding: 0.8rem 0;
+    }
+    .rounded-full.text-sm {
+      font-size: clamp(0.8rem, 3.6vw, 1.15rem);
+      padding: 0.2rem 2vw;
+    }
+    .rounded-full.text-sm + .rounded-full.text-sm {
+      border: 0;
+    }
+  }
+}
+
+/* Secondary covers have their own crop and route number. */
+[data-template-theme='running-club'] [data-template-section$='-cover'] {
+  --background: var(--orc-lime);
+  --muted-foreground: var(--orc-ink);
+  > [aria-hidden] > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+  }
+  > [aria-hidden] > div::after {
+    content: '';
+    display: block;
+    background: var(--orc-photo) center/cover;
+  }
+  .max-w-4xl {
+    padding: clamp(4rem, 7vw, 8rem) var(--orc-edge);
+  }
+  .max-w-3xl,
+  .max-w-4xl > .gap-4 {
+    gap: 2rem;
+  }
+  .tracking-display {
+    font-size: clamp(3.6rem, 8vw, 8rem);
+  }
+  .text-sm.rounded-full {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    text-transform: uppercase;
+    font:
+      500 0.85rem/1.4 var(--font-geist-mono),
+      monospace;
+  }
+  .flex-wrap {
+    gap: 0.5rem 1.4rem;
+  }
+  .text-sm.rounded-full::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--orc-blue);
+  }
+  @media (max-width: 760px) {
+    > [aria-hidden] > div {
+      grid-template-columns: 1fr;
+    }
+    > [aria-hidden] > div::after {
+      aspect-ratio: 1.4;
+    }
+    .max-w-4xl {
+      padding-block: 2.5rem;
+      gap: 1.5rem;
+    }
+    .max-w-3xl,
+    .max-w-4xl > .gap-4 {
+      gap: 1.25rem;
+    }
+    .tracking-display {
+      font-size: clamp(3.4rem, 13.6vw, 6rem);
+    }
+    .text-sm.rounded-full {
+      font-size: 0.75rem;
+    }
+    .flex-wrap {
+      gap: 0.65rem 0.85rem;
+    }
+  }
+}
+[data-template-theme='running-club'] [data-template-section='session-cover'] {
+  --orc-photo: var(--orc-pace);
+}
+[data-template-theme='running-club'] [data-template-section='route-cover'] {
+  --orc-photo: var(--orc-bridge);
+}
+[data-template-theme='running-club'] [data-template-section='pace-cover'] {
+  --orc-photo: var(--orc-partners);
+}
+[data-template-theme='running-club'] [data-template-section='join-cover'] {
+  --orc-photo: var(--orc-street);
+}
+
+/* Three sessions share the same pictures in the schedule and home listings. */
+[data-template-theme='running-club']
+  :is([data-template-section='week'], [data-template-section='sessions']) {
+  :is([data-slot='card'], .grid):nth-child(1) {
+    --orc-photo: var(--orc-street);
+  }
+  :is([data-slot='card'], .grid):nth-child(2) {
+    --orc-photo: var(--orc-laps);
+  }
+  :is([data-slot='card'], .grid):nth-child(3) {
+    --orc-photo: var(--orc-pace);
+  }
+  :is(.aspect-video, .rounded-card > .bg-muted) {
+    background: var(--orc-photo) center/cover;
+  }
+  .aspect-video > div {
+    display: none;
+  }
+  .aspect-video {
+    aspect-ratio: 4/3;
+  }
+  .rounded-card {
+    border: 0;
+  }
+}
+[data-template-theme='running-club'] [data-template-section='week'] {
+  .grid.gap-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-slot='card-title'] {
+    font:
+      900 clamp(1.8rem, 3vw, 2.75rem)/1 var(--font-archivo),
+      sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    word-spacing: 0.06em;
+    transform: skewX(-8deg);
+  }
+  @media (max-width: 725px) {
+    .grid.gap-5 {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+}
+[data-template-theme='running-club']
+  :is([data-template-section='course-index'], [data-template-section='sessions']) {
+  .max-w-5xl {
+    max-width: 72rem;
+  }
+  .grid.gap-6 {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+  .tracking-heading {
+    font:
+      800 clamp(1.9rem, 4.5vw, 4.25rem)/1 var(--font-archivo),
+      sans-serif;
+    font-stretch: 85%;
+    text-transform: uppercase;
+    transform: skewX(-8deg);
+    letter-spacing: -0.035em;
+    padding-left: 0.04em;
+  }
+  .rounded-card {
+    border: 0;
+  }
+  @media (min-width: 640px) {
+    .grid.gap-6 {
+      grid-template-columns: minmax(14rem, 0.75fr) 1.55fr;
+    }
+  }
+}
+[data-template-theme='running-club'] [data-template-section='course-index'] {
+  .grid:nth-child(1) {
+    --orc-route: url('/templates/running-club/bridge-five.svg');
+  }
+  .grid:nth-child(2) {
+    --orc-route: url('/templates/running-club/oval.svg');
+  }
+  .grid:nth-child(3) {
+    --orc-route: url('/templates/running-club/locks-ten.svg');
+  }
+  .rounded-card > .bg-muted {
+    background: var(--orc-route) center/cover;
+  }
+}
+[data-template-theme='running-club'] [data-template-section='meet'] {
+  --orc-photo: var(--orc-bridge);
+}
+[data-template-theme='running-club'] [data-template-section='kit'] {
+  --orc-photo: var(--orc-laps);
+}
+[data-template-theme='running-club'] [data-template-section='run-walk'] {
+  --orc-photo: var(--orc-street);
+}
+[data-template-theme='running-club'] [data-template-section='pier-four'] {
+  --orc-photo: var(--orc-crew);
+}
+[data-template-theme='running-club']
+  :is(
+    [data-template-section='meet'],
+    [data-template-section='kit'],
+    [data-template-section='run-walk'],
+    [data-template-section='pier-four']
+  ) {
+  .rounded-panel {
+    border: 0;
+  }
+  .rounded-panel > .bg-muted {
+    background: var(--orc-photo) center/cover;
+  }
+  .tracking-micro {
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.1;
+  }
+  .size-4 {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .rounded-panel > .bg-muted {
+      aspect-ratio: 1/1.07;
+    }
+  }
+}
+[data-template-theme='running-club']
+  [data-template-section='pier-four']
+  .rounded-panel
+  > .bg-muted {
+  aspect-ratio: 2;
+}
+[data-template-theme='running-club'] [data-template-section='voice'] {
+  figure {
+    max-width: 62rem;
+    padding-left: clamp(1.25rem, 4vw, 4rem);
+    border-left-width: 0.55rem;
+  }
+  blockquote {
+    font:
+      700 clamp(1.75rem, 3.4vw, 3.45rem)/1.1 var(--font-archivo),
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+  .size-10 {
+    background: var(--orc-lime);
+    border: 0;
+    span {
+      color: var(--orc-ink);
+      font-weight: 700;
+    }
+  }
+  figcaption {
+    flex-wrap: wrap;
+  }
+}
+[data-template-theme='running-club']
+  :is(
+    [data-template-section='track-night'],
+    [data-template-section='arrival'],
+    [data-template-section='regroup']
+  ) {
+  [data-slot='card'] {
+    border-top: 1px solid currentColor;
+  }
+  .size-9 {
+    font:
+      800 1.25rem/1 var(--font-archivo),
+      sans-serif;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+[data-template-theme='running-club'] [data-template-section='pace-board'] {
+  .max-w-3xl {
+    max-width: 72rem;
+  }
+  .tracking-heading {
+    font-weight: 650;
+    font-size: 1.6rem;
+    letter-spacing: -0.04em;
+  }
+  .grid > div {
+    border-top: 1px solid;
+    padding-top: 1rem;
+  }
+  .grid svg,
+  li svg {
+    display: none;
+  }
+  ul {
+    padding: 0;
+    gap: 0;
+    border-top: 1px solid var(--orc-ink);
+  }
+  li {
+    padding-block: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    border-bottom: 1px solid var(--orc-ink);
+  }
+  li span {
+    color: var(--orc-blue);
+    font:
+      900 clamp(1.55rem, 5vw, 4.5rem)/1 var(--font-archivo),
+      sans-serif;
+    font-stretch: 80%;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    word-spacing: 0.06em;
+    transform: skewX(-9deg);
+  }
+}
+[data-template-theme='running-club'] [data-template-section='route-pace'] .rounded-2xl {
+  background: none;
+  border: 0;
+  padding: 0;
+}

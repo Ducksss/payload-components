@@ -3,6 +3,7 @@ import { PassThrough } from 'node:stream'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { templateShowcases, uniqueTemplateBlockSlugs } from '../../src/lib/templates/registry'
 import { captureCommandOutput } from '../../tools/payload-components/command-output'
 import { addTemplateCommand } from '../../tools/payload-components/commands/add-template'
 import { mcpCommand } from '../../tools/payload-components/commands/mcp'
@@ -262,9 +263,13 @@ describe('MCP tools', () => {
       templates: Array<{ blocks: number; installCommand: string; slug: string }>
     }
 
-    expect(templates).toHaveLength(15)
-    expect(templates[0].installCommand).toMatch(/^npx payload-components add-template /)
-    expect(templates[0].blocks).toBeGreaterThan(5)
+    expect(templates).toHaveLength(templateShowcases.length)
+    for (const template of templateShowcases) {
+      expect(templates.find(({ slug }) => slug === template.slug)).toMatchObject({
+        blocks: uniqueTemplateBlockSlugs(template).length,
+        installCommand: `npx payload-components add-template ${template.slug}`,
+      })
+    }
   })
 
   it('includes page commands only for the available content modes', async () => {

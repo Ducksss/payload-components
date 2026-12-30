@@ -26,7 +26,7 @@ const forms = templateShowcases.flatMap((template) =>
 
 describe('curated contact forms', () => {
   it('has a case for every custom form, including both civic routes', () => {
-    expect(forms).toHaveLength(14)
+    expect(forms).toHaveLength(17)
     expect(forms.map((item) => item.page)).toEqual(
       expect.arrayContaining(['civic-council/contact', 'civic-council/report']),
     )

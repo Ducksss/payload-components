@@ -52,12 +52,15 @@ export type TemplateFilterItem = {
   slug: string
 }
 
+// Brand names can contain accents that a visitor may omit on a phone keyboard.
+const searchText = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
 const ALL = 'all'
 const jobs = {
-  products: ['saas', 'commerce', 'fintech', 'marketplace'],
-  business: ['trade', 'real-estate', 'restaurant', 'healthcare'],
-  community: ['education', 'event', 'civic', 'nonprofit'],
-  creative: ['agency', 'music', 'portfolio'],
+  products: ['saas', 'commerce', 'fintech', 'marketplace', 'fashion'],
+  business: ['trade', 'real-estate', 'restaurant', 'healthcare', 'hotel'],
+  community: ['education', 'event', 'civic', 'nonprofit', 'fitness'],
+  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial'],
 }
 const categoriesFor = (key: string): string[] =>
   Object.hasOwn(jobs, key) ? jobs[key as keyof typeof jobs] : [key]
@@ -145,11 +148,11 @@ export function TemplateGalleryFilter({
   }, [])
 
   // Keep free-text searches local. Only the selected category has a public permalink.
-  const terms = search.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const terms = searchText(search.trim()).split(/\s+/).filter(Boolean)
   const allowed = categoriesFor(active)
   const visible = items.filter((item) => {
     if (active !== ALL && !allowed.includes(item.category)) return false
-    const text = [item.slug, item.keywords].join(' ').toLowerCase()
+    const text = searchText([item.slug, item.keywords].join(' '))
     return terms.every((term) => text.includes(term))
   })
 

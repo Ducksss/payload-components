@@ -59,6 +59,58 @@ function switcherButton(page: Page, label: string) {
    suites deliberately run without consent so it is still held to the a11y bar. */
 test.beforeEach(async ({ context }) => grantConsent(context))
 
+test.describe('Template interactions', () => {
+  test('building controls wrap and announce the visible project', async ({ page }) => {
+    await page.goto(`${baseURL}${templatePreviewHref('architecture-office')}`)
+    const controls = page.getByRole('group', { name: 'Selected buildings' })
+    const status = controls.getByRole('status')
+    const plates = page.locator('[data-template-section="plates"]')
+    const next = controls.getByRole('button', { name: 'Next building' })
+    for (const [key, title] of [
+      ['ArrowLeft', 'Canal Court'],
+      ['ArrowRight', 'Weser Archive'],
+      ['Enter', 'Library at the Bend'],
+    ]) {
+      await next.press(key)
+      await expect(status).toContainText(title)
+      await expect(plates.getByText(title, { exact: true })).toBeVisible()
+    }
+  })
+
+  test('the mobile coat gallery changes photographs in both directions', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(`${baseURL}${templatePreviewHref('fashion-label', 'trench')}`)
+    const gallery = page.getByRole('figure', { name: 'Trench coat photographs' })
+    for (const [direction, photo] of [
+      ['Previous', 'open'],
+      ['Next', 'trench'],
+      ['Next', 'back'],
+    ]) {
+      await gallery.getByRole('button', { name: `${direction} photograph` }).click()
+      await expect(gallery.getByRole('img')).toHaveAttribute(
+        'src',
+        `/templates/fashion-label/${photo}.webp`,
+      )
+    }
+  })
+
+  test('each Afterhours cover story opens its own article', async ({ page }) => {
+    const issue = `${baseURL}${templatePreviewHref('editorial-magazine')}`
+    await page.goto(issue)
+    for (const [path, title] of [
+      ['essay', 'After the last showing'],
+      ['photo-story', 'Reading the street in neon'],
+      ['interview', 'The shape of a missing letter'],
+    ]) {
+      await page.getByRole('link', { name: `Read ${title}`, exact: true }).click()
+      await expect(page).toHaveURL(`${issue}/${path}`)
+      await expect(page.locator('h1')).toContainText(title)
+      await page.goBack()
+      await expect(page).toHaveURL(issue)
+    }
+  })
+})
+
 test.describe('Templates gallery (/templates)', () => {
   test('publishes indexable metadata and a canonical URL', async ({ page }) => {
     await page.goto(`${baseURL}/templates`)
