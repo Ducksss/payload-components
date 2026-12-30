@@ -24,8 +24,8 @@ export function LogoCloudMarqueeDemo({
   className?: string
   content?: LogoCloudDemoContent
 }) {
-  const { heading } = content
-  const marqueeLogos = demoLogos.slice(0, 8)
+  const { heading, logos } = content
+  const marqueeLogos = logos ?? demoLogos.slice(0, 8)
 
   return (
     <div aria-hidden="true" className={className}>
@@ -39,8 +39,11 @@ export function LogoCloudMarqueeDemo({
             <ViewportMarquee className="overflow-hidden">
               <div className="logo-cloud-marquee-track flex w-max items-center gap-28">
                 {[...marqueeLogos, ...marqueeLogos].map((logo, index) => (
-                  <div className="flex items-center justify-center" key={`${logo.name}-${index}`}>
-                    <DemoLogoMark Icon={logo.Icon} name={logo.name} />
+                  <div className="flex items-center justify-center" key={index}>
+                    <DemoLogoMark
+                      Icon={demoLogos[index % demoLogos.length].Icon}
+                      name={logo.name}
+                    />
                   </div>
                 ))}
               </div>

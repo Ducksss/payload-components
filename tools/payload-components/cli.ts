@@ -4,6 +4,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { addCommand } from './commands/add'
+import { addBatchCommand } from './commands/add-batch'
+import { convertCommand } from './commands/convert'
+import { createSiteCommand } from './commands/create-site'
+import { recipeCommand } from './commands/recipe'
+import { normalizeTheme } from './theme-css'
+import { themeCommand } from './theme'
 import { addTemplateCommand } from './commands/add-template'
 import { diffCommand } from './commands/diff'
 import { doctorCommand } from './commands/doctor'
@@ -22,8 +28,13 @@ import { withProjectMutationLock } from './project-lock'
 export const usage = `payload-components
 
 Usage:
-  payload-components add <component-name...> [--cwd <path>] [--demo] [--dry-run] [--localized]
-  payload-components add-template <template> [--cwd <path>] [--demo] [--dry-run] [--localized]
+  payload-components add <component-name...> [--cwd <path>] [--demo | --dry-run] [--localized] [--verbose]
+  payload-components create-site <template> [directory] [--dry-run] [--cwd <path>]
+  payload-components add-template <template> [--page <path>] [--demo [--curated] | --dry-run] [--localized] [--verbose] [--cwd <path>]
+  payload-components theme [--hue <degrees>] [--radius <rem>] [--dry-run] [--cwd <path>]
+  payload-components recipe export <file.json> [component-name...] [--hue <degrees>] [--radius <rem>] [--dry-run] [--cwd <path>]
+  payload-components recipe apply <file.json> [--dry-run] [--cwd <path>]
+  payload-components convert <section.tsx> [--dry-run] [--cwd <path>]
   payload-components templates [--cwd <path>] [--json]
   payload-components list [--cwd <path>] [--json]
   payload-components localize [component-name...] [--cwd <path>] [--locales <codes>]
@@ -39,7 +50,11 @@ Usage:
 
 Commands:
   add     Install one or more components through the payload-components wrapper and shadcn-compatible registry flow.
-  add-template  Install every block a full-site template composes, then print its page plan.
+  create-site  Create a new Payload + Next.js project with the template design, assets and editable pages.
+  add-template  Install a template’s blocks or those of one page. Run the generated script yourself to create drafts.
+  theme   Add missing Tailwind v4 defaults and optionally export a scoped palette and radius.
+  recipe  Export or apply a versioned selection of blocks and optional theme settings.
+  convert  Generate a reviewable Payload block proposal from a local React section.
   templates  List the full-site templates and how many of their blocks are already installed.
   list    Show every registry component alongside what this project has recorded.
   localize  Turn on Payload localization for the project and mark installed blocks' text localized.
@@ -53,8 +68,13 @@ Commands:
   doctor  Diagnose project readiness and recorded component installs without changing files.
 
 Flags:
+  --verbose  Include per-component and registry output during batch installs.
+  --page  Select one template page by path. Use home for the root page.
+  --curated  With --demo, use authored copy for every page or just the selected --page. Check links, media and form actions.
+  --hue  Brand hue in degrees from 0 to 360.
+  --radius  Corner radius in rem from 0 to 2.
   --demo  After a successful add, write the demo seed script; with add-template, one runner plus individual page scripts.
-  --dry-run  Validate and preview an add, localize, update, or remove without changing files or running commands.
+  --dry-run  Show the plan without writing project files. Use separately from --demo.
   --recover  Restore an interrupted update backup; preserve subsequent edits first.
   --force  Let localize replace configured locales and wrap edited configs, update overwrite edits, remove delete unverifiable source, or init replace edited managed base files.
   --accept-breaking  Let update apply a version that changes content already stored in Payload.
@@ -84,6 +104,11 @@ export const getUsage = async () => {
 
 export const parseArgs = (argv: string[], defaultCwd = process.cwd()) => {
   const args = [...argv]
+  let verbose: true | undefined
+  let curated: true | undefined
+  let page: string | undefined
+  let hue: number | undefined
+  let radius: number | undefined
   let cwd = defaultCwd
   let acceptStoredContent = false
   let defaultLocale: string | undefined
@@ -106,6 +131,32 @@ export const parseArgs = (argv: string[], defaultCwd = process.cwd()) => {
     const current = args.shift()
 
     if (!current) {
+      continue
+    }
+
+    if (current === '--verbose') {
+      if (verbose) throw new Error('--verbose may only be specified once.')
+      verbose = true
+      continue
+    }
+
+    if (current === '--curated') {
+      if (curated) throw new Error('--curated may only be specified once.')
+      curated = true
+      continue
+    }
+
+    if (current === '--page' || current === '--hue' || current === '--radius') {
+      const previous = current === '--page' ? page : current === '--hue' ? hue : radius
+      if (previous !== undefined) throw new Error(`${current} may only be specified once.`)
+      const value = args.shift()
+      if (!value?.trim() || value.startsWith('-')) throw new Error(`Missing value for ${current}.`)
+      if (current === '--page') {
+        page = value
+      } else {
+        if (current === '--hue') hue = normalizeTheme({ hue: value }).hue
+        else radius = normalizeTheme({ radiusRem: value }).radiusRem
+      }
       continue
     }
 
@@ -261,7 +312,11 @@ export const parseArgs = (argv: string[], defaultCwd = process.cwd()) => {
     acceptBreaking,
     acceptLocalizationPolicyChange,
     acceptStoredContent,
+    curated,
     cwd,
+    hue,
+    page,
+    radius,
     defaultLocale,
     demo,
     dryRun,
@@ -274,11 +329,17 @@ export const parseArgs = (argv: string[], defaultCwd = process.cwd()) => {
     positional,
     recover,
     scaffold,
+    verbose,
   }
 }
 
 type CliCommands = {
   addCommand: typeof addCommand
+  addBatchCommand: typeof addBatchCommand
+  convertCommand: typeof convertCommand
+  createSiteCommand: typeof createSiteCommand
+  recipeCommand: typeof recipeCommand
+  themeCommand: typeof themeCommand
   addTemplateCommand: typeof addTemplateCommand
   diffCommand: typeof diffCommand
   doctorCommand: typeof doctorCommand
@@ -294,6 +355,11 @@ type CliCommands = {
 
 const commands: CliCommands = {
   addCommand,
+  addBatchCommand,
+  convertCommand,
+  createSiteCommand,
+  recipeCommand,
+  themeCommand,
   addTemplateCommand,
   diffCommand,
   doctorCommand,
@@ -345,7 +411,11 @@ export const runCli = async ({
         acceptBreaking,
         acceptLocalizationPolicyChange,
         acceptStoredContent,
+        curated,
         cwd,
+        hue,
+        page,
+        radius,
         defaultLocale,
         demo,
         dryRun,
@@ -358,6 +428,7 @@ export const runCli = async ({
         positional,
         recover,
         scaffold,
+        verbose,
       } = parseArgs(argv, defaultCwd)
       const [command, ...rest] = positional
 
@@ -388,8 +459,12 @@ export const runCli = async ({
       }
 
       const allowedFlags: Record<string, string[]> = {
-        add: ['demo', 'dryRun', 'localized'],
-        'add-template': ['demo', 'dryRun', 'localized'],
+        add: ['demo', 'dryRun', 'localized', 'verbose'],
+        'add-template': ['curated', 'demo', 'dryRun', 'localized', 'page', 'verbose'],
+        convert: ['dryRun'],
+        'create-site': ['dryRun'],
+        recipe: ['dryRun', 'hue', 'radius'],
+        theme: ['dryRun', 'hue', 'radius'],
         diff: ['json'],
         doctor: ['json'],
         init: ['force', 'scaffold'],
@@ -411,6 +486,10 @@ export const runCli = async ({
             recover,
             acceptLocalizationPolicyChange,
             acceptStoredContent,
+            curated: Boolean(curated),
+            hue: hue !== undefined,
+            page: page !== undefined,
+            radius: radius !== undefined,
             defaultLocale: Boolean(defaultLocale),
             demo,
             dryRun,
@@ -420,12 +499,61 @@ export const runCli = async ({
             localized,
             noFallback,
             scaffold,
+            verbose: Boolean(verbose),
           },
         })
       }
 
       if (demo && dryRun) {
         throw new Error('--demo and --dry-run cannot be used together.')
+      }
+
+      if (curated && !demo) {
+        throw new Error('--curated requires --demo.')
+      }
+
+      if (command === 'create-site') {
+        if (rest.length < 1 || rest.length > 2) {
+          throw new Error(
+            'Usage: payload-components create-site <template> [directory] [--dry-run]',
+          )
+        }
+        // No host project to lock. An exclusive mkdir reserves the new site.
+        await commandHandlers.createSiteCommand({
+          cwd,
+          templateSlug: rest[0],
+          directory: rest[1],
+          dryRun,
+        })
+        return 0
+      }
+
+      if (command === 'convert') {
+        if (rest.length !== 1)
+          throw new Error('payload-components convert requires exactly one React section path.')
+        await runMutation('convert', cwd, () =>
+          commandHandlers.convertCommand({ cwd, source: rest[0], dryRun }),
+        )
+        return 0
+      }
+
+      if (command === 'theme') {
+        if (rest.length)
+          throw new Error('payload-components theme does not accept positional arguments.')
+        await runMutation('theme', cwd, () =>
+          commandHandlers.themeCommand({ cwd, dryRun, hue, radiusRem: radius }),
+        )
+        return 0
+      }
+
+      if (command === 'recipe') {
+        if (rest[0] !== 'export' && (hue !== undefined || radius !== undefined)) {
+          throw new Error('--hue and --radius are only supported with recipe export or theme.')
+        }
+        await runMutation('recipe', cwd, () =>
+          commandHandlers.recipeCommand({ cwd, args: rest, dryRun, hue, radiusRem: radius }),
+        )
+        return 0
       }
 
       /* Deduplicate while preserving the order given: installing a family and its
@@ -441,13 +569,14 @@ export const runCli = async ({
         }
 
         await runMutation(`add ${uniqueNames.join(', ')}`, cwd, async () => {
-          for (const componentName of uniqueNames) {
-            await commandHandlers.addCommand({
-              cwd,
-              componentName,
-              demo,
-              dryRun,
-              localized,
+          const options = { cwd, demo, dryRun, localized }
+          if (uniqueNames.length === 1) {
+            await commandHandlers.addCommand({ ...options, componentName: uniqueNames[0] })
+          } else {
+            await commandHandlers.addBatchCommand({
+              ...options,
+              componentNames: uniqueNames,
+              ...(verbose ? { verbose } : {}),
             })
           }
         })
@@ -469,7 +598,16 @@ export const runCli = async ({
         }
 
         await runMutation(`add-template ${templateSlug}`, cwd, () =>
-          commandHandlers.addTemplateCommand({ cwd, demo, dryRun, localized, templateSlug }),
+          commandHandlers.addTemplateCommand({
+            cwd,
+            demo,
+            dryRun,
+            localized,
+            templateSlug,
+            ...(verbose ? { verbose } : {}),
+            ...(page ? { page } : {}),
+            ...(curated ? { curated } : {}),
+          }),
         )
         return 0
       }

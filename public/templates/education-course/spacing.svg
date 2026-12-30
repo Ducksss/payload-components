@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <title>Lowercase n. Sidebearings and optical spacing.</title>
+  <rect width="480" height="480" fill="#1426bd"/>
+  <path fill="#fcf8eb" d="M63 81H168V131C193 93 231 73 286 73C375 73 416 121 416 216V399H304V232C304 182 286 161 247 161C203 161 176 189 176 241V399H63Z"/>
+  <g fill="none" stroke="#fcf8eb" stroke-width="1.5" opacity=".9">
+    <path d="M0 81H480M0 399H480M63 0V480M416 0V480" stroke-dasharray="6 4"/>
+    <path d="M7 238H55M7 238l7-6m-7 6 7 6m41-6-7-6m7 6-7 6M424 238H473M424 238l7-6m-7 6 7 6m42-6-7-6m7 6-7 6"/>
+  </g>
+</svg>

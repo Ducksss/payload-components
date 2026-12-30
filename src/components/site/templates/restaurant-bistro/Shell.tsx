@@ -17,13 +17,8 @@ import './theme.css'
  * forced-light — every colour comes from named tokens in theme.css and nothing
  * here touches :root, .dark, or globals.css.
  *
- * Art direction: the page opens and closes on the same night ink — the
- * utility strip above the masthead and the rail under the footer — so every
- * page is bracketed by evening while the room between stays warm cream. The
- * footer is where a dining room's practical facts live: the hours, the
- * address, the phone, set under copper small-caps labels, beneath one closing
- * line in the menu serif. Nothing in this shell moves; an unhurried room
- * holds still (theme.css nets the hover transitions under reduced motion). */
+ * The home navigation sits over the dining room. Inside pages put the masthead
+ * on paper. The footer repeats service times, address and reservations. */
 
 const hoursLines = [
   'Dinner from six, Wednesday to Sunday',
@@ -40,7 +35,8 @@ export function RestaurantBistroShell({ activePath, children, template }: Templa
   return (
     <div
       data-template-theme="restaurant-bistro"
-      className="flex min-h-screen flex-col bg-background text-foreground antialiased"
+      data-page={activePath || 'home'}
+      className="relative flex min-h-screen flex-col bg-background text-foreground antialiased"
     >
       <TansyHeader activePath={activePath} template={template} />
 

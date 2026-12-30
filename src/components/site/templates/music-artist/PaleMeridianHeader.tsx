@@ -9,19 +9,6 @@ import type { TemplateShowcase } from '@/lib/templates/types'
 import { templatePreviewHref } from '@/lib/templates/registry'
 import { cn } from '@/utilities/ui'
 
-/* Pale Meridian's masthead — the top edge of the poster. An amber tape strip
- * runs along the very top (painted by .pm-masthead in theme.css), the
- * wordmark is set at poster weight with the release as an amber sticker that
- * never quite goes on straight, and the nav is small tracked uppercase with
- * an amber underline on the active page.
- *
- * The interaction contract is frozen and survives the restyle unchanged: a
- * real <button> trigger with aria-expanded + aria-controls, Escape closes
- * the disclosure AND returns focus to the trigger, pointerdown outside
- * closes, route changes close, and every interactive element lives in this
- * chrome, never inside the aria-hidden visual canvas. Pattern follows
- * src/components/site/SiteHeader.tsx via the shipped template headers. */
-
 export function PaleMeridianHeader({
   activePath,
   template,
@@ -64,14 +51,21 @@ export function PaleMeridianHeader({
       <div className="pm-masthead">
         <nav
           aria-label="Pale Meridian site navigation"
-          className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3.5 sm:px-8"
+          className="mx-auto flex max-w-screen-2xl items-center gap-4 px-5 py-3 sm:px-8 lg:px-14"
         >
           <Link
             href={templatePreviewHref(template.slug)}
             className="pm-focus flex items-center gap-3 rounded-md py-1 text-foreground"
           >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 36 36"
+              className="pm-emblem size-8 shrink-0"
+              fill="currentColor"
+            >
+              <path d="M18 0l2 11 7-9-3 11 10-5-8 8 10 2-10 2 8 8-10-5 3 11-7-9-2 11-2-11-7 9 3-11-10 5 8-8-10-2 10-2-8-8 10 5L9 2l7 9Z" />
+            </svg>
             <span className="pm-wordmark uppercase">Pale Meridian</span>
-            <span className="pm-release hidden sm:inline">Sodium Lights · out now</span>
           </Link>
 
           <div className="ms-auto hidden items-center gap-1 lg:flex">
@@ -145,7 +139,7 @@ export function PaleMeridianHeader({
           )
         })}
         <p className="pm-sheet-note px-5 py-4 text-base leading-7 sm:px-8">
-          Eighteen nights this autumn — tickets from each venue’s own box office.
+          Eleven nights this autumn — tickets from each venue’s own box office.
         </p>
       </div>
     </header>

@@ -27,6 +27,7 @@ export function CivicCouncilShell({ activePath, children, template }: TemplateSh
   return (
     <div
       data-template-theme="civic-council"
+      data-district-page={activePath || 'home'}
       className="flex min-h-screen flex-col bg-background text-foreground antialiased"
     >
       <MarlefordHeader activePath={activePath} template={template} />

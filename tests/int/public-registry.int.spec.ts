@@ -6,6 +6,7 @@ import path from 'node:path'
 import semver from 'semver'
 import { describe, expect, it } from 'vitest'
 
+import { heroBasicDemoContent } from '../../src/lib/demo-content'
 import { loadManifest } from '../../tools/payload-components/manifest'
 import { shadcnCliPackage } from '../../tools/payload-components/utils'
 
@@ -122,7 +123,11 @@ describe('public shadcn registry publication', () => {
     expect(packageJson.scripts?.['registry:check']).toBe(
       'cross-env NODE_OPTIONS=--no-deprecation tsx tools/payload-components/check-public-registry.ts',
     )
-    expect(packageJson.scripts?.prebuild).toBe('pnpm source:build && pnpm registry:build')
+    expect(packageJson.scripts?.prebuild).toBe(
+      'pnpm source:build && pnpm registry:build && pnpm sites:build',
+    )
+    expect(packageJson.scripts?.predev).toBe('pnpm sites:build')
+    expect(packageJson.scripts?.['sites:build']).toContain('sites/build-downloads.ts')
   })
 
   /* shadcn ships each component for Radix, Base UI (its default since July 2026)
@@ -167,6 +172,11 @@ describe('public shadcn registry publication', () => {
     expect(problems).toEqual([])
   })
 
+  it('delivers the same editable Hero Basic copy and labels as the catalog', async () => {
+    const manifest = await loadManifest('hero-basic')
+    expect(manifest.sampleContent).toMatchObject(heroBasicDemoContent)
+  })
+
   it('defines directory-ready registry item metadata without embedded file content', async () => {
     const registry = await readJson<RegistryDefinition>(
       path.join(repoRoot, 'payload-components', 'registry.json'),
@@ -190,7 +200,9 @@ describe('public shadcn registry publication', () => {
       expect(item.title).toBeTruthy()
       expect(item.description).toBeTruthy()
       expect(item.docs).toContain(`payload-components add ${item.name}`)
-      expect(item.docs).toContain(`/r/${item.name}.json`)
+      expect(item.docs).toContain(`${registry.homepage}/r/${item.name}.json`)
+      expect(item.docs).not.toContain('<your-domain>')
+      expect(item.description).not.toMatch(/proof.of.concept/i)
       await expect(registryDependenciesFromImports(item)).resolves.toEqual(
         [...(item.registryDependencies ?? [])].sort(),
       )

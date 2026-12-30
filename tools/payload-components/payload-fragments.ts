@@ -7,24 +7,34 @@
  * names the exact edits to make by hand. Callers pass the host files that
  * detectProject resolved; the canonical starter paths are the default. */
 
-import type { ComponentManifest, PayloadFragment, ResolvedHostFiles } from './types'
+import { parse, parseExpression } from '@babel/parser'
+import { isReferenced, traverse } from '@babel/types'
+import type { Node, ObjectExpression } from '@babel/types'
+
+import type {
+  ComponentManifest,
+  DetectedProject,
+  PayloadFragment,
+  ResolvedHostFiles,
+} from './types'
 import type { DelimiterRange } from './source-scanner'
 
 import { CANONICAL_HOST_FILES, getAbsolutePath, normalizeFileList } from './project-paths'
 import { readSafeProjectFile } from './safe-path'
 import {
-  escapeRegExp,
-  findMatchingDelimiter,
+  findDirectProperty,
+  findDirectShorthand,
   findNamedImportRange,
   findTopLevelObject,
   hasNamedImport,
   insertLineBeforeAnchor,
-  isDirectlyWithin,
+  isDirectValueTerminated,
   maskIgnoredSource,
 } from './source-scanner'
 import { commitFileChanges } from './utils'
 import { editorHosts } from './constants'
 import { planEditorFragment } from './editor-fragments'
+export { formatPayloadFragmentDiff } from './wiring-diff'
 
 const renderBlocksAnchor = 'const blockComponents = {'
 const pagesAnchor = 'export const Pages: CollectionConfig'
@@ -32,7 +42,29 @@ const pagesAnchor = 'export const Pages: CollectionConfig'
 const findRenderBlocksObject = (source: string) =>
   findTopLevelObject(source, /\bconst\s+blockComponents\s*=\s*\{/g)
 
-const hasDirectObjectEntry = ({
+/* An aliased or type-only specifier cannot supply the runtime binding the
+   mapping uses. Report drift in doctor and refuse to patch those imports. */
+const pageImportState = (source: string, { importName, importPath }: PayloadFragment) => {
+  const specifier = findNamedImportRange({ source, importName, importPath })
+  if (!specifier) return 'absent'
+  return maskIgnoredSource(source)
+    .slice(specifier.braceStart + 1, specifier.braceEnd)
+    .split(',')
+    .some((name) => name.trim() === importName)
+    ? 'present'
+    : 'unsupported'
+}
+
+const assertPageImportShape = (source: string, fragment: PayloadFragment, projectPath: string) => {
+  if (fragment.kind !== 'renderBlocks' && fragment.kind !== 'pagesLayout') return
+  if (pageImportState(source, fragment) === 'unsupported') {
+    throw new Error(
+      `Unable to wire ${projectPath}: expected an unaliased value import of ${fragment.importName} from ${fragment.importPath}. Review the existing import before retrying.`,
+    )
+  }
+}
+
+const directObjectEntry = ({
   importName,
   key,
   range,
@@ -44,175 +76,179 @@ const hasDirectObjectEntry = ({
   source: string
 }) => {
   const maskedSource = maskIgnoredSource(source)
-  const entryPattern = new RegExp(
-    `\\b${escapeRegExp(key)}\\s*:\\s*${escapeRegExp(importName)}\\b`,
-    'g',
-  )
-
-  for (const match of maskedSource.matchAll(entryPattern)) {
-    if (
-      typeof match.index === 'number' &&
-      match.index > range.start &&
-      match.index < range.end &&
-      isDirectlyWithin(maskedSource, range.start + 1, match.index)
-    ) {
-      return true
-    }
-  }
-
-  return false
-}
-
-const findEnclosingObject = ({
-  container,
-  index,
-  maskedSource,
-}: {
-  container: DelimiterRange
-  index: number
-  maskedSource: string
-}): DelimiterRange | undefined => {
-  const objectStack: number[] = []
-
-  for (let cursor = container.start; cursor < index; cursor += 1) {
-    if (maskedSource[cursor] === '{') {
-      objectStack.push(cursor)
-    }
-
-    if (maskedSource[cursor] === '}') {
-      objectStack.pop()
-    }
-  }
-
-  const start = objectStack.at(-1)
-
-  if (start === undefined) {
-    return undefined
-  }
-
-  const end = findMatchingDelimiter({
-    close: '}',
+  const property = findDirectProperty({ object: range, propertyName: key, source })
+  if (!property || !maskedSource.startsWith(importName, property.valueStart)) return
+  return isDirectValueTerminated({
+    containerEnd: range.end,
     maskedSource,
-    open: '{',
-    start,
+    valueEnd: property.valueStart + importName.length - 1,
   })
-
-  if (end === -1 || end > container.end) {
-    return undefined
-  }
-
-  return { end, start }
+    ? { start: property.start, end: property.valueStart + importName.length }
+    : undefined
 }
 
-const findPagesLayoutBlocks = (source: string): DelimiterRange | undefined => {
-  const pagesObject = findTopLevelObject(
+type Member = ObjectExpression['properties'][number]
+const keyIs = (member: Member, key: string) =>
+  member.type !== 'SpreadElement' &&
+  !member.computed &&
+  ((member.key.type === 'Identifier' && member.key.name === key) ||
+    (member.key.type === 'StringLiteral' && member.key.value === key))
+
+// Ignore TypeScript's literal assertion, never a runtime computation.
+const literalValue = (value: Node) =>
+  value.type === 'TSAsExpression' &&
+  value.typeAnnotation.type === 'TSTypeReference' &&
+  value.typeAnnotation.typeName.type === 'Identifier' &&
+  value.typeAnnotation.typeName.name === 'const'
+    ? value.expression
+    : value
+
+const property = (object: ObjectExpression, key: string) => {
+  const members = object.properties.filter((member) => keyIs(member, key))
+  const [member] = members
+  if (members.length !== 1 || member.type !== 'ObjectProperty') return
+  if (
+    object.properties.some(
+      (other) => (other.type === 'SpreadElement' || other.computed) && other.start! > member.start!,
+    )
+  )
+    return
+  return literalValue(member.value)
+}
+
+const literalString = (object: ObjectExpression, key: string) => {
+  const value = property(object, key)
+  return value?.type === 'StringLiteral' ? value.value : undefined
+}
+
+const objects = (object: ObjectExpression, key: string): ObjectExpression[] => {
+  const value = property(object, key)
+  if (value?.type !== 'ArrayExpression') return []
+  return value.elements.flatMap((entry) => {
+    const element = entry && literalValue(entry)
+    return element?.type === 'ObjectExpression' ? [element] : []
+  })
+}
+
+/* Only descend through literal Payload field containers. Named tabs and groups
+   change the storage path. Earlier installers could register a block there, so
+   keep that exact registration maintainable without adding another one. */
+const inspectPagesLayout = (
+  source: string,
+  blockName?: string,
+  hasImport = false,
+): { range?: DelimiterRange; entry?: DelimiterRange; issue?: string } => {
+  const pages = findTopLevelObject(
     source,
     /\bexport\s+const\s+Pages\s*:\s*CollectionConfig(?:\s*<[^>]+>)?\s*=\s*\{/g,
   )
+  if (!pages) return {}
+  const config = parseExpression(source.slice(pages.start, pages.end + 1), {
+    plugins: ['typescript'],
+    sourceType: 'module',
+    startIndex: pages.start,
+  })
+  if (config.type !== 'ObjectExpression') return {}
 
-  if (!pagesObject) {
-    return undefined
-  }
-
-  const maskedSource = maskIgnoredSource(source)
-  const namePattern = /\bname\s*:\s*(['"])/g
-
-  for (const match of maskedSource.matchAll(namePattern)) {
-    if (
-      typeof match.index !== 'number' ||
-      match.index <= pagesObject.start ||
-      match.index >= pagesObject.end
-    ) {
-      continue
-    }
-
-    const quote = match[1]
-    const quoteStart = match.index + match[0].lastIndexOf(quote)
-    const quoteEnd = maskedSource.indexOf(quote, quoteStart + 1)
-
-    if (quoteEnd === -1 || source.slice(quoteStart + 1, quoteEnd) !== 'layout') {
-      continue
-    }
-
-    const layoutObject = findEnclosingObject({
-      container: pagesObject,
-      index: match.index,
-      maskedSource,
-    })
-
-    if (!layoutObject || !isDirectlyWithin(maskedSource, layoutObject.start + 1, match.index)) {
-      continue
-    }
-
-    const blocksPattern = /\bblocks\s*:\s*\[/g
-
-    for (const blocksMatch of maskedSource.matchAll(blocksPattern)) {
+  const layouts: { field: ObjectExpression; nested: boolean }[] = []
+  const collectFields = (container: ObjectExpression, nested: boolean) => {
+    for (const field of objects(container, 'fields')) {
+      // Count a layout even if a later property would shadow it. Otherwise a
+      // second candidate could be mistaken for an unambiguous field.
       if (
-        typeof blocksMatch.index !== 'number' ||
-        blocksMatch.index <= layoutObject.start ||
-        blocksMatch.index >= layoutObject.end ||
-        (!isDirectlyWithin(maskedSource, layoutObject.start + 1, blocksMatch.index) &&
-          !/\btype\s*:\s*['"]blocks['"][\s\S]*$/.test(
-            source.slice(layoutObject.start, blocksMatch.index),
-          ))
-      ) {
-        continue
-      }
-
-      const start = maskedSource.indexOf('[', blocksMatch.index)
-      const end = findMatchingDelimiter({
-        close: ']',
-        maskedSource,
-        open: '[',
-        start,
-      })
-
-      if (start !== -1 && end !== -1 && end < layoutObject.end) {
-        return { end, start }
+        field.properties.some((member) => {
+          if (member.type !== 'ObjectProperty' || !keyIs(member, 'name')) return false
+          const name = literalValue(member.value)
+          return name.type === 'StringLiteral' && name.value === 'layout'
+        })
+      )
+        layouts.push({ field, nested })
+      const type = literalString(field, 'type')
+      if (type === 'tabs') {
+        for (const tab of objects(field, 'tabs')) {
+          const named = tab.properties.some(
+            (entry) => entry.type === 'SpreadElement' || entry.computed || keyIs(entry, 'name'),
+          )
+          collectFields(tab, nested || named)
+        }
+      } else if (type === 'group' || type === 'row' || type === 'collapsible') {
+        collectFields(field, nested || type === 'group')
       }
     }
   }
+  collectFields(config, false)
 
-  // Payload's current website starter nests the field metadata between the
-  // `name` and `blocks` properties; use the field's explicit type as a
-  // bounded fallback when delimiter ancestry is obscured by that nesting.
-  const layoutField =
-    /name\s*:\s*['"]layout['"][\s\S]{0,1200}?type\s*:\s*['"]blocks['"][\s\S]{0,400}?blocks\s*:\s*\[/m.exec(
-      source,
-    )
-  if (layoutField && layoutField.index !== undefined) {
-    const start = maskedSource.indexOf('[', layoutField.index)
-    const end = findMatchingDelimiter({ close: ']', maskedSource, open: '[', start })
-    if (start !== -1 && end !== -1 && start > pagesObject.start) return { start, end }
+  const [layout] = layouts
+  if (!layout) return {}
+  const { field, nested } = layout
+  if (layouts.length !== 1) {
+    return { issue: 'expected exactly one Pages.layout field of type "blocks"' }
   }
-
-  return undefined
+  if (field.properties.some((member) => keyIs(member, 'blockReferences'))) {
+    return {
+      issue:
+        'Pages.layout uses blockReferences. Keep global block registration and wire this block manually, or migrate the field to an inline blocks array before retrying. Do not mix both modes',
+    }
+  }
+  const blocks = property(field, 'blocks')
+  const matches =
+    blocks?.type === 'ArrayExpression'
+      ? blocks.elements.filter(
+          (element) =>
+            element?.type === 'Identifier' &&
+            element.name === blockName &&
+            !element.extra?.parenthesized,
+        )
+      : []
+  if (matches.length > 1)
+    return { issue: `Pages.layout contains duplicate registrations for ${blockName}` }
+  const [entry] = matches
+  // A leading spread cannot override the explicit name, type and blocks. It
+  // could still contribute blockReferences, so never extend or seed this list.
+  const explicit =
+    literalString(field, 'name') === 'layout' && literalString(field, 'type') === 'blocks'
+  const existing = explicit && entry && hasImport
+  if (
+    field.properties.some((member) =>
+      member.type === 'SpreadElement' ? !existing : member.computed,
+    )
+  ) {
+    return {
+      issue:
+        'Pages.layout uses computed or spread properties that may override blocks or provide blockReferences. Make the field options explicit before retrying',
+    }
+  }
+  if (!explicit) return { issue: 'expected exactly one Pages.layout field of type "blocks"' }
+  if (nested && !existing) {
+    return {
+      issue:
+        'The layout is inside a named tab or group. New registrations and demo scripts require a top-level Pages.layout field',
+    }
+  }
+  if (blocks?.type !== 'ArrayExpression') {
+    return {
+      issue:
+        'Pages.layout needs an inline blocks: [...] array. For a shared list such as blocks: layoutBlocks, use blocks: [...layoutBlocks] before retrying',
+    }
+  }
+  return {
+    range: { start: blocks.start!, end: blocks.end! - 1 },
+    entry: entry ? { start: entry.start!, end: entry.end! } : undefined,
+  }
 }
 
-const hasDirectArrayIdentifier = ({
-  identifier,
-  range,
-  source,
-}: {
-  identifier: string
-  range: DelimiterRange
-  source: string
-}) => {
-  const maskedSource = maskIgnoredSource(source)
-  const identifierPattern = new RegExp(`\\b${escapeRegExp(identifier)}\\b`, 'g')
-
-  for (const match of maskedSource.matchAll(identifierPattern)) {
-    if (
-      typeof match.index === 'number' &&
-      match.index > range.start &&
-      match.index < range.end &&
-      isDirectlyWithin(maskedSource, range.start + 1, match.index)
-    ) {
-      return true
-    }
-  }
-
-  return false
+// Demo scripts always write page.layout. Reject maintenance-only hosts before
+// an add (including a dry run) changes any files, and again for standalone seed.
+export const assertSeedLayout = async ({ cwd, hostFiles }: DetectedProject) => {
+  const source = await readSafeProjectFile({
+    cwd,
+    filePath: getAbsolutePath(cwd, hostFiles.pagesLayout),
+  })
+  const { range, issue } = inspectPagesLayout(source)
+  if (!range)
+    throw new Error(
+      `Cannot seed ${hostFiles.pagesLayout}. ${issue ?? 'Cannot locate a top-level Pages.layout blocks field'}. No demo script was written.`,
+    )
 }
 
 /* Grow a span to swallow the line it sits on, but only when the span is alone
@@ -291,41 +327,24 @@ const removeRenderBlocksFragment = (
   let sourceWithoutEntry = source
 
   if (objectRange) {
-    const maskedSource = maskIgnoredSource(source)
-    const entryPattern = new RegExp(
-      `\\b${escapeRegExp(fragment.blockSlug)}\\s*:\\s*${escapeRegExp(fragment.importName)}\\b`,
-      'g',
-    )
-
-    for (const match of maskedSource.matchAll(entryPattern)) {
-      if (
-        typeof match.index !== 'number' ||
-        match.index <= objectRange.start ||
-        match.index >= objectRange.end ||
-        !isDirectlyWithin(maskedSource, objectRange.start + 1, match.index)
-      ) {
-        continue
-      }
-
-      let entryEnd = match.index + match[0].length
-
-      while (maskedSource[entryEnd] === ' ' || maskedSource[entryEnd] === '\t') {
-        entryEnd += 1
-      }
-
-      if (maskedSource[entryEnd] === ',') {
-        entryEnd += 1
-      }
-
+    const entry = directObjectEntry({
+      range: objectRange,
+      source,
+      importName: fragment.importName,
+      key: fragment.blockSlug,
+    })
+    if (entry) {
+      const maskedSource = maskIgnoredSource(source)
+      let entryEnd = entry.end
+      while (maskedSource[entryEnd] === ' ' || maskedSource[entryEnd] === '\t') entryEnd += 1
+      if (maskedSource[entryEnd] === ',') entryEnd += 1
       const { end, start } = expandToOwnLine({
         end: entryEnd,
         maskedSource,
         source,
-        start: match.index,
+        start: entry.start,
       })
-
-      sourceWithoutEntry = `${source.slice(0, start)}${source.slice(end)}`
-      break
+      sourceWithoutEntry = source.slice(0, start) + source.slice(end)
     }
   }
 
@@ -340,28 +359,58 @@ const removePagesLayoutFragment = (
   source: string,
   fragment: Extract<PayloadFragment, { kind: 'pagesLayout' }>,
 ) => {
-  const blocksRange = findPagesLayoutBlocks(source)
+  const hasImport = pageImportState(source, fragment) === 'present'
+  const {
+    range: blocksRange,
+    issue,
+    entry,
+  } = inspectPagesLayout(source, fragment.blockName, hasImport)
+  if (entry && !hasImport) {
+    throw new Error(
+      `Unable to remove ${fragment.blockName} safely. Its layout entry has no matching import from ${fragment.importPath}. Check which block the entry uses before retrying.`,
+    )
+  }
+  if (!blocksRange && hasImport) {
+    throw new Error(
+      `Unable to remove ${fragment.blockName} safely. ${issue ?? 'Cannot locate Pages.layout'}. Check its registration before removing the import.`,
+    )
+  }
   let sourceWithoutEntry = source
 
-  if (blocksRange) {
-    const currentEntries = source
-      .slice(blocksRange.start + 1, blocksRange.end)
-      .split(',')
-      .map((entry) => entry.trim())
-      .filter(Boolean)
-
-    if (currentEntries.includes(fragment.blockName)) {
-      const replacement = currentEntries.filter((entry) => entry !== fragment.blockName).join(', ')
-
-      sourceWithoutEntry = `${source.slice(0, blocksRange.start + 1)}${replacement}${source.slice(blocksRange.end)}`
+  if (blocksRange && entry) {
+    let { start, end } = entry
+    const after = source.slice(end, blocksRange.end).match(/^[ \t]*,[ \t]*/)?.[0]
+    if (after) {
+      end += after.length
+    } else {
+      start -= source.slice(blocksRange.start + 1, start).match(/,[ \t]*$/)?.[0].length ?? 0
     }
+    const span = expandToOwnLine({ start, end, maskedSource: source, source })
+    sourceWithoutEntry = source.slice(0, span.start) + source.slice(span.end)
   }
 
-  return removeNamedImport({
+  const updated = removeNamedImport({
     importName: fragment.importName,
     importPath: fragment.importPath,
     source: sourceWithoutEntry,
   })
+  if (hasImport) {
+    const { program } = parse(updated, { plugins: ['typescript'], sourceType: 'module' })
+    traverse(program, (node, ancestors) => {
+      const parent = ancestors.at(-1)?.node
+      if (
+        node.type === 'Identifier' &&
+        node.name === fragment.importName &&
+        parent &&
+        isReferenced(node, parent, ancestors.at(-2)?.node)
+      ) {
+        throw new Error(
+          `Unable to remove ${fragment.blockName} safely. Its import is still referenced outside the layout registration.`,
+        )
+      }
+    })
+  }
+  return updated
 }
 
 /* Anchor failures are the likeliest way a real consumer project stalls: the file
@@ -380,9 +429,31 @@ const describeFragmentFailure = ({
 }) =>
   [
     `Unable to wire ${filePath}: ${missing}. The file was left unchanged.`,
-    'Apply these edits by hand, then re-run this command:',
+    'Restore the expected structure before retrying, or wire the component manually after copying its source:',
     ...edits.map((edit) => `  ${edit}`),
   ].join('\n')
+
+/* Do not split consumer expressions on commas. Keep comments, nested calls,
+   spreads and spacing untouched. Put any required comma before a line comment. */
+const appendEntry = (source: string, range: DelimiterRange, item: string, multiline: boolean) => {
+  const body = source.slice(range.start + 1, range.end)
+  const code = maskIgnoredSource(body).trimEnd()
+  const separator = code && !code.endsWith(',') ? ',' : ''
+  const separated = body.slice(0, code.length) + separator + body.slice(code.length)
+  const newline = source.includes('\r\n') ? '\r\n' : '\n'
+  const lastLine = separated.slice(separated.lastIndexOf('\n') + 1)
+  const line = multiline ? item : `  ${item},`
+  let replacement: string
+  if (separated.includes('\n') && !lastLine.trim()) {
+    replacement = separated + line + newline + lastLine
+  } else if (multiline) {
+    replacement = separated.trimEnd() + newline + line + newline
+  } else {
+    const gap = separated && !/\s$/.test(separated) ? ' ' : ''
+    replacement = separated + gap + item + (code.endsWith(',') ? ',' : '')
+  }
+  return source.slice(0, range.start + 1) + replacement + source.slice(range.end)
+}
 
 const applyRenderBlocksFragment = (
   source: string,
@@ -410,7 +481,7 @@ const applyRenderBlocksFragment = (
     describeMissingAnchor: () =>
       describeFailure(`the insertion anchor "${renderBlocksAnchor}" is missing`),
     isPresent: (current) => hasNamedImport(current, fragment.importName, fragment.importPath),
-    line: importLine,
+    line: source.includes('\r\n') ? importLine + '\r' : importLine,
     source,
   })
   const objectRange = findRenderBlocksObject(sourceWithImport)
@@ -420,7 +491,7 @@ const applyRenderBlocksFragment = (
   }
 
   if (
-    hasDirectObjectEntry({
+    directObjectEntry({
       importName: fragment.importName,
       key: fragment.blockSlug,
       range: objectRange,
@@ -430,17 +501,13 @@ const applyRenderBlocksFragment = (
     return sourceWithImport
   }
 
-  const closingLineStart = sourceWithImport.lastIndexOf('\n', objectRange.end - 1) + 1
-
-  /* An empty object written as `= {}` puts its closing brace on the same line as
-     its opening one, so there is no line above the brace to insert into —
-     inserting there would put the entry above the declaration and produce a file
-     that does not parse. Break the object open instead. */
-  if (sourceWithImport.slice(closingLineStart, objectRange.end).trim() !== '') {
-    return `${sourceWithImport.slice(0, objectRange.end)}\n${propertyLine}\n${sourceWithImport.slice(objectRange.end)}`
+  const key = { object: objectRange, propertyName: fragment.blockSlug, source: sourceWithImport }
+  if (findDirectProperty(key) || findDirectShorthand(key)) {
+    throw new Error(
+      `Unable to wire ${filePath}: blockComponents already maps "${fragment.blockSlug}" to another renderer. Resolve the conflict before retrying.`,
+    )
   }
-
-  return `${sourceWithImport.slice(0, closingLineStart)}${propertyLine}\n${sourceWithImport.slice(closingLineStart)}`
+  return appendEntry(sourceWithImport, objectRange, propertyLine, true)
 }
 
 const applyPagesLayoutFragment = (
@@ -464,36 +531,26 @@ const applyPagesLayoutFragment = (
     describeMissingAnchor: () =>
       describeFailure(`the insertion anchor "${pagesAnchor}" is missing`),
     isPresent: (current) => hasNamedImport(current, fragment.importName, fragment.importPath),
-    line: importLine,
+    line: source.includes('\r\n') ? importLine + '\r' : importLine,
     source,
   })
-  const blocksRange = findPagesLayoutBlocks(sourceWithImport)
+  const {
+    range: blocksRange,
+    issue,
+    entry,
+  } = inspectPagesLayout(sourceWithImport, fragment.blockName, hasImportOnDisk)
+  if (issue) throw new Error(`Unable to wire ${filePath}: ${issue}. The file was left unchanged.`)
 
   if (!blocksRange) {
     throw new Error(describeFailure('the "layout" field\'s blocks: [] list could not be read'))
   }
 
-  if (
-    hasDirectArrayIdentifier({
-      identifier: fragment.blockName,
-      range: blocksRange,
-      source: sourceWithImport,
-    })
-  ) {
-    return sourceWithImport
-  }
+  if (entry) return sourceWithImport
 
-  const currentEntries = sourceWithImport
-    .slice(blocksRange.start + 1, blocksRange.end)
-    .split(',')
-    .map((entry) => entry.trim())
-    .filter(Boolean)
-  const replacement = [...currentEntries, fragment.blockName].join(', ')
-
-  return `${sourceWithImport.slice(0, blocksRange.start + 1)}${replacement}${sourceWithImport.slice(blocksRange.end)}`
+  return appendEntry(sourceWithImport, blocksRange, fragment.blockName, false)
 }
 
-export const applyPayloadFragments = async (
+export const preparePayloadFragments = async (
   cwd: string,
   fragments: PayloadFragment[],
   hostFiles: ResolvedHostFiles = CANONICAL_HOST_FILES,
@@ -505,9 +562,9 @@ export const applyPayloadFragments = async (
   for (const fragment of fragments) {
     const projectPath = { ...hostFiles, ...editorHosts }[fragment.kind]
     const filePath = getAbsolutePath(cwd, projectPath)
-    const existing =
-      sources.get(projectPath) ?? (await readSafeProjectFile({ cwd, filePath }))
+    const existing = sources.get(projectPath) ?? (await readSafeProjectFile({ cwd, filePath }))
     originalSources.set(projectPath, originalSources.get(projectPath) ?? existing)
+    assertPageImportShape(existing, fragment, projectPath)
     const updated =
       fragment.kind === 'renderBlocks'
         ? applyRenderBlocksFragment(existing, fragment, hostFiles.renderBlocks)
@@ -519,18 +576,48 @@ export const applyPayloadFragments = async (
     touchedFiles.add(projectPath)
   }
 
-  await commitFileChanges(
-    [...sources.entries()]
-      .filter(([projectPath, content]) => content !== originalSources.get(projectPath))
-      .map(([projectPath, content]) => ({
-        content,
-        filePath: getAbsolutePath(cwd, projectPath),
-      })),
-    { cwd },
-  )
-
-  return normalizeFileList([...touchedFiles])
+  const changes = [...sources].flatMap(([projectPath, content]) => {
+    const original = originalSources.get(projectPath)!
+    if (original === content) return []
+    // Keep text-anchored patches, but reject invalid output (e.g. duplicate
+    // import bindings) before touching the registry or any project file.
+    try {
+      parse(content, {
+        sourceType: 'module',
+        plugins: projectPath.endsWith('.tsx') ? ['typescript', 'jsx'] : ['typescript'],
+      })
+    } catch (error) {
+      throw new Error(
+        `Unable to wire ${projectPath}: proposed edits do not parse. ${error instanceof Error ? error.message : error}`,
+      )
+    }
+    return [{ content, filePath: getAbsolutePath(cwd, projectPath), original, projectPath }]
+  })
+  return { changes, touchedFiles: normalizeFileList([...touchedFiles]) }
 }
+
+export const applyPreparedPayloadFragments = async (
+  cwd: string,
+  prepared: Awaited<ReturnType<typeof preparePayloadFragments>>,
+) => {
+  // Registry/dependency installs run between preflight and this commit. Never
+  // replace a changed host with a stale copy planned before they ran.
+  for (const { filePath, original, projectPath } of prepared.changes) {
+    if ((await readSafeProjectFile({ cwd, filePath })) !== original) {
+      throw new Error(
+        `${projectPath} changed after preflight. Review the new wiring and retry. No planned host edits were applied.`,
+      )
+    }
+  }
+  await commitFileChanges(prepared.changes, { cwd })
+  return prepared.touchedFiles
+}
+
+export const applyPayloadFragments = async (
+  cwd: string,
+  fragments: PayloadFragment[],
+  hostFiles: ResolvedHostFiles = CANONICAL_HOST_FILES,
+) => applyPreparedPayloadFragments(cwd, await preparePayloadFragments(cwd, fragments, hostFiles))
 
 /* Exact inverse of applyPayloadFragments: unregister the block and drop the
    import it added. Missing wiring is not an error — removal has to be as
@@ -548,9 +635,9 @@ export const preparePayloadFragmentRemoval = async (
   for (const fragment of fragments) {
     const projectPath = { ...hostFiles, ...editorHosts }[fragment.kind]
     const filePath = getAbsolutePath(cwd, projectPath)
-    const existing =
-      sources.get(projectPath) ?? (await readSafeProjectFile({ cwd, filePath }))
+    const existing = sources.get(projectPath) ?? (await readSafeProjectFile({ cwd, filePath }))
     originalSources.set(projectPath, originalSources.get(projectPath) ?? existing)
+    assertPageImportShape(existing, fragment, projectPath)
     const updated =
       fragment.kind === 'renderBlocks'
         ? removeRenderBlocksFragment(existing, fragment)
@@ -611,7 +698,7 @@ export const verifyInstalledPayloadFragments = async ({
         filePath: getAbsolutePath(cwd, hostFiles.renderBlocks),
       })
 
-      if (!hasNamedImport(renderBlocksSource, fragment.importName, fragment.importPath)) {
+      if (pageImportState(renderBlocksSource, fragment) !== 'present') {
         missingFragments.push(`renderBlocks.import:${fragment.importName}`)
       }
 
@@ -619,7 +706,7 @@ export const verifyInstalledPayloadFragments = async ({
 
       if (
         !blockComponents ||
-        !hasDirectObjectEntry({
+        !directObjectEntry({
           importName: fragment.importName,
           key: fragment.blockSlug,
           range: blockComponents,
@@ -636,20 +723,15 @@ export const verifyInstalledPayloadFragments = async ({
         filePath: getAbsolutePath(cwd, hostFiles.pagesLayout),
       })
 
-      if (!hasNamedImport(pagesSource, fragment.importName, fragment.importPath)) {
+      const hasImport = pageImportState(pagesSource, fragment) === 'present'
+      if (!hasImport) {
         missingFragments.push(`pagesLayout.import:${fragment.importName}`)
       }
 
-      const blocksRange = findPagesLayoutBlocks(pagesSource)
+      const { entry, issue } = inspectPagesLayout(pagesSource, fragment.blockName, hasImport)
+      if (issue) missingFragments.push(`pagesLayout.unsupported: ${issue}`)
 
-      if (
-        !blocksRange ||
-        !hasDirectArrayIdentifier({
-          identifier: fragment.blockName,
-          range: blocksRange,
-          source: pagesSource,
-        })
-      ) {
+      if (!entry) {
         missingFragments.push(`pagesLayout.block:${fragment.blockName}`)
       }
     }

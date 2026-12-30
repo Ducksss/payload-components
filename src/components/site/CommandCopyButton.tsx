@@ -18,6 +18,7 @@ type CommandCopyButtonProps = {
   label?: string
   ariaLabel?: string
   trackInstall?: boolean
+  templateSlug?: string
 }
 
 // Fumadocs also visits labelled MDX buttons in markdown route handlers, where
@@ -41,6 +42,7 @@ function CopyButton({
   label: resolvedLabel,
   ariaLabel,
   trackInstall = true,
+  templateSlug,
 }: CommandCopyButtonProps & { label: string }) {
   const primary = emphasis !== 'default'
 
@@ -48,6 +50,7 @@ function CopyButton({
     <button
       type="button"
       data-copy-command={command}
+      data-template-slug={templateSlug}
       data-copy-default-label={resolvedLabel}
       data-cta-level={primary ? 'primary' : 'secondary'}
       data-track-install={trackInstall ? 'true' : undefined}

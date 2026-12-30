@@ -21,7 +21,9 @@ icon: Video
 ## Content model
 
 The first four fields come from the shared `heroFields` base. `video`, `poster`, and `proofItems`
-define this full-bleed media variant.
+define this full-bleed media variant. Start with a poster alone. When your Media collection
+accepts video uploads, you can add a video to play behind the headline. The poster remains
+visible for visitors who prefer reduced motion or when the selected upload is not a video.
 
 <TypeTable
   type={{
@@ -32,8 +34,8 @@ define this full-bleed media variant.
       required: true,
       description: 'Supporting copy beneath the headline.',
     },
-    links: { type: 'array', required: true, description: 'One or two CTA links (min 1, max 2).' },
-    video: { type: 'upload', required: true, description: 'Background video uploaded to Media.' },
+    links: { type: 'array', description: 'Up to two optional CTA links.' },
+    video: { type: 'upload', description: 'Optional background video uploaded to Media.' },
     poster: {
       type: 'upload',
       required: true,

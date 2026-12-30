@@ -1,39 +1,80 @@
 import type { TemplatePage, TemplateShowcase } from './types'
 
 import { agencyStudioTemplate } from './agency-studio'
+import { architectureOfficeTemplate } from './architecture-office'
+import { ceramicsShopTemplate } from './ceramics-shop'
+import { cinemaProgramTemplate } from './cinema-program'
 import { civicCouncilTemplate } from './civic-council'
+import { classicGarageTemplate } from './classic-garage'
+import { templateBlockSetCommand } from './commands'
 import { commerceBrandTemplate } from './commerce-brand'
+import { danceStudioTemplate } from './dance-studio'
+import { developerToolsTemplate } from './developer-tools'
+import { editorialMagazineTemplate } from './editorial-magazine'
 import { educationCourseTemplate } from './education-course'
 import { eventConferenceTemplate } from './event-conference'
+import { fashionLabelTemplate } from './fashion-label'
 import { fintechTrustTemplate } from './fintech-trust'
+import { floralStudioTemplate } from './floral-studio'
+import { gelatoShopTemplate } from './gelato-shop'
 import { healthcareClinicTemplate } from './healthcare-clinic'
+import { hotelRetreatTemplate } from './hotel-retreat'
 import { marketplaceWholesaleTemplate } from './marketplace-wholesale'
 import { musicArtistTemplate } from './music-artist'
 import { nonprofitCauseTemplate } from './nonprofit-cause'
+import { outdoorAdventureTemplate } from './outdoor-adventure'
+import { petCareTemplate } from './pet-care'
+import { planetariumShowTemplate } from './planetarium-show'
 import { portfolioSoloTemplate } from './portfolio-solo'
+import { railJourneyTemplate } from './rail-journey'
 import { realEstateListingTemplate } from './real-estate-listing'
+import { recipeJournalTemplate } from './recipe-journal'
 import { restaurantBistroTemplate } from './restaurant-bistro'
+import { runningClubTemplate } from './running-club'
 import { saasLaunchTemplate } from './saas-launch'
+import { surfSchoolTemplate } from './surf-school'
 import { tradeServiceTemplate } from './trade-service'
+import { typeFoundryTemplate } from './type-foundry'
+import { watchAtelierTemplate } from './watch-atelier'
 
 /* Canonical, curated order for /templates. Definitions stay pure data; React
  * lookups (demo twins, shells) live in src/components/site/templates/. */
 export const templateShowcases: readonly TemplateShowcase[] = [
-  saasLaunchTemplate,
+  planetariumShowTemplate,
+  gelatoShopTemplate,
+  watchAtelierTemplate,
+  danceStudioTemplate,
+  railJourneyTemplate,
+  classicGarageTemplate,
+  floralStudioTemplate,
+  typeFoundryTemplate,
+  recipeJournalTemplate,
+  surfSchoolTemplate,
+  outdoorAdventureTemplate,
+  petCareTemplate,
+  developerToolsTemplate,
+  ceramicsShopTemplate,
+  cinemaProgramTemplate,
+  hotelRetreatTemplate,
+  editorialMagazineTemplate,
+  runningClubTemplate,
+  fashionLabelTemplate,
+  architectureOfficeTemplate,
   agencyStudioTemplate,
-  commerceBrandTemplate,
-  eventConferenceTemplate,
-  fintechTrustTemplate,
-  portfolioSoloTemplate,
-  nonprofitCauseTemplate,
-  educationCourseTemplate,
-  healthcareClinicTemplate,
-  tradeServiceTemplate,
   restaurantBistroTemplate,
-  realEstateListingTemplate,
+  educationCourseTemplate,
+  saasLaunchTemplate,
   musicArtistTemplate,
   marketplaceWholesaleTemplate,
+  portfolioSoloTemplate,
+  nonprofitCauseTemplate,
+  commerceBrandTemplate,
+  fintechTrustTemplate,
+  healthcareClinicTemplate,
   civicCouncilTemplate,
+  realEstateListingTemplate,
+  eventConferenceTemplate,
+  tradeServiceTemplate,
 ]
 
 export const templatesBySlug: Record<string, TemplateShowcase> = Object.fromEntries(
@@ -94,7 +135,7 @@ export function templateStarterInstallCommand(template: TemplateShowcase) {
 /* Installs every block the concept composes, wired, in one command. It does not
  * seed the curated content — see TEMPLATE_CONCEPT_DISCLOSURE. */
 export function templateInstallCommand(template: Pick<TemplateShowcase, 'slug'>) {
-  return `npx payload-components add-template ${template.slug}`
+  return templateBlockSetCommand(template.slug)
 }
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/

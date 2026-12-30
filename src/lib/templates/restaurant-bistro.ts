@@ -3,18 +3,7 @@ import type { TemplateShowcase } from './types'
 /* Restaurant — "Tansy", a fictional dining room in the fictional harbour town
  * of Porthmere.
  *
- * Art direction: the hospitality register — a candlelit room. Warm cream
- * paper, deep umber ink, one burnt-copper accent, and a menu set in serif.
- * The interesting problem is low light on a forced-light site, and it is
- * solved by inversion of where the light lives: the PAGE stays warm cream
- * paper, and the candlelight lives in the things on it — every token-painted
- * image plate is a small dark still with a candle-glow pooled in it, each
- * page carries exactly one night band (the room after dark), and the tone
- * bands deepen the same cream the way light falls off across a table. Type
- * does the rest: headlines, dish names, and pull quotes move to the serif the
- * site already loads, so every page reads as a written menu — which is the
- * fiction (the menu is written at four, daily, by hand). The reservation is
- * the one action everything points at: ring before six.
+ * The cream menu sits alongside low-light photography of the kitchen and service.
  *
  *   Home            the room, tonight's cooking, and the phone number —
  *                   everything needed to decide to ring
@@ -50,10 +39,101 @@ import type { TemplateShowcase } from './types'
  * Tansy shell and theme. */
 
 export const restaurantBistroTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'Diners and pendant lanterns in a softly lit dining room.',
+      height: 820,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/supper.webp',
+      provenance:
+        'Yui Amari — https://unsplash.com/photos/a-bustling-restaurant-interior-with-a-bar-and-decorative-lighting-Rpw5dto_LP4',
+      width: 1280,
+    },
+    {
+      alt: 'Finishing a course with a spoon and kitchen tweezers.',
+      height: 1090,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/saucing.webp',
+      provenance:
+        'Alfonso Betancourt — https://unsplash.com/photos/chef-garnishing-a-small-dish-with-fresh-greens-Bq44jpoeFf4',
+      width: 1030,
+    },
+    {
+      alt: 'A small dining room set for supper in the light of wall lamps.',
+      height: 1170,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/tables.webp',
+      provenance:
+        'Joseph Sung — https://unsplash.com/photos/restaurant-dining-room-with-tables-and-chairs-4OcwZ7SwsJI',
+      width: 1910,
+    },
+    {
+      alt: 'A fillet of fish served on a white plate.',
+      height: 650,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/fish.webp',
+      provenance:
+        'Nima Naseri — https://unsplash.com/photos/a-white-plate-topped-with-fish-and-vegetables-RAUGKcReU8A',
+      width: 860,
+    },
+    {
+      alt: 'A cook adding the final sprig of herbs to a seafood dish.',
+      height: 930,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/garnish.webp',
+      provenance:
+        'Alfonso Betancourt — https://unsplash.com/photos/chef-garnishing-a-delicate-seafood-dish-with-herbs-8jdHX286teU',
+      width: 1060,
+    },
+    {
+      alt: 'A glass of sparkling wine and a small plate in a patch of afternoon sun.',
+      height: 800,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/wine.webp',
+      provenance:
+        'Alexandra Leru — https://unsplash.com/photos/a-glass-of-wine-sitting-on-top-of-a-table-KzYsDazw9Ks',
+      width: 1050,
+    },
+    {
+      alt: 'Beef being basted with pan juices.',
+      height: 840,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/main.webp',
+      provenance:
+        'jirayu koontholjinda — https://unsplash.com/photos/person-holding-stainless-steel-fork-and-knife-slicing-meat-on-black-ceramic-plate-gfraywnI42s',
+      width: 1050,
+    },
+    {
+      alt: 'Dressing a plate of greens in the kitchen.',
+      height: 740,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/greens.webp',
+      provenance:
+        'Alfonso Betancourt — https://unsplash.com/photos/chef-carefully-plating-a-gourmet-dish-with-tweezers-q4nWGwVM2Vk',
+      width: 840,
+    },
+    {
+      alt: 'A long table laid with wine glasses by the bar.',
+      height: 900,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/wine-bar.webp',
+      provenance:
+        'Peter Muniz — https://unsplash.com/photos/dining-table-set-in-restaurant-_j7dWgwhkPI',
+      width: 1070,
+    },
+    {
+      alt: 'Blue banquettes by the dining room window.',
+      height: 800,
+      license: 'Unsplash License',
+      path: '/templates/restaurant-bistro/booth.webp',
+      provenance:
+        'Klara Kulikova — https://unsplash.com/photos/white-round-table-with-chairs-yjQDnOhGE34',
+      width: 900,
+    },
+  ],
   category: 'restaurant',
   description:
-    'Tansy is a fictional 38-seat dining room in the fictional harbour town of Porthmere: a menu written at four each afternoon after the boats come in, a zinc counter, and a phone number you ring before six. The concept owns the hospitality register — candlelit warm cream, deep umber ink, one burnt-copper accent, and headlines set in a menu serif — across five pages: Home, Menu, Private dining, Our story, and Find us, with the reservation as the one action everything points at. Composed entirely from blocks in the open registry.',
+    'Tansy is a fictional dining room in Porthmere. Photographs follow the evening from the kitchen to the counter. Guests can read the day’s menu, meet the team, explore private dining and find a number to call for a table.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Menu', path: 'menu' },
@@ -69,43 +149,25 @@ export const restaurantBistroTemplate: TemplateShowcase = {
       path: '',
       sections: [
         {
-          /* The quietest hero in the registry, which is the right one: a
-           * dining room of this register does not shout, it states. The theme
-           * gives the home hero its own id ('welcome', interior pages keep
-           * 'hero') and the fullest version of the candle wash — a warm glow
-           * rising from the FOOT of the band, because candlelight comes from
-           * low, with a hairline at the bottom so the band reads as the front
-           * of a menu card rather than a gap. The serif headline carries it.
-           * The proof chips are restyled into the classic menu-foot line —
-           * plain type separated by copper diamonds. Both CTAs map to real
-           * routes: Book a table → visit, Tonight's menu → menu. */
           componentSlug: 'hero-basic',
           content: {
             description:
-              'A small room on Weir Street, ten years old this autumn. Etta cooks whatever the boats and the morning market hand her; Joan will find you a table if there is one to find. Dinner from six, Wednesday to Sunday.',
-            eyebrow: 'Tansy · Porthmere',
+              'Our menu follows the morning catch. We write it at four and serve dinner from six.',
+            eyebrow: 'Porthmere, on the coast',
             links: [
               { link: { appearance: 'default', label: 'Book a table' } },
               { link: { appearance: 'outline', label: 'Tonight’s menu' } },
             ],
             proofItems: [
-              { label: 'Dinner from six' },
-              { label: '38 seats, 8 at the counter' },
-              { label: 'The menu is written at four' },
+              { label: 'Wednesday to Sunday' },
+              { label: '4 Weir Street, Porthmere' },
+              { label: 'Reservations 01632 960 447' },
             ],
             title: 'A dining room by the harbour wall.',
           },
           id: 'welcome',
         },
         {
-          /* The concept's first picture, so it has to establish the whole
-           * visual grammar: the 16/7 plate is repainted by the theme as a
-           * candlelit still — a deep umber field with the glow pooled low
-           * left, where the counter lamp sits in the fiction. On the muted
-           * band (a deeper sheet of the same cream) the dark plate reads as a
-           * window into the low-lit room, while the page around it stays
-           * paper. The clock Joan refuses to fix stays: it is the single
-           * detail every reader remembers. */
           componentSlug: 'content-image-lead',
           content: {
             eyebrow: 'The room',
@@ -124,14 +186,6 @@ export const restaurantBistroTemplate: TemplateShowcase = {
           tone: 'muted',
         },
         {
-          /* Three dishes with plates — the home page is allowed pictures of
-           * the food where the Menu page deliberately is not (see that page's
-           * swap note). Each row's still is lit from a different corner via
-           * per-section glow variables, so the three plates read as three
-           * moments in one room rather than one image copied down the page.
-           * Dish names take the serif, so the row titles read as menu
-           * entries. "Roughly" in the eyebrow is doing real work: the fiction
-           * is a daily menu, so nothing on this page can promise a dish. */
           componentSlug: 'content-rows',
           content: {
             eyebrow: 'Tonight, roughly',
@@ -298,17 +352,6 @@ export const restaurantBistroTemplate: TemplateShowcase = {
           id: 'hero',
         },
         {
-          /* SWAPPED from content-rows. Two reasons. First, the wave-0 page
-           * ran two identical content-rows blocks back to back — seven
-           * near-identical photo plates in a row, which is the "second moving
-           * strip" problem in another costume. Second, and more importantly,
-           * photographing every starter CONTRADICTS the fiction: this menu is
-           * written by hand at four and dead by ten — it is type, not a photo
-           * shoot. content-stats without icons renders exactly a set menu
-           * card: dish names in serif over short descriptions, three to a
-           * line, with the arrow list underneath restyled as the kitchen's
-           * margin notes. The Menu page becomes the most typographic page in
-           * the gallery, which is the thesis of the whole concept. */
           componentSlug: 'content-stats',
           content: {
             eyebrow: 'To start',
@@ -358,14 +401,6 @@ export const restaurantBistroTemplate: TemplateShowcase = {
           id: 'to-start',
         },
         {
-          /* The page's ONE image band, kept on rows because the mains earn
-           * pictures the starters do not: they come off a wood fire, and the
-           * fire is the kitchen's heart. On the muted band the theme lights
-           * these three plates hotter and lower than anywhere else on the
-           * site — ember plates, the glow sitting at the bottom edge like
-           * coals. Note the garden plate is priced by conversation, not by a
-           * number: "ask Joan when you book" is the concept's whole approach
-           * to money. */
           componentSlug: 'content-rows',
           content: {
             eyebrow: 'From the fire',
@@ -528,12 +563,6 @@ export const restaurantBistroTemplate: TemplateShowcase = {
           id: 'hero',
         },
         {
-          /* content-image-frame nests a plate inside a plate, and the theme
-           * uses that literally: the outer plate is the dark landing at the
-           * top of the chandlery stair, the inner one the lit room seen
-           * through the doorway — one long glow down the middle where the
-           * table runs. It is the most cinematic image on the concept, and it
-           * is built entirely from tokens. */
           componentSlug: 'content-image-frame',
           content: {
             eyebrow: 'One table',
@@ -696,13 +725,6 @@ export const restaurantBistroTemplate: TemplateShowcase = {
           id: 'hero',
         },
         {
-          /* Etta's voice, once, at length — the only first-person quote on
-           * the site, so it carries the founding idea. The 4/3 plate beside
-           * it is lit high and soft (afternoon light, not service light: the
-           * menu is written at four). logoLabel is deliberately omitted: a
-           * wordmark sliver under a chef's own words would be nonsense — the
-           * citation stands alone, and the theme closes the quote with a
-           * short copper rule instead. */
           componentSlug: 'content-quote',
           content: {
             citation: 'Etta Voss, chef and co-owner',
@@ -719,15 +741,6 @@ export const restaurantBistroTemplate: TemplateShowcase = {
           id: 'the-idea',
         },
         {
-          /* Six people, on the muted band. The twins hide each person's ROLE
-           * behind a hover reveal and dangle a dead "Profile" link — on a
-           * page about who feeds you, the role is the point, so the theme
-           * pins the roles visible, deletes the dead link and the `_01`
-           * portfolio ordinals, and sets the names in serif like place cards.
-           * The portrait plates step down from h-96 and each one is lit from
-           * a different side, six candlelit figures rather than six copies of
-           * one. Roles are floor-language, not job titles: "The fire", "The
-           * counter". */
           componentSlug: 'team-grid',
           content: {
             description:
@@ -803,12 +816,6 @@ export const restaurantBistroTemplate: TemplateShowcase = {
           id: 'the-suppliers',
         },
         {
-          /* The story page's night band, and the theme's best joke played
-           * straight: "Porthmere keeps the lights on" sits on the umber band
-           * and the avatar row beneath it is repainted as a line of small lit
-           * windows — the town at dusk, built from the same glow recipe as
-           * the plates. Seven names, all of them people who already exist
-           * elsewhere in the fiction. */
           componentSlug: 'content-community',
           content: {
             avatars: [
@@ -983,15 +990,15 @@ export const restaurantBistroTemplate: TemplateShowcase = {
       title: 'Tansy — Find us',
     },
   ],
-  revision: 1,
+  revision: 2,
   schemaVersion: 1,
   slug: 'restaurant-bistro',
   status: 'concept',
   summary:
-    'A fictional 38-seat harbour-town dining room where the menu is written at four each afternoon — the hospitality register: candlelit, unhurried, food-first, built around a menu and a phone number.',
+    'A 38-seat dining room in a fictional harbour town. Guests can see the food, read the menu and call for a table.',
   theme: {
     description:
-      'Candlelit warm cream and deep umber ink with one burnt-copper accent — the low light lives in the token-painted plates and one night band per page, the type is a generous menu serif, and the rhythm is a room that runs one sitting a night.',
+      'A candlelit dining room fills the cover. Inside, cream menu paper, copper details and a delicate serif frame photographs of the kitchen at work.',
     id: 'restaurant-bistro',
     swatches: ['#f9f3e6', '#2c1d12', '#913c08'],
   },

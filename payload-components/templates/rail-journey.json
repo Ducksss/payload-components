@@ -1,0 +1,498 @@
+{
+  "category": "rail",
+  "components": [
+    "content-columns",
+    "content-image-lead",
+    "content-rows",
+    "feature-cards-media",
+    "hero-video"
+  ],
+  "description": "Natsushio Railway follows a writer along an imaginary Japanese coastal railway. A station diagram opens three illustrated chapters, with photographs and a travel diary from the morning harbour to the last light on the water.",
+  "pages": [
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "feature-cards-media",
+        "content-image-lead"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "title": "The Seaside Local",
+              "description": "Three stops along the coast of Japan, from the morning fish market to the last light on the water.",
+              "links": [],
+              "proofItems": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "A day on the Natsushio line",
+              "title": "The seat by the window",
+              "paragraphs": [
+                {
+                  "text": "I found a green paper ticket in my grandfather’s desk. The date had faded, but I could still read the names at either end. Minato to Shiosaki, on the little railway beside the sea."
+                },
+                {
+                  "text": "On the first Saturday of summer I took a notebook and a camera and set off to ride the length of the line. I got off every time the train stopped."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "eyebrow": "Pages from the diary",
+              "title": "One Saturday in June",
+              "description": "The line and these diary times are fictional. Each chapter follows a different stop.",
+              "items": [
+                {
+                  "title": "08:10 / Minato",
+                  "description": "Baskets of silver fish, a row of blue awnings and the first train along the bay.",
+                  "image": null
+                },
+                {
+                  "title": "11:35 / Sakamichi",
+                  "description": "A bakery at the foot of the hill and a view across the rooftops from the last bend.",
+                  "image": null
+                },
+                {
+                  "title": "15:20 / Shiosaki",
+                  "description": "The last platform, a wide strip of sand and the silhouette of a tower at sunset.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "The local",
+              "title": "Green below the windows",
+              "paragraphs": [
+                {
+                  "text": "The train is green and cream, the colour of a melon soda with a scoop of ice cream. You can pick it out between the houses from halfway up the hill."
+                },
+                {
+                  "text": "Inside there are two long benches. Sit facing inland and the sea appears in the opposite windows, one small picture after another."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "coast",
+          "route"
+        ]
+      },
+      "label": "The line",
+      "path": "",
+      "title": "Natsushio Railway — The Seaside Local"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "content-rows",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "N01 / Travel diary / 08:10",
+              "title": "Minato",
+              "description": "Baskets of silver fish, a row of blue awnings and the first train along the bay.",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Off the train",
+              "title": "The harbour wakes up",
+              "paragraphs": [
+                {
+                  "text": "The ticket window is still closed when I get to Minato. Across the road, the fish shops have been open for hours. A woman in a rubber apron winds a green hose back onto its hook."
+                },
+                {
+                  "text": "My grandfather used to buy a paper cone of tiny fried fish here. I find the same shop by the lettering on the curtain. The cone is a little smaller than I remember."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Around Minato",
+              "title": "Before the whistle",
+              "paragraphs": [
+                {
+                  "text": "There’s time for a short circuit of the harbour while the morning train waits under the long roof."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Down to the boats",
+                  "description": "From the top of the stairs, the masts in the marina look like a second set of rails. A striped parasol makes its way through the trees ahead of me."
+                },
+                {
+                  "title": "The fish shop curtain",
+                  "description": "A basket leans against the door and the smell of charcoal drifts into the street. Inside, somebody is folding paper cones for the next batch."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "From the camera roll",
+              "title": "The driver’s white gloves",
+              "paragraphs": [
+                {
+                  "text": "The driver takes a folded sheet from a clip beside the windscreen, checks it and puts it back. From my seat behind the cab I can see the green of the hills reflected in the glass."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Inside my notebook / N01",
+              "title": "A paper cone, folded flat",
+              "paragraphs": [
+                {
+                  "text": "A translucent mark in one corner has survived three changes of notebook. Even now it smells faintly of the sea."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "station"
+        ]
+      },
+      "label": "Minato",
+      "path": "minato",
+      "title": "Natsushio Railway — Minato"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "content-rows",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "N02 / Travel diary / 11:35",
+              "title": "Sakamichi",
+              "description": "A bakery at the foot of the hill and a view across the rooftops from the last bend.",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Off the train",
+              "title": "Up the long slope",
+              "paragraphs": [
+                {
+                  "text": "The middle station has a wooden bench and a fan that turns very slowly. Opposite the gate a narrow lane climbs between houses. It looks short until you reach the first corner."
+                },
+                {
+                  "text": "I used to count the steps in tens. Today I stop wherever a gap between two houses shows a little more blue. The same train passes below me twice."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Around Sakamichi",
+              "title": "Two reasons to stop",
+              "paragraphs": [
+                {
+                  "text": "An extra hour between trains means a paper bag of warm bread and a seat at the top of the hill."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Through the bakery curtain",
+                  "description": "The baker cuts two thick slices from a square loaf, spreads one with orange marmalade and wraps them together in thin white paper."
+                },
+                {
+                  "title": "Above the tiled roofs",
+                  "description": "From a stone wall at the top of the lane, the little town sorts itself into layers. First come grey tiles, then the railway wires, then the water."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "From the camera roll",
+              "title": "A pair of red lights",
+              "paragraphs": [
+                {
+                  "text": "On the way down I hear a bell from behind the garden walls. At the crossing, a green carriage glides by so close that I can read the title of a book on a passenger’s lap."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Inside my notebook / N02",
+              "title": "A square of waxed paper",
+              "paragraphs": [
+                {
+                  "text": "I drew the bend in the street on the back of the wrapper. The marmalade left a small amber sun above the roofs."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "station"
+        ]
+      },
+      "label": "Sakamichi",
+      "path": "sakamichi",
+      "title": "Natsushio Railway — Sakamichi"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "content-rows",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "N03 / Travel diary / 15:20",
+              "title": "Shiosaki",
+              "description": "The last platform, a wide strip of sand and the silhouette of a tower at sunset.",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Off the train",
+              "title": "Where the rails end",
+              "paragraphs": [
+                {
+                  "text": "At Shiosaki the driver walks through the carriage to the cab at the other end. For the first time all day, the sea is louder than the train."
+                },
+                {
+                  "text": "A few people stay on the platform to watch the local go back. A boy with a red bucket waves until the last carriage disappears behind the houses."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Around Shiosaki",
+              "title": "An afternoon by the water",
+              "paragraphs": [
+                {
+                  "text": "By the time I reach the sand the hills are turning pale. The boards and the umbrellas are the brightest things on the beach."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Across the coast road",
+                  "description": "The crossing bell goes quiet. The black and yellow stripes of the signal pole make a sharp edge against the blue water."
+                },
+                {
+                  "title": "On the beach",
+                  "description": "A surfer stands ankle-deep for a long time, watching the white lines come in. Then she tucks the board under one arm and wades out."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "From the camera roll",
+              "title": "One light on the island",
+              "paragraphs": [
+                {
+                  "text": "From the beach the tower looks small enough to hold between two fingers. The sky changes colour several times before its light comes on. I finish the last of the bread."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Inside my notebook / N03",
+              "title": "A line of sand",
+              "paragraphs": [
+                {
+                  "text": "The spine of the book still drops a few grains whenever I open it to this page. I stopped trying to shake them out."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "station"
+        ]
+      },
+      "label": "Shiosaki",
+      "path": "shiosaki",
+      "title": "Natsushio Railway — Shiosaki"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "feature-cards-media",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "Travel journal / Return journey",
+              "title": "Back along the bay",
+              "description": "Words and photographs from the other side of the carriage, after a day at the sea.",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Shiosaki, early evening",
+              "title": "The view in reverse",
+              "paragraphs": [
+                {
+                  "text": "I meant to sleep on the way home. I put the notebook away, rested my head against the cool end of the seat and closed my eyes."
+                },
+                {
+                  "text": "Then someone said, “Look.” Through the square of glass in the door I saw a fishing boat moving at exactly our speed. For a minute it seemed to be tied to the train."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "eyebrow": "Three frames",
+              "title": "Things I missed this morning",
+              "items": [
+                {
+                  "title": "Above the roof",
+                  "description": "The arm that touches the wire folds like a pair of scissors. It makes a black signature across the last pale patch of sky.",
+                  "image": null
+                },
+                {
+                  "title": "Inside the carriage",
+                  "description": "The seats are the colour of an apricot. A passenger at the far end turns a page each time we pass a crossing.",
+                  "image": null
+                },
+                {
+                  "title": "Between the curtains",
+                  "description": "The horizon holds still while the foreground runs by. In the window, the sea looks like a picture hung on a wall.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Minato, after sunset",
+              "title": "The bench at the end",
+              "paragraphs": [
+                {
+                  "text": "On the platform I wait to watch the train leave again. Somebody has left a small straw hat on the bench beside me."
+                },
+                {
+                  "text": "I take out the old ticket and lay it on the last page of the notebook. In blue ink I write the same two names in the opposite order."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Colophon",
+              "title": "About this journey",
+              "paragraphs": [
+                {
+                  "text": "Natsushio Railway is an imaginary line inspired by local trains along the coast of Japan. Its stations and diary times belong to the story. For actual travel, check the local operator’s published timetable."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "journal",
+          "observations"
+        ]
+      },
+      "label": "Journal",
+      "path": "journal",
+      "title": "Natsushio Railway — Travel journal"
+    }
+  ],
+  "revision": 1,
+  "slug": "rail-journey",
+  "summary": "Explore a fictional Japanese seaside railway through a station diagram, three illustrated stops and a return journey in photographs.",
+  "title": "Rail Journey",
+  "version": 1
+}

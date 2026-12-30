@@ -958,7 +958,7 @@ export const eventConferenceTemplate: TemplateShowcase = {
       title: 'Frameworks ’26 — Tickets',
     },
   ],
-  revision: 3,
+  revision: 4,
   schemaVersion: 1,
   slug: 'event-conference',
   status: 'concept',

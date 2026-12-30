@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>Relay FM signal study</title>
+  <defs>
+    <path id="pulse" d="M-100 0C80 0 165 -335 300 -335S480 0 600 0S765 335 900 335S1120 0 1300 0" fill="none" stroke="#11110f" stroke-width="14"/>
+    <g id="wave">
+      <use href="#pulse"/>
+      <use href="#pulse" transform="scale(1 .91)"/>
+      <use href="#pulse" transform="scale(1 .82)"/>
+      <use href="#pulse" transform="scale(1 .73)"/>
+      <use href="#pulse" transform="scale(1 .64)"/>
+      <use href="#pulse" transform="scale(1 .55)"/>
+      <use href="#pulse" transform="scale(1 .46)"/>
+      <use href="#pulse" transform="scale(1 .37)"/>
+      <use href="#pulse" transform="scale(1 .28)"/>
+      <use href="#pulse" transform="scale(1 .19)"/>
+      <use href="#pulse" transform="scale(1 .1)"/>
+    </g>
+  </defs>
+  <rect width="1200" height="900" fill="#ff5e2d"/>
+  <use href="#wave" y="450"/>
+  <path d="M0 450h1200" stroke="#fff" stroke-width="4"/>
+  <circle cx="600" cy="450" r="33" fill="#fff"/>
+  <circle cx="600" cy="450" r="17" fill="#11110f"/>
+</svg>

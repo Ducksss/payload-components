@@ -1,0 +1,916 @@
+[data-template-theme='gelato-shop'] {
+  --cherry: #581335;
+  --sugar: #fff6dc;
+  --berry: #ffb0ca;
+  --mint: #b7e9d6;
+  --lemon: #ffea88;
+  --lettering: var(--font-doppio), system-ui, sans-serif;
+  --script: var(--font-doppio-script), cursive;
+  --edge: max(5vw, (100vw - 82rem)/2);
+  --foreground: var(--cherry);
+  --primary: var(--cherry);
+  --muted-foreground: #53263c;
+  color: var(--cherry);
+  background: var(--sugar);
+  & .doppio-mast {
+    padding: 0.48rem var(--edge) 2.32rem;
+  }
+  & .doppio-mast nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    max-width: 78rem;
+    margin: auto;
+  }
+  & .doppio-mast nav > a:not(.doppio-script) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(1rem, 1.45vw, 1.35rem);
+    font-weight: 650;
+  }
+  & .doppio-script {
+    position: relative;
+    display: inline-block;
+    transform: rotate(-7deg);
+    font: 400 clamp(2.5rem, 4vw, 4.25rem)/1.3 var(--script);
+    letter-spacing: -0.035em;
+  }
+  & .doppio-script svg {
+    position: absolute;
+    top: 104%;
+    left: 0;
+    width: 100%;
+    color: #df4554;
+  }
+  & .doppio-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  & [data-template-canvas] {
+    display: contents;
+  }
+  & [data-template-section] {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  & [data-template-section] > [aria-hidden] > div {
+    padding: clamp(3rem, 7vw, 7.5rem) var(--edge);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  & .doppio-cover {
+    grid-column: 2;
+    grid-row: 1/3;
+    position: relative;
+    min-height: clamp(35rem, 46vw, 46rem);
+  }
+  & .doppio-cover img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .tracking-display,
+  & .doppio-mixer h2 {
+    font: 400 clamp(2.4rem, 4.7vw, 4.65rem)/1.01 var(--lettering);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  & .tracking-eyebrow {
+    padding: 0;
+    border: none;
+    background: none;
+    white-space: normal;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: inherit;
+  }
+  & [data-template-section='awning'] {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    & .tracking-display {
+      font-size: clamp(3rem, 6.4vw, 6.8rem);
+    }
+    & p {
+      font-size: clamp(1.07rem, 1.6vw, 1.45rem);
+      line-height: 1.48;
+      color: inherit;
+    }
+    & > [aria-hidden] > div {
+      padding-bottom: 0;
+    }
+  }
+  & .doppio-cta {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    padding: 2rem var(--edge) clamp(3rem, 7vw, 7.5rem);
+  }
+  & .doppio-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1em;
+    padding: 0.95em 1.6em;
+    font-size: clamp(1.08rem, 1.55vw, 1.45rem);
+    font-weight: 640;
+    background: var(--cherry);
+    color: var(--sugar);
+    border-radius: 9rem;
+  }
+  &[data-doppio-page='home'] {
+    & .doppio-main {
+      grid-template-columns: minmax(0, 34fr) minmax(0, 32fr) minmax(0, 34fr);
+    }
+    & .doppio-cover {
+      grid-column: 1/-1;
+      grid-row: 1/3;
+      min-height: 52vw;
+      background: var(--berry);
+    }
+    & .doppio-cover img {
+      object-position: 50% 34%;
+    }
+    & [data-template-section='awning'],
+    & [data-template-section='awning'] div:not(.tracking-display, .tracking-eyebrow) {
+      display: contents;
+    }
+    & [data-template-section='awning'] .tracking-eyebrow {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: center;
+      align-self: start;
+      z-index: 1;
+      margin-top: 12.3vw;
+      font-size: 1.05vw;
+    }
+    & [data-template-section='awning'] .tracking-display {
+      grid-column: 1;
+      grid-row: 1/3;
+      place-self: center;
+      z-index: 1;
+      transform: rotate(-8deg);
+      font-size: 7.8vw;
+      line-height: 0.9;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0.27vw 0.39vw var(--sugar);
+    }
+    & [data-template-section='awning'] p {
+      grid-column: 3;
+      grid-row: 1;
+      align-self: end;
+      justify-self: center;
+      max-width: 20ch;
+      text-align: center;
+      z-index: 1;
+      font-size: 1.8vw;
+      line-height: 1.34;
+      font-weight: 570;
+    }
+    & .doppio-cta {
+      grid-column: 3;
+      grid-row: 2;
+      place-self: start center;
+      z-index: 1;
+      padding: 2.3vw 0 0;
+    }
+    & .doppio-cta a {
+      font-size: 1.55vw;
+    }
+  }
+  & .doppio-cherries {
+    position: absolute;
+    width: 8.25%;
+    right: 12.75%;
+    top: 11%;
+    transform: rotate(10deg);
+  }
+  & .doppio-sparkles {
+    position: absolute;
+    width: 44%;
+    top: 10%;
+    left: 28%;
+  }
+  & .doppio-mixer {
+    grid-column: 1/-1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    background: var(--mint);
+    padding: clamp(3rem, 7vw, 7.5rem) var(--edge);
+  }
+  & .doppio-mixer h2 {
+    grid-column: 2;
+  }
+  & .doppio-result {
+    grid-row: 1/3;
+    grid-column: 1;
+    align-self: center;
+    text-align: center;
+  }
+  & .doppio-cone {
+    width: clamp(8rem, 20vw, 17rem);
+    margin: auto;
+  }
+}
+
+/* A two-colour shop awning. The scallop width follows each stripe. */
+[data-template-theme='gelato-shop'] {
+  & .doppio-mast {
+    position: relative;
+    z-index: 2;
+  }
+  & .doppio-mast::after {
+    --stripe: clamp(1.9rem, 3.4vw, 3.8rem);
+    content: '';
+    position: absolute;
+    top: calc(100% - 1px);
+    inset-inline: 0;
+    height: calc(var(--stripe) * 0.54);
+    background: repeating-linear-gradient(
+      to right,
+      #e85465 0 var(--stripe),
+      var(--sugar) var(--stripe) calc(2 * var(--stripe))
+    );
+    mask: radial-gradient(ellipse 50% 100% at 50% 0, black 98%, transparent 100%) 0 0 /
+      var(--stripe) 100% repeat-x;
+    pointer-events: none;
+  }
+  & :is(button, a, input):focus-visible {
+    outline: 3px solid var(--cherry);
+    outline-offset: 5px;
+  }
+  & nav a:not(.doppio-script):is([aria-current], :hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.26em;
+  }
+  & .doppio-cta a:hover,
+  & .doppio-mix-actions button:first-child:hover {
+    background: #87224d;
+  }
+  & .doppio-cta span {
+    font-size: 1.25em;
+    line-height: 1;
+  }
+  & .doppio-main {
+    background: var(--shop-front, var(--sugar));
+  }
+  &[data-doppio-page='kitchen'] {
+    --shop-front: var(--mint);
+  }
+  &[data-doppio-page='flavours'] {
+    --shop-front: var(--berry);
+  }
+  &[data-doppio-page='parties'] {
+    --shop-front: var(--lemon);
+  }
+  &[data-doppio-page='visit'] {
+    --shop-front: #ffd8b0;
+  }
+  & [data-template-section]:not([data-template-section='awning']) {
+    background: var(--sugar);
+  }
+  & .tracking-eyebrow {
+    line-height: 1.45;
+    font-size: clamp(0.75rem, 1.02vw, 0.98rem);
+  }
+  & .doppio-mixer {
+    align-items: center;
+    column-gap: 5vw;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  & .doppio-mixer h2 {
+    align-self: end;
+    font-size: clamp(2.7rem, 5.3vw, 5.85rem);
+  }
+  & .doppio-mix-controls {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+  & .doppio-result [role='status'] {
+    font: 400 clamp(1.35rem, 2.18vw, 2.5rem)/1.6 var(--script);
+    margin-top: 0.4rem;
+    text-wrap: balance;
+  }
+  & .doppio-mix-controls fieldset {
+    min-width: 0;
+    margin-top: 1.8rem;
+  }
+  & .doppio-mix-controls legend {
+    font-size: clamp(1.08rem, 1.48vw, 1.32rem);
+    font-weight: 680;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  & .doppio-mix-controls fieldset > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  & .doppio-mix-controls label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 0.75rem;
+    border: 1.5px solid var(--cherry);
+    border-radius: 1rem;
+    padding: 1rem 1.15rem;
+    min-height: 3rem;
+    font-size: clamp(1.02rem, 1.28vw, 1.25rem);
+    font-weight: 600;
+  }
+  & .doppio-mix-controls input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & .doppio-mix-controls label span {
+    display: grid;
+    place-items: center;
+    width: 1.38rem;
+    height: 1.38rem;
+    border: 1.5px solid var(--cherry);
+    border-radius: 50%;
+    flex: none;
+  }
+  & .doppio-mix-controls label:hover {
+    background: #dff4e8;
+  }
+  & .doppio-mix-controls label:has(:checked) {
+    background: var(--sugar);
+    box-shadow: 0 0.2rem 0 var(--cherry);
+  }
+  & .doppio-mix-controls label:has(:checked) span::after {
+    content: '';
+    width: 0.34rem;
+    height: 0.72rem;
+    border: solid var(--cherry);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-0.08rem) rotate(42deg);
+  }
+  & .doppio-mix-controls label:has(input[value='Chocolate']:checked) span::after {
+    border-color: white;
+  }
+  & .doppio-mix-controls label:has(:focus-visible) {
+    outline: 3px solid var(--cherry);
+    outline-offset: 3px;
+  }
+  & .doppio-mix-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(1.28rem, 2.2vw, 2.2rem);
+    margin-top: 2.3rem;
+  }
+  & .doppio-mix-actions button {
+    min-height: 48px;
+    cursor: pointer;
+    font-size: clamp(1.04rem, 1.25vw, 1.25rem);
+    font-weight: 640;
+  }
+  & .doppio-mix-actions button:first-child {
+    padding: 0.85em 1.55em;
+    background: var(--cherry);
+    color: var(--sugar);
+    border-radius: 5rem;
+  }
+  & .doppio-mix-actions button:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  & .max-w-5xl {
+    max-width: 75rem;
+  }
+  & [data-template-section]:not([data-template-section='awning']) p {
+    font-size: clamp(1.05rem, 1.35vw, 1.24rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  & :is(.tracking-heading, .tracking-title, .tracking-micro, .tracking-snug) {
+    font: 400 clamp(1.45rem, 2.3vw, 2.3rem)/1.15 var(--lettering);
+    letter-spacing: -0.027em;
+  }
+  & .rounded-panel:has(.bg-muted),
+  & .rounded-card:has(.bg-muted) {
+    border: 0;
+    border-radius: clamp(1.8rem, 3vw, 3rem);
+  }
+  & .w-full.bg-muted {
+    background: var(--doppio-photo) center / cover;
+    aspect-ratio: 1.2;
+  }
+  & [data-template-section='cabinet'] {
+    --doppio-photo: url('/templates/gelato-shop/board.webp');
+    & .w-full.bg-muted {
+      aspect-ratio: 2.65;
+    }
+    & .grid {
+      align-items: center;
+    }
+  }
+  & [data-template-section][data-tone='muted'] {
+    background: var(--berry);
+  }
+  & [data-template-section='name'],
+  & [data-template-section='hours'],
+  & [data-template-section='notebook'] {
+    & .grid {
+      align-items: center;
+    }
+    & .tracking-display {
+      font: 400 clamp(2.65rem, 4.6vw, 4.9rem)/1.33 var(--script);
+      transform: rotate(-5deg);
+    }
+    & .tracking-eyebrow {
+      margin-bottom: 0.45rem;
+    }
+  }
+  & [data-template-section='neon'] {
+    --doppio-photo: url('/templates/gelato-shop/window.webp');
+  }
+  & [data-template-section='fruits'] {
+    & .grid:first-child {
+      --doppio-photo: url('/templates/gelato-shop/strawberry.webp');
+    }
+    & .grid:nth-child(2) {
+      --doppio-photo: url('/templates/gelato-shop/lemon.webp');
+    }
+  }
+  & [data-template-section='roasts'][data-tone] {
+    background: var(--mint);
+    & .grid:first-child {
+      --doppio-photo: url('/templates/gelato-shop/pistachio.webp');
+    }
+    & .grid:nth-child(2) {
+      --doppio-photo: url('/templates/gelato-shop/cocoa.webp');
+    }
+    & .grid:nth-child(2) .w-full.bg-muted {
+      background-position: 50% 72%;
+    }
+  }
+  & [data-template-section='bench'] {
+    & .grid:first-child {
+      --doppio-photo: url('/templates/gelato-shop/seeds.webp');
+    }
+    & .grid:nth-child(2) {
+      --doppio-photo: url('/templates/gelato-shop/churn.webp');
+    }
+  }
+  &
+    :is(
+      [data-template-section='fruits'],
+      [data-template-section='roasts'],
+      [data-template-section='bench']
+    ) {
+    & .tracking-heading {
+      font: 400 clamp(2.1rem, 3.3vw, 3.6rem)/1.25 var(--script);
+      margin-bottom: 0.45em;
+    }
+    & .max-w-5xl > .gap-4 {
+      max-width: 44rem;
+      align-items: center;
+      text-align: center;
+      margin-inline: auto;
+    }
+    & .rounded-card {
+      border-radius: 50% 50% 1.7rem 1.7rem;
+    }
+    & .w-full.bg-muted {
+      aspect-ratio: 1.12;
+    }
+    @media (min-width: 40rem) {
+      & .grid {
+        gap: 6vw;
+      }
+      & .grid:nth-child(2) > :first-child {
+        order: 1;
+      }
+    }
+  }
+  & [data-template-section='batch'] {
+    & .grid {
+      gap: 2.3rem;
+    }
+    & [data-slot='card'] {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      gap: 0;
+    }
+    & [data-slot='card-header'],
+    & [data-slot='card-content'] {
+      padding-inline: 0;
+      padding-top: 0;
+    }
+    & [data-slot='card-description'] {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--cherry);
+    }
+    & .size-9 {
+      width: 3.2rem;
+      height: 3.2rem;
+      font: 400 1.5rem/1 var(--lettering);
+      color: var(--lemon);
+      transform: rotate(-6deg);
+    }
+    & .max-w-5xl {
+      gap: 3rem;
+    }
+  }
+  & [data-template-section='sundaes'] {
+    --doppio-photo: url('/templates/gelato-shop/toppings.webp');
+  }
+  & [data-template-section='party-note'] {
+    --doppio-photo: url('/templates/gelato-shop/cones.webp');
+    & blockquote {
+      border: none;
+      padding: 0;
+    }
+    & blockquote p {
+      font: 400 clamp(1.4rem, 2.1vw, 2rem)/1.4 var(--script);
+      letter-spacing: 0;
+    }
+    & p {
+      overflow-wrap: anywhere;
+    }
+  }
+  & [data-template-section='party-clock'] {
+    & .max-w-3xl {
+      max-width: 57rem;
+    }
+    & .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & svg {
+      display: none;
+    }
+    & ul {
+      border: none;
+      padding: 0;
+      gap: 0;
+    }
+    & li {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 1rem;
+      border-top: 1px dashed var(--cherry);
+      font-size: 1.1rem;
+    }
+    & li span {
+      font-weight: 700;
+    }
+  }
+  & [data-template-section='promenade'][data-tone] {
+    background: var(--lemon);
+    --doppio-photo: url('/templates/gelato-shop/beach.webp');
+  }
+  &
+    :is(
+      [data-template-section='promenade'],
+      [data-template-section='sundaes'],
+      [data-template-section='neon']
+    ) {
+    & .grid .grid p {
+      font-size: 1rem;
+    }
+    & .tracking-micro {
+      font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+    }
+    & .grid svg {
+      display: none;
+    }
+    & .w-full.bg-muted {
+      aspect-ratio: 1.03;
+    }
+  }
+  & [data-template-section='questions'] {
+    & .border-b {
+      padding-block: 1.6rem;
+      border-bottom: 1px dashed var(--cherry);
+    }
+    & .border-b:first-child {
+      padding-top: 0;
+    }
+    & .border-b:last-child {
+      padding-bottom: 0;
+      border: 0;
+    }
+    & .mt-3 {
+      font-size: 1.03rem;
+      line-height: 1.6;
+    }
+  }
+  & .doppio-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: clamp(3rem, 6vw, 6rem) var(--edge) 4.4rem;
+    background: var(--cherry);
+    color: var(--sugar);
+  }
+  & .doppio-footer address {
+    font-style: normal;
+    font-size: 1.14rem;
+  }
+  & .doppio-footer a:focus-visible {
+    outline-color: var(--sugar);
+  }
+  & .doppio-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.7rem;
+    font-weight: 620;
+  }
+  & .doppio-footer nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  & .doppio-footer p {
+    width: 100%;
+    font-size: 0.94rem;
+    border-top: 1px solid #fff6dc88;
+    padding-top: 1.45rem;
+  }
+}
+
+@media (min-width: 94rem) {
+  [data-template-theme='gelato-shop'] {
+    & [data-template-section='awning'] > [aria-hidden] > div {
+      padding-right: 5rem;
+    }
+    & .doppio-cta {
+      padding-right: 0;
+    }
+  }
+}
+@media (max-width: 60rem) {
+  [data-template-theme='gelato-shop'] {
+    & .doppio-mixer {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+      column-gap: 3vw;
+    }
+    & .doppio-mix-controls label {
+      padding: 0.9rem 0.8rem;
+      gap: 0.5rem;
+    }
+    & .doppio-footer {
+      row-gap: 2rem;
+    }
+    & .doppio-footer nav {
+      width: 100%;
+    }
+    & .doppio-cover {
+      min-height: clamp(26rem, 50vw, 35rem);
+    }
+    &[data-doppio-page='home'] {
+      & [data-template-section='awning'] .tracking-eyebrow {
+        font-size: 1.27vw;
+      }
+      & [data-template-section='awning'] p {
+        font-size: 1.98vw;
+        max-width: 18ch;
+      }
+      & .doppio-cta a {
+        font-size: 1.9vw;
+      }
+      & .doppio-cherries {
+        top: 9%;
+      }
+    }
+  }
+}
+@media (max-width: 46rem) {
+  [data-template-theme='gelato-shop'] {
+    --edge: clamp(1.15rem, 5.45vw, 2rem);
+    & .doppio-mast {
+      padding: 0.68rem var(--edge) 0.16rem;
+    }
+    & .doppio-mast nav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: 1.2rem;
+      padding-bottom: 0.22rem;
+    }
+    & .doppio-mast nav > a:not(.doppio-script) {
+      font-size: clamp(0.86rem, 3.85vw, 1rem);
+      font-weight: 610;
+    }
+    & .doppio-mast .doppio-script {
+      grid-row: 1;
+      grid-column: 1/-1;
+      font-size: 2.65rem;
+    }
+    & .doppio-main,
+    &[data-doppio-page='home'] .doppio-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .doppio-cover {
+      grid-column: 1;
+      grid-row: 1;
+      height: min(75vw, 23rem);
+      min-height: 0;
+    }
+    & .doppio-cover img {
+      object-position: center 48%;
+    }
+    & [data-template-section='awning'] {
+      grid-row: 2;
+      & .tracking-display {
+        font-size: clamp(3rem, 12.7vw, 4.7rem);
+      }
+      & > [aria-hidden] > div {
+        padding-top: 2.4rem;
+      }
+    }
+    & .doppio-cta {
+      grid-row: 3;
+      padding-top: 1.5rem;
+    }
+    &[data-doppio-page='home'] {
+      & .doppio-cover {
+        grid-row: 1;
+        min-height: 0;
+        height: min(116vw, 30rem);
+      }
+      & .doppio-cover img {
+        object-position: 50% min(0px, calc(9rem - 38vw));
+      }
+      & [data-template-section='awning'] .tracking-eyebrow {
+        grid-row: 1;
+        margin-top: clamp(1.75rem, 8vw, 2.6rem);
+        font-size: clamp(0.69rem, 3vw, 0.88rem);
+      }
+      & [data-template-section='awning'] .tracking-display {
+        grid-row: 1;
+        align-self: start;
+        transform: rotate(-6deg);
+        font-size: clamp(2.1rem, 10.85vw, 4.35rem);
+        margin-top: clamp(3.6rem, 15.5vw, 4rem);
+        text-shadow: 2px 3px var(--sugar);
+      }
+      & [data-template-section='awning'] p {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 1.2rem;
+        max-width: 26ch;
+        line-height: 1.4;
+        margin: 1.55rem var(--edge) 0;
+      }
+      & .doppio-cta {
+        grid-column: 1;
+        grid-row: 3;
+        padding: 1.2rem 0 2.1rem;
+      }
+      & .doppio-cta a {
+        font-size: 1.1rem;
+      }
+      & .doppio-sparkles {
+        width: min(76%, 25rem);
+        top: 32%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      & .doppio-cherries {
+        width: min(17%, 5.5rem);
+        top: 40%;
+        right: 7%;
+      }
+    }
+    & .doppio-mixer {
+      grid-template-columns: minmax(0, 1fr);
+      grid-row: 4;
+      padding-block: 2.6rem 3.6rem;
+    }
+    & .doppio-mixer h2 {
+      grid-column: 1;
+      grid-row: 1;
+      text-align: center;
+      font-size: clamp(2.15rem, 9.4vw, 3.5rem);
+    }
+    & .doppio-result {
+      grid-row: 2;
+      margin-top: 0.65rem;
+    }
+    & .doppio-cone {
+      width: clamp(6rem, 26vw, 8rem);
+    }
+    & .doppio-result [role='status'] {
+      font-size: 1.36rem;
+      line-height: 1.4;
+    }
+    & .doppio-mix-controls {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    & .doppio-mix-controls fieldset {
+      margin-top: 1.36rem;
+    }
+    & .doppio-mix-controls legend {
+      margin-bottom: 0.65rem;
+    }
+    & .doppio-mix-controls fieldset > div {
+      gap: 0.55rem;
+    }
+    & .doppio-mix-controls label {
+      font-size: clamp(0.92rem, 4vw, 1.04rem);
+      padding: 0.65rem 0.68rem;
+      border-radius: 0.75rem;
+      gap: 0.5rem;
+    }
+    & .doppio-mix-controls label span {
+      width: 1.21rem;
+      height: 1.21rem;
+    }
+    & .doppio-mix-actions {
+      margin-top: 1.65rem;
+      justify-content: center;
+    }
+    & .doppio-mix-actions button {
+      font-size: 1rem;
+    }
+    & .doppio-mix-actions button:first-child {
+      padding-inline: 1.2rem;
+    }
+    & .tracking-display {
+      font-size: clamp(2.25rem, 9.75vw, 3.6rem);
+    }
+    & [data-template-section='cabinet'] .w-full.bg-muted {
+      aspect-ratio: 1.95;
+    }
+    &
+      :is(
+        [data-template-section='name'],
+        [data-template-section='hours'],
+        [data-template-section='notebook']
+      )
+      .tracking-display {
+      font-size: clamp(2.2rem, 9.5vw, 3.35rem);
+      margin-bottom: 0.55rem;
+    }
+    & [data-template-section='batch'] .grid {
+      gap: 1.2rem;
+    }
+    & [data-template-section='batch'] .max-w-5xl {
+      gap: 2rem;
+    }
+    & [data-template-section='party-clock'] .grid {
+      grid-template-columns: 1fr;
+    }
+    & [data-template-section='party-clock'] li {
+      font-size: 1rem;
+    }
+    &
+      :is(
+        [data-template-section='neon'],
+        [data-template-section='sundaes'],
+        [data-template-section='promenade']
+      )
+      .grid
+      .grid {
+      grid-template-columns: 1fr;
+    }
+    & .doppio-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    & .doppio-footer nav {
+      gap: 0.3rem 1.4rem;
+    }
+    & .doppio-footer address {
+      margin-top: 0.55rem;
+    }
+  }
+}
+@media (max-width: 22.5rem) {
+  [data-template-theme='gelato-shop'] {
+    & .doppio-mast {
+      padding-inline: 0.48rem;
+    }
+    & .doppio-mix-controls label {
+      padding-inline: 0.48rem;
+      gap: 0.34rem;
+    }
+    & .doppio-mix-actions {
+      gap: 1rem;
+    }
+    & .doppio-mix-actions button {
+      font-size: 0.95rem;
+    }
+  }
+}

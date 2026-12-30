@@ -121,6 +121,16 @@ export default async function ComponentsPage() {
                   {t('description', { count: componentEntries.length })}
                 </span>
               </p>
+              <p className="mt-2 text-xs leading-5 font-medium text-foreground">
+                {t('breakdown', {
+                  pages: componentEntries.filter((entry) => entry.installMode === 'page-block')
+                    .length,
+                  editor: componentEntries.filter((entry) => entry.installMode === 'editor-block')
+                    .length,
+                  files: componentEntries.filter((entry) => entry.installMode === 'file-only')
+                    .length,
+                })}
+              </p>
               <div className="mt-2 flex flex-wrap gap-x-4 lg:mt-4 lg:gap-x-5 lg:gap-y-2">
                 <Link href="/docs/installation" className={guideLink}>
                   <span className="lg:hidden">{t('compact.installation')}</span>

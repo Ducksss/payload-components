@@ -23,60 +23,20 @@ The one phone number — `01632 960 512` — sits inside the `01632 96xxxx` rang
 reserved for fictional use. Email addresses use the reserved `.example`
 top-level domain (`shops@trestle.example`, `makers@trestle.example`).
 
-## Runtime assets
+## Preview photography
 
-`assets: []` in `src/lib/templates/marketplace-wholesale.ts` — this concept
-ships and hotlinks **no raster runtime assets at all**.
+Locally encoded WebP files illustrate the fictional setting. The photographers, people and businesses depicted have no affiliation with it. Photography stays in the concept preview. Installed drafts keep their media fields available for the editor.
 
-- Every image surface is **token-derived**, restyled by
-  `src/components/site/templates/marketplace-wholesale/theme.css` from the
-  concept's own scoped tokens into crate-and-parcel matter:
-  - the four shelf cards on the For shops page (`feature-cards-media`) repaint
-    as **crate sides** — corrugated kraft board with a ruled shipping label
-    under a spruce head band, a double-ring postmark, fragile stripes, and a
-    run of twine, with flute pitch, stripe angle, and mark positions varied
-    per card so no two crates repeat;
-  - the three plates on the For makers page (`content-rows`) repaint as
-    **wrapped parcels** — kraft board tied with two crossing runs of twine
-    meeting at a knot, the tie point moved per row;
-  - the one plate on How it works (`content-quote`) is the concept's single
-    literal picture: an **open ledger spread** — two ruled pages, a spruce
-    margin line on each, a double head rule, a darkened centre crease.
-- The maker marks in the logo strip come from the shared demo twin
-  (`src/components/site/demos/DemoLogos.tsx`) — invented monochrome lockups
-  for fictional companies, carrying no third-party trademark. On this concept
-  they read as maker marks, not certifying bodies.
-- Avatar surfaces are the shared twins' monogram placeholders, restyled as
-  **postmarks** — a double ring around a mono initial. `feature-steps`'
-  numerals join the same postmark family. **No likeness, real or synthetic,
-  is depicted anywhere.**
-- The Trestle mark in the shell is the same postmark object — a double-ring
-  roundel with a mono initial — drawn in plain CSS in the header. No SVG or
-  image file ships.
-- The `stats-proof` twin renders a static press wordmark (THE SHOPKEEPER'S
-  ALMANAC) that belongs to this concept's fictional trade paper; the theme
-  restyles it as a tracked mono masthead lockup.
-- Typography uses only the fonts the root layout already loads via `next/font`
-  (Geist Sans, Geist Mono). This concept ships no font files and uses **no**
-  Instrument Serif anywhere — the letterhead serif is the real-estate
-  concept's voice; Trestle's marking hand is Geist Mono (eyebrow stamps,
-  stamped mono-caps actions, ledger figures, the wordmark).
-- The two-sided grammar ships as **geometry, not assets**: the shell stamps
-  `data-tr-side` per route and the theme mirrors washes, edge rules, and the
-  home page's two feature splits (recto/verso) off it. No second accent
-  colour exists.
-- Colour is entirely scoped CSS variables under
-  `[data-template-theme='marketplace-wholesale']`. The site itself stays
-  forced-light; nothing here touches `:root`, `.dark`, or `globals.css`. All
-  contrast pairings are measured, not guessed — the figures are recorded at
-  the top of `theme.css` (spruce type is 7.2:1 on kraft; on the spruce ink
-  bands every accent steps up to sage at 9.3:1 via one indirection).
+| File           | Pixels      | Photographer and original                                                                                                   | License                                          |
+| -------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| glaze.webp     | 1040 × 1040 | [Superkitina](https://unsplash.com/photos/three-white-bowls-with-cracked-paint-on-them-zx4XcOtviAY)                         | [Unsplash License](https://unsplash.com/license) |
+| cups.webp      | 950 × 1425  | [Samantha Ram](https://unsplash.com/photos/three-stacked-white-ceramic-cups-CqDJiEcvQ1w)                                    | [Unsplash License](https://unsplash.com/license) |
+| shelf.webp     | 1120 × 747  | [Content Pixie](https://unsplash.com/photos/plates-and-bowls-on-rack-LGCCSuoB8yM)                                           | [Unsplash License](https://unsplash.com/license) |
+| studio.webp    | 1280 × 853  | [Cuong Duyen Ceramics](https://unsplash.com/photos/white-ceramic-vases-in-pottery-workshop-MJufRv_xdgQ)                     | [Unsplash License](https://unsplash.com/license) |
+| wheel.webp     | 1220 × 763  | [Yasin Onus](https://unsplash.com/photos/hands-shaping-clay-on-a-pottery-wheel-T96PY8m2ilk)                                 | [Unsplash License](https://unsplash.com/license) |
+| linen.webp     | 920 × 1479  | [Óscar Salgado](https://unsplash.com/photos/close-up-of-folded-neutral-colored-fabrics-with-different-textures-NA_lOSxbQHY) | [Unsplash License](https://unsplash.com/license) |
+| paper.webp     | 960 × 640   | [melanfolia меланфолія](https://unsplash.com/photos/a-table-topped-with-lots-of-books-and-papers-FBOcQp8geLY)               | [Unsplash License](https://unsplash.com/license) |
+| pantry.webp    | 850 × 1275  | [Ahmet Koç](https://unsplash.com/photos/two-bottles-of-olive-oil-on-a-wooden-shelf-ln1LqIjPQ6M)                             | [Unsplash License](https://unsplash.com/license) |
+| stoneware.webp | 1140 × 760  | [Tom Crew](https://unsplash.com/photos/white-ceramic-vase-on-white-table-uDF1mW7EUwM)                                       | [Unsplash License](https://unsplash.com/license) |
 
-## Generated posters
-
-`public/templates/marketplace-wholesale/posters/*.jpg` are **build
-artifacts** — deterministic screenshots produced by `tools/templates/capture.ts`
-(`pnpm templates:capture`) from this repository's own preview routes at the
-template's current `revision`. They are screenshots of this repository's
-rendered output and carry the repository license. Regenerate them whenever the
-concept's visual direction changes, and bump `revision` in the same change.
+The demo logos and reviewer initials are illustrative. The navigation and typography are part of the preview shell.

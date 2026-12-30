@@ -21,33 +21,57 @@ import type {
   TestimonialDemoContent,
 } from '@/lib/demo-content'
 
-/* Full-site template showcase contract — website-only "Concept preview" phase.
+/* Shared template data for the catalog and standalone Payload projects.
  *
  * A TemplateShowcase is pure serializable data: no React, no Payload, no
  * registry/manifest imports. Every section references an existing component
  * slug whose site demo twin (src/components/site/demos/registry.ts) renders it,
  * and every `content` value is checked against that twin's demo-content type
  * via TemplateSectionContentMap below. This keeps the concept model close to
- * editor-shaped Payload fields so a future installer RFC can reuse it, without
- * being an install manifest. */
+ * editor-shaped Payload fields. The CLI pairs it with the generated block
+ * manifest when creating a project. */
 
 export type TemplateStatus = 'concept'
+/* Every industry must be reachable from one of the gallery's browsing groups. */
+export const templateCategoryGroups = {
+  products: [
+    'saas',
+    'commerce',
+    'fintech',
+    'marketplace',
+    'fashion',
+    'ceramics',
+    'developer',
+    'typography',
+    'gelato',
+    'watches',
+  ],
+  business: [
+    'trade',
+    'real-estate',
+    'restaurant',
+    'healthcare',
+    'hotel',
+    'pets',
+    'travel',
+    'florist',
+    'surf',
+    'rail',
+  ],
+  community: [
+    'education',
+    'event',
+    'civic',
+    'nonprofit',
+    'fitness',
+    'cinema',
+    'recipes',
+    'astronomy',
+  ],
+  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial', 'automotive', 'dance'],
+} as const
 export type TemplateCategory =
-  | 'agency'
-  | 'civic'
-  | 'commerce'
-  | 'education'
-  | 'event'
-  | 'fintech'
-  | 'healthcare'
-  | 'marketplace'
-  | 'music'
-  | 'nonprofit'
-  | 'portfolio'
-  | 'real-estate'
-  | 'restaurant'
-  | 'saas'
-  | 'trade'
+  (typeof templateCategoryGroups)[keyof typeof templateCategoryGroups][number]
 export type TemplateSectionTone = 'base' | 'contrast' | 'muted'
 export type TemplateViewportPreset = 'desktop' | 'mobile' | 'tablet'
 
@@ -162,4 +186,4 @@ export type TemplateShowcase = {
 export const TEMPLATE_CONCEPT_STATUS_LABEL = 'Concept preview'
 
 export const TEMPLATE_CONCEPT_DISCLOSURE =
-  'This is a browsable full-site concept. Every section is composed from blocks in the open registry, and one command installs the whole block set — the curated copy shown here is not seeded, so you assemble the pages yourself in the admin.'
+  'Start a new Payload site with the design, images and navigation, or add blocks and drafts to an existing project.'

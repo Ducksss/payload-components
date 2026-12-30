@@ -1,6 +1,6 @@
 import { buildInventory } from '../inventory'
 import { writeCommandOutput } from '../command-output'
-import { loadAllTemplateManifests } from '../templates'
+import { loadAllTemplateManifests, templatePageKey } from '../templates'
 
 export const templatesCommand = async ({ cwd, json = false }: { cwd: string; json?: boolean }) => {
   const templates = await loadAllTemplateManifests()
@@ -28,10 +28,17 @@ export const templatesCommand = async ({ cwd, json = false }: { cwd: string; jso
       `  ${template.slug}`,
       `    ${template.summary}`,
       `    ${template.components.length} blocks (${installed} already installed), ${template.pages.length} pages`,
+      `    --page ${template.pages.map((page) => templatePageKey(page) + (page.curated ? '*' : '')).join(', ')}`,
     )
   }
 
-  lines.push('', 'Install one with "payload-components add-template <template>".')
+  lines.push(
+    '',
+    'Create a new site with "payload-components create-site <template>".',
+    'Install blocks in an existing project with "payload-components add-template <template>".',
+    'Select a page with --page <key>. Add --demo for editable sample drafts.',
+    '* Use --demo --curated for authored copy. Omit --page to prepare every page in a template.',
+  )
 
   writeCommandOutput(`${lines.join('\n')}\n`)
 }

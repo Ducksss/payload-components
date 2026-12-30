@@ -1,8 +1,12 @@
 {
   "$schema": "../schema/poc-manifest.schema.json",
   "name": "hero-video",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "changelog": [
+    {
+      "version": "0.4.0",
+      "summary": "Supports poster-only drafts and optional buttons. Upload a video to enable playback."
+    },
     {
       "version": "0.3.0",
       "summary": "Shows a picture of the block's layout in the admin Blocks Drawer (admin.images.thumbnail). Needs Payload 3.79 or newer."
@@ -68,7 +72,6 @@
     "eyebrow": "Acme Cloud · Live",
     "title": "See every customer signal as it happens.",
     "description": "Turn live product data into dashboards, reports, and alerts your customers can act on immediately.",
-    "video": null,
     "poster": null,
     "links": [
       {

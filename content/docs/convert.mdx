@@ -1,0 +1,109 @@
+---
+title: Convert a React section
+seoTitle: Convert a React section to a Payload CMS block
+description: Turn a local TypeScript React section into an editable Payload block. Preview the field mapping and renderer, review the model, then register it in Pages.
+icon: Blocks
+---
+
+Keep your React layout and let editors change its content. `payload-components convert` reads a local TSX file and proposes two files, a Payload block config and a renderer that imports your original component. The proposal stays local. You choose when to register it.
+
+## Preview a section
+
+Suppose your existing `src/sections/ProductIntro.tsx` looks like this.
+
+```tsx
+interface Props {
+  title: string
+  description?: string
+  tone: 'light' | 'dark'
+  highlights: string[]
+}
+
+export default function ProductIntro({ title, description, tone, highlights }: Props) {
+  return (
+    <section data-tone={tone}>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+      <ul>{highlights.map((text) => <li key={text}>{text}</li>)}</ul>
+    </section>
+  )
+}
+```
+
+Run a preview from the project root. To target another project, add `--cwd ./my-site`. The source path is relative to that directory.
+
+```bash
+npx payload-components convert src/sections/ProductIntro.tsx --dry-run
+```
+
+The preview includes both proposed files and the field mapping. It leaves the project unchanged.
+
+```text
+title → text (required)
+description → textarea (optional)
+tone → select (required)
+highlights → array (required)
+highlights[].value → text (required)
+```
+
+Review the fields, then rerun without `--dry-run`.
+
+```bash
+npx payload-components convert src/sections/ProductIntro.tsx
+```
+
+- `src/blocks/ProductIntro/config.ts` exports `ProductIntro`, with the block slug `productIntro`.
+- `src/blocks/ProductIntro/Component.tsx` exports `ProductIntroBlock`. It maps Payload rows back to the original props, including `highlights.map((row) => row.value)`.
+
+Projects without a `src` directory get `blocks/ProductIntro/`. The command refuses existing output directories and symlinked paths. It leaves the section, dependencies, collections, renderer map and installer state untouched. Before wiring, discard a proposal by removing just the newly generated directory. Once editors have saved content, plan a data migration before changing stored field names or removing a block.
+
+## Review the model
+
+The converter reads TypeScript syntax without importing or executing your section. Use one PascalCase exported function or arrow component. A named default export takes precedence. Annotate the first parameter with an inline object, a local interface or a local type alias. A variable typed as `React.FC<Props>` also works.
+
+| React prop | Payload field | Review |
+| --- | --- | --- |
+| `title: string`, `description?: string` | Text or textarea | Longer copy uses a textarea based on the prop name. Review length limits and localization. |
+| `amount: number`, `featured: boolean` | Number or checkbox | Add bounds and editorial defaults where appropriate. |
+| `tone: 'light' \| 'dark'` | Select | Option values match the original strings. |
+| `price: { amount: number }` | Group | Required objects keep their nested fields. |
+| `link?: { label: string; href: string }` | Array with at most one row | A missing row omits the prop. This lets editors leave the whole link out while requiring both values for a link they add. |
+| `features: Feature[]` | Array of fields | Define `Feature` in the same file. The renderer passes only declared fields. |
+| `highlights: string[]` | Array with one `value` field per row | The renderer restores the scalar list. |
+
+Optional props are omitted when Payload returns a missing or null value, so React defaults still work. A required prop that allows `null` receives `null` when unset. Optional top-level `id`, `className` and `disableInnerContainer` are reserved for the block wrapper. Check the wrapper's layout against your existing section.
+
+**Review URLs, media and markup before wiring.** A string named `href` or `src` still stores text. Add your project's URL validation, upload or relationship fields, and adapt the renderer if the stored value changes. Keep untrusted HTML out of raw HTML rendering. Check slug and interface names against existing blocks, and review database identifiers for deeply nested fields.
+
+## Resolve a review stop
+
+An error such as `Review FeatureGrid.items[].icon` points to a prop that needs a decision. The command stops before writing. For imported or generic props, inherited interfaces, callbacks, JSX, computed fields and recursive types, expose a small local wrapper with serializable props. It can choose an icon from a finite set or keep event handlers in React.
+
+```tsx
+import { Promo } from './Promo'
+import { Bolt, Star } from 'lucide-react'
+
+type Props = { title: string; icon: 'bolt' | 'star' }
+
+export function PromoSection({ title, icon }: Props) {
+  return <Promo title={title} icon={icon === 'bolt' ? <Bolt /> : <Star />} />
+}
+```
+
+Run `convert` on the wrapper. The original component keeps its imports and behavior. Install and review any dependencies required by the source section yourself.
+
+## Wire the reviewed block
+
+1. In your Pages collection, import `{ ProductIntro }` from `@/blocks/ProductIntro/config` and append `ProductIntro` to the existing `layout` field's `blocks` array.
+2. In `src/blocks/RenderBlocks.tsx`, import `{ ProductIntroBlock }` from `@/blocks/ProductIntro/Component` and add `productIntro: ProductIntroBlock` to `blockComponents`. Adapt the paths if your project uses different aliases.
+3. Regenerate types and the admin import map, then type-check the project.
+
+```bash
+pnpm generate:types
+pnpm generate:importmap
+pnpm exec tsc --noEmit
+```
+
+Create a draft page in Payload, add the block under **Local sections**, and try empty optional fields and several array rows. Save, reload, and compare the rendered page with your original section. Follow your project's usual database migration and release process.
+
+For a catalog block with automatic registration and managed updates, use [the installation guide](/docs/installation). For custom wiring, see [Payload blocks](/docs/payload-blocks).

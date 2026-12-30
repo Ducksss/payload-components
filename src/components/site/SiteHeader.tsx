@@ -14,7 +14,7 @@ import { localizeHref, normalizeSiteLocale, splitLocalePathname } from '@/i18n/c
 import { githubRepoUrl } from '@/lib/site'
 import { cn } from '@/utilities/ui'
 
-const navLinks = [
+export const siteNavLinks = [
   { href: '/docs', label: 'docs' },
   { href: '/components', label: 'components' },
   { href: '/templates', label: 'templates' },
@@ -40,7 +40,7 @@ export function SiteHeader({
   activePath,
   mobileActions,
 }: {
-  activePath?: (typeof navLinks)[number]['href']
+  activePath?: (typeof siteNavLinks)[number]['href']
   mobileActions?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -112,8 +112,11 @@ export function SiteHeader({
         {/* The native locale picker sizes itself for the longest of 22 native
             labels. Keep the compact disclosure through tablet widths so those
             names never force the desktop navigation beyond the viewport. */}
-        <nav className="hidden items-center gap-1 lg:flex lg:gap-1.5">
-          {navLinks.map((item) => {
+        <nav
+          aria-label={t('mainNavigation')}
+          className="hidden items-center gap-1 lg:flex lg:gap-1.5"
+        >
+          {siteNavLinks.map((item) => {
             const active = activePath === item.href
 
             return (
@@ -122,7 +125,7 @@ export function SiteHeader({
                 href={localizeHref(item.href, locale)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'rounded-md px-3 py-1.5 text-[0.9375rem] font-medium transition-colors',
+                  'whitespace-nowrap rounded-md px-3 py-1.5 text-[0.9375rem] font-medium transition-colors',
                   focusRing,
                   active
                     ? 'bg-secondary text-foreground'
@@ -176,7 +179,7 @@ export function SiteHeader({
               hidden={!open}
               className="absolute end-0 top-12 z-50 flex w-56 flex-col gap-1 rounded-xl border border-border bg-background p-2 shadow-card [&_a]:min-h-11"
             >
-              {navLinks.map((item) => (
+              {siteNavLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={localizeHref(item.href, locale)}

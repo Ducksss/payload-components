@@ -382,7 +382,7 @@ export function HeroAuroraDemo({
       >
         <AuroraField />
         <div className="relative flex flex-col items-center gap-12 lg:gap-14 mx-auto max-w-6xl">
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+          <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 text-center">
             {eyebrow ? (
               <motion.div data-aurora-reveal {...entrance(reduceMotion, 0.05, 14)}>
                 <Badge
@@ -395,7 +395,7 @@ export function HeroAuroraDemo({
               </motion.div>
             ) : null}
 
-            <div className="flex flex-col gap-5">
+            <div className="flex max-w-full flex-col gap-5">
               <div className="text-4xl font-medium leading-[1.06] tracking-display text-balance text-foreground sm:text-6xl">
                 <span className="sr-only">{title}</span>
                 <span aria-hidden="true">
@@ -405,7 +405,7 @@ export function HeroAuroraDemo({
                       <Fragment key={`${word}-${index}`}>
                         <motion.span
                           className={cn(
-                            'inline-block',
+                            'inline-block max-w-full wrap-anywhere',
                             isLast && 'font-serif italic tracking-title text-brand-600',
                           )}
                           data-aurora-reveal
@@ -442,7 +442,11 @@ export function HeroAuroraDemo({
 
             {metrics.length > 0 ? (
               <motion.dl
-                className="flex flex-wrap items-start justify-center gap-x-10 gap-y-4 pt-2"
+                className={
+                  metrics.length === 4
+                    ? 'grid w-full max-w-2xl grid-cols-2 gap-x-4 gap-y-4 pt-2 md:grid-cols-4'
+                    : 'flex flex-wrap items-start justify-center gap-x-10 gap-y-4 pt-2'
+                }
                 data-aurora-reveal
                 {...entrance(reduceMotion, 0.7, 18)}
               >
@@ -451,7 +455,9 @@ export function HeroAuroraDemo({
                     key={`${label}-${index}`}
                     className={cn(
                       'flex flex-col items-center gap-1',
-                      index > 0 && 'sm:border-s sm:border-border/70 sm:ps-10',
+                      metrics.length !== 4 &&
+                        index > 0 &&
+                        'sm:border-s sm:border-border/70 sm:ps-10',
                     )}
                   >
                     <dd className="text-3xl font-medium tracking-display tabular-nums text-foreground sm:text-4xl">
@@ -461,7 +467,7 @@ export function HeroAuroraDemo({
                         value={value}
                       />
                     </dd>
-                    <dt className="text-xs uppercase tracking-eyebrow text-muted-foreground">
+                    <dt className="max-w-full text-xs uppercase tracking-eyebrow text-muted-foreground wrap-anywhere">
                       {label}
                     </dt>
                   </div>

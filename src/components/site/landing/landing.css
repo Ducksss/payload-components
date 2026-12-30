@@ -42,7 +42,7 @@
   line-height: 1.55;
 }
 
-.lp :is(a, button, summary):focus-visible {
+.lp :is(a, button, summary):not([data-brand='datasheet'] *):focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
@@ -85,7 +85,7 @@
 
 .lp-lead {
   max-width: 560px;
-  margin: 22px auto 0;
+  margin: 18px auto 0;
   color: var(--lp-mid);
   font-size: 19px;
   text-wrap: pretty;
@@ -115,14 +115,7 @@
   text-underline-offset: 4px;
 }
 
-/* Header ----------------------------------------------------------- */
-
-.lp-top {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  height: 76px;
-}
+/* Brand lockup (shared with LandingFooter) ------------------------ */
 
 .lp-logo {
   display: inline-flex;
@@ -132,25 +125,6 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
-}
-
-.lp-nav {
-  display: flex;
-  gap: 4px;
-  color: var(--lp-mid);
-  font-size: 15px;
-}
-
-.lp-nav a {
-  padding: 10px 12px;
-}
-
-.lp-nav a:hover {
-  color: var(--lp-ink);
-}
-
-.lp-top .lp-button {
-  margin-inline-start: auto;
 }
 
 /* Actions ---------------------------------------------------------- */
@@ -230,8 +204,8 @@
 /* Hero ------------------------------------------------------------- */
 
 .lp-hero {
-  padding-top: 72px;
-  padding-bottom: 56px;
+  padding-top: 48px;
+  padding-bottom: 40px;
   text-align: center;
 }
 
@@ -239,12 +213,20 @@
   display: block;
 }
 
+.lp-draft {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
 .lp-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 /* How it works ----------------------------------------------------- */
@@ -1208,8 +1190,8 @@
   }
 
   .lp-hero {
-    padding-top: 48px;
-    padding-bottom: 44px;
+    padding-top: 32px;
+    padding-bottom: 32px;
   }
 
   .lp-stage {
@@ -1267,37 +1249,22 @@
 
 /* Phone ------------------------------------------------------------ */
 
-/* Keep the sandbox visible. Blog and GitHub are also in the footer. */
-@media (width <= 720px) {
-  .lp-nav a:nth-child(n + 3) {
-    display: none;
-  }
-}
-
 @media (width <= 640px) {
   .lp-wrap {
     padding-inline: 20px;
-  }
-
-  .lp-top {
-    gap: 8px;
   }
 
   .lp-tab-detail {
     display: none;
   }
 
-  .lp-nav a {
-    padding: 10px 8px;
-  }
-
-  .lp-top .lp-button {
-    padding-inline: 12px;
-    font-size: 14px;
-  }
-
   .lp-lead {
-    font-size: 18px;
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  .lp-actions {
+    margin-top: 20px;
   }
 
   .lp-actions .lp-button {
@@ -1425,19 +1392,9 @@
   }
 }
 
-/* The hero links to Blocks and the footer keeps Docs reachable. */
-@media (width <= 480px) {
-  .lp-nav a:first-child {
-    display: none;
-  }
-}
-
-@media (width <= 390px) {
+/* Narrow phones keep the footer lockup readable. */
+@media (width <= 360px) {
   .lp-logo {
     font-size: 15px;
-  }
-
-  .lp-nav {
-    display: none;
   }
 }

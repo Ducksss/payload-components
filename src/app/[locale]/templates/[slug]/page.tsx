@@ -7,7 +7,6 @@ import { getTranslations } from 'next-intl/server'
 import { ArrowLeft } from 'lucide-react'
 
 import { JsonLd } from '@/components/seo/JsonLd'
-import { RunnableCommand } from '@/components/site/RunnableCommand'
 import { Section, SectionHeading } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
@@ -32,17 +31,16 @@ import {
   getTemplateShowcase,
   templateDetailHref,
   templateShowcases,
-  templateStarterBlockSlug,
-  templateStarterInstallCommand,
   uniqueTemplateBlockSlugs,
 } from '@/lib/templates/registry'
+import { templateInspectorData } from '@/lib/templates/inspector-data'
 import { breadcrumbNode, graph } from '@/lib/structured-data'
 
 /* /templates/[slug] detail — the indexable editorial page for one full-site
  * concept. Contract: canonical, one H1, concept status + disclosure impossible
  * to miss, exactly one iframe (TemplateDetailPreview), pages-included posters,
  * the ordered block recipe linking every chip to /docs/components/<slug>, the
- * visual-system summary, one recipe-derived block install action, public
+ * visual-system summary, scope-specific install actions, public
  * contribution links, 404 on unknown slugs.
  *
  * Motion here is deliberately quieter than the gallery: below-fold section
@@ -102,14 +100,14 @@ export default async function TemplateDetailPage({ params }: { params: DetailPar
   const template = getTemplateShowcase(slug)
   if (!template) notFound()
   const publication = getPublication(templateDetailHref(template.slug), locale)
-  const [t, commonT] = await Promise.all([
+  const [t, commonT, inspectorT, inspector] = await Promise.all([
     getTranslations({ locale: publication.contentLocale, namespace: 'Templates' }),
     getTranslations({ locale, namespace: 'Common' }),
+    getTranslations({ locale, namespace: 'TemplateInspector' }),
+    templateInspectorData(template),
   ])
 
   const blockCount = uniqueTemplateBlockSlugs(template).length
-  const starterBlockSlug = templateStarterBlockSlug(template)
-  const starterInstallCommand = templateStarterInstallCommand(template)
   const structuredData = graph(
     breadcrumbNode([
       { name: commonT('home'), path: localizeHref('/', locale) },
@@ -137,90 +135,50 @@ export default async function TemplateDetailPage({ params }: { params: DetailPar
       <TemplateDetailView revision={template.revision} template={template.slug} />
 
       <main {...publicationContentAttributes(publication)} id="main" className="flex-1">
-        <section className="relative overflow-hidden border-b border-border">
+        <section className="container pb-6 pt-4 sm:pt-6">
+          <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-eyebrow">
+            <Link
+              href="/templates"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden="true" />
+              {t('back')}
+            </Link>
+            <span aria-hidden="true" className="text-muted-foreground/50">
+              /
+            </span>
+            <span className="text-muted-foreground">{t(`categories.${template.category}`)}</span>
+            <span className="ml-auto text-brand-600">{t('status')}</span>
+          </div>
+
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h1 className="text-balance text-3xl font-medium tracking-display text-foreground sm:text-4xl">
+              {template.title}
+            </h1>
+            <p className="font-mono text-xs text-muted-foreground">
+              {inspectorT('size', { pages: template.pages.length, blocks: blockCount })}
+            </p>
+          </div>
           <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-dots [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
-          />
-          <div className="container relative flex flex-col gap-5 py-10 sm:py-14">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-eyebrow">
-              <Link
-                href="/templates"
-                className="inline-flex items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-              >
-                <ArrowLeft className="size-3.5" aria-hidden="true" />
-                {t('back')}
-              </Link>
-              <span aria-hidden="true" className="text-muted-foreground/50">
-                /
-              </span>
-              <span className="text-brand">{t(`categories.${template.category}`)}</span>
-              <span className="ml-1 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-brand">
-                {t('status')}
-              </span>
-            </div>
-
-            <div className="max-w-3xl">
-              <h1 className="text-balance text-4xl font-medium tracking-display text-foreground sm:text-5xl">
-                {template.title}
-              </h1>
-              <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-                {template.description}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <ul className="flex flex-wrap items-center gap-1.5" aria-label="Visual tone">
-                {template.visualTone.map((tone) => (
-                  <li
-                    key={tone}
-                    className="rounded-full border border-border bg-background/85 px-2.5 py-0.5 text-xs text-muted-foreground"
-                  >
-                    {tone}
-                  </li>
-                ))}
-              </ul>
-              <p className="font-mono text-xs text-muted-foreground sm:ml-2">
-                {template.pages.length} pages · {blockCount} unique blocks
-              </p>
-            </div>
-
-            <div className="mt-2 max-w-3xl rounded-card border border-border bg-background/90 p-4 shadow-card sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5">
-              <div className="max-w-lg">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand">
-                  Try one real block
-                </p>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  This installs only{' '}
-                  <code className="font-mono text-foreground">{starterBlockSlug}</code>, the first
-                  block in the Home recipe. The full-site concept remains a browsable reference.
-                </p>
-              </div>
-              <div className="mt-4 shrink-0 sm:mt-0">
-                <RunnableCommand
-                  command={starterInstallCommand}
-                  emphasis="primary"
-                  label={`Copy the ${starterBlockSlug} install command`}
-                  trackInstall
-                />
-              </div>
-            </div>
+            id="inspector"
+            className="scroll-mt-16"
+            role="region"
+            aria-label={inspectorT('livePreview', { title: template.title })}
+          >
+            <TemplateDetailPreview data={inspector} />
           </div>
-        </section>
-
-        <section aria-label={`${template.title} live preview`}>
-          <div className="container py-10 sm:py-12">
-            <TemplateDetailPreview template={template} />
-          </div>
+          <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground">
+            {t('disclosure')}
+          </p>
         </section>
 
         <Section containerClassName="py-12 sm:py-14 lg:py-16">
           <TemplateReveal>
             <SectionHeading
               eyebrow="Pages"
-              heading="Every page in the concept"
-              accentWord="concept"
-              intro={`${template.title} spans ${template.pages.length} pages. Each poster opens that page in the raw full preview — the same route the live frame above renders.`}
+              heading="Every page in the template"
+              accentWord="template"
+              intro={template.description}
             />
           </TemplateReveal>
           <TemplateReveal className="mt-10" delay={0.06}>
@@ -251,18 +209,17 @@ export default async function TemplateDetailPage({ params }: { params: DetailPar
             />
           </TemplateReveal>
           <div className="mt-10">
-            <TemplateVisualSystem template={template} />
+            <TemplateVisualSystem
+              template={{
+                theme: template.theme,
+                title: template.title,
+                visualTone: template.visualTone,
+              }}
+            />
           </div>
         </Section>
 
         <Section className="bg-muted/40" containerClassName="py-12 sm:py-14 lg:py-16">
-          <div className="mb-10 flex max-w-2xl flex-col gap-3 rounded-card border border-border bg-background/85 p-4 sm:flex-row sm:items-start sm:gap-4">
-            <span className="w-fit shrink-0 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand">
-              {t('status')}
-            </span>
-            <p className="text-sm leading-6 text-muted-foreground">{t('disclosure')}</p>
-          </div>
-
           <TemplateReveal>
             <SectionHeading
               accentWord="open"

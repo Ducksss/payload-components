@@ -1,0 +1,8 @@
+import { pageMetadata, SiteRoute, type RouteProps } from './SiteRoute'
+
+export const dynamic = 'force-dynamic'
+export const generateMetadata = () => pageMetadata('home')
+
+export default function Home({ searchParams }: RouteProps) {
+  return <SiteRoute slug="home" searchParams={searchParams} />
+}

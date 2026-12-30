@@ -8,25 +8,7 @@ import { RenkoHeader } from './RenkoHeader'
 import { RenkoSignOff } from './RenkoSignOff'
 import './theme.css'
 
-/* Ilse Renko (portfolio-solo) template shell — the restrained personal
- * direction.
- *
- * Contract preserved from the frozen foundation: everything renders under
- * data-template-theme='portfolio-solo', internal navigation goes through
- * templatePreviewHref, the active page carries aria-current, and all
- * interactive semantics live in the shell (never inside the visual canvas).
- *
- * The composition is one narrow column on a wide sheet: header, sections and
- * footer all share the same 64rem measure and the same gutters, and the whole
- * site is separated by hairline rules rather than cards or bands. Section
- * rhythm, the ruled boundaries and the monospace gutter index are styled from
- * theme.css via the [data-template-section] / [data-tone] wrappers the renderer
- * emits.
- *
- * The chrome never inverts — the only dark surface on the whole site is the
- * home page's record band. A personal site's footer belongs on the same paper
- * as its pages, so this one carries a sign-off, a "currently" note, and the
- * date the site was last touched, all in the maker's own voice. */
+/* The sketchbook cover and project spreads share a single sticky index. */
 
 const currentlyLines = [
   'Finishing a design system for Kaskad’s freight console.',
@@ -40,6 +22,7 @@ export function PortfolioSoloShell({ activePath, children, template }: TemplateS
   return (
     <div
       data-template-theme="portfolio-solo"
+      data-renko-page={activePath || 'home'}
       className="flex min-h-screen flex-col bg-background text-foreground"
     >
       <RenkoHeader activePath={activePath} template={template} />
@@ -48,7 +31,7 @@ export function PortfolioSoloShell({ activePath, children, template }: TemplateS
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-5xl flex-col gap-14 px-6 py-16 sm:px-8 lg:px-12 lg:py-20">
-          <RenkoSignOff signOff="Written, designed, and deployed by the same person." />
+          <RenkoSignOff signOff="Warmly, Ilse" />
 
           <div className="grid gap-10 border-t border-border pt-10 sm:grid-cols-3">
             <nav aria-label="Ilse Renko footer navigation" className="flex flex-col gap-3">

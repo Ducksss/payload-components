@@ -28,6 +28,44 @@ Brittle repo patching or unreliable generation is a release blocker, not a rough
 
 Workspace reality: `payload-components add` installs components, `payload-components add --dry-run` validates and prints the same file, wiring, dependency, command, and state plan without mutating the target, `payload-components seed` writes an opt-in demo script for a fully installed component, `payload-components doctor` diagnoses target projects without changing files, and `payload-components init` delegates to `shadcn init` to create the `components.json` baseline for targets missing it. `payload-components add` expects that baseline and does not run init automatically as a side effect; `init --scaffold` additionally lays down the managed starter base a bare Payload app needs. `list`, `diff`, `update`, `remove`, `localize`, `templates`, `add-template`, and `mcp` complete the lifecycle — the [CLI reference](https://www.payload-components.xyz/docs/cli) covers every command and flag.
 
+## Install several components together
+
+Run these in the consumer project. Start with a preview and review the combined
+host diff. Replace the names with any selection from the catalog.
+
+```bash
+npx payload-components add hero-basic hero-split pricing-cards --dry-run
+npx payload-components add hero-basic hero-split pricing-cards
+npx payload-components doctor
+```
+
+Multi-component `add`, `add-template` and `recipe apply` share a batch installer.
+It checks every first-party manifest, target, peer dependency and proposed host
+edit before it starts writing. A missing prerequisite on the last block stops
+the whole selection. The preview groups shared files and dependencies and
+shows the final Pages, renderer and editor edits together.
+
+When source is missing, the installer builds the local registry once and sends
+shadcn a single item with each missing file once. It keeps existing project
+files, installs missing UI primitives together and combines missing package
+requirements. After applying the combined wiring and any localization wrappers,
+it runs each required generator once, including `generate:types` and
+`generate:importmap`. A healthy rerun skips those stages. Requested demo
+scripts are still generated for review after a successful install.
+
+If a shared stage fails, each component waiting for it remains `partial` in
+`.payload-components/state.json`. Previously healthy components keep their
+records. Review the reported stage, working tree and `payload-components doctor`
+output. Fix the underlying problem and rerun the same command. The installer
+reuses files already in place and retries the generators. Package-manager
+changes and custom generator side effects can remain after failure. Keep the
+journal so the retry and later `diff` can use the recorded ownership.
+
+Namespaced third-party items such as `@acme/hero` are checked for a configured
+HTTPS registry, then installed separately after the first-party batch. They
+have no Payload wiring or ownership record. The CLI cannot preview the contents
+of a remote registry without contacting it.
+
 ## Demo seed contract
 
 `payload-components seed <component>` is for Page blocks only. It requires a current installed-state record

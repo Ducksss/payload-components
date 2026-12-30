@@ -16,7 +16,8 @@ import {
   templateInstallCommand,
   templateShowcases,
 } from '@/lib/templates/registry'
-import { TEMPLATE_CONCEPT_STATUS_LABEL } from '@/lib/templates/types'
+import { templateSiteArchiveHref } from '@/lib/templates/commands'
+import { TEMPLATE_CONCEPT_DISCLOSURE } from '@/lib/templates/types'
 
 /* Concise, AI-readable site index following the llmstxt.org convention:
    H1 + one-line summary, then linked sections. The FAQ is included verbatim
@@ -66,12 +67,12 @@ export function GET() {
         `- ${component.title}: ${component.command} — ${component.description} (${siteUrl}${component.href})`,
     ),
     '',
-    '## Full-site template concepts',
-    'Browsable multi-page site concepts composed from the blocks above. Each is a',
-    `${TEMPLATE_CONCEPT_STATUS_LABEL.toLowerCase()}: one command installs and wires the whole block set, and the curated copy is not seeded.`,
+    '## Payload CMS templates',
+    TEMPLATE_CONCEPT_DISCLOSURE,
+    'Download a ZIP for a new site. For existing projects, check `npx payload-components templates` for the design first. Open the template Markdown for setup and draft options.',
     ...templateShowcases.map(
       (template) =>
-        `- [${template.title}](${siteUrl}${templateDetailHref(template.slug)}): ${templateInstallCommand(template)} — ${template.summary}`,
+        `- [${template.title}](${siteUrl}${templateDetailHref(template.slug)}) — ${template.summary} [Download project ZIP](${siteUrl}${templateSiteArchiveHref(template.slug)}). For an existing project, run \`${templateInstallCommand(template)}\`.`,
     ),
     '',
     '## FAQ',

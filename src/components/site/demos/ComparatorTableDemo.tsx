@@ -71,6 +71,21 @@ export function ComparatorTableDemo({
                           ) : null}
                         </div>
 
+                        {plan.price || plan.period ? (
+                          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 wrap-anywhere">
+                            {plan.price ? (
+                              <span className="text-xl font-medium tracking-title text-foreground">
+                                {plan.price}
+                              </span>
+                            ) : null}
+                            {plan.period ? (
+                              <span className="text-sm font-normal text-muted-foreground">
+                                {plan.period}
+                              </span>
+                            ) : null}
+                          </div>
+                        ) : null}
+
                         {plan.links && plan.links.length > 0 ? (
                           <div className="flex flex-col gap-2">
                             {plan.links.map(({ link }, linkIndex) => (

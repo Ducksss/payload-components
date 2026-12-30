@@ -1,25 +1,12 @@
 import Link from '@/i18n/Link'
 
+import { anton } from '../shared/anton'
 import type { TemplateShellProps } from '../shells'
 
 import { templatePreviewHref } from '@/lib/templates/registry'
 
 import { PaleMeridianHeader } from './PaleMeridianHeader'
 import './theme.css'
-
-/* Pale Meridian (music-artist) template shell — the band's own chrome, in the
- * gig-poster register: sodium-lamp amber on near-black indigo, bone-white
- * type, flyposted rather than lanyarded (the deliberate opposite of
- * event-conference's institutional dark). The footer is the poster tail — the
- * name printed at poster size over an amber rule, then the small print.
- *
- * Contract (frozen): everything renders beneath
- * data-template-theme='music-artist'; internal navigation goes through
- * templatePreviewHref; the active page carries aria-current='page'; the mobile
- * disclosure lives in PaleMeridianHeader; every interactive element lives in
- * this chrome, never inside the aria-hidden visual canvas. The site stays
- * forced-light — this concept's night-time surfaces come entirely from named
- * tokens in theme.css and nothing here touches :root, .dark, or globals.css. */
 
 const bandLines = [
   'Vesper Lindqvist · Row Okafor',
@@ -37,7 +24,8 @@ export function MusicArtistShell({ activePath, children, template }: TemplateShe
   return (
     <div
       data-template-theme="music-artist"
-      className="flex min-h-screen flex-col bg-background text-foreground antialiased"
+      data-pm-page={activePath || 'home'}
+      className={`${anton.variable} flex min-h-screen flex-col bg-background text-foreground antialiased`}
     >
       <PaleMeridianHeader activePath={activePath} template={template} />
 

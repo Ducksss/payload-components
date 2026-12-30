@@ -25,7 +25,7 @@ import {
   TEMPLATE_CONCEPT_STATUS_LABEL,
 } from '../../src/lib/templates/types'
 
-/* Full-site template showcase contract (website-only "Concept preview" phase).
+/* Template gallery, preview and install contract.
  *
  * Data-driven over `templateShowcases` — the frozen contract in
  * src/lib/templates/. Guards four things the e2e suites can't see cheaply:
@@ -39,7 +39,7 @@ import {
  *   3. the architecture boundary — template runtime code must stay pure site
  *      code (no Payload target code, manifests, or consumer-only modules);
  *   4. source-level copy rules — concept status/disclosure constants used on
- *      the gallery/detail surfaces, one recipe-derived block action without
+ *      the gallery/detail surfaces, a site or block action without
  *      waitlist/pricing copy, and theme.css rules scoped beneath their
  *      [data-template-theme='<slug>'] root.
  *
@@ -321,6 +321,25 @@ describe('Template showcase contract', () => {
     expect(violations, `Boundary violations:\n${violations.join('\n')}`).toEqual([])
   })
 
+  it('keeps local font families distinct across template shells', async () => {
+    // All shells share a stylesheet scope. Next derives @font-face names from
+    // the binding, so distinct CSS variables alone cannot isolate two faces.
+    const owners = new Map<string, string>()
+    for (const { file, source } of await templateSurfaceSources()) {
+      const code = withoutComments(source)
+      const loader = code.match(/import\s+(\w+)\s+from\s+['"]next\/font\/local['"]/u)?.[1]
+      if (!loader) continue
+
+      for (const [, name, callee] of code.matchAll(/\bconst\s+(\w+)\s*=\s*(\w+)\s*\(/gu)) {
+        if (callee !== loader) continue
+        const family = name.toLowerCase()
+        expect(owners.get(family), `${file} reuses the font family "${name}"`).toBeUndefined()
+        owners.set(family, file)
+      }
+    }
+    expect(owners.size).toBeGreaterThan(0)
+  })
+
   it("scopes every theme.css rule beneath its [data-template-theme='<slug>'] root", async () => {
     const templatesDir = path.join(repoRoot, 'src', 'components', 'site', 'templates')
     const themeFiles = (await readdir(templatesDir, { recursive: true }))
@@ -367,16 +386,12 @@ describe('Template showcase contract', () => {
     }
   })
 
-  it('keeps waitlist, coming-soon, and download claims off template surfaces', async () => {
+  it('keeps waitlist and coming-soon claims off template surfaces', async () => {
     const forbiddenCopy = [
       { pattern: /\bwaitlist\b/i, reason: 'waitlist copy (community-first — no funnels)' },
       {
         pattern: /coming[\s-]soon\b/i,
         reason: '"coming soon" copy (state the concept status instead)',
-      },
-      {
-        pattern: /\bdownloads?\b/i,
-        reason: 'download copy (concepts are browsable, not downloadable)',
       },
     ] as const
 

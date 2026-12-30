@@ -145,7 +145,7 @@ describe('curated Tailark ports', () => {
     expect(config).toContain('...featureFields')
     expect(config).toContain('createFeatureIconField()')
     expect(config).toContain('minRows: 2')
-    expect(config).toContain('maxRows: 4')
+    expect(config).toContain('maxRows: 6')
     expect(component).toContain('md:grid-cols-2')
     expect(component).toContain('aspect-video')
     expect(component).toContain('<Media')

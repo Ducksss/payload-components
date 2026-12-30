@@ -2,7 +2,7 @@ import type { TemplateShowcase } from './types'
 
 /* Agency Studio — "Northline", a fictional brand and digital-product studio.
  *
- * Art direction: editorial, warm, portfolio-led. Every string below is
+ * Art direction: a Swiss grid with oversized type and a two-piece campaign spread. Every string below is
  * original Northline copy written for this concept; clients, people, metrics,
  * and testimonials are invented and plausible, never real. Content stays
  * editor-shaped (the demo-content types demanded by TemplateSectionContentMap)
@@ -14,10 +14,64 @@ import type { TemplateShowcase } from './types'
  * 'See it in the work' → work · 'Read about the studio' → about. */
 
 export const agencyStudioTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'A ferry travels across the water, leaving a wake',
+      height: 1160,
+      license: 'Unsplash License',
+      path: '/templates/agency-studio/tidewater.webp',
+      provenance:
+        'Look Up Look Down Photography · https://unsplash.com/photos/a-ferry-travels-across-the-water-leaving-a-wake-xO2zmRDo7Tc',
+      width: 1680,
+    },
+    {
+      alt: 'Close-up of dark wooden letterpress type blocks arranged on a flat surface',
+      height: 970,
+      license: 'Unsplash License',
+      path: '/templates/agency-studio/letterpress.webp',
+      provenance:
+        'Egor Myznik · https://unsplash.com/photos/wooden-letterpress-type-blocks-IIeILbUe8Eo',
+      width: 1440,
+    },
+    {
+      alt: 'A modern open plan office with curved desks, ergonomic chairs, and potted plants under exposed ceiling beams',
+      height: 960,
+      license: 'Unsplash License',
+      path: '/templates/agency-studio/studio.webp',
+      provenance:
+        'Tiago ib Machado · https://unsplash.com/photos/modern-open-plan-office-workspace-rRpYF8BIInI',
+      width: 1536,
+    },
+    {
+      alt: 'Dark concrete building interior with red railings and multiple levels',
+      height: 1200,
+      license: 'Unsplash License',
+      path: '/templates/agency-studio/atrium.webp',
+      provenance:
+        'argelis disla · https://unsplash.com/photos/dark-concrete-building-interior-with-red-railings-and-multiple-levels-FUtEOxWGeP4',
+      width: 1440,
+    },
+    {
+      alt: 'Red and clear concrete glass building low angle photography',
+      height: 960,
+      license: 'Unsplash License',
+      path: '/templates/agency-studio/facade.webp',
+      provenance:
+        'CHRSNDRSN · https://unsplash.com/photos/red-and-clear-concrete-glass-building-low-angle-photography-E_qQaw1zDdk',
+      width: 1280,
+    },
+    {
+      alt: 'Vermilion Cobalt Editions print cover with a layered black C',
+      height: 900,
+      license: 'MIT',
+      path: '/templates/agency-studio/cobalt.svg',
+      provenance: 'Original vector artwork for this preview',
+      width: 800,
+    },
+  ],
   category: 'agency',
   description:
-    'Northline is a fictional twenty-three-person brand and digital-product studio in Amsterdam and New York. The concept spans Home, Services, Work, About, and Contact — an editorial, warm, portfolio-led site composed entirely from blocks in the open registry, opening on a kinetic title-sequence cover and art-directed with paper surfaces, ink serif headlines, hairline rules, and a single rust accent.',
+    'Northline is a fictional design studio in Amsterdam and New York. Its five-page portfolio pairs a ferry identity with a print cover for an independent publisher, then follows the work through the studio, services and contact pages.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Services', path: 'services' },
@@ -35,10 +89,9 @@ export const agencyStudioTemplate: TemplateShowcase = {
         {
           componentSlug: 'hero-kinetic',
           content: {
-            description:
-              'Northline is a twenty-three-person studio in Amsterdam and New York. We design identities, digital products, and the editorial systems that keep them coherent long after launch.',
-            eyebrow: 'Two cities, one studio',
-            imageCaption: 'From the studio reel — dusk, one rust horizon.',
+            description: 'An independent studio for visual identity, digital products and print.',
+            eyebrow: 'Amsterdam / New York',
+            imageCaption: 'Tidewater Ferries and Cobalt Editions, 2026',
             links: [
               { link: { appearance: 'default', label: 'See the work' } },
               { link: { appearance: 'outline', label: 'Start a project' } },
@@ -53,12 +106,8 @@ export const agencyStudioTemplate: TemplateShowcase = {
               { label: 'Motion & film' },
               { label: 'Brand guardianship' },
             ],
-            proofItems: [
-              { label: 'Independent since 2017' },
-              { label: 'Amsterdam · New York' },
-              { label: '31 brands shipped' },
-            ],
-            title: 'Brands with a spine. Products with a pulse.',
+            proofItems: [],
+            title: 'Northline',
           },
           id: 'cover',
         },
@@ -92,17 +141,25 @@ export const agencyStudioTemplate: TemplateShowcase = {
             ],
             paragraphs: [
               {
-                text: 'Strategy, identity, product, and editorial sit at the same table from the first week. Nothing gets thrown over a wall, and nobody presents work they did not help make.',
+                text: 'Writers, designers and engineers share a table. On a ferry project, that meant testing the timetable on a phone and the lettering on a hull in the same week.',
               },
             ],
-            title: 'One studio. Four disciplines. No handoffs.',
+            title: 'Inside the studio',
           },
           id: 'practice',
         },
         {
           componentSlug: 'logo-cloud-inline-wrap',
           content: {
-            heading: 'Nine years of good company:',
+            logos: [
+              { name: 'Tidewater' },
+              { name: 'Cobalt Editions' },
+              { name: 'Aster Health' },
+              { name: 'Hollis & Crane' },
+              { name: 'Meridian' },
+              { name: 'Parallels' },
+            ],
+            heading: 'A few of our clients',
           },
           id: 'clients',
           tone: 'muted',
@@ -111,7 +168,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
           componentSlug: 'feature-split',
           content: {
             description:
-              'No account layer, no B-team. The people who pitch the work make the work — and they will tell you when you are wrong.',
+              'The partner you first speak to stays on your project through launch. You also have direct contact with every designer, writer and engineer working on it.',
             eyebrow: 'How we work',
             items: [
               {
@@ -121,17 +178,17 @@ export const agencyStudioTemplate: TemplateShowcase = {
               },
               {
                 description:
-                  'Focused cycles with something real on the table every Friday — no big reveals.',
-                title: 'Weeks, not quarters',
+                  'Every Friday we share a working prototype, a printed proof or an early cut of a film.',
+                title: 'Friday reviews',
               },
               {
                 description:
-                  'You leave with a living system your own team can run, not a folder of finals.',
-                title: 'Systems, not files',
+                  'We leave your team with editable files, documented components and a walkthrough.',
+                title: 'Handovers',
               },
             ],
             links: [{ link: { appearance: 'outline', label: 'Read about the studio' } }],
-            title: 'Small rooms. Senior people. Real decisions.',
+            title: 'Who works on your project?',
           },
           id: 'approach',
         },
@@ -141,7 +198,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
             author: 'Petra Molnar',
             body: 'Hollis & Crane relaunched across 140 years of archive material without losing a single regular customer.',
             description:
-              'We measure the work by what it does after we leave: brands that stay coherent, products that ship, and teams that keep the system alive without us.',
+              'Our first commission was a set of invitations. Our longest is a publishing system we’ve been building with the same client for six years.',
             eyebrow: 'The record',
             logoLabel: 'HOLLIS & CRANE',
             metrics: [
@@ -153,7 +210,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
             quote:
               'Northline told us the truth about our brand, then gave us the tools to act on it. Three years on, we still open their brand book every week.',
             role: 'Managing Director, Hollis & Crane',
-            title: 'Quiet studio, loud results.',
+            title: 'Nine years of work',
           },
           id: 'proof',
           tone: 'muted',
@@ -186,7 +243,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
                 ],
               },
             ],
-            title: 'The people you will actually work with.',
+            title: 'Meet the partners',
           },
           id: 'principals',
         },
@@ -194,12 +251,12 @@ export const agencyStudioTemplate: TemplateShowcase = {
           componentSlug: 'call-to-action-centered',
           content: {
             description:
-              'A first conversation costs nothing and usually saves a quarter of wandering. Tell us what you are making.',
+              'Tell us what you’re making, where you’re based and when you need it. A partner will write back within two working days.',
             links: [
               { link: { appearance: 'default', label: 'Start a project' } },
               { link: { appearance: 'outline', label: 'See the work' } },
             ],
-            title: 'Say the hard thing. We will help you say it well.',
+            title: 'Bring us a brief.',
           },
           id: 'cta',
         },
@@ -215,7 +272,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
           componentSlug: 'hero-basic',
           content: {
             description:
-              'Two engagement shapes, six disciplines, one team. Everything we sell is on this page, priced by conversation rather than rate card.',
+              'We design identities, work with printers and build digital products. You can book the team for a single launch or keep us on for the next few seasons.',
             eyebrow: 'Services',
             links: [{ link: { appearance: 'default', label: 'Ask about availability' } }],
             proofItems: [
@@ -223,7 +280,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
               { label: 'Fixed teams' },
               { label: 'Weekly cadence' },
             ],
-            title: 'From first question to shipped work.',
+            title: 'Identity, publishing and digital design',
           },
           id: 'hero',
         },
@@ -289,7 +346,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
               },
             ],
             links: [{ link: { appearance: 'outline', label: 'See the work' } }],
-            title: 'Six things we do well. Nothing we do not.',
+            title: 'What goes into a project',
           },
           id: 'disciplines',
           tone: 'muted',
@@ -318,7 +375,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
               },
             ],
             links: [{ link: { appearance: 'default', label: 'Book a first conversation' } }],
-            title: 'Three moves. No mystery.',
+            title: 'From fieldwork to launch',
           },
           id: 'method',
         },
@@ -376,7 +433,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
               },
             ],
             links: [{ link: { appearance: 'outline', label: 'Ask us directly' } }],
-            title: 'The honest answers.',
+            title: 'Working with Northline',
           },
           id: 'faq',
           tone: 'muted',
@@ -385,7 +442,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
           componentSlug: 'call-to-action-boxed',
           content: {
             description:
-              'Two paragraphs about your project beats a forty-page brief. We reply within two working days — with a yes, a no, or a better idea.',
+              'Send a few lines about the project and we’ll match you with a partner within two working days.',
             links: [
               { link: { appearance: 'default', label: 'Start a project' } },
               { link: { appearance: 'outline', label: 'See the work' } },
@@ -403,20 +460,15 @@ export const agencyStudioTemplate: TemplateShowcase = {
       path: 'work',
       sections: [
         {
-          /* The one inner page that opens on an image. A portfolio page has to
-           * show before it explains, and Northline shoots film — so the Work
-           * header is a full-bleed ink plate with the title set over it, the
-           * same letterboxed still the home cover tips into the page, held for
-           * a whole band. The four other inner pages stay on hero-basic: they
-           * are argument pages, and this one is the reel. */
+          /* Work opens on a still from the Tidewater Ferries commission. */
           componentSlug: 'hero-video',
           content: {
             description:
-              'We publish little, deliberately — client work should speak in its own market first. These five projects show the range: heritage retail, regional banking, coastal transit, healthcare, and independent publishing.',
+              'A ferry timetable, a stationer’s shop, a credit union, a patient booking system and a collection of books for Cobalt Editions.',
             links: [],
             eyebrow: 'Selected work',
             proofItems: [{ label: '2017–2026' }, { label: 'Identity · Product · Editorial' }],
-            title: 'Thirty-one brands. Five stories worth your time.',
+            title: 'Five commissions',
           },
           id: 'hero',
         },
@@ -429,7 +481,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
                 text: 'Hollis & Crane came to us with three floors of archive and a website that apologised for both. We rebuilt the identity from the 1926 ledger stamps, wrote a voice that sounds like the shop floor, and shipped a commerce experience that made the archive the storefront. Online revenue tripled in the first year; the letterpress department is profitable for the first time since 1989.',
               },
             ],
-            title: 'A 140-year-old stationer learns to sell online without selling out.',
+            title: 'A new shop for a 140-year-old stationer',
           },
           id: 'lead',
         },
@@ -454,7 +506,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
                 title: 'Tidewater Ferries — Wayfinding for a coastline',
               },
             ],
-            title: 'Two institutions, one discipline.',
+            title: 'Banking and coastal transit',
           },
           id: 'case-studies',
           tone: 'muted',
@@ -528,7 +580,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
                 role: 'CEO, Larkspur Markets',
               },
             ],
-            title: 'What clients say when we are out of the room.',
+            title: 'Notes from clients',
           },
           id: 'wall',
           tone: 'contrast',
@@ -542,7 +594,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
               { link: { appearance: 'default', label: 'Start a project' } },
               { link: { appearance: 'outline', label: 'Read about the studio' } },
             ],
-            title: 'The next story on this page could be yours.',
+            title: 'Commission a project',
           },
           id: 'cta',
         },
@@ -559,15 +611,11 @@ export const agencyStudioTemplate: TemplateShowcase = {
           componentSlug: 'hero-basic',
           content: {
             description:
-              'Twenty-three people in Amsterdam and New York who believe clarity is a competitive advantage and taste is a discipline. Independent since 2017, profitable since 2018, never acquired.',
+              'We share an old canal house in Amsterdam and a loft in Brooklyn. The hours overlap just enough for a daily critique.',
             links: [],
             eyebrow: 'About',
-            proofItems: [
-              { label: '23 people' },
-              { label: 'Two cities' },
-              { label: 'Zero investors' },
-            ],
-            title: 'A studio, not an agency.',
+            proofItems: [{ label: 'Est. 2017' }, { label: 'Partner owned' }],
+            title: 'Twenty-three people across two cities',
           },
           id: 'hero',
         },
@@ -722,14 +770,14 @@ export const agencyStudioTemplate: TemplateShowcase = {
           componentSlug: 'hero-basic',
           content: {
             description:
-              'Skip the RFP. Two honest paragraphs — what you are making, where it is stuck, when it needs to exist — and we will come back with a yes, a no, or a better idea.',
+              'Tell us a little about the project, your schedule and a budget range if you have one. For a studio visit, let us know which city you’ll be in.',
             links: [],
             eyebrow: 'Contact',
             proofItems: [
               { label: 'Replies within two working days' },
-              { label: 'No pitch theatre' },
+              { label: 'Amsterdam and New York' },
             ],
-            title: 'Tell us what you are trying to say.',
+            title: 'Write to the studio',
           },
           id: 'hero',
         },
@@ -755,7 +803,7 @@ export const agencyStudioTemplate: TemplateShowcase = {
                 value: 'Herengracht 480, 1017 CB Amsterdam',
               },
             ],
-            description: 'Every message lands with a partner, not a shared inbox rota.',
+            description: 'A partner reads each enquiry and connects you with the right team.',
             eyebrow: 'Routes',
             formConfigured: true,
             formDescription:
@@ -804,18 +852,18 @@ export const agencyStudioTemplate: TemplateShowcase = {
       title: 'Northline — Contact',
     },
   ],
-  revision: 5,
+  revision: 7,
   schemaVersion: 1,
   slug: 'agency-studio',
   status: 'concept',
   summary:
-    'An editorial studio site concept — warm paper, ink serif headlines, one rust accent — for a fictional brand and digital-product practice.',
+    'A design studio portfolio with an oversized wordmark, a ferry identity and a print campaign.',
   theme: {
     description:
-      'Warm paper surfaces, ink foreground, a single rust accent, italic serif display type, hairline rules, sharp corners, and cinematic full-bleed bands.',
+      'Black grotesk type on white, vermilion print graphics and a two-column campaign spread with full-colour photography.',
     id: 'agency-studio',
-    swatches: ['#f5f0e6', '#2b241d', '#a03e1f'],
+    swatches: ['#fafaf8', '#131310', '#ff512b'],
   },
   title: 'Agency Studio',
-  visualTone: ['Editorial', 'Warm', 'Portfolio-led'],
+  visualTone: ['Graphic', 'Swiss', 'Portfolio-led'],
 }

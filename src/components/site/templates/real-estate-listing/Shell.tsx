@@ -13,7 +13,7 @@ import './theme.css'
  * The letterhead masthead lives in MoorhouseHeader; the footer closes every
  * page the way the particulars close: a serif pull line (the firm's one-line
  * promise), three ruled columns — the office, the coverage, the pages — and
- * a slate rail under a brick top rule carrying the fiction disclosure.
+ * a slate rail under a ochre top rule carrying the fiction disclosure.
  *
  * Contract (frozen): everything renders beneath
  * data-template-theme='real-estate-listing'; internal navigation goes through
@@ -43,7 +43,9 @@ export function RealEstateListingShell({ activePath, children, template }: Templ
     >
       <MoorhouseHeader activePath={activePath} template={template} />
 
-      <main className="flex-1">{children}</main>
+      <main data-mk-page={activePath} className="flex-1">
+        {children}
+      </main>
 
       <footer className="mk-footer">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-14 sm:px-8 lg:py-20">

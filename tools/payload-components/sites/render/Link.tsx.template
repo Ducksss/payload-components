@@ -1,0 +1,80 @@
+import type { ReactNode } from 'react'
+
+import { cn } from '@/utilities/ui'
+
+const invalidCharacters = /[\\\u0000-\u001f\u007f]/
+
+/** A local URL must remain a single-slash path after dot segments resolve. */
+export function localPath(value: string) {
+  if (!value.startsWith('/') || value.startsWith('//') || invalidCharacters.test(value)) return
+  const url = new URL(value, 'https://site.local')
+  if (url.origin !== 'https://site.local' || url.pathname.startsWith('//')) return
+  return url.pathname + url.search + url.hash
+}
+
+/** Only navigation destinations. Never execute editor-entered URL schemes. */
+export function safeHref(input?: string | null) {
+  const value = input?.trim()
+  if (!value || invalidCharacters.test(value)) return
+  if (value.startsWith('/')) return localPath(value)
+  if (value.startsWith('#')) return value
+  try {
+    const url = new URL(value)
+    if (['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)) return url.href
+  } catch {
+    return
+  }
+}
+
+type LinkProps = {
+  appearance?: 'default' | 'inline' | 'outline' | null
+  className?: string
+  children?: ReactNode
+  label?: string | null
+  newTab?: boolean | null
+  reference?: {
+    relationTo: string
+    value: number | string | { slug?: string | null }
+  } | null
+  size?: string | null
+  type?: 'custom' | 'reference' | null
+  url?: string | null
+}
+
+export function CMSLink({
+  appearance,
+  className,
+  children,
+  label,
+  newTab,
+  reference,
+  type,
+  url,
+}: LinkProps) {
+  const page = reference?.value
+  const slug = typeof page === 'object' && page?.slug
+  const href =
+    type === 'reference'
+      ? slug && (slug === 'home' ? '/' : '/' + encodeURIComponent(slug))
+      : safeHref(url)
+  if (!href) return null
+
+  return (
+    <a
+      data-site-link
+      className={cn(
+        'inline-flex h-10 items-center justify-center rounded-md px-5 text-sm font-medium',
+        appearance === 'outline'
+          ? 'border border-border bg-background text-foreground'
+          : 'bg-primary text-primary-foreground',
+        className,
+      )}
+      href={href}
+      target={newTab ? '_blank' : undefined}
+      rel={newTab ? 'noopener noreferrer' : undefined}
+    >
+      {label}
+      {children}
+    </a>
+  )
+}

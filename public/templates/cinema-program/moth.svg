@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1020" viewBox="0 0 720 1020">
+  <title>A nocturnal moth and a pair of crescent moons</title>
+  <defs>
+    <pattern id="dust" width="37" height="43" patternUnits="userSpaceOnUse">
+      <path d="M3 18h1m5-13h2m12 22h1m7 9h2" stroke="#ffe6cd" stroke-width="2.4" opacity=".3"/>
+    </pattern>
+    <path id="star" d="M0-24Q2-2 20 0Q2 2 0 24Q-3 2-20 0Q-2-2 0-24" fill="#fff3a3"/>
+    <g id="left">
+      <path fill="#eed1f8" d="M358 546Q180 523 151 655C141 716 225 726 232 843Q262 835 269 779Q345 739 358 546Z"/>
+      <path fill="#d82446" d="M352 529Q201 408 29 345C44 426 50 591 132 608C195 622 251 558 352 576Z"/>
+      <path fill="#f2a1db" d="M346 557Q200 443 63 396Q88 580 151 581C198 584 272 538 346 557Z"/>
+      <path fill="#2e1239" d="M350 537Q220 489 102 428Q169 549 302 545L187 500L332 563L122 566L300 545"/>
+      <path fill="#d82446" d="M343 555C304 597 210 579 183 659C171 692 228 723 239 784Q277 742 305 718L265 722Q333 667 343 555Z"/>
+      <circle cx="256" cy="660" r="49" fill="#311738"/>
+      <circle cx="256" cy="660" r="35" fill="#f4a2df"/>
+      <path fill="#fef2ad" d="M215 660Q256 620 297 660Q256 701 215 660"/>
+      <circle cx="256" cy="660" r="16" fill="#311738"/>
+      <circle cx="252" cy="655" r="4" fill="#fff"/>
+      <path d="M352 494Q336 400 265 367Q249 362 251 377Q254 387 264 383M359 509Q321 449 178 361" fill="none" stroke="#fff0a8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M26 376Q66 615 141 607M33 363Q136 397 206 442M173 643Q217 583 265 586" stroke="#fff1a9" stroke-width="6" stroke-dasharray="7 12" fill="none"/>
+      <g fill="#fff1a9">
+        <ellipse cx="150" cy="534" rx="10" ry="24" transform="rotate(-46 150 534)"/>
+        <ellipse cx="117" cy="508" rx="7" ry="13" transform="rotate(-34 117 508)"/>
+        <circle cx="187" cy="552" r="7"/>
+      </g>
+      <path d="M130 655A48 48 0 1 0 161 728A44 44 0 0 1 130 655" fill="#f3a6df"/>
+      <use href="#star" x="149" y="336"/>
+      <use href="#star" x="281" y="834"/>
+      <use href="#star" x="87" y="819"/>
+      <path d="M181 787h27m-14-13v26M54 605h29m-14-14v28M298 320h21m-11-10v20" fill="none" stroke="#f8c2e9" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="720" height="1020" fill="#2d123b"/>
+  <rect x="17" y="17" width="686" height="986" rx="340" fill="none" stroke="#b84580" stroke-width="2"/>
+  <g fill="none" stroke="#b84580" stroke-width="2">
+    <circle cx="360" cy="562" r="258"/>
+    <circle cx="360" cy="562" r="274"/>
+    <circle cx="360" cy="562" r="290"/>
+    <path d="M26 52H98M62 17V87M622 52H694M658 17V87M26 968H98M62 933V1003M622 968H694M658 933V1003"/>
+  </g>
+  <circle cx="360" cy="550" r="163" fill="#ff7345"/>
+  <use href="#left"/>
+  <use href="#left" transform="translate(720 0) scale(-1 1)"/>
+  <path fill="#160e23" d="M360 464C325 483 338 621 360 713C382 621 395 483 360 464"/>
+  <ellipse cx="360" cy="498" rx="16" ry="22" fill="#fff1ab"/>
+  <path d="M342 553h36m-34 25h32m-29 24h26m-23 24h20m-17 24h14" stroke="#faaded" stroke-width="5"/>
+  <use href="#star" x="360" y="363"/>
+  <use href="#star" x="360" y="781"/>
+  <rect width="720" height="1020" fill="url(#dust)"/>
+</svg>

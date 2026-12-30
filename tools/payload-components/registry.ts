@@ -1,12 +1,20 @@
-import { mkdtemp } from 'node:fs/promises'
+import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { PackageManager } from './types'
+import type { PackageManager, RegistryDefinition } from './types'
 
 import { assertSafePackageManagerTargets } from './dependencies'
 import { readSafeProjectFile, resolveSafeProjectPath, safeProjectFileExists } from './safe-path'
-import { getShadcnCommand, isPathInside, readJsonFile, repoRoot, runCommand, writeJsonFile } from './utils'
+import {
+  getShadcnCommand,
+  IncompleteCleanupError,
+  isPathInside,
+  readJsonFile,
+  repoRoot,
+  runCommand,
+  writeJsonFile,
+} from './utils'
 
 const registryDefinitionPath = path.join(repoRoot, 'payload-components', 'registry.json')
 const skipExistingFilePrompts = Array.from({ length: 20 }, () => 'n').join('\n') + '\n'
@@ -57,12 +65,14 @@ export const getShadcnUiDir = async (targetDir: string) => {
   ) as ComponentsJson
   const uiAlias =
     componentsJson.aliases?.ui ??
-    (componentsJson.aliases?.components ? `${componentsJson.aliases.components}/ui` : '@/components/ui')
+    (componentsJson.aliases?.components
+      ? `${componentsJson.aliases.components}/ui`
+      : '@/components/ui')
 
   return resolveAliasPath(targetDir, uiAlias)
 }
 
-const getShadcnWritablePaths = async (targetDir: string) => {
+export const getShadcnWritablePaths = async (targetDir: string) => {
   const componentsJson = JSON.parse(
     await readSafeProjectFile({
       cwd: targetDir,
@@ -93,7 +103,11 @@ const getShadcnWritablePaths = async (targetDir: string) => {
 const assertSafeRegistrySourcePath = (sourcePath: string) => {
   const hasParentTraversal = sourcePath.split(/[\\/]+/).includes('..')
 
-  if (path.posix.isAbsolute(sourcePath) || path.win32.isAbsolute(sourcePath) || hasParentTraversal) {
+  if (
+    path.posix.isAbsolute(sourcePath) ||
+    path.win32.isAbsolute(sourcePath) ||
+    hasParentTraversal
+  ) {
     throw new Error(`Registry file path "${sourcePath}" is not a safe relative path.`)
   }
 }
@@ -233,10 +247,12 @@ const stripRegistryDependenciesForWrapperInstall = async (itemFilePath: string) 
 export const installRegistryDependencies = async ({
   dependencies,
   packageManager,
+  quiet,
   targetDir,
 }: {
   dependencies: string[]
   packageManager: PackageManager
+  quiet?: boolean
   targetDir: string
 }) => {
   const missingDependencies = await getMissingRegistryDependencies({
@@ -262,31 +278,49 @@ export const installRegistryDependencies = async ({
 
   await runCommand({
     args: [...shadcn.args, 'add', ...missingDependencies, '--cwd', targetDir, '--yes'],
+    ...(quiet && { captureOutput: true }),
     command: shadcn.command,
     cwd: repoRoot,
   })
 }
 
-export const buildRegistry = async (packageManager: PackageManager) => {
+export const buildRegistry = async (packageManager: PackageManager, { quiet = false } = {}) => {
   const outputDir = await mkdtemp(path.join(os.tmpdir(), 'payload-components-registry-'))
   const shadcn = getShadcnCommand(packageManager)
 
-  await runCommand({
-    args: [...shadcn.args, 'build', registryDefinitionPath, '--output', outputDir, '--cwd', repoRoot],
-    command: shadcn.command,
-    cwd: repoRoot,
-  })
-
-  return outputDir
+  try {
+    await runCommand({
+      args: [
+        ...shadcn.args,
+        'build',
+        registryDefinitionPath,
+        '--output',
+        outputDir,
+        '--cwd',
+        repoRoot,
+      ],
+      ...(quiet && { captureOutput: true }),
+      command: shadcn.command,
+      cwd: repoRoot,
+    })
+    return outputDir
+  } catch (error) {
+    if (!(error instanceof IncompleteCleanupError)) {
+      await rm(outputDir, { force: true, recursive: true })
+    }
+    throw error
+  }
 }
 
 export const installRegistryItem = async ({
   itemFilePath,
   packageManager,
+  quiet,
   targetDir,
 }: {
   itemFilePath: string
   packageManager: PackageManager
+  quiet?: boolean
   targetDir: string
 }) => {
   const shadcn = getShadcnCommand(packageManager)
@@ -299,6 +333,7 @@ export const installRegistryItem = async ({
   await installRegistryDependencies({
     dependencies: registryDependencies,
     packageManager,
+    quiet,
     targetDir,
   })
 
@@ -307,16 +342,61 @@ export const installRegistryItem = async ({
      so an absolute path fails on Windows with "unknown scheme". A path relative
      to the project would not do either: the temp folder can be on another drive. */
   await runCommand({
-    args: [
-      ...shadcn.args,
-      'add',
-      `./${path.basename(itemFilePath)}`,
-      '--cwd',
-      targetDir,
-      '--yes',
-    ],
+    args: [...shadcn.args, 'add', `./${path.basename(itemFilePath)}`, '--cwd', targetDir, '--yes'],
     command: shadcn.command,
+    ...(quiet && { captureOutput: true }),
     cwd: path.dirname(itemFilePath),
     stdin: skipExistingFilePrompts,
   })
+}
+
+/* shadcn accepts a local registry item, so delivery can use one add even when
+ * several blocks ship the same source. Include only missing files. In
+ * particular an existing shared helper never reaches an overwrite prompt.
+ * The wrapper installs manifest package ranges separately, once, instead of
+ * letting shadcn install each item's unversioned dependency list. */
+export const installRegistryBatch = async ({
+  items,
+  outputDir,
+  packageManager,
+  quiet = true,
+  registryDependencies,
+  targetDir,
+}: {
+  items: Array<{ registryItemName: string; missingFiles: string[] }>
+  outputDir: string
+  packageManager: PackageManager
+  quiet?: boolean
+  registryDependencies: string[]
+  targetDir: string
+}) => {
+  type RegistryItem = RegistryDefinition['items'][number]
+  type RegistryFile = NonNullable<RegistryItem['files']>[number]
+  const files = new Map<string, RegistryFile>()
+  for (const { registryItemName, missingFiles } of items) {
+    if (!missingFiles.length) continue
+    const item = await readJsonFile<RegistryItem>(path.join(outputDir, `${registryItemName}.json`))
+    for (const projectPath of missingFiles) {
+      const file = item.files?.find(({ target }) => target === `~/${projectPath}`)
+      if (!file || file.type !== 'registry:file' || typeof file.content !== 'string') {
+        throw new Error(
+          `Registry item "${registryItemName}" does not ship "${projectPath}" as a project file.`,
+        )
+      }
+      const previous = files.get(projectPath)
+      if (previous && previous.content !== file.content) {
+        throw new Error(`Conflicting registry files for "${projectPath}".`)
+      }
+      files.set(projectPath, file)
+    }
+  }
+
+  const itemFilePath = path.join(outputDir, 'payload-components-batch.json')
+  await writeJsonFile(itemFilePath, {
+    name: 'payload-components-batch',
+    type: 'registry:block',
+    files: [...files.values()],
+    registryDependencies,
+  })
+  await installRegistryItem({ itemFilePath, packageManager, quiet, targetDir })
 }

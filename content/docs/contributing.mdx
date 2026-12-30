@@ -96,11 +96,11 @@ payloads are fixed:
 | Signal | When it fires | Allowed action fields |
 | --- | --- | --- |
 | `$pageview` | A public route loads or changes | `page_path`, `source_path`, `traffic_source`, `verification_run` |
-| `copy_install_command` | A visitor copies a supported install command | `command`, `component`, `source_path`, `entry_page` |
+| `copy_install_command` | A visitor copies a supported install command | `command`, `component`, `source_path`, `template`, `scope`, `entry_page` |
 | `primary_link_click` | A visitor follows a repository, docs, or components link | `destination`, `href`, `source_path`, `entry_page` |
 
-These values come from committed routes, links, and install commands, not visitor
-input. On page views, `traffic_source` is only `organic_search` or `other`. The
+Template actions include the slug and a scope (`site`, `block`, `preview`, `curated-page`, `curated-template`, `page`, `drafts` or `blocks`). These values represent copies only. The CLI sends no usage events. Inspector input stays local.
+These values come from committed routes, links and install commands. On page views, `traffic_source` is only `organic_search` or `other`. The
 browser derives it from a fixed search-engine hostname list or the exact
 `utm_medium=organic` marker and never sends the raw referrer, campaign, or other
 query values. `verification_run` is true only when a controlled check opens the

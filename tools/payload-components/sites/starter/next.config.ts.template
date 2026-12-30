@@ -1,0 +1,9 @@
+import { withPayload } from '@payloadcms/next/withPayload'
+import type { NextConfig } from 'next'
+
+const config: NextConfig = {
+  turbopack: { root: process.cwd() },
+  images: { localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/templates/**' }] },
+}
+
+export default withPayload(config, { devBundleServerPackages: false })

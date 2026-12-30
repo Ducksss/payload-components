@@ -23,7 +23,11 @@ export function ComponentPreviewThumb({ slug }: { slug: string }) {
     <div className="preview-scope preview-themed relative overflow-hidden border-b border-border bg-muted/25">
       {/* zoom-based frame self-sizes to the twin; the hover lift rides on the
           frame's transform and is reduced-motion safe. */}
-      <DemoFitFrame className="max-h-[26rem] transition-transform duration-500 ease-out [mask-image:linear-gradient(to_bottom,black_88%,transparent)] group-hover:scale-[1.01] motion-reduce:transform-none motion-reduce:transition-none">
+      {/* The split layout switches on viewport width. Leave its media slot
+          and calls to action intact in the narrower three-column wall. */}
+      <DemoFitFrame
+        className={`transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transform-none motion-reduce:transition-none ${slug === 'hero-split' ? 'lg:[&>div]:[zoom:0.36]' : 'max-h-[26rem] [mask-image:linear-gradient(to_bottom,black_88%,transparent)]'}`}
+      >
         <div className="px-5 py-5">
           <Demo />
         </div>

@@ -123,7 +123,12 @@ export type ContactChannelsDemoContent = {
 }
 
 export type ContactRoutingFormDemoContent = {
-  channels: { description?: string; label: string; value: string }[]
+  channels: {
+    description?: string
+    label: string
+    type?: 'email' | 'phone' | 'text' | 'url'
+    value: string
+  }[]
   description?: string
   eyebrow?: string
   formConfigured: boolean
@@ -141,6 +146,7 @@ export type ContactRoutingFormDemoContent = {
    `@/components/site/demos/DemoLogos` rather than carrying logo data here. */
 export type LogoCloudDemoContent = {
   heading: string
+  logos?: { name: string }[]
   links?: { link: DemoLinkData }[]
 }
 

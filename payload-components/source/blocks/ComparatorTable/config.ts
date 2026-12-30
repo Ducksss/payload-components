@@ -38,6 +38,19 @@ export const ComparatorTable: Block = {
           required: true,
         },
         {
+          name: 'price',
+          type: 'text',
+          custom: { payloadComponents: { localization: 'global' } },
+        },
+        {
+          name: 'period',
+          type: 'text',
+          custom: { payloadComponents: { localization: 'localized' } },
+          admin: {
+            description: 'Billing period or availability, such as "/month" or "by application".',
+          },
+        },
+        {
           name: 'badge',
           type: 'text',
           custom: { payloadComponents: { localization: 'localized' } },

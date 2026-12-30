@@ -1,0 +1,808 @@
+[data-template-theme='recipe-journal'] {
+  --sauce-paper: #fff8e7;
+  --sauce-red: #b52011;
+  --sauce-blue: #182e75;
+  --sauce-yellow: #ffe358;
+  --sauce-ink: #281e1b;
+  --sauce-space: max(4.6vw, (100vw - 87rem) / 2);
+  --sauce-serif: var(--font-saucy), Georgia, serif;
+  --foreground: var(--sauce-ink);
+  --muted-foreground: #453732;
+  --background: var(--sauce-paper);
+  --primary: var(--sauce-red);
+  --border: #b6a693;
+  background: var(--sauce-paper);
+  color: var(--sauce-ink);
+  & .saucy-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem var(--sauce-space);
+    border-bottom: 1px solid var(--sauce-red);
+  }
+  & .saucy-brand {
+    display: flex;
+    align-items: center;
+    font: italic 400 clamp(3rem, 5.3vw, 5.5rem)/0.95 var(--sauce-serif);
+    color: var(--sauce-red);
+    letter-spacing: -0.08em;
+    gap: 0.18em;
+  }
+  & .saucy-brand svg {
+    width: 0.96em;
+    height: auto;
+    transform: rotate(-12deg);
+  }
+  & .saucy-header > span {
+    font-size: 0.8rem;
+    line-height: 1.15;
+    color: var(--sauce-red);
+    font-weight: 600;
+  }
+  & nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: auto;
+    gap: 3vw;
+  }
+  & nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 550;
+  }
+  & nav a:is([aria-current], :hover) {
+    color: var(--sauce-red);
+    text-decoration: underline;
+    text-underline-offset: 0.32em;
+  }
+  & .saucy-main {
+    display: grid;
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  }
+  & [data-template-canvas] {
+    display: contents;
+  }
+  & [data-template-section] {
+    min-width: 0;
+    grid-column: 1/-1;
+  }
+  & [data-template-section] > [aria-hidden] > div {
+    padding: clamp(3rem, 7vw, 7rem) var(--sauce-space);
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+  & .saucy-photo {
+    grid-column: 1;
+    grid-row: 1/3;
+    position: relative;
+    min-height: clamp(34rem, 49vw, 55rem);
+  }
+  & .saucy-photo > img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .saucy-stamp {
+    position: absolute;
+    bottom: 6%;
+    left: 6%;
+    border-radius: 50%;
+    background: var(--sauce-yellow);
+    color: var(--sauce-blue);
+    width: clamp(7rem, 11vw, 11rem);
+    transform: rotate(-13deg);
+  }
+  & .saucy-stamp text {
+    font:
+      800 15px Arial,
+      sans-serif;
+    letter-spacing: 0.8px;
+  }
+  & .saucy-stamp svg + svg {
+    position: absolute;
+    width: 55%;
+    left: 22.5%;
+    top: 24%;
+  }
+  & .tracking-display,
+  & .saucy-index h2 {
+    font: 400 clamp(2.8rem, 5.1vw, 5.5rem)/1.01 var(--sauce-serif);
+    letter-spacing: -0.05em;
+    color: var(--sauce-red);
+    text-wrap: balance;
+  }
+  & .tracking-eyebrow {
+    border: 0;
+    padding: 0;
+    background: none;
+    letter-spacing: 0.14em;
+    color: var(--sauce-blue);
+    font-weight: 700;
+    font-size: 0.78rem;
+    white-space: normal;
+  }
+  & [data-template-section='cover'] {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    padding: clamp(3rem, 6vw, 6rem) var(--sauce-space) 0;
+    & > [aria-hidden] > div {
+      padding: 0;
+      overflow: visible;
+    }
+    & .tracking-display {
+      font-size: clamp(4rem, 7vw, 8rem);
+      font-style: italic;
+      line-height: 0.96;
+    }
+    & .tracking-display::first-line {
+      font-style: normal;
+    }
+    & .gap-4 {
+      gap: 1.55rem;
+    }
+    & p {
+      font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+      max-width: 31ch;
+      line-height: 1.45;
+    }
+  }
+  &[data-saucy-page='toast'] [data-template-section='cover'] .tracking-display {
+    max-width: 7ch;
+    font-size: clamp(4rem, 9.2vw, 10rem);
+  }
+  &[data-saucy-page='home'] [data-template-section='cover'] .tracking-display {
+    font-size: clamp(4.4rem, 10.8vw, 12rem);
+    line-height: 0.87;
+  }
+  & .saucy-actions {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    align-self: start;
+    padding: 2.1rem var(--sauce-space) clamp(3rem, 6vw, 6rem);
+  }
+  & .saucy-actions a {
+    font-weight: 580;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    min-height: 46px;
+  }
+  & .saucy-actions a:first-child {
+    padding: 0.88em 1.5em;
+    background: var(--sauce-red);
+    color: var(--sauce-paper);
+  }
+  & .saucy-actions a + a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  & .saucy-index {
+    grid-column: 1/-1;
+    grid-row: 3;
+    padding: clamp(3rem, 6vw, 6rem) var(--sauce-space);
+    position: relative;
+  }
+  & .saucy-index ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3vw;
+    margin-top: 2rem;
+  }
+  & .saucy-index img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+  & [data-template-section='ingredients'] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  & .saucy-main:has(.saucy-list) [data-template-section='ingredients'] ul {
+    display: none;
+  }
+  & .saucy-list {
+    grid-column: 2;
+    grid-row: 3;
+    padding: clamp(3rem, 7vw, 7rem) var(--sauce-space);
+  }
+}
+
+/* The blue cloth divides the cover from the contents or cooking directions. */
+[data-template-theme='recipe-journal'] {
+  --sauce-cloth:
+    repeating-linear-gradient(90deg, transparent 0 1.05rem, #24408a88 1.05rem 2.1rem),
+    repeating-linear-gradient(0deg, transparent 0 1.05rem, #24408a88 1.05rem 2.1rem);
+  & :is(a, button, input):focus-visible {
+    outline: 3px solid var(--sauce-blue);
+    outline-offset: 4px;
+  }
+  & .saucy-actions a:first-child:hover {
+    background: var(--sauce-blue);
+  }
+  & .saucy-actions a + a:hover {
+    color: var(--sauce-red);
+  }
+  & .saucy-stamp svg:first-child {
+    width: 100%;
+    height: auto;
+  }
+  & .saucy-index::before,
+  & [data-template-section='method']::before,
+  & [data-template-section='varieties']::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2.1rem;
+    background: var(--sauce-cloth);
+  }
+  & .saucy-index {
+    padding-block: clamp(5rem, 8.4vw, 9rem) clamp(3rem, 6vw, 7rem);
+  }
+  & .saucy-index h2 {
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    font-size: clamp(3rem, 6.8vw, 7rem);
+  }
+  & .saucy-index h2::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--sauce-red);
+  }
+  & .saucy-index ol {
+    align-items: start;
+    margin-top: clamp(2rem, 3.5vw, 4rem);
+  }
+  & .saucy-index li:nth-child(2) {
+    margin-top: 4.75vw;
+  }
+  & .saucy-index li:nth-child(3) img {
+    aspect-ratio: 1;
+  }
+  & .saucy-index a {
+    display: block;
+  }
+  & .saucy-index a:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.13em;
+    text-decoration-thickness: 0.05em;
+  }
+  & .saucy-index small {
+    display: block;
+    color: var(--sauce-blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin: 1.4rem 0 0.55rem;
+  }
+  & .saucy-index h3 {
+    font: 400 clamp(2rem, 3.1vw, 3.45rem)/1.05 var(--sauce-serif);
+    letter-spacing: -0.04em;
+    color: var(--sauce-red);
+    text-wrap: pretty;
+  }
+  & .saucy-index h3 span {
+    font: 400 0.72em/1 system-ui;
+  }
+  & .tracking-eyebrow {
+    line-height: 1.45;
+  }
+  & .tracking-heading,
+  & .tracking-micro,
+  & .tracking-title,
+  & .tracking-snug,
+  & .saucy-list h2 {
+    font: 400 clamp(1.65rem, 2.5vw, 2.65rem)/1.12 var(--sauce-serif);
+    letter-spacing: -0.035em;
+  }
+  & [data-template-section] p {
+    font-size: clamp(1.06rem, 1.42vw, 1.32rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  & .max-w-5xl {
+    max-width: 80rem;
+  }
+  & [data-template-section='letter'],
+  & [data-template-section='juice'] {
+    background: #ffe1cf;
+    & .tracking-display {
+      max-width: 11ch;
+    }
+    & .grid {
+      align-items: start;
+    }
+    & .gap-6 p {
+      font: 400 clamp(1.45rem, 2.04vw, 2.25rem)/1.34 var(--sauce-serif);
+      letter-spacing: -0.02em;
+      color: var(--sauce-ink);
+    }
+  }
+  & .rounded-panel:has(.w-full.bg-muted),
+  & .rounded-card:has(.w-full.bg-muted) {
+    border: none;
+    border-radius: 0;
+  }
+  & .w-full.bg-muted {
+    background: var(--sauce-image) center / cover;
+  }
+  & [data-template-section='market'] {
+    --sauce-image: url('/templates/recipe-journal/crate.webp');
+    & .grid {
+      align-items: center;
+    }
+  }
+  & [data-template-section='table'] {
+    --sauce-image: url('/templates/recipe-journal/kitchen.webp');
+    background: #ffeb91;
+    & blockquote {
+      border: 0;
+      padding: 0;
+    }
+    & blockquote p {
+      font: italic 400 clamp(1.65rem, 2.35vw, 2.5rem)/1.17 var(--sauce-serif);
+      letter-spacing: -0.03em;
+      color: var(--sauce-blue);
+    }
+    & cite {
+      font-size: 1rem;
+    }
+  }
+
+  & [data-template-section='ingredients'] {
+    & .max-w-3xl {
+      gap: 1.8rem;
+    }
+    & .grid {
+      grid-template-columns: 1fr;
+      gap: 1.3rem;
+    }
+    & .tracking-display {
+      font-size: clamp(2.8rem, 4.4vw, 4.8rem);
+    }
+    & .grid .tracking-heading {
+      font-size: clamp(1.45rem, 1.85vw, 2rem);
+      color: var(--sauce-blue);
+    }
+    & .grid p {
+      font-size: 1rem;
+    }
+    & .grid svg {
+      display: none;
+    }
+  }
+  & .saucy-list {
+    background: #ffecc4;
+    padding-left: clamp(2rem, 4vw, 4.5rem);
+  }
+  & .saucy-list-head,
+  & .saucy-stepper {
+    display: flex;
+    align-items: center;
+  }
+  & .saucy-list-head {
+    gap: 1.1rem 1.5rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+  }
+  & .saucy-list h2 {
+    font-size: clamp(2.2rem, 3.1vw, 3.6rem);
+    font-style: italic;
+    color: var(--sauce-red);
+  }
+  & .saucy-stepper {
+    gap: 0.5rem;
+  }
+  & .saucy-stepper output {
+    font-size: 1rem;
+    font-weight: 620;
+    line-height: 1;
+    text-align: center;
+    min-width: 5.4em;
+    font-variant-numeric: tabular-nums;
+  }
+  & .saucy-stepper button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--sauce-blue);
+    color: var(--sauce-blue);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  & .saucy-stepper button:hover:enabled {
+    background: var(--sauce-blue);
+    color: var(--sauce-paper);
+  }
+  & .saucy-stepper button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  & .saucy-list ul {
+    border-bottom: 1px solid #b9a883;
+  }
+  & .saucy-list label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    border-top: 1px solid #b9a883;
+    min-height: 3.5rem;
+    padding-block: 0.8em;
+    font-size: clamp(1rem, 1.28vw, 1.15rem);
+    line-height: 1.37;
+  }
+  & .saucy-list label:has(:checked) span {
+    text-decoration: line-through;
+  }
+  & .saucy-list input {
+    accent-color: var(--sauce-blue);
+    width: 1.28rem;
+    height: 1.28rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  & .saucy-list strong {
+    margin-left: auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 640;
+  }
+  & :is([data-template-section='method'], [data-template-section='taste']) {
+    position: relative;
+    & .max-w-5xl {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 6vw;
+    }
+    & .grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    & [data-slot='card'] {
+      display: block;
+      padding: 0 0 2rem 4.2rem;
+      position: relative;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    & [data-slot='card']:last-child {
+      padding-bottom: 0;
+    }
+    & [data-slot='card-header'],
+    & [data-slot='card-content'] {
+      padding: 0;
+      display: block;
+    }
+    & [data-slot='card-header'] {
+      margin-bottom: 0.7rem;
+    }
+    & [data-slot='card-description'] {
+      font-size: clamp(1.05rem, 1.33vw, 1.18rem);
+      line-height: 1.62;
+      color: var(--muted-foreground);
+      text-wrap: pretty;
+    }
+    & .size-9 {
+      font: italic 400 clamp(1.7rem, 2vw, 2rem)/1 var(--sauce-serif);
+      width: 2.9rem;
+      height: 2.9rem;
+      color: var(--sauce-red);
+      border: 1px solid var(--sauce-red);
+      background: none;
+      position: absolute;
+      left: 0;
+      top: -0.2rem;
+    }
+  }
+  & [data-template-section='method'] > [aria-hidden] > div,
+  & [data-template-section='varieties'] > [aria-hidden] > div {
+    padding-top: clamp(5rem, 8.4vw, 9rem);
+  }
+  & [data-template-section='technique'] {
+    background: #ffeb91;
+    & .grid .grid {
+      gap: 1.5rem;
+    }
+    & .grid .grid p {
+      font-size: 1rem;
+    }
+    & .tracking-micro {
+      font-size: clamp(1.5rem, 2vw, 2.2rem);
+      color: var(--sauce-blue);
+    }
+    & .grid svg {
+      display: none;
+    }
+  }
+  &[data-saucy-page='pasta'] [data-template-section='technique'] {
+    --sauce-image: url('/templates/recipe-journal/oil.webp');
+  }
+  &[data-saucy-page='salad'] [data-template-section='technique'] {
+    --sauce-image: url('/templates/recipe-journal/vines.webp');
+  }
+  &[data-saucy-page='toast'] [data-template-section='technique'] {
+    --sauce-image: url('/templates/recipe-journal/bread.webp');
+  }
+  & [data-template-section='questions'] {
+    & .border-b {
+      padding-block: 1.8rem;
+    }
+    & .border-b:first-child {
+      padding-top: 0;
+    }
+    & .border-b:last-child {
+      border: none;
+      padding-bottom: 0;
+    }
+    & .mt-3 {
+      font-size: 1.08rem;
+      line-height: 1.6;
+    }
+    & .tracking-display {
+      font-style: italic;
+    }
+  }
+  & [data-template-section='varieties'] {
+    position: relative;
+    & .max-w-5xl > .gap-4 {
+      max-width: 55rem;
+    }
+    & .tracking-heading {
+      font-size: clamp(2.3rem, 3.55vw, 4rem);
+      color: var(--sauce-blue);
+    }
+    & .grid:first-child {
+      --sauce-image: url('/templates/recipe-journal/cherries.webp');
+    }
+    & .grid:nth-child(2) {
+      --sauce-image: url('/templates/recipe-journal/beefsteak.webp');
+    }
+    @media (min-width: 40rem) {
+      & .grid {
+        gap: 6vw;
+      }
+      & .grid:nth-child(2) > :first-child {
+        order: 1;
+      }
+    }
+  }
+  & [data-template-section='taste'] {
+    background: #ffeb91;
+  }
+  & .saucy-footer {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    flex-wrap: wrap;
+    padding: clamp(2.3rem, 4.9vw, 6rem) var(--sauce-space) 6rem;
+    border-top: 1px solid var(--sauce-red);
+  }
+  & .saucy-footer p {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 95rem) {
+  [data-template-theme='recipe-journal'] {
+    & [data-template-section='cover'],
+    & .saucy-actions {
+      padding-left: 5rem;
+    }
+    & [data-template-section='ingredients'] > [aria-hidden] > div {
+      padding-right: 5rem;
+    }
+  }
+}
+@media (max-width: 62rem) {
+  [data-template-theme='recipe-journal'] {
+    & .saucy-header {
+      gap: 1rem;
+    }
+    & nav {
+      font-size: 0.95rem;
+      gap: 2.35vw;
+    }
+    & .saucy-actions {
+      font-size: 0.95rem;
+      gap: 1.35rem;
+    }
+    & .saucy-actions a:first-child {
+      padding-inline: 1rem;
+      gap: 0.6rem;
+    }
+    & [data-template-section='cover'] .tracking-display {
+      font-size: 7.05vw;
+    }
+    & .saucy-list-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    & .saucy-list label {
+      gap: 0.7rem;
+    }
+    & .saucy-list {
+      padding-left: 1.8rem;
+    }
+  }
+}
+
+@media (max-width: 47rem) {
+  [data-template-theme='recipe-journal'] {
+    --sauce-space: clamp(1.18rem, 5.5vw, 2rem);
+    --sauce-cloth:
+      repeating-linear-gradient(90deg, transparent 0 0.7rem, #24408a88 0.7rem 1.4rem),
+      repeating-linear-gradient(0deg, transparent 0 0.7rem, #24408a88 0.7rem 1.4rem);
+    & .saucy-header {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding-block: 1rem 0;
+      gap: 0.8rem;
+    }
+    & .saucy-header > span {
+      text-align: right;
+    }
+    & nav {
+      gap: 0.45rem;
+      font-size: clamp(0.78rem, 3.8vw, 1rem);
+      justify-content: space-between;
+      width: 100%;
+      border-top: 1px solid var(--sauce-red);
+    }
+    & nav a {
+      min-height: 3rem;
+    }
+    & .saucy-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .saucy-photo {
+      grid-column: 1;
+      grid-row: 1;
+      min-height: 0;
+      height: min(75vw, 24rem);
+    }
+    & .saucy-photo img {
+      object-position: 50% 48%;
+    }
+    & .saucy-stamp {
+      width: clamp(5.4rem, 23.5vw, 7.7rem);
+      bottom: 7%;
+      left: var(--sauce-space);
+    }
+    & [data-template-section='cover'] {
+      grid-column: 1;
+      grid-row: 2;
+      padding-top: 2.1rem;
+      & .tracking-display {
+        font-size: clamp(3rem, 14.5vw, 5.2rem);
+        max-width: 12ch;
+      }
+      & .gap-4 {
+        gap: 1.15rem;
+      }
+      & p {
+        max-width: 38ch;
+        font-size: 1.07rem;
+      }
+    }
+    &:is([data-saucy-page='toast'], [data-saucy-page='notes'])
+      [data-template-section='cover']
+      .tracking-display {
+      max-width: 8ch;
+      font-size: clamp(3.8rem, 17vw, 5.6rem);
+    }
+    &[data-saucy-page='home'] [data-template-section='cover'] .tracking-display {
+      font-size: clamp(4.2rem, 20.9vw, 6rem);
+      max-width: 8ch;
+    }
+    & .tracking-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+    & .saucy-actions {
+      grid-column: 1;
+      grid-row: 3;
+      padding-top: 1.55rem;
+      padding-bottom: 2.6rem;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+    }
+    & .saucy-actions a {
+      min-height: 3.1rem;
+    }
+    & .saucy-actions a:first-child {
+      padding-inline: 1.25rem;
+      gap: 0.9rem;
+    }
+    & .saucy-index {
+      grid-row: 4;
+      padding-top: 4.2rem;
+    }
+    & .saucy-index::before,
+    & [data-template-section='method']::before,
+    & [data-template-section='varieties']::before {
+      height: 1.4rem;
+    }
+    & .saucy-index ol {
+      grid-template-columns: 1fr;
+      gap: 2.4rem;
+    }
+    & .saucy-index li:nth-child(2) {
+      margin-top: 0;
+    }
+    & .saucy-index img,
+    & .saucy-index li:nth-child(3) img {
+      aspect-ratio: 1.15;
+    }
+    & .saucy-index small {
+      margin-top: 1.2rem;
+    }
+    & .saucy-index h3 {
+      font-size: clamp(1.8rem, 7.5vw, 2.65rem);
+    }
+    & .saucy-list {
+      grid-column: 1;
+      grid-row: 5;
+      padding: 2.3rem var(--sauce-space) 3rem;
+    }
+    & .saucy-list label {
+      font-size: 0.98rem;
+    }
+    & .saucy-list-head {
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+    & [data-template-section='ingredients'] {
+      grid-row: 4;
+      background: #ffecc4;
+    }
+    & [data-template-section='ingredients'] > [aria-hidden] > div {
+      padding-bottom: 0;
+    }
+    & :is([data-template-section='method'], [data-template-section='taste']) {
+      & .max-w-5xl {
+        grid-template-columns: 1fr;
+        gap: 2.3rem;
+      }
+      & [data-slot='card'] {
+        padding-left: 3.3rem;
+      }
+      & .size-9 {
+        width: 2.4rem;
+        height: 2.4rem;
+        font-size: 1.5rem;
+      }
+    }
+    & [data-template-section='technique'] .grid .grid {
+      grid-template-columns: 1fr;
+    }
+    & [data-template-section='market'] .w-full.bg-muted {
+      aspect-ratio: 1.4;
+    }
+    & .saucy-footer {
+      gap: 1.3rem;
+    }
+    & .saucy-footer nav {
+      padding-top: 0.55rem;
+    }
+  }
+}

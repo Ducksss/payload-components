@@ -1,0 +1,831 @@
+[data-template-theme='dance-studio'] {
+  --fs-ink: #171612;
+  --fs-paper: #f7f4e9;
+  --fs-fire: #ff542b;
+  --fs-edge: clamp(1rem, 4.5vw, 5rem);
+  --fs-head: var(--font-anton), Impact, sans-serif;
+  --fs-mono: var(--font-geist-mono), monospace;
+  --background: var(--fs-paper);
+  --foreground: var(--fs-ink);
+  --muted-foreground: #42413c;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --border: #bcb9af;
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --brand: var(--foreground);
+  --ring: var(--foreground);
+  --radius: 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  :is(a, button):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  .fs-header,
+  .fs-pair,
+  .fs-brand,
+  nav,
+  .fs-header a,
+  .fs-footer a {
+    display: flex;
+    align-items: center;
+  }
+  .fs-header,
+  .fs-pair {
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
+  .fs-header {
+    padding-inline: var(--fs-edge);
+    min-height: 4.75rem;
+    border-bottom: 1px solid;
+    background: var(--fs-fire);
+  }
+  .fs-brand {
+    font-size: 1.55rem;
+    font-weight: 760;
+    letter-spacing: -0.065em;
+    gap: 0.32em;
+    white-space: nowrap;
+  }
+  .fs-brand svg {
+    width: 2.25em;
+  }
+  nav {
+    gap: clamp(1.2rem, 3vw, 3.25rem);
+  }
+  nav a {
+    min-height: 2.75rem;
+    font-weight: 550;
+    font-size: 1.02rem;
+    letter-spacing: -0.025em;
+  }
+  nav a:is([aria-current], :hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 2px;
+  }
+  .fs-footer {
+    padding: clamp(2.5rem, 6vw, 6rem) var(--fs-edge) 2rem;
+    background: var(--fs-ink);
+    color: var(--fs-paper);
+    border-top: 1px solid #655f58;
+  }
+  .fs-footer .fs-brand {
+    font-size: clamp(1.7rem, 3.5vw, 4rem);
+    color: var(--fs-fire);
+  }
+  .fs-footer .fs-pair + .fs-pair {
+    align-items: flex-end;
+    border-top: 1px solid #655f58;
+    margin-top: 2rem;
+    padding-top: 1.6rem;
+  }
+  address {
+    font-style: normal;
+  }
+  .fs-footer p {
+    font-size: 0.86rem;
+    max-width: 27rem;
+  }
+  @media (max-width: 820px) {
+    .fs-header,
+    .fs-footer .fs-pair,
+    .fs-footer .fs-pair + .fs-pair {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+    .fs-header {
+      gap: 0.1rem;
+      padding-top: 0.5rem;
+    }
+    .fs-brand {
+      font-size: 1.35rem;
+    }
+    nav {
+      width: 100%;
+      gap: 0.4rem;
+      justify-content: space-between;
+    }
+    nav a {
+      font-size: clamp(0.79rem, 3.65vw, 1rem);
+    }
+  }
+}
+
+/* Offset inks for the season poster. Multiply keeps the dancer's shirt and
+   gestures while the paper and sun show through the lighter parts of the photo. */
+[data-template-theme='dance-studio'] .fs-poster {
+  background: var(--fs-fire);
+  position: relative;
+  isolation: isolate;
+  min-height: 46vw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 3.4vw, 4rem) var(--fs-edge);
+  border-bottom: 1px solid;
+  .fs-caption {
+    position: relative;
+  }
+  p {
+    font-size: clamp(1.05rem, 1.7vw, 1.9rem);
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+  h2 {
+    font: 400 15vw/0.93 var(--fs-head);
+    letter-spacing: -0.032em;
+    margin: 2vw 0 2.3vw;
+    text-transform: uppercase;
+  }
+  a {
+    display: inline-flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 1.3rem;
+    min-height: 3.1rem;
+    font-weight: 600;
+    border-radius: 3rem;
+    background: var(--fs-ink);
+    color: var(--fs-paper);
+  }
+  a:hover {
+    background: var(--fs-paper);
+    color: var(--fs-ink);
+  }
+  a:focus-visible {
+    outline-color: var(--fs-ink);
+  }
+  a span {
+    font-size: 1.45rem;
+  }
+  .fs-print {
+    position: absolute;
+    inset: 0 0 0 34%;
+  }
+  .fs-sun {
+    width: 41vw;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 49%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    position: absolute;
+    background: var(--fs-paper);
+  }
+  .fs-sun::before,
+  .fs-sun::after {
+    content: '';
+    position: absolute;
+    inset: -6% -18%;
+    border: 1.3px solid var(--fs-ink);
+    border-radius: 50%;
+    transform: rotate(-37deg);
+  }
+  .fs-sun::after {
+    inset: -4% -22%;
+    transform: rotate(-45deg);
+  }
+  .fs-flight {
+    position: absolute;
+    inset: 0;
+    background: url('/templates/dance-studio/flight.webp') 70% 65.8% / 95% auto no-repeat;
+    filter: brightness(1.2) contrast(1.25);
+    mask-image: linear-gradient(90deg, transparent 8%, black 21% 72%, transparent 78%);
+    mix-blend-mode: multiply;
+  }
+  @media (max-width: 720px) {
+    min-height: clamp(23rem, 111vw, 39rem);
+    padding-block: 2rem;
+    .fs-print {
+      inset: 0 -11% 0 31%;
+    }
+    .fs-flight {
+      background-size: 124% auto;
+      mask-image: none;
+      background-position: 27% 72%;
+    }
+    .fs-sun {
+      width: 62vw;
+      top: 54%;
+      left: 56%;
+    }
+    .fs-caption {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    h2 {
+      font-size: 18.5vw;
+      margin-block: auto;
+    }
+    p {
+      font-size: 1rem;
+    }
+    a {
+      min-height: 2.85rem;
+      padding: 0.3rem 1rem;
+      font-size: 0.92rem;
+      gap: 1.1rem;
+    }
+  }
+}
+
+[data-template-theme='dance-studio'] {
+  .fs-finder,
+  .fs-guide {
+    padding: clamp(3rem, 5.6vw, 6rem) var(--fs-edge);
+    border-bottom: 1px solid;
+  }
+  .fs-finder h2,
+  .fs-guide h2,
+  .fs-guide h3 {
+    font: 400 clamp(2.4rem, 6.6vw, 7.7rem)/1.04 var(--fs-head);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+  .fs-finder .fs-pair {
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .fs-finder output {
+    font: 500 0.9rem/1.4 var(--fs-mono);
+    text-transform: uppercase;
+  }
+  .fs-options {
+    display: flex;
+    gap: 1.5rem 3rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 2.5rem 0 2rem;
+  }
+  .fs-options fieldset,
+  .fs-guide nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .fs-options legend {
+    margin-bottom: 0.6rem;
+    font: 500 0.82rem/1.2 var(--fs-mono);
+    text-transform: uppercase;
+  }
+  .fs-options label {
+    position: relative;
+  }
+  .fs-options input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .fs-options span,
+  .fs-empty button,
+  .fs-guide nav a,
+  .fs-guide article a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid;
+    min-height: 2.8rem;
+    border-radius: 4rem;
+    font-weight: 550;
+    font-size: 1rem;
+    padding: 0.45rem 1.25rem;
+  }
+  .fs-options input:checked + span,
+  .fs-empty button,
+  .fs-guide nav a:hover,
+  .fs-guide article a {
+    background: var(--fs-ink);
+    border-color: var(--fs-ink);
+    color: var(--fs-paper);
+  }
+  .fs-options input:focus-visible + span,
+  .fs-empty button:focus-visible,
+  .fs-guide article a:focus-visible {
+    outline: 3px solid var(--fs-ink);
+    outline-offset: 3px;
+  }
+  .fs-options input:not(:checked):hover + span,
+  .fs-list li:hover,
+  .fs-empty button:hover {
+    background: var(--fs-fire);
+    color: var(--fs-ink);
+  }
+  .fs-list li {
+    display: grid;
+    grid-template-columns: 24% 37% 15% auto;
+    align-items: center;
+    border-top: 1px solid;
+    padding: 1.5rem 0.35rem;
+    position: relative;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .fs-list li:last-child {
+    border-bottom: 1px solid;
+  }
+  .fs-list a {
+    font-size: clamp(1.4rem, 2.5vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1.18;
+  }
+  .fs-list a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .fs-list a span {
+    font-size: 0.75em;
+    margin-inline-start: 0.55em;
+  }
+  .fs-time {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .fs-time time {
+    font-family: var(--fs-mono);
+    font-size: 0.93rem;
+  }
+  .fs-empty {
+    border-block: 1px solid;
+    padding: 2rem 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fs-empty button {
+    cursor: pointer;
+  }
+  .fs-guide {
+    background: var(--fs-fire);
+  }
+  .fs-guide nav {
+    margin-top: 2rem;
+    justify-content: flex-start;
+  }
+  .fs-guide nav span,
+  .fs-guide article a span {
+    margin-left: 0.8rem;
+  }
+  .fs-guide article {
+    display: none;
+    scroll-margin-top: 1.5rem;
+    background: var(--fs-paper);
+    padding: clamp(1.6rem, 4vw, 4rem);
+    border: 1px solid;
+    gap: 1.75rem;
+    margin-top: 2rem;
+  }
+  .fs-guide article:target {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fs-guide article h3 {
+    font-size: clamp(2.25rem, 5.2vw, 6rem);
+    margin-block: 0.8rem;
+  }
+  .fs-guide article p + p,
+  .fs-guide article a {
+    margin-top: 1rem;
+  }
+  @media (max-width: 900px) {
+    .fs-list li {
+      font-size: 0.92rem;
+      grid-template-columns: 23% 34% 16% auto;
+    }
+  }
+  @media (max-width: 760px) {
+    .fs-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.65rem;
+      font-size: 0.87rem;
+    }
+    .fs-list a {
+      grid-row: 1;
+      grid-column: 1/-1;
+    }
+    .fs-list .fs-time {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .fs-options {
+      margin-block: 1.6rem;
+    }
+    .fs-options fieldset {
+      gap: 0.35rem;
+    }
+    .fs-options span,
+    .fs-guide nav a {
+      font-size: clamp(0.82rem, 3.52vw, 1rem);
+      padding-inline: clamp(0.6rem, 2.1vw, 1rem);
+    }
+    .fs-guide article:target {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* The photo sequence repeats the live timetable's order. The complete
+   sheet stays in the editable draft when the preview filters are absent. */
+[data-template-theme='dance-studio'] :where([data-template-canvas]) {
+  --fs-leap: url('/templates/dance-studio/leap.webp');
+  --fs-mirror: url('/templates/dance-studio/mirror.webp');
+  --fs-studio: url('/templates/dance-studio/studio.webp');
+  --fs-group: url('/templates/dance-studio/group.webp');
+  --fs-turn: url('/templates/dance-studio/turn.webp');
+  --fs-trace: url('/templates/dance-studio/trace.webp');
+
+  [data-template-section] {
+    color: var(--foreground);
+    background: var(--background);
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --brand: var(--foreground);
+  }
+  [data-template-section] > [aria-hidden] > div {
+    padding: clamp(3.4rem, 6.5vw, 7.4rem) var(--fs-edge);
+    border: none;
+    border-radius: 0;
+    background: none;
+  }
+  [data-tone='muted'] {
+    --background: var(--fs-fire);
+    --muted-foreground: var(--fs-ink);
+    --border: #772c19;
+  }
+  [data-tone='contrast'] {
+    --background: var(--fs-ink);
+    --foreground: var(--fs-paper);
+    --muted-foreground: #d4cec0;
+    --border: #736a5c;
+    --primary: var(--fs-fire);
+    --primary-foreground: var(--fs-ink);
+  }
+  .max-w-5xl,
+  .max-w-6xl {
+    max-width: 84rem;
+  }
+  .tracking-display {
+    text-transform: uppercase;
+    font: 400 clamp(2.8rem, 6.8vw, 7.5rem)/1 var(--fs-head);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .rounded-full.tracking-eyebrow {
+    padding: 0;
+    color: var(--foreground);
+    background: none;
+    white-space: normal;
+    border: none;
+    border-radius: 0;
+    font: 500 0.82rem/1.3 var(--fs-mono);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .tracking-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.35rem;
+    height: 0.85rem;
+    margin-inline: 0.2em 0.5em;
+    border-radius: 50%;
+    border: 2px solid;
+    transform: rotate(-42deg);
+  }
+  .rounded-panel,
+  .rounded-card {
+    border-radius: 0;
+    border: none;
+  }
+  .rounded-panel > .bg-muted,
+  .rounded-card > .bg-muted,
+  .aspect-video {
+    background: var(--fs-photo) center / cover;
+  }
+  [data-slot='card'] {
+    background: none;
+    color: var(--foreground);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    gap: 0;
+  }
+  [data-slot='card-header'],
+  [data-slot='card-content'] {
+    padding: 1rem 0 0;
+  }
+  [data-slot='card-title'],
+  .tracking-heading {
+    font-size: clamp(1.55rem, 2.5vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  [data-slot='card-description'],
+  .text-start + .text-sm {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .text-start.tracking-title {
+    font-size: 1.14rem;
+    line-height: 1.34;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+  }
+  span.h-10.rounded-md {
+    border-radius: 3rem;
+    font-weight: 600;
+    height: 3.1rem;
+    padding-inline: 1.4rem;
+  }
+  blockquote {
+    padding: 1.25rem 0 0;
+    border: 0;
+    border-top: 1px solid currentColor;
+  }
+  blockquote p {
+    font:
+      400 clamp(1.6rem, 2.9vw, 3rem)/1.13 var(--font-geist-sans),
+      sans-serif;
+    letter-spacing: -0.045em;
+  }
+  cite {
+    font: 500 0.82rem/1.35 var(--fs-mono);
+    text-transform: uppercase;
+  }
+  :is([data-template-section='starting-points'], [data-template-section='teachers']) {
+    .max-w-3xl {
+      max-width: none;
+    }
+    [data-slot='card-header'] {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .size-9 {
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 50%;
+      color: var(--foreground);
+      border: 1px solid;
+      background: transparent;
+      font: 400 1.38rem/1 var(--fs-head);
+      transform: rotate(-15deg);
+    }
+    .size-9::before {
+      content: '0';
+    }
+  }
+  :is(
+      [data-template-section='starting-points'],
+      [data-template-section='teachers'],
+      [data-template-section='directions'],
+      [data-template-section='pairs']
+    )
+    [data-slot='card'] {
+    border-top: 1px solid currentColor;
+  }
+  [data-template-section='the-room'],
+  [data-template-section='rooms'] [data-slot='card']:last-child,
+  [data-template-section='week-sheet'] .grid:nth-child(3),
+  [data-template-section='level-beginner'] .grid:first-child {
+    --fs-photo: var(--fs-group);
+  }
+  [data-template-section='depot'],
+  [data-template-section='rooms'] [data-slot='card']:first-child,
+  [data-template-section='arrival'],
+  [data-template-section='week-sheet'] .grid:nth-child(4),
+  [data-template-section='level-open'] .grid:last-child {
+    --fs-photo: var(--fs-studio);
+  }
+  [data-template-section='open-session'],
+  [data-template-section='week-sheet'] .grid:nth-child(1),
+  [data-template-section='level-open'] .grid:first-child {
+    --fs-photo: var(--fs-mirror);
+  }
+  [data-template-section='between'],
+  [data-template-section='week-sheet'] .grid:nth-child(5),
+  [data-template-section='level-beginner'] .grid:last-child {
+    --fs-photo: var(--fs-turn);
+  }
+  [data-template-section='light'],
+  [data-template-section='week-sheet'] .grid:nth-child(6),
+  [data-template-section='level-intermediate'] .grid:last-child {
+    --fs-photo: var(--fs-trace);
+  }
+  [data-template-section='week-sheet'] .grid:nth-child(2),
+  [data-template-section='level-intermediate'] .grid:first-child {
+    --fs-photo: var(--fs-leap);
+  }
+  [data-template-section='rooms'] .aspect-video > div {
+    display: none;
+  }
+  :is([data-template-section='light'], [data-template-section='between']) .bg-muted {
+    aspect-ratio: 5/4;
+    background-position: center 39%;
+  }
+  [data-template-section='between'] .bg-muted {
+    background-position: center 27%;
+  }
+  @media (min-width: 1024px) {
+    :is([data-template-section='between'], [data-template-section='light']) .rounded-panel {
+      order: 2;
+    }
+  }
+}
+
+/* Each page opens differently. A wide rehearsal still introduces the
+   programme. The yard entrance and two studio floors get their own spreads. */
+[data-template-theme='dance-studio'] :where([data-template-canvas]) {
+  [data-template-section='the-room'] {
+    > [aria-hidden] > div {
+      padding: 0 0 clamp(3.4rem, 6vw, 7rem);
+    }
+    .max-w-5xl {
+      max-width: none;
+    }
+    .grid {
+      padding-inline: var(--fs-edge);
+    }
+    .bg-muted {
+      aspect-ratio: 2.7;
+      background-position: center 40%;
+      @media (max-width: 700px) {
+        aspect-ratio: 1.35;
+      }
+    }
+  }
+  [data-template-section='depot'] {
+    > [aria-hidden] > div {
+      padding: 0;
+    }
+    .max-w-5xl {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0;
+      max-width: none;
+    }
+    .rounded-panel {
+      height: 100%;
+    }
+    .bg-muted {
+      height: 100%;
+      aspect-ratio: auto;
+      background-position: 39% 50%;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding: clamp(3.5rem, 7vw, 8rem) var(--fs-edge);
+    }
+    .tracking-display {
+      font-size: clamp(4.2rem, 9vw, 9.8rem);
+    }
+    @media (max-width: 760px) {
+      .max-w-5xl {
+        display: block;
+      }
+      .bg-muted {
+        aspect-ratio: 1.45;
+      }
+    }
+  }
+  [data-template-section='visit-cover'] {
+    > [aria-hidden] > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 4vw;
+      padding-block: clamp(2.5rem, 4vw, 5rem);
+    }
+    .max-w-4xl {
+      margin: 0;
+    }
+    .tracking-display {
+      font-size: clamp(5rem, 11.4vw, 12rem);
+      line-height: 0.95;
+    }
+    p {
+      max-width: 25rem;
+    }
+    > [aria-hidden] > div::after {
+      content: '';
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--fs-leap) 53% 50% / 131% auto;
+      border-radius: 50%;
+      filter: grayscale(1);
+    }
+    @media (max-width: 700px) {
+      > [aria-hidden] > div {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .tracking-display {
+        font-size: 17vw;
+      }
+    }
+  }
+}
+
+/* Two class cards per level. The full printable schedule is a compact list
+   with photographs that correspond to the six classes in the guide. */
+[data-template-theme='dance-studio'] :where([data-template-canvas]) {
+  [data-template-section^='level-'] {
+    .max-w-5xl > .gap-4 p {
+      max-width: 35rem;
+    }
+    .max-w-5xl > .gap-12 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2.4rem, 4vw, 4.5rem);
+    }
+    .gap-12 > .grid {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 1.5rem;
+    }
+    .rounded-card .bg-muted {
+      aspect-ratio: 1.55;
+      background-position: center 42%;
+    }
+    @media (max-width: 730px) {
+      .max-w-5xl > .gap-12 {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+  [data-template-section='level-beginner'] .grid:last-child .bg-muted {
+    background-position: center 26%;
+  }
+  [data-template-section='week-sheet'] {
+    .max-w-5xl > .gap-12 {
+      gap: 1.3rem;
+    }
+    .gap-12 > .grid {
+      border-top: 1px solid;
+      padding-top: 1.3rem;
+      grid-template-columns: minmax(6rem, 17%) minmax(0, 1fr);
+      gap: clamp(1.2rem, 3vw, 3rem);
+      align-items: center;
+    }
+    .grid .bg-muted {
+      aspect-ratio: 1.5;
+    }
+    .grid:nth-child(5) .bg-muted {
+      background-position: center 26%;
+    }
+    .grid p {
+      font-size: clamp(0.92rem, 1.4vw, 1.18rem);
+      line-height: 1.45;
+    }
+  }
+}
+@media print {
+  [data-template-theme='dance-studio']:has([data-template-section='week-sheet']) {
+    .fs-finder,
+    .fs-footer,
+    nav,
+    [data-template-section]:not([data-template-section='week-sheet']),
+    .rounded-card {
+      display: none;
+    }
+    [data-template-section='week-sheet'] {
+      > [aria-hidden] > div {
+        padding: 1.5rem;
+      }
+      .max-w-5xl > .gap-12 {
+        gap: 1rem;
+      }
+      .gap-12 > .grid {
+        display: block;
+        break-inside: avoid;
+        padding-top: 1rem;
+      }
+    }
+  }
+}

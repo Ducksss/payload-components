@@ -330,8 +330,9 @@ test.describe('Light shadcn frontend', () => {
     await expect(copy).toBeInViewport()
     await expect(page.getByRole('tab', { name: /Pick a block/ })).toBeInViewport()
 
-    /* Full-site templates stay off the landing: blocks are the product. */
-    await expect(page.locator('a[href*="/templates"]')).toHaveCount(0)
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Templates' }),
+    ).toHaveAttribute('href', '/templates')
   })
 
   test('carries the picked block through the whole landing', async ({ page, context }) => {
@@ -432,6 +433,8 @@ test.describe('Light shadcn frontend', () => {
 
     const add = await waitForLandingTourAdvance(page)
     await page.locator(landingCopyButton).focus()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: /Try an editable restaurant page/ })).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(add).toBeFocused()
 
@@ -826,15 +829,18 @@ test.describe('Light shadcn frontend', () => {
     for (const route of ['/', '/docs']) {
       await page.goto(baseURL + route)
       await page.evaluate(() => document.fonts.ready)
-      for (const width of [1280, 721, 390, 320]) {
+      for (const width of [1280, 1024, 1023, 721, 390, 320]) {
         await page.setViewportSize({ width, height: 800 })
         const menu = banner.getByRole('button', { name: 'Open navigation' })
-        if (route === '/docs' && width < 1024) await menu.click()
+        if (width < 1024) await menu.click()
         await expect(sandbox).toBeInViewport({ ratio: 1 })
         await expect(sandbox).toHaveAttribute('href', 'https://sandbox.payload-components.xyz')
         await expect(sandbox).toHaveAttribute('target', '_blank')
         await expect(sandbox).toHaveAttribute('rel', 'noreferrer')
-        if (route === '/docs' && width < 1024) await page.keyboard.press('Escape')
+        if (width < 1024) {
+          await page.keyboard.press('Escape')
+          await expect(menu).toBeFocused()
+        }
       }
     }
   })
@@ -2058,32 +2064,28 @@ test.describe('Light shadcn frontend', () => {
 test.describe('Reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
-  test('landing page keeps its desktop and mobile visual contract', async ({ page }) => {
-    test.skip(process.platform !== 'linux', 'Visual baselines use the Linux CI renderer.')
-    await page.goto(baseURL)
-    await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
-    await page.evaluate(() => document.fonts.ready)
-    await settleDeferredImages(page)
+  test.describe('landing page keeps its desktop and mobile visual contract', () => {
+    // Keep separate results so a desktop regression never hides the mobile diff.
+    for (const { name, width, height } of [
+      { name: 'desktop', width: 1280, height: 720 },
+      { name: 'mobile', width: 390, height: 900 },
+    ]) {
+      test(name, async ({ page }) => {
+        test.skip(process.platform !== 'linux', 'Visual baselines use the Linux CI renderer.')
+        await page.setViewportSize({ height, width })
+        await page.goto(baseURL)
+        await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
+        await page.evaluate(() => document.fonts.ready)
+        await settleDeferredImages(page)
 
-    await expect(page).toHaveScreenshot('landing-home-desktop.png', {
-      animations: 'disabled',
-      fullPage: true,
-      maxDiffPixelRatio: 0.015,
-      timeout: 15_000,
-    })
-
-    await page.setViewportSize({ height: 900, width: 390 })
-    await page.goto(baseURL)
-    await expect(page.getByRole('heading', { level: 1, name: heroHeadline })).toBeVisible()
-    await page.evaluate(() => document.fonts.ready)
-    await settleDeferredImages(page)
-
-    await expect(page).toHaveScreenshot('landing-home-mobile.png', {
-      animations: 'disabled',
-      fullPage: true,
-      maxDiffPixelRatio: 0.015,
-      timeout: 15_000,
-    })
+        await expect(page).toHaveScreenshot(`landing-home-${name}.png`, {
+          animations: 'disabled',
+          fullPage: true,
+          maxDiffPixelRatio: 0.015,
+          timeout: 15_000,
+        })
+      })
+    }
   })
 
   test('landing steps never play themselves', async ({ page }) => {

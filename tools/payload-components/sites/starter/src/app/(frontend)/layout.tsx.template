@@ -1,0 +1,13 @@
+import type { ReactNode } from 'react'
+import { siteFonts } from '@/site/fonts'
+import '@/site/globals.css'
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={siteFonts} data-scroll-behavior="smooth">
+      <body className="flex min-h-screen flex-col bg-background text-foreground antialiased">
+        {children}
+      </body>
+    </html>
+  )
+}

@@ -99,9 +99,25 @@ _Config level_ — `localize [component...] [--locales en,zh] [--default-locale 
 
 Two bookkeeping rules make the after-the-fact wrap safe. `recordLocalizedInstall` (`state.ts`) re-snapshots only the files the run rewrote, so `diff` does not read the wrapper as consumer drift and `update` keeps it; and a block config with local edits is skipped unless `--force`, because re-baselining it would bless a consumer edit as pristine. `doctor` reports both halves and names whichever is missing; `add --localized` prints the `localize` command when the config declares no locales.
 
-**Templates:** `payload-components/templates/*.json` is **generated** from `src/lib/templates` by `pnpm templates:build` and committed; `tests/int/template-install-manifests.int.spec.ts` is the drift gate. It carries the install contract only (which blocks each template and page needs) — curated section copy stays site-side. `add-template <slug>` installs the deduplicated union and prints the page plan, preserving repeated sections. With `--demo` it also writes a self-contained operator-run template script and individual page scripts. The template runner creates missing drafts from block samples and skips verified Pages on retry. An individual page script may reset its own verified draft. Keep one private record per page and never open Payload from the CLI.
+**Templates:** `payload-components/templates/*.json` is **generated** from `src/lib/templates` by `pnpm templates:build` and committed; `tests/int/template-install-manifests.int.spec.ts` is the drift gate. It carries the block plan and verified projections of curated copy. Use `--demo --curated` for all five authored drafts or include `--page home` for one draft. Every template page must map every section without truncation. Run `pnpm test:curated:all` to check the complete catalog in a temporary website. `add-template <slug>` installs the deduplicated union and prints the page plan, preserving repeated sections. With `--demo` it also writes a self-contained operator-run template script and individual page scripts. The template runner creates missing drafts from block samples and skips verified Pages on retry. An individual page script may reset its own verified draft. Keep one private record per page and never open Payload from the CLI.
+
+`pnpm sites:build` generates the project ZIPs under `public/sites/` for dev and production. Both downloads and the packed CLI use the same generator. ZIPs never include credentials. Their first local seed creates the secret.
+
+`create-site <slug> [directory]` builds an independent Payload project in a new
+directory. The generator lives in `tools/payload-components/sites/`. Keep the
+app routes, collections and database adapter in the starter. The generator
+only writes files. The explicit `pnpm seed` in the generated project publishes
+the sample pages. Verify both the generated app and the catalog when changing
+shared template structure, artwork, block fields or theme selectors.
 
 **MCP:** `payload-components mcp` is a hand-rolled JSON-RPC 2.0 stdio MCP server (`tools/payload-components/mcp/server.ts`) — no SDK, because the published CLI ships only `ajv` and `semver` at runtime. Every tool is read-only and stdout _is_ the transport. Command reporting goes through the request-scoped `command-output.ts` port, so MCP captures tool text without monkey-patching process globals; overlapping requests stay isolated.
+
+Template draft ownership follows the page's ordered blocks. Visual revisions
+and switching sample or curated copy keep that identity. The historical plans
+in `tools/payload-components/seed/legacy-template-layouts.json` are frozen.
+Do not refresh them when editing templates. A new layout gets its own version
+automatically. Keep recovery without a recorded Page ID strict. Only explicit
+resets of an exact recorded ID accept the other mode's generated title.
 
 **Three install modes:**
 
@@ -148,7 +164,7 @@ Two bookkeeping rules make the after-the-fact wrap safe. `recordLocalizedInstall
 
 Any change must keep these green:
 
-- **`tests/e2e/frontend.e2e.spec.ts`** — H1 === `heroHeadline`; every `landingSections` heading renders as an `<h2>`; on the landing the first `<code>` is the picked block's command (`pricing-split` to start) and the first **Copy** button copies it; picking another block changes both commands, the install output, the admin form and the diff; no landing link leads to `/templates`; forced-light (no `.dark`, light background); **no horizontal overflow** on `/`, `/docs`, `/docs/architecture`, `/components`, `/about`, and component pages; under reduced motion the landing steps never play themselves.
+- **`tests/e2e/frontend.e2e.spec.ts`** — H1 === `heroHeadline`; every `landingSections` heading renders as an `<h2>`; on the landing the first `<code>` is the picked block's command (`pricing-split` to start) and the first **Copy** button copies it; picking another block changes both commands, the install output, the admin form and the diff; the shared navigation includes `/templates`; forced-light (no `.dark`, light background); **no horizontal overflow** on `/`, `/docs`, `/docs/architecture`, `/components`, `/about`, and component pages; under reduced motion the landing steps never play themselves.
 - **`tests/int/landing.int.spec.ts`** — everything the landing quotes is real: the `add`/`doctor`/`update` lines match the CLI source, file lists and fields match the manifests and configs, versions match `support-matrix.json`, and `public/block-pictures/` matches the thumbnail recipes (`pnpm thumbnails:build` writes both).
 - **`tests/e2e/geo.e2e.spec.ts`** — `llms.txt` / `llms-full.txt` / `/api/search` / per-page markdown / OG images.
 - **`tests/e2e/components-visual.e2e.spec.ts`** — each demo twin matches its committed Linux baseline at `/components/preview/<slug>`. Mint intentional changes using the `visual-baselines` workflow and review its PNG PR. Linux CI fails if any baseline is missing. Other platforms skip screenshot comparisons while retaining browser behavior and accessibility checks.

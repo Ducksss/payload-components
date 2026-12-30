@@ -19,6 +19,8 @@
     "payload-generate-importmap",
     "payload-cms-seed",
     "localization",
+    "recipes",
+    "convert",
     "---Reference---",
     "cli",
     "registry",

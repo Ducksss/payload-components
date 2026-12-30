@@ -1,0 +1,39 @@
+import { readFile } from 'node:fs/promises'
+import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
+
+import config from './payload.config'
+
+if (process.env.NODE_ENV === 'production' || process.env.PAYLOAD_DROP_DATABASE === 'true') {
+  throw new Error('Run the sample seed locally with database resets disabled.')
+}
+
+// Explicitly bootstrap this starter. Never write pages on a web request,
+// modify existing documents, seed credentials, or publish existing drafts.
+const { pages }: { pages: RequiredDataFromCollectionSlug<'pages'>[] } = JSON.parse(
+  await readFile(new URL('./site-data.json', import.meta.url), 'utf8'),
+)
+const payload = await getPayload({ config })
+try {
+  for (const page of pages) {
+    const { totalDocs } = await payload.find({
+      collection: 'pages',
+      draft: true,
+      depth: 0,
+      limit: 1,
+      where: { slug: { equals: page.slug } },
+    })
+    if (totalDocs > 0) {
+      console.log('Skipped existing page:', page.slug)
+      continue
+    }
+    await payload.create({
+      collection: 'pages',
+      data: { ...page, _status: 'published' },
+      draft: false,
+      depth: 0,
+    })
+    console.log('Published sample page:', page.slug)
+  }
+} finally {
+  await payload.destroy()
+}

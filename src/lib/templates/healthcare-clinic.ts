@@ -40,10 +40,83 @@ const bookingLink = { link: { appearance: 'default' as const, label: 'Book an ap
 const visitingLink = { link: { appearance: 'outline' as const, label: 'Visiting us' } }
 
 export const healthcareClinicTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'A care worker smiling as she leans in to listen.',
+      height: 1018,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/welcome.webp',
+      provenance:
+        'Age Cymru — https://unsplash.com/photos/woman-in-scrubs-talking-to-senior-qW3DLnehg9w',
+      width: 1440,
+    },
+    {
+      alt: 'A doctor talking with a family in a consulting room.',
+      height: 810,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/consultation.webp',
+      provenance:
+        'Vitaly Gariev — https://unsplash.com/photos/doctor-consulting-with-elderly-man-and-child-eVrm8G3UhYQ',
+      width: 1440,
+    },
+    {
+      alt: 'A doctor listening to a parent and child.',
+      height: 810,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/discussion.webp',
+      provenance:
+        'Vitaly Gariev — https://unsplash.com/photos/doctor-consults-with-mother-and-child-in-office-ibZ2QiKkEsg',
+      width: 1440,
+    },
+    {
+      alt: 'A doctor seated at a desk in a sunlit consulting room.',
+      height: 810,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/practice.webp',
+      provenance:
+        'Vitaly Gariev — https://unsplash.com/photos/a-female-doctor-wearing-a-stethoscope-sits-at-her-desk-_zbqco3m7dA',
+      width: 1440,
+    },
+    {
+      alt: 'A stethoscope during an examination.',
+      height: 810,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/stethoscope.webp',
+      provenance:
+        'Vitaly Gariev — https://unsplash.com/photos/doctor-using-stethoscope-to-examine-patients-chest-lDH1fxwguxw',
+      width: 1440,
+    },
+    {
+      alt: 'A clinician writing on a clipboard.',
+      height: 810,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/notes.webp',
+      provenance:
+        'Vitaly Gariev — https://unsplash.com/photos/doctor-writing-on-clipboard-in-office-xDNwySMfR5I',
+      width: 1440,
+    },
+    {
+      alt: 'A row of chairs beside an indoor plant in a waiting room.',
+      height: 960,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/waiting-room.webp',
+      provenance:
+        'Amelia Lowell — https://unsplash.com/photos/modern-waiting-room-with-white-chairs-and-plants-VBzRklOb7JA',
+      width: 1440,
+    },
+    {
+      alt: 'A red brick building with a green door shaded by trees.',
+      height: 957,
+      license: 'Unsplash License',
+      path: '/templates/healthcare-clinic/building.webp',
+      provenance:
+        'Naturalist Boat — https://unsplash.com/photos/a-large-red-brick-house-with-a-green-front-door-y2xdA-I8Fio',
+      width: 1440,
+    },
+  ],
   category: 'healthcare',
   description:
-    'Alder Practice is a fictional family clinic on Alder Road: the calmest, plainest concept in the gallery, written for someone who is unwell or in a hurry. Five pages — Home, Services, Our Team, Visiting Us and Book — composed entirely from blocks in the open registry, on soft alder green and sky over warm white, with body copy and muted text held well above the AA floor.',
+    'Alder Practice is a fictional family clinic in Fern Hollow. Its photo-led home page puts same-day booking and opening hours first, with dedicated pages for services, the team, visiting the practice and requesting an appointment.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Services', path: 'services' },
@@ -62,15 +135,15 @@ export const healthcareClinicTemplate: TemplateShowcase = {
           componentSlug: 'hero-basic',
           content: {
             description:
-              'Alder Practice looks after families on and around Alder Road. Ring reception when the lines open at 8:00 if you need to be seen today, or ask for an appointment online and we will ring you back. If this is an emergency, contact your local emergency number.',
-            eyebrow: 'A family clinic in Fern Hollow',
+              'We save appointments every morning for people who need to be seen that day. Call reception from 8:00. In an emergency, contact your local emergency number.',
+            eyebrow: 'Fern Hollow, Alder Road',
             links: [bookingLink, visitingLink],
             proofItems: [
               { label: 'Weekdays 8:00 – 18:00' },
-              { label: 'Saturday mornings 9:00 – 12:00' },
+              { label: 'Saturdays 9:00 – 12:00' },
               { label: 'Step-free from the street' },
             ],
-            title: 'Open six days a week. Same-day slots held back every morning.',
+            title: 'Family care, six days a week.',
           },
           id: 'welcome',
         },
@@ -796,17 +869,18 @@ export const healthcareClinicTemplate: TemplateShowcase = {
       title: 'Alder Practice — Book an appointment',
     },
   ],
-  revision: 2,
+  revision: 3,
   schemaVersion: 1,
   slug: 'healthcare-clinic',
   status: 'concept',
-  summary: 'A calm, plainspoken site for a fictional family clinic.',
+  summary:
+    'A neighbourhood practice with a photo-led introduction, a staff directory and a simple appointment request.',
   theme: {
     description:
-      'Soft alder green and sky over warm white — the airiest palette in the gallery, with no inverted band anywhere on the site. Body copy runs at 17px on a comfortable measure, muted text clears AAA on every surface it lands on, and every action is a 48px target. Backend-free image plates are painted as arches of daylight from the theme tokens, so nothing reads as a missing photograph.',
+      'Alder green on warm ivory, an open serif and photography from a family practice. A curved picture frame echoes the leaves of the practice mark. The staff directory pairs names with roles, with opening times and reception details kept in view.',
     id: 'healthcare-clinic',
-    swatches: ['#fafbf7', '#eef3ec', '#2b463c', '#41705d', '#b4cede'],
+    swatches: ['#faf7ee', '#e5f0df', '#113c33', '#195b49', '#ed9e67'],
   },
   title: 'Healthcare Clinic',
-  visualTone: ['Calm', 'Plainspoken', 'Airy', 'High-contrast'],
+  visualTone: ['Neighbourly', 'Botanical', 'Photographic'],
 }

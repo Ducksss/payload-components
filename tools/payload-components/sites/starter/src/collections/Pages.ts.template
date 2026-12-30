@@ -1,0 +1,35 @@
+import type { CollectionConfig } from 'payload'
+
+import { blocks } from '@/blocks'
+import { pages } from '@/site-data.json'
+
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  typescript: { interface: 'Page' },
+  admin: {
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+  },
+  access: {
+    read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+    readVersions: ({ req }) => Boolean(req.user),
+  },
+  versions: { drafts: true },
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    {
+      name: 'slug',
+      type: 'select',
+      required: true,
+      unique: true,
+      access: { update: () => false },
+      admin: { description: 'The site navigation and artwork are keyed to this route.' },
+      options: pages.map(({ slug }) => ({
+        label: slug === 'home' ? '/' : '/' + slug,
+        value: slug,
+      })),
+    },
+    { name: 'description', type: 'textarea' },
+    { name: 'layout', type: 'blocks', required: true, blocks },
+  ],
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="640" viewBox="0 0 920 640">
+  <title>Weser Archive, study of the reading room and public passage</title>
+  <defs>
+    <pattern id="paving" width="12" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0h12v24H0Z" fill="none" stroke="#aaa69b" stroke-width=".65"/>
+    </pattern>
+    <pattern id="treads" width="8" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0v40" stroke="#333" stroke-width="1.5"/>
+    </pattern>
+    <g id="desk" stroke="#32322e" fill="none">
+      <path d="M0 10h80v24H0Z"/>
+      <path d="M6 8V1h12v7m16 0V1h12v7m16 0V1h12v7M6 36v7h12v-7m16 0v7h12v-7m16 0v7h12v-7"/>
+    </g>
+    <g id="shelf" fill="none" stroke="#494942"><rect width="11" height="98"/><path d="M5 0v98"/></g>
+    <g id="stack">
+      <use href="#shelf"/><use href="#shelf" x="23"/><use href="#shelf" x="46"/><use href="#shelf" x="69"/>
+      <use href="#shelf" x="92"/><use href="#shelf" x="115"/><use href="#shelf" x="138"/>
+    </g>
+    <path id="post" d="M0 0h8v8H0z" fill="#181815"/>
+    <g id="colonnade">
+      <use href="#post"/><use href="#post" x="72"/><use href="#post" x="144"/><use href="#post" x="216"/><use href="#post" x="288"/>
+    </g>
+  </defs>
+  <rect width="920" height="640" fill="#ebebe5"/>
+  <g stroke="#9e9d93" stroke-width="1" fill="none">
+    <path d="M82 103h756M82 539h756M118 67v505M804 67v505M322 82v477M618 82v477" stroke-dasharray="6 5"/>
+    <path d="M93 78h733M91 84l12-12m9 12 12-12m192 12 12-12m284 12 12-12m174 12 12-12M75 101v441M69 109l12-12m-12 448 12-12"/>
+  </g>
+  <path d="M120 102h682v438H120Z" fill="#f9f8f3" stroke="#20201c" stroke-width="2"/>
+  <path d="M322 253h292v283H322Z" fill="url(#paving)"/>
+  <g fill="none" stroke="#1a1b16" stroke-width="8">
+    <path d="M160 103h300m58 0h284v90m0 84v263H620V278m-2-27V103M322 105v154m0 41v69m0 40v131H119V152M119 367h80m35 0h88M618 354h80m32 0h72M619 250h183M322 250h75m26 0h85m28 0h82"/>
+    <path d="M162 372v85h109" stroke-width="4"/>
+  </g>
+  <g fill="none" stroke="#494942" stroke-width="1.5">
+    <path d="M321 371a38 38 0 0 0-38 38h38M199 367a35 35 0 0 1 35-35v35M701 354v-29a29 29 0 0 1 29 29"/>
+    <rect x="180" y="381" width="88" height="32" fill="url(#treads)"/><rect x="180" y="417" width="88" height="32" fill="url(#treads)"/>
+    <path d="M257 397h-90v36h90m-8-4 8 4-8 4"/>
+    <rect x="646" y="281" width="114" height="36" fill="url(#treads)"/>
+    <path d="M649 298h100m-8 4 8-4-8-4"/>
+    <path d="M374 313h190v138H374z" fill="#ebebe5"/>
+    <path d="M374 313l190 138m0-138L374 451" stroke="#b6b4a8"/>
+  </g>
+  <use href="#colonnade" x="322" y="248"/><use href="#colonnade" x="322" y="482"/>
+  <use href="#stack" x="146" y="129"/><use href="#stack" x="146" y="244"/>
+  <use href="#stack" x="635" y="124"/><use href="#stack" x="635" y="394"/>
+  <use href="#desk" x="360" y="132"/><use href="#desk" x="498" y="132"/><use href="#desk" x="360" y="193"/><use href="#desk" x="498" y="193"/>
+  <path d="M754 592h12v5h-12zm24 0h12v5h-12zm24 0h12v5h-12zM754 597h60" stroke="#191914"/>
+</svg>

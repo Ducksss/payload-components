@@ -65,9 +65,9 @@ function FieldnoteWordmark({ href, reduce }: { href: string; reduce: boolean }) 
           animate={{ scale: 1 }}
           transition={reduce ? { duration: 0 } : { delay: 0.35, duration: 0.9, ease: EASE }}
         />
-        <FieldnoteBean className="size-5" />
+        <FieldnoteBean className="size-6" />
       </span>
-      <span className="text-lg font-medium tracking-heading text-foreground">Fieldnote</span>
+      <span className="fieldnote-name">Fieldnote</span>
     </Link>
   )
 }
@@ -164,7 +164,7 @@ export function FieldnoteCounter({
         >
           <FieldnoteWordmark href={templatePreviewHref(template.slug)} reduce={reduce} />
 
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-7 lg:flex">
             {template.navigation.map((item) => {
               const active = activePath === item.path
 
@@ -210,7 +210,7 @@ export function FieldnoteCounter({
               Browse the coffees
             </Link>
 
-            <div className="relative md:hidden" data-fieldnote-menu>
+            <div className="relative lg:hidden" data-fieldnote-menu>
               <button
                 ref={triggerRef}
                 type="button"

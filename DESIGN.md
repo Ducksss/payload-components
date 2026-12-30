@@ -76,7 +76,7 @@ Two layers share one light page. The **site chrome** — the header and footer o
 The **landing** has its own look (`src/components/site/landing/landing.css`, scoped to `.lp`): white, near-black and the blocks' green, set in Host Grotesk. It shows the product rather than describing it, so its pictures are live demo twins, the drawer pictures editors see in Payload, and the CLI's real output. Keep it that way:
 
 - No eyebrows, icon sets, glow, dot grids, gradients or glass. No invented logos, quotes or numbers.
-- Copy is plain and short, for editors and developers alike. Sell blocks; full-site templates stay off the page.
+- Copy is plain and short, for editors and developers alike. Keep the landing walkthrough focused on blocks. Use the shared navigation to reach Templates.
 - One picked block runs through the whole page. A new panel about installing or editing should follow it too.
 - Motion is one pass through the three steps. It stops for good when focus enters the stage or a visitor clicks, presses a key or touches the stage. Reduced motion skips it.
 

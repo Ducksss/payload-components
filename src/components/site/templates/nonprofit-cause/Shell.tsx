@@ -38,6 +38,50 @@ const findUsLines = [
 
 const contactLines = ['hello@rivermouth.example', 'giving@rivermouth.example'] as const
 
+/* The conservation stamp is decorative. Its lower lettering follows the
+   reversed arc so the baseline remains upright across the tail. */
+function TroutStamp() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="rivermouth-stamp"
+      viewBox="0 0 160 160"
+      fill="none"
+      stroke="currentColor"
+    >
+      <defs>
+        <path id="trout-top" d="M20 80 A60 60 0 0 1 140 80" />
+        <path id="trout-bottom" d="M12 80 A68 68 0 0 0 148 80" />
+      </defs>
+      <circle cx="80" cy="80" r="76" strokeWidth="1.5" />
+      <circle cx="80" cy="80" r="54" />
+      <text fill="currentColor" stroke="none" textAnchor="middle">
+        <textPath href="#trout-top" startOffset="50%">
+          RIVERMOUTH TRUST
+        </textPath>
+        <textPath href="#trout-bottom" startOffset="50%">
+          RIVER CORROW
+        </textPath>
+      </text>
+      <g strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M32 81Q56 57 84 68Q110 79 123 65L118 80L125 94Q110 83 91 90Q52 104 32 81Z" />
+        <path d="M66 66L80 56L89 70M80 93L92 99L96 89M53 69Q66 78 54 92M58 84L75 81L71 88L59 85M33 81L44 82M94 79L107 80M118 72L112 79L119 87" />
+        <path d="M57 110Q69 114 80 110T103 110M67 117Q75 120 88 116" />
+      </g>
+      <g fill="currentColor" stroke="none">
+        <circle cx="47" cy="78" r="2.5" />
+        <circle cx="65" cy="74" r="1.6" />
+        <circle cx="74" cy="71" r="1.4" />
+        <circle cx="79" cy="77" r="2" />
+        <circle cx="88" cy="75" r="1.6" />
+        <circle cx="85" cy="85" r="1.5" />
+        <circle cx="99" cy="76" r="1.3" />
+        <circle cx="15" cy="80" r="3" />
+        <circle cx="145" cy="80" r="3" />
+      </g>
+    </svg>
+  )
+}
 function FooterColumn({ children, label }: { children: ReactNode; label: string }) {
   return (
     <div className="flex flex-col gap-3">
@@ -75,7 +119,10 @@ export function NonprofitCauseShell({ activePath, children, template }: Template
     >
       <RivermouthHeader activePath={activePath} template={template} />
 
-      <main className="flex-1">{children}</main>
+      <main className="relative flex-1" data-river-page={activePath}>
+        {children}
+        {activePath === '' && <TroutStamp />}
+      </main>
 
       <footer className="rivermouth-footer">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-14 sm:px-8 lg:py-20">

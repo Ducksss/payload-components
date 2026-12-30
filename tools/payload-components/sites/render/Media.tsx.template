@@ -1,0 +1,29 @@
+import type { ReactNode } from 'react'
+
+import { safeHref } from '@/components/Link'
+
+type MediaProps = {
+  resource: string | number | { url?: string | null; alt?: string | null } | null | undefined
+  imgClassName: string
+  frame?: string
+  fallback?: ReactNode
+}
+
+/** Keep the theme's art direction until an editor selects a Media upload. */
+export function Media({ resource, imgClassName, frame, fallback }: MediaProps) {
+  const file = resource && typeof resource === 'object' ? resource : null
+  const url = safeHref(file?.url)
+  const image =
+    url && /^(?:\/|https?:\/\/)/.test(url) ? (
+      <img data-site-upload src={url} alt={file?.alt ?? ''} className={imgClassName} />
+    ) : (
+      fallback
+    )
+  return frame ? (
+    <div className={frame} style={url ? { backgroundImage: 'none' } : undefined}>
+      {image}
+    </div>
+  ) : (
+    (image ?? null)
+  )
+}

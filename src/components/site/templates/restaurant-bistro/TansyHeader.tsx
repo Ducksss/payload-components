@@ -9,24 +9,31 @@ import type { TemplateShowcase } from '@/lib/templates/types'
 import { templatePreviewHref } from '@/lib/templates/registry'
 import { cn } from '@/utilities/ui'
 
-/* Tansy's masthead — a menu cover, not an app bar.
- *
- * Two strips: the night-ink utility line (the hours in tracked caps, the
- * booking number in candle amber — the most important string on the site, at
- * the highest point of every page), then a cream masthead with the serif
- * wordmark, small-caps navigation, and the one copper action. The active page
- * carries a copper diamond, the same fleuron the canvas eyebrows use, so the
- * chrome and the composed pages speak one language. Nothing in this header
- * animates — an unhurried room holds still, and a still header is always
- * complete in a capture (theme.css also nets hover transitions under
- * reduced motion).
- *
- * The interaction contract is final and survives this restyle: a real
- * <button> trigger with aria-expanded + aria-controls, Escape closes the
- * disclosure AND returns focus to the trigger, pointerdown outside closes,
- * route changes close, and every interactive element lives in this chrome,
- * never inside the aria-hidden visual canvas. Pattern follows
- * src/components/site/SiteHeader.tsx via the shipped template headers. */
+/* Keep all navigation in the shell. The sprig is a drawing of the button-shaped
+ * flowers and feathered leaves that give Tansy its name. */
+function TansySprig() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="38"
+      height="48"
+      viewBox="0 0 38 48"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+    >
+      <path d="M20 45C20 34 15 21 21 6M18 32Q14 22 7 15M18 27Q24 14 31 12M19 22Q15 11 12 8M19 23Q21 16 25 13" />
+      <path d="M19 40Q14 32 3 30Q9 36 19 40ZM19 34Q23 25 35 23Q28 30 19 34ZM18 28Q12 22 4 21Q10 26 18 28Z" />
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="6" cy="14" rx="3.5" ry="2.5" transform="rotate(30 6 14)" />
+        <ellipse cx="12" cy="7" rx="3.5" ry="2.5" transform="rotate(20 12 7)" />
+        <ellipse cx="21" cy="5" rx="3.5" ry="2.5" />
+        <ellipse cx="25" cy="12" rx="3.5" ry="2.5" transform="rotate(-20 25 12)" />
+        <ellipse cx="32" cy="10" rx="3.5" ry="2.5" transform="rotate(-22 32 10)" />
+      </g>
+    </svg>
+  )
+}
 
 export function TansyHeader({
   activePath,
@@ -66,74 +73,52 @@ export function TansyHeader({
   }, [pathname])
 
   return (
-    <header data-tansy-menu className="tansy-header sticky top-0 z-40">
-      <div className="tansy-utility">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-5 py-2 sm:px-8">
-          <span className="tansy-utility-fact">Dinner from six · Wednesday to Sunday</span>
-          <span className="ms-auto inline-flex items-baseline gap-2">
-            <span className="tansy-utility-fact">Bookings</span>
-            <span className="tansy-utility-phone">01632 960 447</span>
-          </span>
+    <header data-tansy-menu className="tansy-header z-40">
+      <nav aria-label="Tansy site navigation" className="tansy-masthead">
+        <Link href={templatePreviewHref(template.slug)} className="tansy-wordmark tansy-focus">
+          <TansySprig />
+          Tansy
+        </Link>
+        <div className="hidden items-center gap-1 lg:flex">
+          {template.navigation.map((item) => {
+            const active = activePath === item.path
+
+            return (
+              <Link
+                key={item.path}
+                href={templatePreviewHref(template.slug, item.path)}
+                aria-current={active ? 'page' : undefined}
+                data-tansy-active={active ? '' : undefined}
+                className="tansy-focus tansy-nav-link inline-flex min-h-11 items-center rounded-md px-3.5"
+              >
+                {item.label}
+              </Link>
+            )
+          })}
         </div>
-      </div>
 
-      <div className="tansy-masthead">
-        <nav
-          aria-label="Tansy site navigation"
-          className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3 sm:px-8"
+        <Link
+          href={templatePreviewHref(template.slug, 'visit')}
+          className="tansy-action tansy-focus"
         >
-          <Link
-            href={templatePreviewHref(template.slug)}
-            className="tansy-focus rounded-md py-1 pe-2"
-          >
-            <span className="tansy-wordmark">
-              <span className="tansy-wordmark-name">Tansy</span>
-              <span className="tansy-wordmark-place">Porthmere · Est. ten years</span>
-            </span>
-          </Link>
+          Book a table
+        </Link>
 
-          <div className="ms-auto hidden items-center gap-1 lg:flex">
-            {template.navigation.map((item) => {
-              const active = activePath === item.path
-
-              return (
-                <Link
-                  key={item.path}
-                  href={templatePreviewHref(template.slug, item.path)}
-                  aria-current={active ? 'page' : undefined}
-                  data-tansy-active={active ? '' : undefined}
-                  className="tansy-focus tansy-nav-link inline-flex min-h-11 items-center rounded-md px-3.5"
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
-          </div>
-
-          <Link
-            href={templatePreviewHref(template.slug, 'visit')}
-            className="tansy-action tansy-focus ms-2 hidden min-h-12 items-center px-6 text-sm font-medium lg:inline-flex"
-          >
-            Book a table
-          </Link>
-
-          <button
-            ref={triggerRef}
-            type="button"
-            aria-controls="restaurant-bistro-navigation"
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((value) => !value)}
-            className="tansy-focus tansy-trigger ms-auto inline-flex min-h-12 items-center gap-2.5 px-4 text-sm font-medium lg:hidden"
-          >
-            <span aria-hidden="true" className="flex flex-col gap-1">
-              <span className="tansy-trigger-bar" />
-              <span className="tansy-trigger-bar" />
-            </span>
-            {open ? 'Close' : 'Menu'}
-          </button>
-        </nav>
-      </div>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-controls="restaurant-bistro-navigation"
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((value) => !value)}
+          className="tansy-focus tansy-trigger inline-flex size-11 flex-col items-center justify-center lg:hidden"
+        >
+          <span aria-hidden="true" className="flex flex-col gap-1">
+            <span className="tansy-trigger-bar" />
+            <span className="tansy-trigger-bar" />
+          </span>
+        </button>
+      </nav>
 
       <div
         id="restaurant-bistro-navigation"

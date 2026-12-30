@@ -1,0 +1,15 @@
+import { randomBytes } from 'node:crypto'
+import { existsSync, writeFileSync } from 'node:fs'
+
+// ZIPs never carry credentials. Create one local secret during the first
+// explicit seed, before Payload loads its configuration. A missing secret on
+// an existing installation needs recovery, not silent key rotation.
+if (!process.env.PAYLOAD_SECRET && !existsSync('.env')) {
+  if (existsSync('site.db') || process.env.NODE_ENV === 'production') {
+    throw new Error('Restore PAYLOAD_SECRET before using an existing or production database.')
+  }
+  writeFileSync('.env', 'PAYLOAD_SECRET=' + randomBytes(32).toString('hex') + '\n', {
+    flag: 'wx',
+    mode: 0o600,
+  })
+}

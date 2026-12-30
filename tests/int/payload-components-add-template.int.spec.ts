@@ -1,178 +1,170 @@
-import { rm } from 'node:fs/promises'
+import { readFile, readdir, rm } from 'node:fs/promises'
+import path from 'node:path'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import * as add from '../../tools/payload-components/commands/add'
+import * as batch from '../../tools/payload-components/commands/add-batch'
+import { addTemplateCommand } from '../../tools/payload-components/commands/add-template'
+import { templatesCommand } from '../../tools/payload-components/commands/templates'
 import { loadTemplateManifest } from '../../tools/payload-components/templates'
 
 import { createInstallFixtureForComponents } from './payload-components-fixture'
-
-/* add-template installs the union of a template's blocks. The delegation to
- * `add` is stubbed — what matters here is that it refuses early on an
- * unsupported repo, installs each block exactly once in page order, and prints
- * the page plan the user has to assemble by hand. */
 
 const fixtureDirs: string[] = []
 
 afterEach(async () => {
   await Promise.all(fixtureDirs.splice(0).map((dir) => rm(dir, { force: true, recursive: true })))
-  vi.resetModules()
   vi.restoreAllMocks()
 })
 
-const setup = async ({ failPlanFor }: { failPlanFor?: string } = {}) => {
-  const addCommand = vi.fn().mockResolvedValue(undefined)
-  const warnWhenNoLocalesDeclared = vi.fn().mockResolvedValue(undefined)
+const captureOutput = () => {
   const output: string[] = []
-
-  vi.doMock('../../tools/payload-components/commands/add', () => ({
-    addCommand,
-    warnWhenNoLocalesDeclared,
-  }))
-  if (failPlanFor) {
-    vi.doMock('../../tools/payload-components/install-plan', async () => {
-      const actual = await vi.importActual<
-        typeof import('../../tools/payload-components/install-plan')
-      >('../../tools/payload-components/install-plan')
-
-      return {
-        ...actual,
-        resolveInstallPlan: vi.fn(
-          async (options: Parameters<typeof actual.resolveInstallPlan>[0]) => {
-            if (options.manifest.name === failPlanFor) {
-              throw new Error(`preflight failed for ${failPlanFor}`)
-            }
-
-            return await actual.resolveInstallPlan(options)
-          },
-        ),
-      }
-    })
-  }
   vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
     output.push(String(chunk))
     return true
   })
-
-  const { addTemplateCommand } =
-    await import('../../tools/payload-components/commands/add-template')
-
-  return { addCommand, addTemplateCommand, output, warnWhenNoLocalesDeclared }
+  return () => output.join('')
 }
 
 const makeFixture = async () => {
   const { fixtureDir } = await createInstallFixtureForComponents(['hero-basic'])
-
   fixtureDirs.push(fixtureDir)
-
   return fixtureDir
 }
 
+const setup = async () => ({
+  cwd: await makeFixture(),
+  install: vi.spyOn(batch, 'addBatchCommand').mockResolvedValue(undefined),
+  notice: vi.spyOn(add, 'warnWhenNoLocalesDeclared').mockResolvedValue(undefined),
+  output: captureOutput(),
+})
+
 describe('add-template', () => {
-  it('installs every block of the template exactly once', async () => {
-    const { addCommand, addTemplateCommand, output } = await setup()
-    const fixtureDir = await makeFixture()
+  it('installs every block once and prints the page plan to assemble in the admin', async () => {
+    const { cwd, install, output } = await setup()
     const template = await loadTemplateManifest('portfolio-solo')
 
-    await addTemplateCommand({ cwd: fixtureDir, templateSlug: 'portfolio-solo' })
+    await addTemplateCommand({ cwd, templateSlug: template.slug })
 
-    expect(addCommand).toHaveBeenCalledTimes(template.components.length)
-    expect(
-      addCommand.mock.calls.map(
-        ([options]) => (options as { componentName: string }).componentName,
-      ),
-    ).toEqual(template.components)
-    expect(output.join('')).toContain(`installed ${template.components.length} blocks`)
-  })
-
-  it('prints the page plan so the pages can be assembled in the admin', async () => {
-    const { addTemplateCommand, output } = await setup()
-    const fixtureDir = await makeFixture()
-    const template = await loadTemplateManifest('portfolio-solo')
-
-    await addTemplateCommand({ cwd: fixtureDir, templateSlug: 'portfolio-solo' })
-
-    const text = output.join('')
-
-    expect(text).toContain('Pages to assemble in /admin:')
+    expect(install).toHaveBeenCalledTimes(1)
+    expect(install.mock.calls[0][0].componentNames).toEqual(template.components)
+    expect(output()).toContain(`installed ${template.components.length} blocks`)
+    expect(output()).toContain('Pages to assemble in /admin:')
 
     for (const page of template.pages) {
-      expect(text).toContain(`/${page.path} — ${page.label}`)
-      expect(text).toContain(page.components.join(' → '))
+      expect(output()).toContain(`/${page.path} — ${page.label}`)
+      expect(output()).toContain(page.components.join(' → '))
     }
   })
 
-  it('localizes every block of the template, reporting the locale situation once', async () => {
-    const { addCommand, addTemplateCommand, output, warnWhenNoLocalesDeclared } = await setup()
-    const fixtureDir = await makeFixture()
-    const template = await loadTemplateManifest('portfolio-solo')
+  it('installs only one page’s blocks, keeping distinct placements in the plan', async () => {
+    const { cwd, install, output } = await setup()
+    const template = await loadTemplateManifest('marketplace-wholesale')
+    const [home] = template.pages
 
-    await addTemplateCommand({ cwd: fixtureDir, localized: true, templateSlug: 'portfolio-solo' })
+    await addTemplateCommand({ cwd, page: 'home', templateSlug: template.slug })
 
-    expect(addCommand).toHaveBeenCalledTimes(template.components.length)
-
-    for (const [options] of addCommand.mock.calls) {
-      expect(options).toMatchObject({ deferLocaleNotice: true, localized: true })
-    }
-
-    /* Deferred per block and emitted once for the template — a 20-block template
-       would otherwise repeat the same locale notice 20 times. */
-    expect(warnWhenNoLocalesDeclared).toHaveBeenCalledTimes(1)
-    expect(output.join('')).toContain('Localization:')
+    const names = [...new Set(home.components)]
+    expect(names.length).toBeLessThan(home.components.length)
+    expect(install.mock.calls[0][0].componentNames).toEqual(names)
+    expect(output()).toContain(home.components.join(' → '))
+    expect(output()).not.toContain('/buyers —')
+    expect(output()).toContain('--page home --demo --curated')
   })
 
-  it('leaves blocks unlocalized without the flag', async () => {
-    const { addCommand, addTemplateCommand, output, warnWhenNoLocalesDeclared } = await setup()
-    const fixtureDir = await makeFixture()
+  it.each([true, false])(
+    'reports the locale situation once when localized=%s',
+    async (localized) => {
+      const { cwd, install, notice, output } = await setup()
+      const template = await loadTemplateManifest('portfolio-solo')
 
-    await addTemplateCommand({ cwd: fixtureDir, templateSlug: 'portfolio-solo' })
+      await addTemplateCommand({ cwd, localized, templateSlug: template.slug })
 
-    for (const [options] of addCommand.mock.calls) {
-      expect(options).toMatchObject({ localized: false })
-    }
+      expect(install).toHaveBeenCalledTimes(1)
+      expect(install.mock.calls[0][0]).toMatchObject({
+        componentNames: template.components,
+        deferLocaleNotice: true,
+        localized,
+      })
+      expect(notice).toHaveBeenCalledTimes(localized ? 1 : 0)
+      expect(output().includes('Localization:')).toBe(localized)
+    },
+  )
 
-    expect(warnWhenNoLocalesDeclared).not.toHaveBeenCalled()
-    expect(output.join('')).not.toContain('Localization:')
+  it('shows the selected page’s combined wiring diff and leaves the project untouched', async () => {
+    const output = captureOutput()
+    const cwd = await makeFixture()
+    const readHost = () => readFile(path.join(cwd, 'src/blocks/RenderBlocks.tsx'), 'utf8')
+    const before = await readHost()
+    const files = await readdir(cwd, { recursive: true })
+
+    await addTemplateCommand({ cwd, dryRun: true, page: 'menu', templateSlug: 'restaurant-bistro' })
+
+    expect(output()).toContain('dry run for template "restaurant-bistro"')
+    expect(output()).toContain('/menu — Menu')
+    expect(output().match(/Replace #/g)).toHaveLength(8)
+    expect(output()).toContain('Payload wiring:')
+    expect(output()).toContain('HeroBasicBlock')
+    expect(output()).not.toContain('ContactRoutingForm')
+    expect(output()).toContain('No files were changed and no commands ran.')
+    expect(await readHost()).toBe(before)
+    expect(await readdir(cwd, { recursive: true })).toEqual(files)
   })
 
-  it('changes nothing under --dry-run', async () => {
-    const { addCommand, addTemplateCommand, output } = await setup()
-    const fixtureDir = await makeFixture()
-
-    await addTemplateCommand({ cwd: fixtureDir, dryRun: true, templateSlug: 'portfolio-solo' })
-
-    expect(addCommand).not.toHaveBeenCalled()
-    expect(output.join('')).toContain('dry run for template "portfolio-solo"')
-    expect(output.join('')).toContain('No files were changed and no commands ran.')
-  })
-
-  it('rejects an unknown template before touching the project', async () => {
-    const { addCommand, addTemplateCommand } = await setup()
-    const fixtureDir = await makeFixture()
-
-    await expect(
-      addTemplateCommand({ cwd: fixtureDir, templateSlug: 'no-such-template' }),
-    ).rejects.toThrow('Unknown template')
-    expect(addCommand).not.toHaveBeenCalled()
-  })
-
-  it('refuses an unsupported project shape before installing any block', async () => {
-    const { addCommand, addTemplateCommand } = await setup()
-
+  it('rejects unknown templates and unsupported projects before installation', async () => {
+    const { cwd, install } = await setup()
+    await expect(addTemplateCommand({ cwd, templateSlug: 'no-such-template' })).rejects.toThrow(
+      'Unknown template',
+    )
     await expect(
       addTemplateCommand({ cwd: process.cwd(), templateSlug: 'portfolio-solo' }),
     ).rejects.toThrow()
-    expect(addCommand).not.toHaveBeenCalled()
+    expect(install).not.toHaveBeenCalled()
+  })
+
+  it('rejects invalid page requests and missing --demo before touching the project', async () => {
+    const { cwd, install } = await setup()
+    const options = { cwd, templateSlug: 'restaurant-bistro' }
+    await expect(addTemplateCommand({ ...options, page: '../menu' })).rejects.toThrow(
+      /Unknown page.*home, menu/,
+    )
+    await expect(addTemplateCommand({ ...options, page: 'home', curated: true })).rejects.toThrow(
+      '--curated requires',
+    )
+    expect(install).not.toHaveBeenCalled()
+  })
+
+  it('shows unresolved forms and uploads for all pages in a full-template dry run', async () => {
+    const { cwd, output } = await setup()
+    await addTemplateCommand({ cwd, dryRun: true, templateSlug: 'agency-studio' })
+    expect(output()).toContain('is disabled. Set a same-origin action')
+    expect(output()).toContain('Replace the generated placeholder media in hero')
   })
 
   it('preflights the final block before installing the first one', async () => {
+    captureOutput()
+    const cwd = await makeFixture()
     const template = await loadTemplateManifest('portfolio-solo')
     const failPlanFor = template.components.at(-1)!
-    const { addCommand, addTemplateCommand } = await setup({ failPlanFor })
-    const fixtureDir = await makeFixture()
+    const preflight = add.preflightAdd
+    vi.spyOn(add, 'preflightAdd').mockImplementation(async (options) => {
+      if (options.componentName === failPlanFor)
+        throw new Error(`preflight failed for ${failPlanFor}`)
+      return preflight(options)
+    })
+    const before = await readdir(cwd, { recursive: true })
+    await expect(addTemplateCommand({ cwd, templateSlug: template.slug })).rejects.toThrow(
+      `preflight failed for ${failPlanFor}`,
+    )
+    expect(await readdir(cwd, { recursive: true })).toEqual(before)
+  })
 
-    await expect(
-      addTemplateCommand({ cwd: fixtureDir, templateSlug: 'portfolio-solo' }),
-    ).rejects.toThrow(`preflight failed for ${failPlanFor}`)
-    expect(addCommand).not.toHaveBeenCalled()
+  it('lists page keys and curated coverage before installation', async () => {
+    const cwd = await makeFixture()
+    const output = captureOutput()
+    await templatesCommand({ cwd })
+    expect(output()).toContain('--page home*, menu*, private-dining*, story*, visit*')
+    expect(output()).toContain('--demo --curated')
   })
 })

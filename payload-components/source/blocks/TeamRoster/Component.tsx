@@ -16,6 +16,7 @@ type Props = TeamRosterBlockData & {
 
 export const TeamRosterBlock: React.FC<Props> = ({
   className,
+  description,
   disableInnerContainer,
   eyebrow,
   groups,
@@ -38,6 +39,10 @@ export const TeamRosterBlock: React.FC<Props> = ({
             ) : null}
 
             <h2 className="text-4xl font-medium tracking-display text-balance">{title}</h2>
+
+            {description ? (
+              <p className="max-w-2xl text-base leading-7 wrap-anywhere text-muted-foreground">{description}</p>
+            ) : null}
           </div>
 
           {groups && groups.length > 0 ? (

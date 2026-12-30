@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>Orbit proof</title>
+  <defs>
+    <ellipse id="ring" rx="520" ry="148" stroke="#11110f" stroke-width="19" fill="none"/>
+    <g id="fan">
+      <use href="#ring"/>
+      <use href="#ring" transform="rotate(6)"/>
+      <use href="#ring" transform="rotate(12)"/>
+      <use href="#ring" transform="rotate(18)"/>
+      <use href="#ring" transform="rotate(24)"/>
+    </g>
+  </defs>
+  <rect width="1200" height="900" fill="#edff29"/>
+  <g transform="translate(600 450) scale(1.3)">
+    <use href="#fan"/>
+    <use href="#fan" transform="rotate(30)"/>
+    <use href="#fan" transform="rotate(60)"/>
+    <use href="#fan" transform="rotate(90)"/>
+    <use href="#fan" transform="rotate(120)"/>
+    <use href="#fan" transform="rotate(150)"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <title>A collection lorry on its route through the valley</title>
+  <circle cx="380" cy="139" r="115" fill="#ffbb3f"/>
+  <path fill="#fffef1" d="M38 101q11-13 31-14 23-46 64-12 23-3 33 12 20 0 30 14m207-14q16-17 41-15 17-30 49-12 18-3 29 12 20 0 29 15"/>
+  <path fill="#62aea3" d="M32 321Q75 160 257 195 488 64 566 321"/>
+  <path fill="#afce5e" d="M12 349Q46 172 299 233q214-113 288 116"/>
+  <path fill="#188474" d="M8 360q30-120 311-134 213 4 278 134"/>
+  <g fill="#0e5667">
+    <ellipse cx="501" cy="251" rx="20" ry="74"/>
+    <ellipse cx="537" cy="272" rx="15" ry="58"/>
+    <path stroke="#123554" stroke-width="5" d="M501 245v90m36-70v80"/>
+  </g>
+  <path d="M0 360q39-55 294-55t306 55" fill="#123554"/>
+  <path d="M57 349h82m105 0h96m105 0h96" stroke="#fffbe9" stroke-width="5"/>
+  <g fill="#123554">
+    <path d="M109 261h349v40H109z"/>
+    <circle cx="180" cy="301" r="31"/><circle cx="406" cy="301" r="31"/>
+  </g>
+  <g fill="#fff6e1"><circle cx="180" cy="301" r="15"/><circle cx="406" cy="301" r="15"/></g>
+  <path d="M117 124h231v148H117L91 175z" fill="#00645f"/>
+  <path d="M145 124h203v148H145l-30-97" fill="#209576"/>
+  <path d="M114 123h237" stroke="#123554" stroke-width="9"/>
+  <path fill="#fc744a" d="M357 169h70l37 71v40H357z"/>
+  <path fill="#123554" d="M370 181h48l24 49h-72zM374 239h18v6h-18z"/>
+  <path fill="#ffbb3f" d="M446 252h18v14h-18zM377 151h24v18h-24z"/>
+  <path fill="#fff6e1" d="M195 220q5-35 40-32 1 30-40 32m44 0q3-58 56-56-2 58-56 56"/>
+  <path d="M238 216v26" stroke="#fff6e1" stroke-width="5"/>
+</svg>

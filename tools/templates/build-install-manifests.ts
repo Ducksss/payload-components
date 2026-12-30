@@ -1,36 +1,22 @@
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { projectTemplatePage } from '../../src/lib/templates/curated'
 import { templateShowcases } from '../../src/lib/templates/registry'
+
+import type { TemplateInstallManifest } from '../payload-components/templates'
+
+export type { TemplateInstallManifest, TemplateInstallPage } from '../payload-components/templates'
 
 /* Templates are authored once, as site data under src/lib/templates. The CLI
  * cannot import that — it ships as a bundled package with no site code — so this
  * derives the install contract (which blocks each template and page needs) into
- * plain JSON the CLI reads at runtime. Curated section copy stays site-side: the
- * install contract is about which blocks to wire, not what to write in them.
+ * plain JSON the CLI reads at runtime. Pages with full adapter coverage
+ * also carry their editable field data and outstanding editorial work.
  *
  * Generated files are committed and checked for reproducibility by
  * tests/int/template-install-manifests.int.spec.ts, the same way the public
  * registry is. Run `pnpm templates:build` after editing any template. */
-
-export type TemplateInstallPage = {
-  components: string[]
-  label: string
-  path: string
-  title: string
-}
-
-export type TemplateInstallManifest = {
-  category: string
-  components: string[]
-  description: string
-  pages: TemplateInstallPage[]
-  revision: number
-  slug: string
-  summary: string
-  title: string
-  version: 1
-}
 
 const repoRoot = process.cwd()
 
@@ -42,6 +28,7 @@ export const buildTemplateInstallManifest = (
   const pages = template.pages.map((page) => ({
     /* Pages preserve every section. Only the installation union is deduplicated. */
     components: page.sections.map((section) => section.componentSlug),
+    ...projectTemplatePage(page),
     label: page.label,
     path: page.path,
     title: page.title,

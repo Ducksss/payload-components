@@ -94,6 +94,12 @@ the starter base and preserves existing files; follow its registration guidance 
 
 ## CLI and database boundary
 
+[`create-site`](/docs/cli#create-a-site-from-a-template) writes a new project with
+its own Payload config, SQLite adapter, admin routes and public Next.js pages.
+The template supplies a theme and initial block data. Running `pnpm seed` in that
+project publishes the five sample pages. Subsequent requests render published
+Pages from its database. The gallery keeps using its local preview data.
+
 `payload-components add <component>` owns five idempotent install stages in the
 consumer project: registry build, registry add, dependency install, Payload
 fragment application, and post-install generation. It records installed or

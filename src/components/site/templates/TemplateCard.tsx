@@ -1,8 +1,9 @@
 import Link from '@/i18n/Link'
 import { useTranslations } from 'next-intl'
 
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 
+import { getCuratedPage } from '@/lib/templates/curated'
 import type { TemplateShowcase } from '@/lib/templates/types'
 
 import { TemplateCardPoster } from '@/components/site/templates/TemplateCardPoster'
@@ -36,80 +37,74 @@ export function TemplateCard({
 }) {
   const t = useTranslations('Templates')
   const detailHref = templateDetailHref(template.slug)
+  const curatedPages = template.pages.filter((page) => getCuratedPage(template, page)).length
   const blockCount = uniqueTemplateBlockSlugs(template).length
 
+  // The fictional site's document title starts with its masthead name.
+  const brand = template.pages[0].title.split(' — ')[0]
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-frame border border-border bg-card shadow-card transition-shadow duration-300 hover:shadow-frame">
+    <article className="min-w-0">
       <TemplateCardPoster
         alt={t('posterAlt', { title: template.title })}
         height={TEMPLATE_POSTER_HEIGHT}
         href={detailHref}
         label={t('posterLabel', { title: template.title })}
         priority={priority}
-        sizes="(min-width: 64rem) 44rem, 100vw"
-        src={templatePosterSrc(template.slug)}
+        sizes="(min-width: 80rem) 27rem, (min-width: 48rem) 46vw, 100vw"
+        src={`${templatePosterSrc(template.slug)}?v=${template.revision}`}
         width={TEMPLATE_POSTER_WIDTH}
       />
 
-      <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand">
-            {t(`categories.${template.category}`)}
-          </span>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:inline-block" />
-          <span className="rounded-full border border-border bg-muted/50 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-eyebrow text-muted-foreground">
-            {t('status')}
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <h2 className="text-2xl font-semibold tracking-heading text-foreground">
-            {template.title}
-          </h2>
-          <p className="text-pretty text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-            {template.summary}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <ul className="flex flex-wrap items-center gap-1.5" aria-label={t('visualTone')}>
-            {template.visualTone.map((tone) => (
-              <li
-                key={tone}
-                className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
-              >
-                {tone}
-              </li>
-            ))}
-          </ul>
-          <p className="ml-auto shrink-0 font-mono text-xs text-muted-foreground">
-            {t('counts', { blocks: blockCount, pages: template.pages.length })}
-          </p>
-        </div>
-
-        <div className="mt-auto flex flex-wrap gap-3 pt-2">
+      <div className="mt-2 flex items-baseline justify-between gap-3">
+        <h2 className="min-w-0 text-lg font-semibold leading-6 tracking-heading">
           <Link
             href={detailHref}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="py-1 underline-offset-4 hover:underline focus-visible:outline-ring"
+          >
+            {brand}
+          </Link>
+        </h2>
+        <TemplateTrackedLink
+          event="template_preview_open"
+          href={templatePreviewHref(template.slug)}
+          properties={{
+            page: '',
+            revision: template.revision,
+            source: 'gallery',
+            template: template.slug,
+          }}
+          className="group inline-flex min-h-8 shrink-0 items-center gap-1 text-[13px] font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-ring"
+        >
+          {t('status')}
+          <span className="sr-only"> — {brand}</span>
+          <ArrowUpRight
+            className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </TemplateTrackedLink>
+      </div>
+      <details className="group/details text-[13px] text-muted-foreground">
+        <summary className="flex min-h-7 w-fit cursor-pointer list-none flex-wrap items-center gap-x-1.5 leading-5 hover:text-foreground focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+          {template.title} <span aria-hidden="true">·</span>{' '}
+          {t('counts', { blocks: blockCount, pages: template.pages.length })}
+          <ChevronDown aria-hidden="true" className="size-3.5 group-open/details:rotate-180" />
+        </summary>
+        <p className="mt-2 text-pretty leading-5">{template.summary}</p>
+        <p className="mt-1">
+          {t('visualTone')} · {template.visualTone.join(', ')}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-medium text-foreground">
+          {t('curatedCount', { count: curatedPages })}
+          <Link
+            href={detailHref}
+            className="inline-flex min-h-9 items-center rounded-md border border-border px-3 transition-colors hover:bg-secondary focus-visible:outline-ring"
           >
             {t('explore')}
-            <ArrowRight className="size-4" aria-hidden="true" />
+            <span className="sr-only"> — {brand}</span>
           </Link>
-          <TemplateTrackedLink
-            event="template_preview_open"
-            href={templatePreviewHref(template.slug)}
-            properties={{
-              page: '',
-              revision: template.revision,
-              source: 'gallery',
-              template: template.slug,
-            }}
-            className="inline-flex h-10 items-center justify-center rounded-full border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            {t('openPreview')}
-          </TemplateTrackedLink>
         </div>
-      </div>
+      </details>
     </article>
   )
 }

@@ -1,6 +1,10 @@
 import { prepareComponentInstall } from '../install-preflight'
 import { createUpdateBackup, discardUpdateBackup, restoreUpdateBackup } from '../update-backup'
-import { LOCALIZE_HELPER_FILE } from '../project'
+import {
+  formatPayloadFragmentDiff,
+  LOCALIZE_HELPER_FILE,
+  preparePayloadFragments,
+} from '../project'
 import path from 'node:path'
 
 import {
@@ -445,11 +449,13 @@ export const updateCommand = async ({
     plans.map((plan) => prepareComponentInstall({ cwd, componentName: plan.componentName })),
   )
 
-  printHeader(formatPlan({ breaking, cwd, dryRun, plans, skipped }))
-
-  if (dryRun) {
-    return true
-  }
+  const wiring = preparedInstalls.length
+    ? await preparePayloadFragments(
+        cwd,
+        preparedInstalls.flatMap(({ plan }) => plan.payloadFragments),
+        preparedInstalls[0].project.hostFiles,
+      )
+    : undefined
 
   const helperChanges = plans.some((plan) => plan.localized)
     ? await prepareLocalizationHelper({
@@ -458,6 +464,12 @@ export const updateCommand = async ({
         migratingComponents: plans.map((plan) => plan.componentName),
       })
     : []
+
+  printHeader(formatPlan({ breaking, cwd, dryRun, plans, skipped }))
+  if (dryRun) {
+    if (wiring?.changes.length) printHeader(formatPayloadFragmentDiff(wiring.changes))
+    return true
+  }
 
   if (plans.length === 0) return skipped.length === 0 && breaking.length === 0
   await createUpdateBackup(cwd, [

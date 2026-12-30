@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <title>A letter from the Guildhall</title>
+  <circle cx="385" cy="162" r="127" fill="#ffbb3f"/>
+  <path fill="#fffef1" d="M31 125q12-13 30-14 22-46 64-12 23-3 33 12 20 0 30 14m206-27q16-17 41-15 17-30 49-12 18-3 29 12 20 0 29 15"/>
+  <path fill="#a9c951" d="M12 360q66-192 296-83 243-85 280 83"/>
+  <path fill="#0d766b" d="M0 360Q103 221 287 314q182-109 313 46"/>
+  <path d="M474 344q6-81 80-92 0 77-80 92m-5-3q-29-66 12-109 33 49-12 109m-341 9Q52 337 63 276q58 16 65 74" fill="#123554"/>
+  <path d="M135 183 300 56l165 127v177H135z" fill="#c34a30"/>
+  <g transform="rotate(-7 300 198)">
+    <path d="M176 54h249v247H176z" fill="#fffdf1"/>
+    <circle cx="226" cy="100" r="21" fill="#ffbb3f"/>
+    <path fill="#123554" d="M202 101q24 22 48 0-5 36-48 10"/>
+    <path d="M209 155h179m-179 27h157m-157 27h179m-179 27h107" stroke="#297572" stroke-width="10"/>
+  </g>
+  <path d="M135 183 301 290l164-107v177H135z" fill="#ef6c43"/>
+  <path d="M135 360 299 242l166 118" fill="#f39653"/>
+  <g fill="none" stroke="#123554" stroke-width="3" stroke-linecap="round"><path d="M492 165q13 0 16 10 6-10 19-10m-26-27q9 0 12 7 4-7 13-7M101 50q12 0 16 9 5-9 17-9"/></g>
+</svg>

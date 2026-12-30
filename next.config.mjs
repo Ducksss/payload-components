@@ -110,6 +110,11 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
+  // Local images are query-free by default. Only template posters carry a
+  // revision so cached covers change with the concept, including on phones.
+  images: {
+    localPatterns: [{ pathname: '/**', search: '' }, { pathname: '/templates/*/posters/*.jpg' }],
+  },
   poweredByHeader: false,
   async headers() {
     return [

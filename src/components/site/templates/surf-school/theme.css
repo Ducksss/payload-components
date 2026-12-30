@@ -1,0 +1,589 @@
+[data-template-theme='surf-school'] {
+  --sf-ink: #073e65;
+  --sf-paper: #fff8e7;
+  --sf-water: #8bdfd1;
+  --sf-sun: #ffac32;
+  --sf-gutter: max(5.5vw, calc((100vw - 1400px) / 2));
+  --sf-sans: var(--font-archivo), var(--font-sans);
+  --background: var(--sf-paper);
+  --foreground: var(--sf-ink);
+  --muted-foreground: var(--sf-ink);
+  background: var(--sf-paper);
+  color: var(--sf-ink);
+  font-family: var(--sf-sans);
+  & header,
+  & footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem var(--sf-gutter);
+  }
+  & .sf-logo {
+    width: clamp(7rem, 12vw, 12rem);
+  }
+  & nav,
+  & .sf-action,
+  & .sf-finder a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+  }
+  & nav {
+    gap: 2.7vw;
+  }
+  & nav a {
+    padding: 0.65rem 0;
+  }
+  & nav a:hover,
+  & nav a[aria-current] {
+    text-decoration: underline wavy;
+    text-underline-offset: 0.4em;
+  }
+  & .sf-action,
+  & .sf-finder a {
+    background: var(--sf-ink);
+    color: var(--sf-paper);
+    border-radius: 3rem;
+    padding: 0.85rem 1.3rem;
+  }
+  & .sf-action:hover,
+  & .sf-finder a:hover {
+    background: var(--sf-sun);
+    color: var(--sf-ink);
+  }
+  & main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+  }
+  & [data-template-canvas] {
+    display: grid;
+    grid-area: 1/1/-1/-1;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+  & [data-template-section] {
+    min-width: 0;
+    padding: clamp(3rem, 6vw, 6rem) var(--sf-gutter);
+  }
+  & [data-template-section] > [aria-hidden] > div {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  & [data-template-canvas] :is(.max-w-2xl, .max-w-5xl) {
+    max-width: none;
+    width: 100%;
+  }
+  & [data-template-canvas] :is(.rounded-card, .rounded-inset, .rounded-panel) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    background: none;
+  }
+  & [data-template-canvas] .bg-muted.w-full {
+    background: var(--sf-water) var(--sf-photo) var(--sf-focus, 50% 50%) / cover no-repeat;
+  }
+  & [data-template-canvas] .tracking-eyebrow {
+    background: none;
+    color: inherit;
+    padding: 0;
+    border: none;
+    font: 750 0.82rem/1.4 var(--sf-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  & [data-template-canvas] :is(.tracking-display, .tracking-heading) {
+    color: inherit;
+    font:
+      400 clamp(2.55rem, 5vw, 5.5rem)/1.04 var(--font-anton),
+      Impact,
+      sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  & [data-template-canvas] p {
+    color: inherit;
+    font: 500 clamp(1rem, 1.35vw, 1.32rem)/1.56 var(--sf-sans);
+    max-width: 51ch;
+  }
+  & [data-template-section]:first-of-type {
+    grid-row: 1;
+    padding: 1.8vw var(--sf-gutter) 3.7vw;
+    & .max-w-5xl {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 2vw;
+    }
+    & .rounded-panel {
+      grid-area: 1/2;
+    }
+    & .bg-muted.w-full {
+      aspect-ratio: 1.14;
+      border-radius: 57% 43% 46% 54% / 56% 53% 47% 44%;
+    }
+    & .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2vw;
+    }
+    & .tracking-display {
+      font-size: clamp(3rem, 8vw, 8rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      transform: rotate(-3deg);
+      margin: 1.4vw 0;
+    }
+    & p {
+      max-width: 36ch;
+    }
+  }
+  & [data-template-section='welcome'] {
+    --sf-photo: url('/templates/surf-school/rider.webp');
+    --sf-focus: 27% 50%;
+  }
+  & [data-template-section='welcome'] .tracking-display::after {
+    content: '';
+    display: block;
+    width: 2.98em;
+    height: 0.16em;
+    margin-top: 0.035em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16'%3E%3Cpath fill='%23f36a36' d='M1 14Q68 -6 254 3Q294 4 299 8Q196 5 115 12Q174 7 186 6Q81 9 2 16Z'/%3E%3C/svg%3E")
+      center/contain no-repeat;
+  }
+  & [data-template-section='first'] {
+    --sf-photo: url('/templates/surf-school/crew.webp');
+  }
+  & [data-template-section='pairs'] {
+    --sf-photo: url('/templates/surf-school/turn.webp');
+  }
+  & [data-template-section='dawn'] {
+    --sf-photo: url('/templates/surf-school/dusk.webp');
+  }
+  & [data-template-section='door'] {
+    --sf-photo: url('/templates/surf-school/hut.webp');
+  }
+  & .sf-sun {
+    grid-area: 1/1;
+    width: min(13vw, 13rem);
+    margin: 1vw calc(var(--sf-gutter) + min(35vw, 34rem)) 0 auto;
+    z-index: 1;
+    pointer-events: none;
+  }
+  & .sf-finder {
+    grid-area: 5/1;
+    z-index: 1;
+    background: var(--sf-water);
+    padding: 2.4rem var(--sf-gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+  &[data-surf-page='home'] {
+    & .sf-finder {
+      grid-area: 2/1;
+    }
+    & [data-template-section='classes'] {
+      grid-row: 3;
+    }
+    & [data-template-section='founder'] {
+      grid-row: 4;
+    }
+    & [data-template-section='arrival'] {
+      grid-row: 5;
+    }
+  }
+  & [data-template-section='classes'] {
+    & .grid:nth-child(1) {
+      --sf-photo: url('/templates/surf-school/boards.webp');
+    }
+    & .grid:nth-child(2) {
+      --sf-photo: url('/templates/surf-school/waiting.webp');
+    }
+    & .grid:nth-child(3) {
+      --sf-photo: url('/templates/surf-school/dusk.webp');
+    }
+  }
+  & [data-template-section='rack'] {
+    --sf-photo: url('/templates/surf-school/boards.webp');
+  }
+  & [data-template-section='sunday'] {
+    --sf-photo: url('/templates/surf-school/lineup.webp');
+  }
+  & [data-template-section='shore'] {
+    --sf-focus: 50% 66%;
+    --sf-photo: url('/templates/surf-school/beach.webp');
+  }
+  & [data-template-section='founder'] {
+    --sf-photo: url('/templates/surf-school/beach.webp');
+  }
+  & [data-template-section='feedback'] {
+    --sf-photo: url('/templates/surf-school/waiting.webp');
+  }
+  & footer {
+    background: var(--sf-ink);
+    color: var(--sf-paper);
+    padding-block: 3rem;
+  }
+  & footer small {
+    flex-basis: 100%;
+  }
+}
+
+[data-template-theme='surf-school'] {
+  & a:focus-visible {
+    outline: 3px solid var(--sf-ink);
+    outline-offset: 5px;
+  }
+  & footer a:focus-visible {
+    outline-color: var(--sf-paper);
+  }
+  & .sf-finder {
+    & fieldset {
+      display: flex;
+      gap: 1.6rem;
+      align-items: center;
+      min-width: 0;
+    }
+    & legend {
+      float: left;
+      max-width: 11ch;
+      font:
+        400 clamp(1.95rem, 3vw, 3rem)/1.04 var(--font-anton),
+        sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+    }
+    & fieldset > div {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 0.55rem;
+    }
+    & label {
+      display: flex;
+      position: relative;
+      cursor: pointer;
+    }
+    & input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    & label span {
+      display: flex;
+      align-items: center;
+      padding: 0.77rem 1.15rem;
+      border: 1.5px solid currentColor;
+      border-radius: 3rem;
+      font-weight: 650;
+    }
+    & input:focus-visible + span {
+      outline: 3px solid var(--sf-ink);
+      outline-offset: 4px;
+    }
+    & input:checked + span {
+      background: var(--sf-paper);
+      box-shadow: 0 3px var(--sf-ink);
+    }
+    @media (forced-colors: active) {
+      & input:checked + span {
+        outline: 3px solid Highlight;
+      }
+    }
+    & label:hover span {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    & [role='status'] {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-inline-start: 2rem;
+      border-inline-start: 1.5px solid var(--sf-ink);
+    }
+    & [role='status'] span {
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    & [role='status'] p {
+      font-size: 0.92rem;
+    }
+    & [role='status'] a {
+      min-width: 10.1rem;
+      justify-content: space-between;
+    }
+  }
+  & [data-template-section='classes'] {
+    & .max-w-5xl > .flex:first-child {
+      align-items: center;
+      text-align: center;
+    }
+    & .max-w-5xl > .flex:last-child {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.8vw;
+    }
+    & .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+    }
+    & .rounded-card {
+      width: 100%;
+      border-radius: 48% 52% 47% 53% / 56% 59% 41% 44%;
+    }
+    & .grid:nth-child(2) .rounded-card {
+      border-radius: 39% 61% 59% 41% / 64% 49% 51% 36%;
+    }
+    & .grid:nth-child(3) .rounded-card {
+      border-radius: 57% 43% 53% 47% / 55% 63% 37% 45%;
+    }
+    & .tracking-heading {
+      font-size: clamp(1.8rem, 3.2vw, 3.6rem);
+    }
+  }
+  & :is([data-template-section='feedback'], [data-template-section='founder']) {
+    background: var(--sf-ink);
+    color: var(--sf-paper);
+    & .rounded-panel {
+      border-radius: 46% 54% 39% 61% / 55% 46% 54% 45%;
+    }
+    & .bg-muted.w-full {
+      aspect-ratio: 1.1;
+    }
+    & blockquote {
+      border-color: var(--sf-sun);
+      padding-inline-start: 1.4rem;
+    }
+    & blockquote p {
+      font:
+        italic 400 clamp(1.2rem, 1.8vw, 1.6rem)/1.35 Georgia,
+        serif;
+    }
+    & cite {
+      color: var(--sf-sun);
+      font-weight: 700;
+    }
+  }
+  &
+    :is(
+      [data-template-section='times'],
+      [data-template-section='film'],
+      [data-template-section='saturday'],
+      [data-template-section='hours']
+    ) {
+    background: var(--sf-water);
+  }
+  &
+    :is(
+      [data-template-section='sunday'],
+      [data-template-section='rack'],
+      [data-template-section='shore']
+    ) {
+    padding-bottom: 0;
+    & .rounded-panel {
+      border-radius: 48% 52% 0 0 / 26% 28% 0 0;
+    }
+    & .bg-muted.w-full {
+      aspect-ratio: 2.4;
+    }
+  }
+  @media (max-width: 1190px) {
+    & .sf-finder {
+      gap: 1rem;
+    }
+    & .sf-finder fieldset {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    & .sf-finder legend {
+      max-width: none;
+    }
+    & .sf-finder [role='status'] {
+      gap: 1rem;
+      padding-inline-start: 1.3rem;
+    }
+    & .sf-finder label span {
+      padding: 0.65rem 0.9rem;
+    }
+  }
+  @media (max-width: 990px) {
+    & .sf-finder {
+      justify-content: center;
+      gap: 1.6rem;
+    }
+    & .sf-finder fieldset {
+      align-items: center;
+    }
+    & .sf-finder [role='status'] {
+      border: none;
+      padding: 0;
+    }
+    & [data-template-section='classes'] .max-w-5xl > .flex:last-child {
+      gap: 2rem;
+    }
+    & [data-template-section]:first-of-type {
+      padding-block: 2.3rem;
+    }
+    & .sf-sun {
+      margin-top: 2.5rem;
+    }
+    & header {
+      font-size: 0.94rem;
+    }
+    & nav {
+      gap: 1.7vw;
+    }
+    & .sf-action {
+      gap: 0.4rem;
+      padding: 0.78rem 1rem;
+    }
+  }
+  @media (max-width: 785px) {
+    & header,
+    & footer {
+      gap: 0.35rem;
+      justify-content: space-between;
+    }
+    & header nav,
+    & footer nav {
+      order: 3;
+      justify-content: space-between;
+      width: 100%;
+      font-size: clamp(0.77rem, 3.7vw, 0.98rem);
+      gap: 0.3rem;
+    }
+    & footer small {
+      order: 4;
+      padding-top: 0.8rem;
+    }
+    & header {
+      padding-bottom: 0.3rem;
+    }
+    & [data-template-section]:first-of-type {
+      padding-top: 1.8rem;
+      padding-bottom: 1.7rem;
+      & .max-w-5xl {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 1.25rem;
+      }
+      & .grid {
+        text-align: center;
+        gap: 1.25rem;
+      }
+      & .grid > * {
+        align-items: center;
+      }
+      & .tracking-eyebrow {
+        font-size: 0.76rem;
+      }
+      & .tracking-display {
+        font-size: clamp(3.3rem, 15.1vw, 6.5rem);
+        max-width: 9ch;
+        margin: 0.22rem auto;
+      }
+      & .bg-muted.w-full {
+        aspect-ratio: 1.5;
+      }
+      & .rounded-panel {
+        max-width: 32rem;
+        width: 100%;
+        margin: auto;
+      }
+    }
+    & [data-template-section='welcome'] .tracking-display::after {
+      margin-inline: auto;
+    }
+    & .sf-sun {
+      align-self: end;
+      margin: 0 0 min(36vw, 13rem) max(3vw, calc(50vw - 17rem));
+      width: clamp(5rem, 23vw, 9rem);
+    }
+    & .sf-finder {
+      padding-block: 2rem;
+    }
+    & .sf-finder label span {
+      padding: 0.54rem 0.73rem;
+      line-height: 1.2;
+      font-size: 0.9rem;
+    }
+    & .sf-finder fieldset > div {
+      grid-template-columns: 0.8fr 1fr 1.48fr;
+      gap: 0.42rem;
+    }
+    & .sf-finder label span {
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+    }
+    & .sf-finder [role='status'] {
+      gap: 0.7rem;
+      justify-content: space-between;
+      width: min(100%, 24rem);
+    }
+    & .sf-finder [role='status'] a {
+      font-size: 0.96rem;
+      padding: 0.7rem 1rem;
+      min-width: 8rem;
+      gap: 0.5rem;
+    }
+    & .sf-finder [role='status'] p {
+      font-size: 0.82rem;
+    }
+    & [data-template-section='classes'] .max-w-5xl > .flex:last-child {
+      grid-template-columns: 1fr;
+      gap: 2.6rem;
+    }
+    & [data-template-section='classes'] .grid {
+      gap: 1.4rem;
+    }
+    & [data-template-section='classes'] .grid .flex {
+      gap: 0.7rem;
+    }
+    &
+      :is(
+        [data-template-section='sunday'],
+        [data-template-section='rack'],
+        [data-template-section='shore']
+      )
+      .bg-muted.w-full {
+      aspect-ratio: 1.23;
+    }
+    & [data-template-canvas] .max-w-5xl {
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 410px) {
+    & .sf-finder fieldset > div {
+      grid-template-columns: 0.82fr 1.05fr 1.65fr;
+    }
+    & .sf-finder label span {
+      font-size: 0.8rem;
+      padding: 0.55rem 0.31rem;
+    }
+    & .sf-action {
+      font-size: 0.84rem;
+      padding: 0.69rem 0.82rem;
+    }
+    & .sf-finder [role='status'] a {
+      font-size: 0.89rem;
+    }
+  }
+}

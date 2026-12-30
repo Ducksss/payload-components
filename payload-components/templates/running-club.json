@@ -1,0 +1,761 @@
+{
+  "category": "fitness",
+  "components": [
+    "call-to-action-boxed",
+    "call-to-action-centered",
+    "call-to-action-signup",
+    "content-feature-split",
+    "content-image-lead",
+    "content-quote",
+    "content-rows",
+    "content-stats",
+    "faq-accordion",
+    "faq-card",
+    "faq-split",
+    "feature-cards-media",
+    "feature-split",
+    "feature-steps",
+    "hero-basic",
+    "testimonials-quote"
+  ],
+  "description": "Overpass Run Club meets beside the river in the fictional city of Eastmere. Runners can compare three weekly sessions, study route diagrams, choose a pace group and find out exactly where to meet for a first run.",
+  "pages": [
+    {
+      "components": [
+        "hero-basic",
+        "feature-cards-media",
+        "content-feature-split",
+        "content-rows",
+        "testimonials-quote",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "Overpass Run Club",
+              "eyebrow": "Eastmere / Est. 2018",
+              "description": "Three runs a week through the streets of Eastmere. Come for a lap or stay for the whole loop.",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "Tue 18:30"
+                },
+                {
+                  "label": "Thu 19:00"
+                },
+                {
+                  "label": "Sun 08:00"
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "title": "Pick a run.",
+              "eyebrow": "Weekly schedule",
+              "description": "We leave on time. Meet your group ten minutes before the start.",
+              "items": [
+                {
+                  "title": "Tue / 18:30",
+                  "description": "Bridge Five · 5 km from Pier Four. Meet the walk-run group at the yellow bench ten minutes early.",
+                  "image": null
+                },
+                {
+                  "title": "Thu / 19:00",
+                  "description": "West Oval · 45 minutes on the track. Come through the pool gate and meet by the high jump mats.",
+                  "image": null
+                },
+                {
+                  "title": "Sun / 08:00",
+                  "description": "Locks Ten · 10 km from Pier Four. Take the footbridge for the shorter 6 km route.",
+                  "image": null
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See the full schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "title": "Find the yellow bench.",
+              "eyebrow": "Your first Tuesday",
+              "paragraphs": [
+                {
+                  "text": "Look under the railway bridge beside Pier Four. A volunteer in a lime vest will introduce you to the group before the first turn."
+                }
+              ],
+              "features": [
+                {
+                  "title": "18:20 / Roll call",
+                  "description": "Tell Mae your name and how far you want to go."
+                },
+                {
+                  "title": "18:30 / Set off",
+                  "description": "Choose a steady 5 km or take walk breaks with the last pack."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Our loops.",
+              "eyebrow": "Route book",
+              "paragraphs": [
+                {
+                  "text": "Two river circuits and one track. All three finish where they start."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Bridge Five",
+                  "description": "5 km · Flat riverside paths. Leave Pier Four by the west ramp, cross at Market Bridge and follow the far bank to the old tram crossing."
+                },
+                {
+                  "title": "West Oval",
+                  "description": "400 m · A lap in the inside lane. The water tap and public lockers are just inside the pool gate. Every repeat starts at the white line."
+                },
+                {
+                  "title": "Locks Ten",
+                  "description": "10 km · Follow the canal past the first two locks. Turn at the footbridge for 6 km or stay with the group to the red crane and return on the opposite bank."
+                }
+              ]
+            }
+          },
+          {
+            "component": "testimonials-quote",
+            "content": {
+              "author": "Dev Morgan",
+              "role": "Tuesday regular and volunteer",
+              "quote": "The first time I ran with Mae we stopped to watch a barge squeeze through the lock. That’s still my favourite bit of the loop."
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "See you Tuesday.",
+              "description": "Pier Four, under the railway bridge. Bring yourself and something to drink. The first coffee after the run is on us.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Join the club",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "week",
+            "label": "See the full schedule"
+          },
+          {
+            "section": "first-run",
+            "label": "Join the club"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "week"
+        ]
+      },
+      "label": "Home",
+      "path": "",
+      "title": "Overpass Run Club — Group runs in Eastmere"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-rows",
+        "feature-steps",
+        "faq-split",
+        "call-to-action-signup"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "This week.",
+              "eyebrow": "01 / Schedule",
+              "description": "Two evenings and an early Sunday. Choose the session that fits your week. Every run is open to visitors.",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "Tue / Bridge"
+                },
+                {
+                  "label": "Thu / Track"
+                },
+                {
+                  "label": "Sun / Locks"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Meet the pack.",
+              "eyebrow": "The regulars",
+              "paragraphs": [
+                {
+                  "text": "The times below are departure times. Come ten minutes earlier to check in. Both riverside runs start at the yellow bench under the railway bridge."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Tue / 18:30",
+                  "description": "Bridge Five · 5 km from Pier Four. Meet the walk-run group at the yellow bench ten minutes early."
+                },
+                {
+                  "title": "Thu / 19:00",
+                  "description": "West Oval · 45 minutes on the track. Come through the pool gate and meet by the high jump mats."
+                },
+                {
+                  "title": "Sun / 08:00",
+                  "description": "Locks Ten · 10 km from Pier Four. Take the footbridge for the shorter 6 km route."
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "title": "Thursday at the oval.",
+              "eyebrow": "Track night / 45 minutes",
+              "description": "The session changes every month. Here’s the rhythm of our current block.",
+              "items": [
+                {
+                  "title": "19:00 / Easy laps",
+                  "description": "Start together in the outer lanes while Jo explains the evening’s session."
+                },
+                {
+                  "title": "19:10 / Repeats",
+                  "description": "Take turns leading a lap with a partner. Regroup at the white line before you go again."
+                },
+                {
+                  "title": "19:35 / Last lap",
+                  "description": "The last ten minutes are for a few easy laps, a headcount and collecting the cones."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Explore West Oval",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-split",
+            "content": {
+              "title": "If plans change.",
+              "eyebrow": "Before heading over",
+              "items": [
+                {
+                  "question": "Where do you post cancellations?",
+                  "answer": "We email the club list at least an hour before the start. On short notice a volunteer also goes to the usual meeting point."
+                },
+                {
+                  "question": "What if the towpath is closed?",
+                  "answer": "Sunday switches to two rounds of Bridge Five. One round is always an option. We still meet at the yellow bench."
+                },
+                {
+                  "question": "Can I join halfway through?",
+                  "answer": "Please join at the start so the lead knows who is out with the group. At track night you can check in with the volunteer at the white line until 19:10."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Read the first-run guide",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "call-to-action-signup",
+            "content": {
+              "action": "/club-updates",
+              "description": "One Monday email with the route, the session leaders and any changes to the week. Late cancellations travel separately.",
+              "emailPlaceholder": "you@example.com",
+              "submitLabel": "Get updates",
+              "title": "Plans in your inbox."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "track-night",
+            "label": "Explore West Oval"
+          },
+          {
+            "section": "changes",
+            "label": "Read the first-run guide"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "schedule-mail",
+            "label": "Get updates",
+            "action": "/club-updates"
+          }
+        ],
+        "placeholderMedia": []
+      },
+      "label": "Schedule",
+      "path": "schedule",
+      "title": "Overpass Run Club — Weekly schedule"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-rows",
+        "content-image-lead",
+        "feature-split",
+        "call-to-action-boxed"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "Route book.",
+              "eyebrow": "02 / Routes",
+              "description": "Follow the water past the lock gates, cut across the old tram bridge or stay on the oval. These are the three courses we know by heart.",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "5 km loop"
+                },
+                {
+                  "label": "400 m lap"
+                },
+                {
+                  "label": "6 or 10 km"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "title": "Know the turns.",
+              "eyebrow": "Eastmere / Course notes",
+              "paragraphs": [
+                {
+                  "text": "The white dot marks the start and finish. The sketches show the shape of the routes. A volunteer leads each group through the turns."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Bridge Five",
+                  "description": "5 km · Flat riverside paths. Leave Pier Four by the west ramp, cross at Market Bridge and follow the far bank to the old tram crossing."
+                },
+                {
+                  "title": "West Oval",
+                  "description": "400 m · A lap in the inside lane. The water tap and public lockers are just inside the pool gate. Every repeat starts at the white line."
+                },
+                {
+                  "title": "Locks Ten",
+                  "description": "10 km · Follow the canal past the first two locks. Turn at the footbridge for 6 km or stay with the group to the red crane and return on the opposite bank."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "title": "Under the tracks.",
+              "eyebrow": "Pier Four / Tuesday and Sunday",
+              "paragraphs": [
+                {
+                  "text": "Leave River Street station by the south exit. Walk towards the water, turn left at the bakery and follow the brick arches to the yellow bench."
+                },
+                {
+                  "text": "The ramp on the west side of the pier is step-free. Bike racks are beside the drinking fountain. Carry your belongings on the run."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See departure times",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-split",
+            "content": {
+              "title": "Places we pause.",
+              "eyebrow": "Regrouping",
+              "description": "We count everyone back in before crossing a bridge or leaving the towpath.",
+              "items": [
+                {
+                  "title": "Market Bridge",
+                  "description": "Wait on the wide paving beside the clock. Both Tuesday groups pass the clock on their way across."
+                },
+                {
+                  "title": "The footbridge",
+                  "description": "On Sunday the short group crosses here with Mae. The longer group stays on the towpath."
+                },
+                {
+                  "title": "The red crane",
+                  "description": "Jo counts the long group in at the turning point before the run back to Pier Four."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "call-to-action-boxed",
+            "content": {
+              "title": "Set your pace.",
+              "description": "Start with a group you can talk to. A volunteer stays at the back until everyone reaches the bench.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Compare pace groups",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "pier-four",
+            "label": "See departure times"
+          },
+          {
+            "section": "route-pace",
+            "label": "Compare pace groups"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Routes",
+      "path": "routes",
+      "title": "Overpass Run Club — Routes and meeting points"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "content-stats",
+        "content-quote",
+        "faq-card",
+        "call-to-action-centered"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "Your pace.",
+              "eyebrow": "03 / Groups",
+              "description": "Tell us the pace you like on an ordinary day. The group leaders will introduce themselves before we head out.",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "Three steady groups"
+                },
+                {
+                  "label": "One walk-run crew"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-stats",
+            "content": {
+              "title": "Three ways round.",
+              "eyebrow": "Minutes per kilometre",
+              "paragraphs": [
+                {
+                  "text": "The regular groups go out on Tuesday and Sunday. These are moving paces. Everyone pauses for crossings and regroups at the bridges."
+                }
+              ],
+              "features": [
+                {
+                  "title": "Cruise",
+                  "description": "7:00–7:30 per km. A relaxed group for a good catch-up. Mae leads from the yellow bench."
+                },
+                {
+                  "title": "Rhythm",
+                  "description": "6:00–6:30 per km. Steady from the first turn to the last. Find Jo beside the drinking fountain."
+                },
+                {
+                  "title": "Tempo",
+                  "description": "5:15–5:45 per km. A quicker loop with a regroup at each crossing. Ari holds the blue flag."
+                }
+              ],
+              "stats": [
+                {
+                  "value": "35–38 min",
+                  "label": "Cruise over 5 km"
+                },
+                {
+                  "value": "30–33 min",
+                  "label": "Rhythm over 5 km"
+                },
+                {
+                  "value": "26–29 min",
+                  "label": "Tempo over 5 km"
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-quote",
+            "content": {
+              "title": "Walk the bridges.",
+              "eyebrow": "Tuesday / Walk-run",
+              "paragraphs": [
+                {
+                  "text": "Pat takes the same five kilometres at an easy shuffle with walking breaks. Meet at the yellow bench at 18:20. The crew walks both bridges and takes extra breaks whenever someone asks."
+                }
+              ],
+              "citation": "Pat Ellis, walk-run lead",
+              "quote": "If we can hear the bakery fan on the way back, we know the cinnamon rolls are still warm."
+            }
+          },
+          {
+            "component": "faq-card",
+            "content": {
+              "title": "No watch required.",
+              "eyebrow": "Finding your group",
+              "items": [
+                {
+                  "question": "How do I pick a group without tracking my runs?",
+                  "answer": "Start with Cruise or the Tuesday walk-run crew. Have a chat with Mae at the first regroup and decide what feels right."
+                },
+                {
+                  "question": "Can I change groups on the way?",
+                  "answer": "Tell your lead at a regroup so they can introduce you to the other crew. We keep a count of everyone who goes out."
+                },
+                {
+                  "question": "Does Thursday use the same groups?",
+                  "answer": "Thursday stays on one track, so runners pair up by the kind of session they want. Every pair starts and finishes at the same line."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "call-to-action-centered",
+            "content": {
+              "title": "Try a lap with us.",
+              "description": "Thursday at 19:00. Find Jo on the infield at West Oval.",
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "See the schedule",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "try-a-group",
+            "label": "See the schedule"
+          }
+        ],
+        "unresolvedActions": [],
+        "placeholderMedia": []
+      },
+      "label": "Paces",
+      "path": "paces",
+      "title": "Overpass Run Club — Find a pace group"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "feature-steps",
+        "content-feature-split",
+        "faq-accordion",
+        "call-to-action-signup"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "title": "Come along.",
+              "eyebrow": "04 / First run",
+              "description": "Meet us at the yellow bench. Tuesday has a dedicated host for first-timers and a walk-run group that waits for everyone.",
+              "links": [],
+              "proofItems": [
+                {
+                  "label": "Tuesday 18:20"
+                },
+                {
+                  "label": "Pier Four"
+                },
+                {
+                  "label": "Free to join"
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "title": "Your first ten minutes.",
+              "eyebrow": "Tuesday / Before the start",
+              "items": [
+                {
+                  "title": "Find the flag",
+                  "description": "Walk under the railway arches to Pier Four. Our blue flag stands next to the yellow bench."
+                },
+                {
+                  "title": "Meet a host",
+                  "description": "Introduce yourself to the volunteer in a lime vest. Ask about the route, a pace group or a partner for your first lap."
+                },
+                {
+                  "title": "Check in",
+                  "description": "Give the lead your first name. We count everyone out at 18:30 and back in at the same bench."
+                }
+              ],
+              "links": [
+                {
+                  "link": {
+                    "appearance": "default",
+                    "label": "Choose a group",
+                    "type": "custom",
+                    "newTab": false,
+                    "url": "#"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-feature-split",
+            "content": {
+              "title": "Travel light.",
+              "eyebrow": "What to bring",
+              "paragraphs": [
+                {
+                  "text": "Come ready to run. Wear what you usually run in and bring your own water. Pier Four has a drinking fountain beside the cycle stands."
+                }
+              ],
+              "features": [
+                {
+                  "title": "On the road",
+                  "description": "There’s no bag drop at the river. A pocket for your key and travel card is enough."
+                },
+                {
+                  "title": "At the track",
+                  "description": "The changing rooms and lockers at the pool are open during our Thursday session."
+                }
+              ]
+            }
+          },
+          {
+            "component": "faq-accordion",
+            "content": {
+              "title": "Joining the club.",
+              "eyebrow": "The basics",
+              "items": [
+                {
+                  "question": "How do I become a member?",
+                  "answer": "Come along and check in with a host. Joining the email list is optional. There are no club dues."
+                },
+                {
+                  "question": "Can I come on my own?",
+                  "answer": "Yes. Most first-timers do. The host will introduce you to someone heading out at the same pace."
+                },
+                {
+                  "question": "Can I come for just one run?",
+                  "answer": "Visitors are welcome, even if you’re only in Eastmere for the weekend. Sunday has a shorter 6 km route."
+                },
+                {
+                  "question": "Who can answer access questions?",
+                  "answer": "Email hello@overpass.example before your visit. Mae can talk through the ramp, meeting points and quieter times at the oval."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "call-to-action-signup",
+            "content": {
+              "action": "/club-updates",
+              "description": "Get the Monday run sheet and last-minute route changes. You can run with us without signing up.",
+              "emailPlaceholder": "you@example.com",
+              "submitLabel": "Join the list",
+              "title": "Keep in touch."
+            }
+          }
+        ],
+        "unresolvedLinks": [
+          {
+            "section": "arrival",
+            "label": "Choose a group"
+          }
+        ],
+        "unresolvedActions": [
+          {
+            "section": "join-mail",
+            "label": "Join the list",
+            "action": "/club-updates"
+          }
+        ],
+        "placeholderMedia": []
+      },
+      "label": "Join us",
+      "path": "join",
+      "title": "Overpass Run Club — Your first run"
+    }
+  ],
+  "revision": 1,
+  "slug": "running-club",
+  "summary": "A riverside run club with a weekly schedule, illustrated course maps and a guide to finding a pace group.",
+  "title": "Running Club",
+  "version": 1
+}

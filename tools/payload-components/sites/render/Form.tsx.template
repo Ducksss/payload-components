@@ -1,0 +1,110 @@
+'use client'
+
+import type { ComponentProps, FormEvent, ReactNode } from 'react'
+
+import { useState } from 'react'
+
+import { localPath } from '@/components/Link'
+import { cn } from '@/utilities/ui'
+
+type FormProps = {
+  action: string
+  blockId?: string
+  pageSlug: string
+  children: ReactNode
+  className: string
+}
+
+/** Custom actions remain ordinary same-origin form posts. The built-in inbox
+ * supports both an HTML redirect and an inline response with no page reload. */
+export function Form({ action, blockId, pageSlug, children, className }: FormProps) {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const destination = localPath(action)
+  const local = destination === '/submit'
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (state === 'sending') return
+    const form = event.currentTarget
+    const data = new FormData(form)
+    setState('sending')
+    try {
+      const response = await fetch('/submit', {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+        redirect: 'error',
+      })
+      if (response.status !== 201) {
+        setState('error')
+        return
+      }
+      form.reset()
+      setState('sent')
+    } catch {
+      setState('error')
+    }
+  }
+
+  if (!destination) return null
+
+  return (
+    <form
+      data-site-frame
+      action={destination}
+      method="post"
+      onSubmit={local ? submit : undefined}
+      onChange={() => {
+        if (state !== 'sending') setState('idle')
+      }}
+      className={className}
+      aria-busy={state === 'sending'}
+    >
+      {local && (
+        <>
+          <input type="hidden" name="_block" value={blockId} />
+          <input type="hidden" name="_page" value={pageSlug} />
+        </>
+      )}
+      {children}
+      <p role="status" aria-live="polite" className="mt-2 text-sm empty:hidden">
+        {state === 'sending' && 'Sending…'}
+        {state === 'sent' && 'Thank you. We received your submission.'}
+        {state === 'error' &&
+          'We could not save your submission. Check your entries and try again.'}
+      </p>
+    </form>
+  )
+}
+
+export function Button({ className, ...props }: ComponentProps<'button'>) {
+  return (
+    <button
+      data-site-link
+      className={cn(
+        'inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+const field = 'w-full rounded-md border border-input bg-background px-3 text-base text-foreground'
+
+export function Input({ className, ...props }: ComponentProps<'input'>) {
+  return (
+    <input data-site-frame maxLength={320} className={cn(field, 'h-10', className)} {...props} />
+  )
+}
+
+export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
+  return (
+    <textarea
+      data-site-frame
+      maxLength={5000}
+      className={cn(field, 'h-28 py-2', className)}
+      {...props}
+    />
+  )
+}

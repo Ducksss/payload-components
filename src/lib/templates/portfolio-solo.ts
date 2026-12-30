@@ -2,12 +2,7 @@ import type { TemplateShowcase } from './types'
 
 /* Portfolio Solo — "Ilse Renko", a fictional solo designer-developer in Tallinn.
  *
- * Art direction: the most restrained concept in the gallery. Cool off-white
- * paper, near-black ink, hairline rules instead of card chrome, small precise
- * type on a single narrow column, and one low-chroma slate accent used almost
- * grudgingly. Personality comes from typographic precision and a first-person
- * voice, not decoration — where the other concepts fill space, this one leaves
- * it empty on purpose.
+ * Art direction: a personal sketchbook in ink, cream paper and red pencil.
  *
  * Voice: first person singular, always. No agency plural, no "we deliver", no
  * team behind the maker. `stats-proof` and `testimonials-wall` are framed
@@ -30,10 +25,81 @@ import type { TemplateShowcase } from './types'
  * comment below. */
 
 export const portfolioSoloTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'Young woman drawing at a desk in a cozy room',
+      height: 1180,
+      license: 'Unsplash License',
+      path: '/templates/portfolio-solo/sketching.webp',
+      provenance:
+        'Hanna Lazar · https://unsplash.com/photos/young-woman-drawing-at-a-desk-in-a-cozy-room-vY56afJh-pU',
+      width: 960,
+    },
+    {
+      alt: 'A person writing on a piece of paper next to a keyboard',
+      height: 850,
+      license: 'Unsplash License',
+      path: '/templates/portfolio-solo/notebook.webp',
+      provenance:
+        'Kelly Sikkema · https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-next-to-a-keyboard-Cg60_WXjvC4',
+      width: 1400,
+    },
+    {
+      alt: 'A pile of black and white type letters',
+      height: 810,
+      license: 'Unsplash License',
+      path: '/templates/portfolio-solo/type.webp',
+      provenance:
+        'Laura Olsen · https://unsplash.com/photos/a-pile-of-black-and-white-type-letters-Uf9R-xpTomQ',
+      width: 1200,
+    },
+    {
+      alt: 'A close up of a wooden block with writing on it',
+      height: 690,
+      license: 'Unsplash License',
+      path: '/templates/portfolio-solo/index.webp',
+      provenance:
+        'Olha Vilkha 🇺🇦 · https://unsplash.com/photos/a-close-up-of-a-wooden-block-with-writing-on-it-bv1dhsjeWbk',
+      width: 840,
+    },
+    {
+      alt: 'Empty train station',
+      height: 760,
+      license: 'Unsplash License',
+      path: '/templates/portfolio-solo/platform.webp',
+      provenance: 'Joy Ru · https://unsplash.com/photos/empty-train-station-SfpLXQnTyXs',
+      width: 990,
+    },
+    {
+      alt: 'Aerial view of colorful shipping containers at a port',
+      height: 840,
+      license: 'Unsplash License',
+      path: '/templates/portfolio-solo/cargo.webp',
+      provenance:
+        'Cosmin Andrei Buzamat · https://unsplash.com/photos/aerial-view-of-colorful-shipping-containers-at-a-port-r9PbgCsDHUc',
+      width: 1100,
+    },
+    {
+      alt: 'Icebergs floating in a glacial lagoon with mountains behind',
+      height: 850,
+      license: 'Unsplash License',
+      path: '/templates/portfolio-solo/icefield.webp',
+      provenance:
+        'Danny Rienecker · https://unsplash.com/photos/icebergs-floating-in-a-glacial-lagoon-with-mountains-behind-9v9uIJKEhDY',
+      width: 1160,
+    },
+    {
+      alt: 'A red pencil flower with seven petals',
+      height: 174,
+      license: 'MIT',
+      path: '/templates/portfolio-solo/pencil.svg',
+      provenance: 'Original vector artwork for this preview',
+      width: 180,
+    },
+  ],
   category: 'portfolio',
   description:
-    'Ilse Renko is a fictional solo designer-developer working alone from Tallinn. The concept spans Home, Work, About, Writing, and Contact — the quietest site in the gallery, art-directed as cool off-white paper, near-black ink, hairline rules, and one low-chroma slate accent, with a single narrow column, numbered sections, and generous empty margins. It opens on a kinetic first-person headline whose closing word lands in italic serif, and every section is composed from blocks in the open registry.',
+    'Ilse Renko is a fictional designer and developer in Tallinn. Her five-page portfolio pairs a photograph of her drawing table with case studies, a personal introduction, a writing archive and a contact page.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Work', path: 'work' },
@@ -52,9 +118,9 @@ export const portfolioSoloTemplate: TemplateShowcase = {
           componentSlug: 'hero-kinetic',
           content: {
             description:
-              'I am a designer who writes the code, or a developer who draws the screens — it depends who is asking. I work with four or five teams a year, one project at a time, from the first sketch to the last deploy.',
-            eyebrow: 'Solo practice · Tallinn',
-            imageCaption: 'My desk at 06:40 — the only quiet hour I get.',
+              'I design and build websites from a small studio in Tallinn. Lately I’ve been working with a type foundry and a team of glacier researchers.',
+            eyebrow: 'Designer & developer',
+            imageCaption: 'At my drawing table, Tallinn',
             links: [
               { link: { appearance: 'default', label: 'See the work' } },
               { link: { appearance: 'outline', label: 'Say hello' } },
@@ -70,11 +136,8 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               { label: 'Postgres' },
               { label: 'Prototyping' },
             ],
-            /* Two, not three: the twin lays the proof line beside the CTAs in
-               a shrink-to-fit column, and a third item pushes that column past
-               the measure and wraps it onto its own row. */
-            proofItems: [{ label: 'One project at a time' }, { label: 'I answer my own email' }],
-            title: 'I build interfaces that stay legible.',
+            proofItems: [],
+            title: 'Hi, I’m Ilse Renko.',
           },
           id: 'opening',
         },
@@ -110,10 +173,10 @@ export const portfolioSoloTemplate: TemplateShowcase = {
             ],
             paragraphs: [
               {
-                text: 'There is no team behind me. That means nothing gets lost between the design and the build, nobody junior quietly inherits your project, and there is exactly one person to hold responsible.',
+                text: 'I take on four or five projects a year. Most start with a sketch over coffee and end with me handing over a set of working components.',
               },
             ],
-            title: 'Design and code, by the same pair of hands.',
+            title: 'From sketch to code',
           },
           id: 'practice',
         },
@@ -154,9 +217,9 @@ export const portfolioSoloTemplate: TemplateShowcase = {
           componentSlug: 'stats-proof',
           content: {
             author: 'Kaia Lund',
-            body: 'One project at a time means there are fewer of them. It also means none of them were handed to somebody else while I was busy with yours.',
+            body: 'The shortest entry is a three-day fix for a rail timetable. The longest is a year of field notes for Icefield.',
             description:
-              'I keep a plain-text log of every project since I went out on my own. These are the numbers in it — not rounded up, and not counting the ones that died in week two.',
+              'I’ve kept a plain-text log of every project I’ve finished since I left my in-house job in 2019.',
             eyebrow: 'The record',
             metrics: [
               { label: 'years working alone', value: '7' },
@@ -167,7 +230,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
             quote:
               'Working with Ilse is the shortest path I know between a decision and a shipped screen. There is nobody to brief, nothing gets diluted, and she tells you when you are wrong.',
             role: 'Head of Product, Kaskad',
-            title: 'Small numbers, kept honestly.',
+            title: 'Seven years on my own',
           },
           id: 'proof',
           tone: 'contrast',
@@ -179,12 +242,12 @@ export const portfolioSoloTemplate: TemplateShowcase = {
             eyebrow: 'From the notes',
             paragraphs: [
               {
-                text: 'Most interface problems are not visual problems. They are somebody upstream failing to decide what matters, and then asking design to hide the indecision. I would rather help make the decision.',
+                text: 'I spent a morning at a station watching people read the departure board. Everyone looked for the platform number first. We had put it in the smallest type on the screen.',
               },
             ],
             quote:
-              'Clarity is not a style you apply at the end. It is a series of small refusals, made early, by someone willing to be unpopular for an afternoon.',
-            title: 'Legibility is the whole job.',
+              'Before I change the type size, I try to stand where the reader will be standing.',
+            title: 'Reading from the platform',
           },
           id: 'thesis',
         },
@@ -197,7 +260,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               { link: { appearance: 'default', label: 'Say hello' } },
               { link: { appearance: 'outline', label: 'See the work' } },
             ],
-            title: 'If you are building something small and careful, write to me.',
+            title: 'Have a project in mind?',
           },
           id: 'cta',
         },
@@ -222,7 +285,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               { label: 'Designed and built by me' },
               { label: 'One at a time' },
             ],
-            title: 'Everything here, I made myself.',
+            title: 'Selected commissions',
           },
           id: 'hero',
         },
@@ -232,7 +295,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
             eyebrow: 'Case notes',
             paragraphs: [
               {
-                text: 'Both of these were handed over to in-house teams the week they launched. The real measure is whether the work still holds up two years later without me in the room. It does.',
+                text: 'Both projects now belong to the teams I built them with. Two years on, I still get the occasional photo of a departure board.',
               },
             ],
             rows: [
@@ -247,7 +310,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
                 title: 'Plainform — Site and docs',
               },
             ],
-            title: 'Two systems that had to survive without me.',
+            title: 'Nordsund Rail and Plainform',
           },
           id: 'projects',
         },
@@ -365,13 +428,13 @@ export const portfolioSoloTemplate: TemplateShowcase = {
           componentSlug: 'hero-basic',
           content: {
             description:
-              'I am Ilse. I design interfaces and write the code that runs them, from one room in Tallinn with a window I mostly ignore. Five years in-house, seven on my own, no plans to hire.',
+              'My first design job was at a bank in Riga. Five years later, I moved to Tallinn and set up a desk by the window. I still work there.',
             eyebrow: 'About',
             links: [],
             proofItems: [
               { label: 'Tallinn, Estonia' },
               { label: 'Solo since 2019' },
-              { label: 'No employees, no plans' },
+              { label: 'Independent designer' },
             ],
             title: 'One person, one desk, twelve years in.',
           },
@@ -390,7 +453,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
                 text: 'The rest is craft and patience: a type scale you can count on, states drawn for the bad days as well as the good ones, and code plain enough that the next person does not quietly rewrite it.',
               },
             ],
-            title: 'Decide first. Draw second. Ship on the date.',
+            title: 'A page starts on paper.',
           },
           id: 'philosophy',
         },
@@ -406,7 +469,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
             ],
             quote:
               'Ilse brings work to Thursday that she already knows is wrong somewhere, and she wants to be told where. Most people bring work they want praised.',
-            title: 'Alone at the desk, never alone with the work.',
+            title: 'Thursday critiques',
           },
           id: 'quote',
           tone: 'muted',
@@ -467,7 +530,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
                 text: 'When a project genuinely needs a second pair of hands, I bring in one of these six rather than pretending one person can do everything. They invoice you directly and I do not take a cut — I would rather keep the recommendation clean.',
               },
             ],
-            title: 'The people I call when it is bigger than me.',
+            title: 'My address book',
           },
           id: 'community',
         },
@@ -480,7 +543,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               { link: { appearance: 'default', label: 'Say hello' } },
               { link: { appearance: 'outline', label: 'See the work' } },
             ],
-            title: 'Still reading? Then we probably get along.',
+            title: 'Write to me',
           },
           id: 'cta',
         },
@@ -510,7 +573,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               { label: 'Roughly monthly' },
               { label: 'No newsletter' },
             ],
-            title: 'Sixty-eight notes on making things carefully.',
+            title: 'Notes from my desk',
           },
           id: 'hero',
         },
@@ -570,7 +633,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               { link: { appearance: 'default', label: 'Say hello' } },
               { link: { appearance: 'outline', label: 'See the work' } },
             ],
-            title: 'Nothing here to sign up for.',
+            title: 'Follow the notebook',
           },
           id: 'cta',
         },
@@ -595,7 +658,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               { label: 'No brief template' },
               { label: 'No pitch theatre' },
             ],
-            title: 'Two paragraphs is plenty.',
+            title: 'Send me a note.',
           },
           id: 'hero',
         },
@@ -623,7 +686,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               },
             ],
             description:
-              'No shared inbox, no assistant, no routing rules. Whichever way you write, it lands on the same screen in front of the same person.',
+              'Email is the quickest way to reach me. I’m also happy to arrange a call during the working week in Tallinn.',
             eyebrow: 'How to reach me',
             formConfigured: true,
             formTitle: 'Tell me what you are making',
@@ -631,7 +694,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               'Five fields and only the last one matters. I would rather have two honest paragraphs than a completed form.',
             formLabels: ['Name', 'Email', 'Where you are', 'Rough timing', 'What are you making?'],
             submitLabel: 'Send it over',
-            title: 'One inbox, and it is mine.',
+            title: 'How to reach me',
           },
           id: 'contact',
         },
@@ -664,7 +727,7 @@ export const portfolioSoloTemplate: TemplateShowcase = {
               },
             ],
             links: [{ link: { appearance: 'outline', label: 'See the work' } }],
-            title: 'What you probably want to know.',
+            title: 'Rates, timing and availability',
           },
           id: 'faq',
         },
@@ -672,18 +735,17 @@ export const portfolioSoloTemplate: TemplateShowcase = {
       title: 'Ilse Renko — Contact',
     },
   ],
-  revision: 2,
+  revision: 3,
   schemaVersion: 1,
   slug: 'portfolio-solo',
   status: 'concept',
-  summary:
-    'A quiet, near-monochrome personal site for a fictional solo designer-developer — small precise type, hairline rules, and one grudging slate accent.',
+  summary: 'A designer’s notebook with a taped studio print, case studies and essays from Tallinn.',
   theme: {
     description:
-      'Cool off-white paper, near-black ink, and one low-chroma slate accent used sparingly: hairline rules instead of card chrome, a single narrow column with numbered sections, small precise type, and generous empty margins.',
+      'Warm cream paper, blue-black ink, hand-drawn red flowers and a loose pile of studio prints. Serif titles and illustrated project spreads set the pace.',
     id: 'portfolio-solo',
-    swatches: ['#f7f7f8', '#111217', '#4a5480'],
+    swatches: ['#fbf6e9', '#1c2742', '#e94727'],
   },
   title: 'Portfolio Solo',
-  visualTone: ['Restrained', 'Typographic', 'First-person'],
+  visualTone: ['Personal', 'Tactile', 'Typographic'],
 }

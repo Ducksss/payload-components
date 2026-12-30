@@ -5,7 +5,7 @@ import {
 } from '@/lib/demo-content'
 
 /* DEMO TWIN of payload-components/source/blocks/ContactRoutingForm/Component.tsx
- * (contact-routing-form@0.2.0). Class strings are copied verbatim from the
+ * (contact-routing-form). Class strings are copied verbatim from the
  * component source, in source order. Deliberate substitutions — nothing else
  * may diverge:
  *   <section className={cn('container', …)}> → <div> root (no landmark)
@@ -67,7 +67,7 @@ export function ContactRoutingFormDemo({
                       className="rounded-panel border border-border/70 bg-background/70 p-5"
                     >
                       <p className="text-sm font-medium text-foreground">{channel.label}</p>
-                      {index === 0 ? (
+                      {(channel.type ? channel.type !== 'text' : index === 0) ? (
                         <span className="mt-2 block break-words text-base text-primary underline-offset-4 hover:underline">
                           {channel.value}
                         </span>
@@ -99,16 +99,24 @@ export function ContactRoutingFormDemo({
 
               <div className="relative flex flex-col gap-5">
                 <div className="grid gap-5 sm:grid-cols-2">
-                  {formLabels.slice(0, 4).map((label) => (
-                    <div className="flex flex-col gap-2" key={label}>
-                      <div className="text-sm font-medium text-foreground">{label}</div>
-                      <div className="h-10 rounded-md border border-input bg-background" />
-                    </div>
-                  ))}
-                </div>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm font-medium text-foreground">{formLabels[4]}</div>
-                  <div className="h-28 rounded-md border border-input bg-background" />
+                  {formLabels.map((label, index) => {
+                    const multiline = index === formLabels.length - 1
+                    return (
+                      <div
+                        className={
+                          multiline ? 'flex flex-col gap-2 sm:col-span-2' : 'flex flex-col gap-2'
+                        }
+                        key={index}
+                      >
+                        <div className="text-sm font-medium text-foreground">{label}</div>
+                        {multiline ? (
+                          <div className="h-28 rounded-md border border-input bg-background" />
+                        ) : (
+                          <div className="h-10 rounded-md border border-input bg-background" />
+                        )}
+                      </div>
+                    )
+                  })}
                 </div>
                 <div className="absolute left-0 top-0 size-px opacity-0" />
                 <div className="contents">

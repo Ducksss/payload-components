@@ -3,13 +3,7 @@ import type { TemplateShowcase } from './types'
 /* Trade — "Halloran & Sons", a fictional heating and plumbing firm in the
  * fictional town of Ashcombe.
  *
- * Art direction: the plainest, least "designed-looking" concept in the gallery,
- * on purpose. Its whole job is to be believed and phoned. Safety orange and
- * steel on off-white paper, heavy type, hard edges, big tap targets, and no
- * decoration for its own sake — workwear and signage, not a startup. The
- * interesting problem is making something genuinely handsome that still reads as
- * unpretentious, so every move is a signwriter's move: solid orange label bars,
- * a painted rule under the headline's last word, corrugated-steel plates.
+ * Workwear yellow, condensed lettering and photography from the job.
  *
  *   Home      what they fix, where, what it costs to get them out, and the
  *             number — the whole firm on one screen
@@ -42,10 +36,92 @@ import type { TemplateShowcase } from './types'
  * to the twins and to the Halloran shell and theme. */
 
 export const tradeServiceTemplate: TemplateShowcase = {
-  assets: [],
+  assets: [
+    {
+      alt: 'A gloved hand tightens a pipe fitting under a work light.',
+      height: 1325,
+      license: 'Pexels License',
+      path: '/templates/trade-service/callout.webp',
+      provenance:
+        'AR Abnoy · https://www.pexels.com/photo/close-up-of-man-using-a-spanner-16509869/',
+      width: 2000,
+    },
+    {
+      alt: 'Connecting a new radiator with a pair of wrenches.',
+      height: 720,
+      license: 'Pexels License',
+      path: '/templates/trade-service/radiator.webp',
+      provenance:
+        'Sergei Starostin · https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/',
+      width: 1080,
+    },
+    {
+      alt: 'A copper pipe clamped in a bench vice.',
+      height: 1425,
+      license: 'Pexels License',
+      path: '/templates/trade-service/copper.webp',
+      provenance:
+        'Yudi Ding · https://www.pexels.com/photo/close-up-of-plumber-working-with-copper-pipe-39885416/',
+      width: 950,
+    },
+    {
+      alt: 'A plumber fits a steel pipe.',
+      height: 720,
+      license: 'Pexels License',
+      path: '/templates/trade-service/pipework.webp',
+      provenance:
+        'Anıl Karakaya · https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/',
+      width: 1080,
+    },
+    {
+      alt: 'A row of terraced homes and a lamppost.',
+      height: 1575,
+      license: 'Unsplash License',
+      path: '/templates/trade-service/terrace.webp',
+      provenance:
+        'Diego Damato · https://unsplash.com/photos/a-row-of-houses-on-a-city-street-lOmcjfGlymU',
+      width: 1050,
+    },
+    {
+      alt: 'A row of steel spanners in a tool drawer.',
+      height: 801,
+      license: 'Unsplash License',
+      path: '/templates/trade-service/tools.webp',
+      provenance:
+        'Vladislav Klapin · https://unsplash.com/photos/a-set-of-metal-wrenches-in-a-toolbox-pMRBBWD7Xyk',
+      width: 1200,
+    },
+    {
+      alt: 'An assortment of metal fittings.',
+      height: 653,
+      license: 'Unsplash License',
+      path: '/templates/trade-service/fittings.webp',
+      provenance:
+        'shraga kopstein · https://unsplash.com/photos/a-pile-of-metal-fittings-and-nuts-991G3BcfXLs',
+      width: 980,
+    },
+    {
+      alt: 'Brass taps on a porcelain basin.',
+      height: 613,
+      license: 'Unsplash License',
+      path: '/templates/trade-service/tap.webp',
+      provenance:
+        'Thiago Zanutigh · https://unsplash.com/photos/antique-brass-faucet-with-hot-and-cold-handles-knCjNt1WcJk',
+      width: 920,
+    },
+    {
+      alt: 'A plumber working on a bathroom installation.',
+      height: 693,
+      license: 'Unsplash License',
+      path: '/templates/trade-service/bathroom.webp',
+      provenance:
+        'bhagya laxmi · https://unsplash.com/photos/a-plumber-repairs-plumbing-in-a-bathroom-jaP5ClBdIyU',
+      width: 1040,
+    },
+  ],
   category: 'trade',
   description:
-    'Halloran & Sons is a fictional second-generation heating and plumbing firm in the fictional town of Ashcombe: deliberately the plainest concept in the gallery, built to be believed and phoned rather than admired. Safety orange and steel on off-white paper, heavy type, hard edges, signwriter label bars, and corrugated-steel plates carry five pages — Home, Services, Areas, Reviews, and Contact — with reviews as the entire proof engine and every rate stated the way a tradesman says it out loud. Composed entirely from blocks in the open registry.',
+    'A family heating and plumbing firm in Ashcombe. A dedicated emergency line sits above five pages of repair photography, service descriptions, neighbourhood coverage, reviews and contact details.',
   navigation: [
     { label: 'Home', path: '' },
     { label: 'Services', path: 'services' },
@@ -61,22 +137,12 @@ export const tradeServiceTemplate: TemplateShowcase = {
       path: '',
       sections: [
         {
-          /* The signboard. The headline splits 23/13 characters with a bonus at
-           * the sentence full stop, so the word cascade lands its closing
-           * "today." in the accent slot — which this theme repaints from the
-           * catalog's serif italic into heavy sans under a painted orange rule
-           * (a signwriter's underline; Instrument Serif italic reads far too
-           * refined for a plumber). The plate's letterbox still and the
-           * marquee's diamonds are mixed from --brand, tuned here to safety
-           * orange, so the still reads as a lit yard at half six rather than a
-           * product shot. CTAs map to real routes: See what we fix → services,
-           * Areas we cover → areas. */
           componentSlug: 'hero-kinetic',
           content: {
             description:
-              'A family firm in Ashcombe since 1991. Dad started it with one van; we run it now, and he still does the Friday services. Four engineers, three vans, one number — and no callout fee.',
-            eyebrow: 'Halloran & Sons · Est. 1991',
-            imageCaption: 'The roller door at Unit 4, Tannery Row. Half six on a Tuesday.',
+              'From a cold radiator to a burst pipe. Four local engineers cover Ashcombe and the surrounding twelve miles, with no callout fee.',
+            eyebrow: 'Ashcombe, since 1991',
+            imageCaption: 'On the tools  /  Ashcombe',
             links: [
               { link: { appearance: 'default', label: 'See what we fix' } },
               { link: { appearance: 'outline', label: 'Areas we cover' } },
@@ -97,7 +163,7 @@ export const tradeServiceTemplate: TemplateShowcase = {
               { label: 'Same day, most days' },
               { label: 'Family firm since 1991' },
             ],
-            title: 'Boilers, leaks, drains. Sorted today.',
+            title: 'Local plumbing. Reliable heating.',
           },
           id: 'signage',
         },
@@ -110,7 +176,17 @@ export const tradeServiceTemplate: TemplateShowcase = {
            * keep it on the books. A static wrapped line of names is also simply
            * the plainer object, which is the register of this whole concept. */
           componentSlug: 'logo-cloud-inline-wrap',
-          content: { heading: 'On the books for' },
+          content: {
+            logos: [
+              { name: 'Elm Lettings' },
+              { name: 'Ashcombe Hall' },
+              { name: 'West End School' },
+              { name: 'Vale Homes' },
+              { name: 'The Bell' },
+              { name: 'Orchard Row' },
+            ],
+            heading: 'On the books for',
+          },
           id: 'on-the-books',
           tone: 'muted',
         },
@@ -190,7 +266,7 @@ export const tradeServiceTemplate: TemplateShowcase = {
             quote:
               'We look after ninety-odd rented properties and Halloran do the heating on all of them. They turn up when they say, they ring the tenant themselves, and I have never once had to chase an invoice or an argument.',
             logoLabel: 'NORTHWIND LETTINGS',
-            role: 'Property manager, Northwind Lettings',
+            role: 'Property manager, Elm Lettings',
             title: 'The numbers, including the bad one.',
           },
           id: 'proof',
@@ -601,9 +677,6 @@ export const tradeServiceTemplate: TemplateShowcase = {
           id: 'response',
         },
         {
-          /* The theme turns the twin's nested plates into hazard chevrons
-           * framing a corrugated van panel — the back doors of a works van,
-           * built entirely from tokens. */
           componentSlug: 'content-image-frame',
           content: {
             eyebrow: 'The vans',
@@ -942,18 +1015,18 @@ export const tradeServiceTemplate: TemplateShowcase = {
       title: 'Halloran & Sons — Get hold of us',
     },
   ],
-  revision: 2,
+  revision: 3,
   schemaVersion: 1,
   slug: 'trade-service',
   status: 'concept',
   summary:
-    'The plainest site in the gallery, on purpose: a fictional family heating and plumbing firm built to be believed and phoned.',
+    'A local heating and plumbing firm with a 24-hour emergency line, repair guides and a street-by-street look at its service area.',
   theme: {
     description:
-      'Safety orange and steel on off-white paper — high contrast, heavy type, hard edges, signwriter label bars, and corrugated-steel plates. Workwear and signage, with no decoration for its own sake.',
+      'Condensed lettering, safety yellow and close-up photography of the work. A diagonal signboard gives way to service sheets on off-white paper.',
     id: 'trade-service',
-    swatches: ['#f6f5f2', '#1b2026', '#f07a1e'],
+    swatches: ['#102743', '#ffda31', '#f6f5f2'],
   },
   title: 'Trade Service',
-  visualTone: ['Plain-spoken', 'High-contrast', 'Signage'],
+  visualTone: ['Industrial', 'Bold', 'Local'],
 }

@@ -5,6 +5,7 @@ import { resolveInstallPlan } from '../install-plan'
 import { loadManifest } from '../manifest'
 import {
   assertManifestSupport,
+  assertSeedLayout,
   detectProject,
   findExistingRequiredFile,
   verifyInstalledManifestFiles,
@@ -198,6 +199,7 @@ export const assertSeedableInstall = async ({
     }),
   ])
 
+  await assertSeedLayout(project)
   const [fileCheck, fragmentCheck] = await Promise.all([
     verifyInstalledManifestFiles({ cwd, manifest: plan }),
     verifyInstalledPayloadFragments({ cwd, hostFiles: project.hostFiles, manifest: plan }),

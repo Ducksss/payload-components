@@ -1,0 +1,57 @@
+import type { CSSProperties } from 'react'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import type { TemplateShowcase } from '@/lib/templates/types'
+import { artworkKey, navigationKey } from './keys'
+
+type Settings = {
+  navigation?: Record<string, string | null> | null
+  artwork?: Record<string, unknown> | null
+}
+
+function imageSource(value: unknown) {
+  if (!value || typeof value !== 'object') return
+  const { filename, mimeType, alt } = value as {
+    filename?: string
+    mimeType?: string
+    alt?: string
+  }
+  if (
+    !mimeType?.startsWith('image/') ||
+    !filename ||
+    /[/\\]/.test(filename) ||
+    /^\.{1,2}$/.test(filename)
+  )
+    return
+  // Only point to our own Media route. Never interpolate arbitrary URLs into CSS.
+  return { path: '/api/media/file/' + encodeURIComponent(filename), alt: alt?.trim() }
+}
+
+export async function withSiteSettings(design: TemplateShowcase) {
+  const payload = await getPayload({ config })
+  const { navigation, artwork }: Settings = await payload.findGlobal({
+    slug: 'site-settings',
+    depth: 1,
+    overrideAccess: false,
+  })
+  const labelFor = <T extends { path: string; label: string }>(item: T) => ({
+    ...item,
+    label: navigation?.[navigationKey(item.path)]?.trim() || item.label,
+  })
+  const art: Record<string, string> = {}
+  const assets = design.assets.map((asset) => {
+    const key = artworkKey(asset.path)
+    const image = imageSource(artwork?.[key])
+    if (!image) return asset
+    // Reuse a single Media record across inline images, galleries and CSS backgrounds.
+    art['--' + key] = 'url("' + image.path + '")'
+    return { ...asset, originalPath: asset.path, path: image.path, alt: image.alt || asset.alt }
+  })
+  const template: TemplateShowcase = {
+    ...design,
+    assets,
+    navigation: design.navigation.map(labelFor),
+    pages: design.pages.map(labelFor),
+  }
+  return { template, art: art as CSSProperties }
+}

@@ -21,6 +21,11 @@ export const TeamRoster: Block = {
     // shared shape in @/blocks/shared/teamFields.
     ...teamFields,
     {
+      name: 'description',
+      type: 'textarea',
+      custom: { payloadComponents: { localization: 'localized' } },
+    },
+    {
       name: 'groups',
       type: 'array',
       required: true,

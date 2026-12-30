@@ -55,7 +55,10 @@ export default defineConfig({
   },
   bundle: true,
   clean: true,
-  define: { __SHADCN_CLI_VERSION__: JSON.stringify(devDependencies.shadcn) },
+  define: {
+    __PACKED_SITES__: 'true',
+    __SHADCN_CLI_VERSION__: JSON.stringify(devDependencies.shadcn),
+  },
   entry: { cli: 'tools/payload-components/cli.ts' },
   external: ['ajv', 'semver'],
   format: ['esm'],
