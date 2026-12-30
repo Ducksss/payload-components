@@ -7,12 +7,12 @@ import { Timer } from './Timer'
 
 type Props = {
   slug: string
-  expiresAt?: string
+  remainingMs?: number
   message?: string
   showSession: boolean
 }
 
-export function Toolbar({ slug, expiresAt, message, showSession }: Props) {
+export function Toolbar({ slug, remainingMs, message, showSession }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [pending, setPending] = useState<'start' | 'dashboard' | null>(null)
   useEffect(() => {
@@ -41,9 +41,9 @@ export function Toolbar({ slug, expiresAt, message, showSession }: Props) {
             </span>
           </a>
           <div className="session-controls">
-            {expiresAt ? (
+            {remainingMs !== undefined ? (
               <>
-                <Timer until={expiresAt} />
+                <Timer remainingMs={remainingMs} />
                 <button
                   className="reset"
                   onClick={() => dialog.current?.showModal()}

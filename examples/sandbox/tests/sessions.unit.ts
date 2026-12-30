@@ -3,13 +3,20 @@ import assert from 'node:assert/strict'
 import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { getPayload } from 'payload'
+import {
+  createLocalReq,
+  getPayload,
+  initTransaction,
+  killTransaction,
+  type TypedUser,
+} from 'payload'
+import sharp from 'sharp'
 import { cookieName } from '../src/settings'
 import { cleanExpired, startSession, endSession } from '../src/sessions'
 import { installGallery } from '../src/gallery'
 import samples from '../src/samples.json'
 
-test('provisioning rolls back on failure and cleanup retires only expired owners', async (t) => {
+test('sandbox session lifecycle', async (t) => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'pc-sandbox-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
   process.env.SANDBOX_DATABASE_URL = 'file:' + path.join(dir, 'sandbox.db')
@@ -60,7 +67,87 @@ test('provisioning rolls back on failure and cleanup retires only expired owners
     assert.ok(versions.docs.length)
     for (const entry of versions.docs) assert.equal(entry.version.owner, editor.id)
   }
-  await endSession(payload, editor.id)
+  // Payload authenticates before parsing a request body. Keep the actual user
+  // snapshot from that point, then finish the write after its session is gone.
+  const png = await sharp({ create: { width: 2, height: 2, channels: 3, background: '#222' } })
+    .png()
+    .toBuffer()
+  async function rejectStaleCreates(user: TypedUser) {
+    const guest = { user, overrideAccess: false }
+    for (const collection of ['pages', 'posts'] as const) {
+      await assert.rejects(
+        payload.create({
+          ...guest,
+          collection,
+          draft: true,
+          data: { title: 'Late draft', slug: 'late-draft' },
+        }),
+        { status: 403 },
+        collection,
+      )
+    }
+    await assert.rejects(
+      payload.create({
+        ...guest,
+        collection: 'categories',
+        data: { title: 'Late category', owner: user.id },
+      }),
+      { status: 403 },
+    )
+    await assert.rejects(
+      payload.create({
+        ...guest,
+        collection: 'media',
+        data: { alt: 'Late upload' },
+        file: { data: png, mimetype: 'image/png', name: 'late.png', size: png.length },
+      }),
+      { status: 403 },
+    )
+  }
+  await t.test('create checks expiry in the same transaction as the write', async () => {
+    const req = await createLocalReq({}, payload)
+    assert.ok(await initTransaction(req))
+    try {
+      // The expiry is uncommitted. A lookup outside this transaction would
+      // still see a valid session and permit the category.
+      await payload.update({
+        collection: 'users',
+        id: editor.id,
+        data: { expiresAt: new Date(0).toISOString() },
+        req,
+      })
+      await assert.rejects(
+        payload.create({
+          collection: 'categories',
+          data: { title: 'Expired', owner: editor.id },
+          user: editor,
+          overrideAccess: false,
+          req,
+        }),
+        { status: 403 },
+      )
+    } finally {
+      await killTransaction(req)
+    }
+    assert.ok(await auth(live.token))
+  })
+  await t.test('reset and sign-out reject already authenticated creates and uploads', async () => {
+    const replacement = await startSession(payload, editor.id)
+    assert.ok(replacement)
+    const next = await auth(replacement.token)
+    assert.ok(next)
+    await rejectStaleCreates(editor)
+    const category = await payload.create({
+      collection: 'categories',
+      user: next,
+      overrideAccess: false,
+      data: { title: 'Active session', owner: editor.id },
+      showHiddenFields: true,
+    })
+    assert.equal(category.owner, next.id)
+    await endSession(payload, next.id)
+    await rejectStaleCreates(next)
+  })
   for (const collection of ['pages', 'posts', 'categories', 'users'] as const)
     assert.equal(await count(collection), 0)
   for (const collection of ['pages', 'posts'] as const) {

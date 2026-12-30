@@ -180,6 +180,24 @@ async function begin(api: APIRequestContext) {
   return id
 }
 
+test('the site and admin keep server time when the browser clock is fast', async ({ page }) => {
+  await begin(page.request)
+  await page.clock.install({ time: Date.now() + 31 * 60_000 })
+  for (const route of ['/admin', '/?expired=1']) {
+    await page.goto(route)
+    const clock = page.locator('.session-time')
+    await expect(clock).toHaveText(/^(30:00|29:\d\d)$/)
+    await page.clock.fastForward(5_000)
+    await expect(clock).toHaveText(/^29:\d\d$/)
+    await expect(page.getByText('Your session expired.', { exact: false })).toHaveCount(0)
+    expect(new URL(page.url()).pathname).toBe(route.split('?')[0])
+  }
+  await page.context().clearCookies()
+  await page.clock.fastForward(30 * 60_000)
+  await expect(page.getByRole('status')).toContainText('Your session expired.')
+  await expect(page.locator('.session-time')).toHaveCount(0)
+})
+
 test('guest accounts can only read and edit their own pages', async ({
   request,
   browser,

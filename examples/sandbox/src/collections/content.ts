@@ -3,6 +3,7 @@ import {
   slugField,
   type Access,
   type CollectionBeforeChangeHook,
+  type CollectionBeforeOperationHook,
   type CollectionConfig,
   type Field,
 } from 'payload'
@@ -20,6 +21,23 @@ export const access = {
   delete: owned,
   readVersions: ownedVersions,
 } satisfies CollectionConfig['access']
+
+// Authentication can precede a slow upload or a concurrent reset. Payload
+// starts the write transaction before this hook. Using its req serializes the
+// check and insert with session cleanup. Trusted Local API seeds have no user.
+export const checkCreateSession: CollectionBeforeOperationHook = async ({ operation, req }) => {
+  if (operation !== 'create' || !req.user) return
+  if (!(await req.transactionID)) throw new APIError('Sandbox writes require a transaction.')
+  const { totalDocs } = await req.payload.count({
+    collection: 'users',
+    req,
+    where: {
+      id: { equals: req.user.id },
+      expiresAt: { greater_than: new Date().toISOString() },
+    },
+  })
+  if (!totalDocs) throw new APIError('This sandbox session has ended. Start a new session.', 403)
+}
 
 export const ownerField: Field = {
   name: 'owner',
@@ -77,7 +95,7 @@ export function publishing(collection: 'posts' | 'pages'): CollectionConfig {
       preview: (data) => preview(data.id) + '?standalone=1',
     },
     access,
-    hooks: { beforeChange: [setOwner] },
+    hooks: { beforeOperation: [checkCreateSession], beforeChange: [setOwner] },
     versions: { drafts: { autosave: { interval: 700 } }, maxPerDoc: 12 },
     indexes: [{ fields: ['owner', 'slug'], unique: true }],
     fields: [

@@ -1,15 +1,12 @@
-'use client'
-
 import { ArrowUpRight } from 'lucide-react'
-import { useAuth } from '@payloadcms/ui'
 import type { User } from '@/payload-types'
+import { remainingSessionMs } from '@/settings'
 import { Timer } from './Timer'
 
-export function EditorLinks() {
-  const { user } = useAuth<User>()
+export function EditorLinks({ user }: { user?: User | null }) {
   return (
     <div className="sandbox-actions">
-      {user?.expiresAt && <Timer until={user.expiresAt} />}
+      {user?.expiresAt && <Timer remainingMs={remainingSessionMs(user.expiresAt)} />}
       <a href="/" target="_blank" rel="noopener noreferrer" aria-label="View sandbox">
         <span>View sandbox</span> <ArrowUpRight size={16} aria-hidden="true" />
       </a>

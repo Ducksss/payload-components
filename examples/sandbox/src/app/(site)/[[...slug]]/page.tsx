@@ -8,7 +8,7 @@ import { publicPosts, type ArticleData } from '@/articles'
 import { Blog, LatestPosts } from '@/components/Blog'
 import { examplePages, navigation } from '@/examples'
 import { pagePath, validSlug } from '@/paths'
-import { cookieName, origin } from '@/settings'
+import { cookieName, origin, remainingSessionMs } from '@/settings'
 import { Toolbar } from '@/components/Toolbar'
 import { DemoContent, Preview } from '@/components/Preview'
 import { PreviewBlocks } from '@/components/PreviewBlocks'
@@ -102,12 +102,12 @@ export default async function Website({ params, searchParams }: Props) {
       ) : (
         <Toolbar
           slug={current}
-          expiresAt={user?.expiresAt}
+          remainingMs={user ? remainingSessionMs(user.expiresAt) : undefined}
           showSession={Boolean(user && query.session)}
           message={
             query.busy
               ? 'All editing sessions are in use. Please try again shortly.'
-              : query.expired || (hasCookie && !user)
+              : !user && (query.expired || hasCookie)
                 ? 'Your session expired. Start again with a fresh copy.'
                 : undefined
           }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { APIError, type Access, type CollectionConfig, type PayloadRequest } from 'payload'
 import sharp from 'sharp'
+import { checkCreateSession } from './content'
 
 const rasterTypes = ['image/jpeg', 'image/png', 'image/webp']
 const ownUploads: Access = ({ req }) => (req.user ? { owner: { equals: req.user.id } } : false)
@@ -113,6 +114,7 @@ export const Media: CollectionConfig = {
   ],
   hooks: {
     beforeOperation: [
+      checkCreateSession,
       async ({ args, operation, overrideAccess, req }) => {
         if (overrideAccess || (operation !== 'create' && operation !== 'update')) return
         if (!req.user) throw new APIError('Start a sandbox session first.', 403)

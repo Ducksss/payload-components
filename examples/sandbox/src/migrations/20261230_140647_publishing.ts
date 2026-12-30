@@ -180,7 +180,24 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
     \`created_at\` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL
   );
   `)
-  await db.run(sql`INSERT INTO \`__new_pages\`("id", "title", "slug", "owner", "layout", "updated_at", "created_at") SELECT "id", "title", "slug", "owner", "layout", "updated_at", "created_at" FROM \`pages\`;`)
+  // Drafts can omit fields required by the original schema. Preserve every
+  // page and all supplied values. Session IDs are positive, so give each
+  // ownerless draft a distinct negative owner that no guest can claim.
+  // A subsequent up() restores the unique (owner, slug) index. Try the
+  // page-specific slug, then numbered alternatives until one is free.
+  await db.run(sql`INSERT INTO __new_pages (id, title, slug, owner, layout, updated_at, created_at)
+    SELECT p.id, COALESCE(p.title, 'Untitled page ' || p.id),
+      COALESCE(p.slug, (
+        WITH RECURSIVE candidates(n, slug) AS (
+          SELECT 0, 'draft-' || p.id
+          UNION ALL
+          SELECT c.n + 1, 'draft-' || p.id || '-' || (c.n + 1)
+          FROM candidates c JOIN pages used ON used.owner = p.owner AND used.slug = c.slug
+        )
+        SELECT slug FROM candidates ORDER BY n DESC LIMIT 1
+      )),
+      COALESCE(p.owner, -p.id), p.layout, p.updated_at, p.created_at
+    FROM pages p;`)
   await db.run(sql`DROP TABLE \`pages\`;`)
   await db.run(sql`ALTER TABLE \`__new_pages\` RENAME TO \`pages\`;`)
   await db.run(sql`PRAGMA foreign_keys=ON;`)

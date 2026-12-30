@@ -1,13 +1,49 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-import { RichText } from '@payloadcms/richtext-lexical/react'
+import {
+  LinkJSXConverter,
+  RichText,
+  type JSXConvertersFunction,
+} from '@payloadcms/richtext-lexical/react'
 import { guideFor, type ArticleData } from '@/articles'
+import { collectionHref } from '@/blocks/CollectionQuery/navigation'
+import { pagePath, validSlug } from '@/paths'
 import { cn } from '@/utilities/ui'
 import { InstallCommand } from './InstallCommand'
 import { Media } from './Media'
 import { Button } from './ui/button'
 
 const docs = 'https://www.payload-components.xyz/docs'
+
+const articleConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
+  ...defaultConverters,
+  ...LinkJSXConverter({
+    internalDocToHref: ({ linkNode }) => {
+      const doc = linkNode.fields.doc
+      // Deleted or inaccessible relationships can be missing or just an ID.
+      if (!doc?.value || typeof doc.value !== 'object') return '/posts'
+      const { id, slug, url } = doc.value
+      if (typeof slug === 'string' && validSlug(slug)) {
+        if (doc.relationTo === 'pages') return pagePath(slug)
+        if (doc.relationTo === 'posts') return '/posts/' + slug
+      }
+      if (
+        doc.relationTo === 'categories' &&
+        typeof id === 'number' &&
+        Number.isSafeInteger(id) &&
+        id > 0
+      )
+        return '/posts' + collectionHref('', 'collection-posts', { category: String(id) })
+      if (
+        doc.relationTo === 'media' &&
+        typeof url === 'string' &&
+        /^\/(?:samples\/[\w-]+\.svg|api\/media\/file\/[\w-]+\.webp)$/.test(url)
+      )
+        return url
+      return '/posts'
+    },
+  }),
+})
 
 export function Article({ post, draft }: { post: ArticleData; draft: boolean }) {
   const guide = guideFor(post.slug)
@@ -120,6 +156,7 @@ export function Article({ post, draft }: { post: ArticleData; draft: boolean }) 
         <div className="min-w-0">
           {post.content?.root && (
             <RichText
+              converters={articleConverters}
               data={post.content}
               className="space-y-5 text-lg leading-[1.75] [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:pl-6 [&_h2]:pt-6 [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:text-2xl [&_ol]:list-decimal [&_ul]:list-disc [&_li]:ml-6 [&_img]:rounded-lg"
             />

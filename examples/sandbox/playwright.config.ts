@@ -23,7 +23,9 @@ export default defineConfig({
     env: {
       SANDBOX_ORIGIN: baseURL,
       CRON_SECRET: 'disposable-cleanup-test',
-      SANDBOX_DATABASE_URL: 'file:' + path.resolve('.next', 'sandbox-test.db'),
+      // Repeating the suite against one build must not inherit other runs' guest sessions.
+      SANDBOX_DATABASE_URL:
+        'file:' + path.resolve('.next', `sandbox-test-${randomBytes(12).toString('hex')}.db`),
       SANDBOX_DATABASE_TOKEN: '',
       PAYLOAD_SECRET: randomBytes(32).toString('hex'),
     },

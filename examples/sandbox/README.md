@@ -8,7 +8,7 @@ Choose **Edit in Payload** to start a private 30-minute session. Edit a headline
 
 ## Start locally
 
-Use Node 22.19+ and pnpm 10.24.0. From the repository root run
+Use Node 22.23.5 (the version tested in CI) and pnpm 10.24.0. The locked Payload packages support Node `^22.23.5 || ^24.22.3 || >=26.13.1`. From the repository root run
 
 ```sh
 pnpm install --frozen-lockfile
@@ -63,6 +63,8 @@ Run the following commands in this directory after installing both lockfiles.
 `scripts/blocks.ts` reads the page-block manifests and the SaaS Launch recipe. File-only article components and Lexical editor blocks stay outside the Pages drawer. It reuses the CLI's canonical file preparation, project detection, fragment patcher and install-state writer directly. This avoids fetching shadcn items from a live registry during builds. The sandbox supplies its own UI primitives and access rules. Edit the recipe or the generator, as the next preparation replaces generated files listed in `.gitignore`. It also regenerates the SVGs under `public/samples`. Restart the dev command after registry changes and reset an existing session to see fresh content.
 
 The database stores layouts as JSON. Live Preview uses Payload’s server refresh after autosave, so Collection Query and media run with the same server-side permissions as published content. For schema changes, run `pnpm exec payload migrate:create <name>`, review the generated migration and commit it with the schema change.
+
+Back up the database before rolling back the publishing migration. The earlier schema keeps the base page rows with placeholders for missing draft fields. It cannot retain draft status, version history, posts, categories or uploaded image data. Reapplying the migration marks legacy pages as published within their owner’s session.
 
 ## Verify from a clean checkout
 

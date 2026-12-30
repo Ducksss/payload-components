@@ -11,6 +11,8 @@ on:
       - 'src/lib/demo-content.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'eslint.config.mjs'
+      - '.prettierrc.json'
       - '.github/workflows/sandbox.yml'
   workflow_dispatch:
 
@@ -36,7 +38,7 @@ jobs:
           version: 10.24.0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 22.23.5
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml
