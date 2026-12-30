@@ -114,9 +114,19 @@ This repository has two jobs:
 - the `payload-components` registry and CLI that generate independent Payload
   sites and install blocks into existing projects.
 
-This repository is not a Payload CMS runtime app. The docs site does not need
-Payload admin routes, collections, globals, a database adapter, or
-`PAYLOAD_SECRET`.
+The docs site runs without Payload, a database, or `PAYLOAD_SECRET`.
+
+### Try the editor
+
+[Explore the live sandbox](https://sandbox.payload-components.xyz/) or
+[open Payload CMS](https://sandbox.payload-components.xyz/admin). Every visitor
+gets a private 30-minute copy. Try publishing a page or a post without signing up.
+
+To run locally, use `pnpm install` and `pnpm sandbox` from the repository root. Visit
+[localhost:3200](http://localhost:3200) and choose **Open CMS** for the Payload
+dashboard or **Edit in Payload** for the current page.
+The [standalone sandbox](examples/sandbox/README.md) installs blocks from
+this checkout and has its own dependencies, database, and deployment.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

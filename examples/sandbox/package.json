@@ -1,0 +1,62 @@
+{
+  "name": "@payload-components/sandbox",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "blocks": "tsx scripts/blocks.ts",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "prepare:app": "pnpm blocks && pnpm generate:types && pnpm generate:importmap",
+    "dev": "pnpm prepare:app && pnpm db:setup && next dev --hostname localhost --port 3200",
+    "build": "pnpm prepare:app && next build",
+    "start": "next start --port 3200",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json",
+    "test": "pnpm test:unit && playwright test",
+    "db:setup": "payload run scripts/database.ts setup",
+    "db:cleanup": "payload run scripts/database.ts cleanup",
+    "test:unit": "tsx --test tests/*.unit.ts",
+    "verify": "pnpm lint && pnpm format:check && pnpm build && pnpm typecheck && node ../../bin/payload-components.mjs doctor && node ../../bin/payload-components.mjs diff && pnpm test",
+    "lint": "node ../../node_modules/eslint/bin/eslint.js .",
+    "format:check": "node ../../node_modules/prettier/bin/prettier.cjs --check ."
+  },
+  "dependencies": {
+    "@payloadcms/db-sqlite": "3.97.0",
+    "@payloadcms/live-preview-react": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "clsx": "^2.1.1",
+    "geist": "^1.7.2",
+    "graphql": "^16.11.0",
+    "lucide-react": "1.62.0",
+    "motion": "14.14.0",
+    "next": "16.5.3",
+    "payload": "3.97.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.12.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "22",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.23",
+    "tailwindcss": "^4.3.3",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

@@ -823,6 +823,28 @@ test.describe('Light shadcn frontend', () => {
     await expect.poll(async () => (await frame.boundingBox())?.width ?? 0).toBeLessThanOrEqual(400)
   })
 
+  test('links to the live sandbox from the landing and shared navigation', async ({ page }) => {
+    const banner = page.getByRole('banner')
+    const sandbox = banner.getByRole('link', { name: 'Sandbox', exact: true })
+    for (const route of ['/', '/docs']) {
+      await page.goto(baseURL + route)
+      await page.evaluate(() => document.fonts.ready)
+      for (const width of [1280, 1024, 1023, 721, 390, 320]) {
+        await page.setViewportSize({ width, height: 800 })
+        const menu = banner.getByRole('button', { name: 'Open navigation' })
+        if (width < 1024) await menu.click()
+        await expect(sandbox).toBeInViewport({ ratio: 1 })
+        await expect(sandbox).toHaveAttribute('href', 'https://sandbox.payload-components.xyz')
+        await expect(sandbox).toHaveAttribute('target', '_blank')
+        await expect(sandbox).toHaveAttribute('rel', 'noreferrer')
+        if (width < 1024) {
+          await page.keyboard.press('Escape')
+          await expect(menu).toBeFocused()
+        }
+      }
+    }
+  })
+
   test('mobile header stays bounded and supports keyboard disclosure', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 })
     await page.goto(`${baseURL}/docs`)

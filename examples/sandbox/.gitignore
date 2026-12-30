@@ -1,0 +1,26 @@
+# Private local data
+*.db
+*.db-*
+*.sqlite*
+# Materialized from the local registry and the SaaS Launch recipe
+/src/blocks/
+/src/collections/Pages/
+/src/fields/
+/src/utilities/
+/src/components/ui/infinite-slider.tsx
+/src/components/ui/progressive-blur.tsx
+/src/samples.json
+/src/assets.json
+/public/samples/
+# Payload generators
+/src/payload-types.ts
+/src/app/(payload)/admin/importMap.js
+/.next/
+/node_modules/
+/output/
+/.playwright-cli/
+/test-results/
+/playwright-report/
+/tsconfig.tsbuildinfo
+/next-env.d.ts
+/.payload-components/

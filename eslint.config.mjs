@@ -10,6 +10,7 @@ const eslintConfig = [
     '**/.next/**',
     '**/.source/**',
     'dist/**',
+    'examples/sandbox/**',
     'payload-components/component-template/**',
   ]),
   ...nextCoreWebVitals,

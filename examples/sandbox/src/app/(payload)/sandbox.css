@@ -1,0 +1,95 @@
+.workspace {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding-block: 0.5rem 2rem;
+  margin-block-end: 2rem;
+  border-block-end: 1px solid var(--theme-elevation-150);
+}
+.workspace p {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-650);
+}
+.workspace h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  font-weight: 550;
+}
+.workspace span {
+  display: block;
+  max-width: 51ch;
+  color: var(--theme-elevation-700);
+  line-height: 1.55;
+}
+.workspace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.workspace-actions :is(a, button) {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.45rem;
+  background-color: var(--theme-bg);
+  border: 1px solid var(--theme-elevation-200);
+  color: var(--theme-text);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.workspace-actions :is(a:first-child, button) {
+  background-color: var(--theme-text);
+  border-color: var(--theme-text);
+  color: var(--theme-bg);
+}
+.workspace-actions :is(a, button):hover {
+  opacity: 0.75;
+}
+.start-cms {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 2rem;
+}
+.start-cms .workspace {
+  max-width: 31rem;
+  border: none;
+}
+.start-cms .workspace p {
+  margin-top: 2rem;
+}
+
+.sandbox-actions,
+.sandbox-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.sandbox-actions {
+  gap: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 48rem) {
+  .sandbox-actions {
+    gap: 0.375rem;
+  }
+  .sandbox-actions a {
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+  }
+  .sandbox-actions a span {
+    display: none;
+  }
+}
