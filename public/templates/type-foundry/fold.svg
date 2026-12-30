@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>Fold numbered programme</title>
+  <defs>
+    <path id="page" d="M0 0h540v596H0z" fill="#c0b1ff" stroke="#11110f" stroke-width="3"/>
+    <path id="slit" d="M0 0h222l-95 67H0z" fill="#11110f"/>
+    <g id="stack">
+      <use href="#page"/>
+      <use href="#page" x="6" y="-6"/>
+      <use href="#page" x="12" y="-12"/>
+      <use href="#page" x="18" y="-18"/>
+      <use href="#page" x="24" y="-24"/>
+    </g>
+  </defs>
+  <rect width="1200" height="900" fill="#302739"/>
+  <g transform="translate(48 477) rotate(-20)">
+    <use href="#stack"/>
+    <use href="#stack" x="30" y="-30"/>
+    <use href="#stack" x="60" y="-60"/>
+    <use href="#stack" x="90" y="-90"/>
+    <use href="#stack" x="120" y="-120"/>
+    <use href="#stack" x="150" y="-150"/>
+    <g transform="translate(174 -174)">
+      <use href="#slit" y="35"/>
+      <use href="#slit" y="134"/>
+      <use href="#slit" y="233"/>
+      <use href="#slit" y="332"/>
+      <use href="#slit" y="431"/>
+      <path d="M267 35h240m-240 18h100m-100 18h178M44 555h460" stroke="#11110f" stroke-width="6"/>
+      <path fill-rule="evenodd" d="M382 160a130 130 0 1 0 1 0m0 53a77 77 0 1 1 -1 0M365 280h142v40H365z" fill="#11110f"/>
+    </g>
+  </g>
+</svg>

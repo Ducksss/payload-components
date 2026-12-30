@@ -125,7 +125,7 @@ export default async function TemplatesPage() {
                 keywords: [
                   template.title,
                   t(`categories.${template.category}`),
-                  template.pages[0].title,
+                  ...template.pages.map(({ title }) => title),
                   template.summary,
                   ...template.navigation.map(({ label }) => label),
                   ...template.visualTone,

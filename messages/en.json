@@ -320,7 +320,7 @@
   },
   "Templates": {
     "metadataTitle": "Payload CMS Templates for Next.js | Concepts & Recipes",
-    "metadataDescription": "Explore 25 Payload CMS templates for Next.js, from cinemas to developer tools. Preview 125 pages and inspect the installable blocks behind each design.",
+    "metadataDescription": "Explore 30 Payload CMS templates for Next.js, from type foundries to surf schools. Preview 150 pages and inspect the installable blocks behind each design.",
     "detailTitle": "{title} template",
     "back": "Templates",
     "previewPageLabel": "{title} preview page",
@@ -334,7 +334,7 @@
     "status": "Concept preview",
     "disclosure": "Install blocks and editable page drafts. Images, navigation and styling are preview only.",
     "startingPoint": "Choose a starting point",
-    "description": "Browse 25 site concepts for Payload CMS and Next.js. Open a live preview to explore all five pages, or select a template to inspect its blocks and try the copy in your own project.",
+    "description": "Browse 30 site concepts for Payload CMS and Next.js. Open a live preview to explore all five pages, or select a template to inspect its blocks and try the copy in your own project.",
     "components": "Browse installable components",
     "installation": "Read the installation guide",
     "official": "Start from the official Payload template",
@@ -343,7 +343,7 @@
     "questionsHeading": "Payload CMS template questions, answered",
     "questionsIntro": "The concepts are intentionally open about what works today and what remains a design reference.",
     "q1": "Are these Payload CMS templates installable?",
-    "a1": "You can install any block set in an existing Payload project. Choose a single page or all pages and run the generated script to create unpublished drafts. All 125 pages support the preview’s own copy.",
+    "a1": "You can install any block set in an existing Payload project. Choose a single page or all pages and run the generated script to create unpublished drafts. All 150 pages support the preview’s own copy.",
     "q2": "How do these differ from Payload’s official template?",
     "a2": "The official website template gives a new project a complete application foundation. These concepts show how a full marketing site can look and which typed blocks compose each page, without replacing that starter-project role.",
     "q3": "Can I use the recipes in an existing Payload project?",
@@ -371,6 +371,7 @@
     "categories": {
       "agency": "Agency",
       "architecture": "Architecture",
+      "automotive": "Automotive",
       "ceramics": "Ceramics",
       "cinema": "Cinema",
       "civic": "Civic",
@@ -382,6 +383,7 @@
       "fashion": "Fashion",
       "fintech": "Fintech",
       "fitness": "Fitness",
+      "florist": "Florist",
       "healthcare": "Healthcare",
       "hotel": "Hotel",
       "marketplace": "Marketplace",
@@ -390,10 +392,13 @@
       "pets": "Pet care",
       "portfolio": "Portfolio",
       "real-estate": "Real estate",
+      "recipes": "Recipes",
       "restaurant": "Restaurant",
       "saas": "SaaS",
+      "surf": "Surf school",
       "trade": "Trade",
-      "travel": "Travel"
+      "travel": "Travel",
+      "typography": "Typography"
     },
     "jobs": {
       "products": "Launch a product",

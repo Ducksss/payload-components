@@ -329,7 +329,7 @@ npx payload run payload-components/seed-template-restaurant-bistro--page-home--c
 ```
 
 Edit the headline and FAQ in Payload. Repeat the same runner to keep verified edits.
-All 125 pages across 25 templates support authored copy and generic samples.
+All 150 pages across 30 templates support authored copy and generic samples.
 
 Omit `--page home` to prepare all five drafts with the template’s writing.
 
@@ -360,6 +360,11 @@ or try one of these five-page recipes in your project.
 | Cinema               | [See the programme](https://www.payload-components.xyz/templates/cinema-program/preview)        | `npx payload-components add-template cinema-program --dry-run`      |
 | Pet care             | [Explore the services](https://www.payload-components.xyz/templates/pet-care/preview)           | `npx payload-components add-template pet-care --dry-run`            |
 | Developer tools      | [Inspect a trace](https://www.payload-components.xyz/templates/developer-tools/preview)         | `npx payload-components add-template developer-tools --dry-run`     |
+| Classic cars         | [Explore the garage](https://www.payload-components.xyz/templates/classic-garage/preview)       | `npx payload-components add-template classic-garage --dry-run`      |
+| Flower studio        | [Browse the flowers](https://www.payload-components.xyz/templates/floral-studio/preview)        | `npx payload-components add-template floral-studio --dry-run`       |
+| Type foundry         | [Try the type tester](https://www.payload-components.xyz/templates/type-foundry/preview)        | `npx payload-components add-template type-foundry --dry-run`        |
+| Recipe journal       | [Cook a recipe](https://www.payload-components.xyz/templates/recipe-journal/preview)            | `npx payload-components add-template recipe-journal --dry-run`      |
+| Surf school          | [Find a lesson](https://www.payload-components.xyz/templates/surf-school/preview)               | `npx payload-components add-template surf-school --dry-run`         |
 
 - [Export themes and reuse recipes](content/docs/recipes.mdx). Download CSS or a versioned JSON selection from the catalog.
 - [Review a React section conversion](content/docs/convert.mdx). Generate a local block config and renderer from supported TSX props.

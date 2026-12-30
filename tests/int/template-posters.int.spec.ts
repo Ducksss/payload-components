@@ -18,6 +18,7 @@ describe('template posters', () => {
     for (const { assets, slug } of templateShowcases) {
       const dir = `/templates/${slug}`
       const files = await readdir('public' + dir, { recursive: true })
+      const credits = await readFile(`public${dir}/PROVENANCE.md`, 'utf8')
       const artwork = files
         .map((file) => file.replaceAll('\\', '/'))
         .filter(
@@ -26,6 +27,7 @@ describe('template posters', () => {
         .map((file) => `${dir}/${file}`)
       expect(artwork.sort(), slug).toEqual(assets.map((asset) => asset.path).sort())
       for (const { path, height, width } of assets) {
+        expect(credits, path).toContain(path.slice(dir.length + 1))
         expect(await sharp('public' + path).metadata(), path).toMatchObject({ height, width })
       }
     }

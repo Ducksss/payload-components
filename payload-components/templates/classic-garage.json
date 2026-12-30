@@ -1,0 +1,587 @@
+{
+  "category": "automotive",
+  "components": [
+    "comparator-table",
+    "content-columns",
+    "content-image-lead",
+    "content-rows",
+    "feature-cards-media",
+    "feature-steps",
+    "hero-basic",
+    "hero-video"
+  ],
+  "description": "Registro is a fictional photographic archive devoted to three European sports cars. Switch between models, explore each body in close-up and compare engine layouts across four decades.",
+  "pages": [
+    {
+      "components": [
+        "hero-basic",
+        "feature-cards-media",
+        "content-image-lead",
+        "content-columns"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Registro / Volume 01",
+              "title": "A study in bodywork",
+              "description": "Three sports cars, photographed from the height of a headlamp, a garage window and a passing car. In each frame we looked for the detail that gives the model away.",
+              "proofItems": [],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "eyebrow": "The model files",
+              "title": "Three silhouettes",
+              "items": [
+                {
+                  "title": "Ferrari F40",
+                  "description": "1987 · Twin-turbo V8. Even with the lights off, that wing gives it away.",
+                  "image": null
+                },
+                {
+                  "title": "Jaguar E-Type",
+                  "description": "1961 · Straight-six. There’s room for six cylinders in the distance between the driver and the road ahead.",
+                  "image": null
+                },
+                {
+                  "title": "Porsche 356",
+                  "description": "1948 · Flat-four. Round lamps, a low screen and a soft roof that folds almost out of sight.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Editing the collection",
+              "title": "Too close for the whole car",
+              "paragraphs": [
+                {
+                  "text": "When we laid out the first contact sheets, we kept coming back to the frames cut off at the edges. A bumper caught the light. A row of slots cast shadows across an engine cover."
+                },
+                {
+                  "text": "So each model file pairs a full portrait with two close studies and a final photograph from an unexpected angle."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "About Registro",
+              "title": "An independent picture desk",
+              "paragraphs": [
+                {
+                  "text": "We group photographs by model, so you’ll see different cars, colours and years in the same file. The date on the cover marks the first appearance of the model."
+                },
+                {
+                  "text": "The comparison sheet brings one version of each design together. It records where the engine sits and what kind of body surrounds it."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "index"
+        ]
+      },
+      "label": "Collection",
+      "path": "",
+      "title": "Registro — The sports car collection"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "content-rows",
+        "content-image-lead",
+        "feature-steps"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "File 01 / Italy / 1987",
+              "title": "Ferrari F40",
+              "description": "Even with the lights off, that wing gives it away.",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Model history",
+              "title": "A window into the engine room",
+              "paragraphs": [
+                {
+                  "text": "The first time I stood behind an F40, I looked straight through the back of it. The sloped cover lets you see the plumbing below. Step to one side and the view disappears behind a row of black slots."
+                },
+                {
+                  "text": "Ferrari introduced the F40 in 1987 to mark forty years of building cars under its own name. Behind the two seats sits a V8 fed by a pair of turbochargers."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Contact sheet",
+              "title": "Two circles and a square",
+              "paragraphs": [
+                {
+                  "text": "A closer look at the Ferrari F40 in two photographs."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "At the front axle",
+                  "description": "The red curve above the wheel looks almost delicate from the side. Stand a little lower and you can see how quickly the nose drops to meet the front lip."
+                },
+                {
+                  "title": "On the end plate",
+                  "description": "The model name is pressed into the side of the wing. In hard light it almost disappears. A shower of rain makes each letter easy to read."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Behind the lens",
+              "title": "The view from the balcony",
+              "paragraphs": [
+                {
+                  "text": "From above, the car looks surprisingly narrow through the middle. The cockpit draws in around two people, then the body opens out to the full width of the rear wheels. The wing draws a line across the lot."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "eyebrow": "Archive notes",
+              "title": "F40 at a glance",
+              "items": [
+                {
+                  "title": "1987",
+                  "description": "Model debut in the Ferrari catalogue."
+                },
+                {
+                  "title": "Twin-turbo V8",
+                  "description": "Mid engine, rear-wheel drive."
+                },
+                {
+                  "title": "Coupé",
+                  "description": "Body style selected for our study of the Ferrari F40."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "portrait"
+        ]
+      },
+      "label": "F40",
+      "path": "f40",
+      "title": "Registro — Ferrari F40"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "content-rows",
+        "content-image-lead",
+        "feature-steps"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "File 02 / England / 1961",
+              "title": "Jaguar E-Type",
+              "description": "There’s room for six cylinders in the distance between the driver and the road ahead.",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Model history",
+              "title": "An oval cut into a curve",
+              "paragraphs": [
+                {
+                  "text": "Most of the photographs on our desk show the Jaguar in profile. We kept one taken head on. The opening between the lamps sits surprisingly low, just above the line between the two small bumpers."
+                },
+                {
+                  "text": "Jaguar showed the E-Type in Geneva in 1961. The first cars paired a 3.8-litre straight-six with a choice of an open two-seater or a fixed-head coupé."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Contact sheet",
+              "title": "Small flashes of chrome",
+              "paragraphs": [
+                {
+                  "text": "A closer look at the Jaguar E-Type in two photographs."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Below the bonnet",
+                  "description": "The spokes turn into a blur as the wheel begins to move. In a still photograph you can follow a single one from the edge of the rim all the way to the hub."
+                },
+                {
+                  "title": "Under the tail",
+                  "description": "The body tucks in sharply behind the wheels. Two exhaust pipes continue past it, picking up a pair of bright reflections from the ground."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Behind the lens",
+              "title": "A silver line through the trees",
+              "paragraphs": [
+                {
+                  "text": "On a shaded road the blue of the paint falls away first. A white line runs along the edge of the bonnet, dips beside the driver and rises over the back wheel. You can trace the whole car in that reflection."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "eyebrow": "Archive notes",
+              "title": "E-Type at a glance",
+              "items": [
+                {
+                  "title": "1961",
+                  "description": "Model debut in the Jaguar catalogue."
+                },
+                {
+                  "title": "Straight-six",
+                  "description": "Front engine, rear-wheel drive."
+                },
+                {
+                  "title": "Roadster",
+                  "description": "Body style selected for our study of the Jaguar E-Type."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "portrait"
+        ]
+      },
+      "label": "E-Type",
+      "path": "e-type",
+      "title": "Registro — Jaguar E-Type"
+    },
+    {
+      "components": [
+        "hero-video",
+        "content-columns",
+        "content-rows",
+        "content-image-lead",
+        "feature-steps"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-video",
+            "content": {
+              "eyebrow": "File 03 / Austria / 1948",
+              "title": "Porsche 356",
+              "description": "Round lamps, a low screen and a soft roof that folds almost out of sight.",
+              "proofItems": [],
+              "links": [],
+              "poster": null
+            }
+          },
+          {
+            "component": "content-columns",
+            "content": {
+              "eyebrow": "Model history",
+              "title": "A small car with a long memory",
+              "paragraphs": [
+                {
+                  "text": "On an open 356 the tallest shapes ahead of the driver are the two front wings. From the seat, the road appears in the little valley between them."
+                },
+                {
+                  "text": "The first Porsche to carry the name was registered in Gmünd, Austria, in 1948. Its engine sat ahead of the rear axle. The production 356 moved the flat-four behind it. The Speedster seen here came later."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-rows",
+            "content": {
+              "eyebrow": "Contact sheet",
+              "title": "In the driver’s eyeline",
+              "paragraphs": [
+                {
+                  "text": "A closer look at the Porsche 356 in two photographs."
+                }
+              ],
+              "rows": [
+                {
+                  "title": "Three round instruments",
+                  "description": "The gauges sit close together under one shallow hood. A thin steering wheel leaves the numbers in view, with only the spokes passing through as the driver turns."
+                },
+                {
+                  "title": "A strip down the centre",
+                  "description": "Look at the narrow handle on the luggage lid. Its reflection draws a fine straight line down a panel that curves in every direction."
+                }
+              ]
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "Behind the lens",
+              "title": "At the garage door",
+              "paragraphs": [
+                {
+                  "text": "A side view explains why our photographer waited for the garage to close. Against a straight run of doors, the low windscreen and the small rise of the folded hood become the highest points on the car."
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "feature-steps",
+            "content": {
+              "eyebrow": "Archive notes",
+              "title": "356 at a glance",
+              "items": [
+                {
+                  "title": "1948",
+                  "description": "Model debut in the Porsche catalogue."
+                },
+                {
+                  "title": "Flat-four",
+                  "description": "Rear engine, rear-wheel drive."
+                },
+                {
+                  "title": "Speedster",
+                  "description": "Body style selected for our study of the Porsche 356."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "portrait"
+        ]
+      },
+      "label": "356",
+      "path": "356",
+      "title": "Registro — Porsche 356"
+    },
+    {
+      "components": [
+        "hero-basic",
+        "comparator-table",
+        "feature-cards-media",
+        "content-image-lead"
+      ],
+      "curated": {
+        "sections": [
+          {
+            "component": "hero-basic",
+            "content": {
+              "eyebrow": "Registro / Reference",
+              "title": "Side by side",
+              "description": "The E-Type carries its engine ahead of the driver. In the F40 it sits behind the seats. In the production 356 it hangs behind the rear axle.",
+              "proofItems": [],
+              "links": []
+            }
+          },
+          {
+            "component": "comparator-table",
+            "content": {
+              "title": "The specification sheet",
+              "description": "One example from each file. Dates refer to the first appearance of the model family.",
+              "plans": [
+                {
+                  "name": "F40",
+                  "links": []
+                },
+                {
+                  "name": "E-Type",
+                  "links": []
+                },
+                {
+                  "name": "356",
+                  "links": []
+                }
+              ],
+              "features": [
+                {
+                  "feature": "Make",
+                  "values": [
+                    {
+                      "label": "Ferrari"
+                    },
+                    {
+                      "label": "Jaguar"
+                    },
+                    {
+                      "label": "Porsche"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Debut",
+                  "values": [
+                    {
+                      "label": "1987"
+                    },
+                    {
+                      "label": "1961"
+                    },
+                    {
+                      "label": "1948"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Body",
+                  "values": [
+                    {
+                      "label": "Coupé"
+                    },
+                    {
+                      "label": "Roadster"
+                    },
+                    {
+                      "label": "Speedster"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Engine",
+                  "values": [
+                    {
+                      "label": "Twin-turbo V8"
+                    },
+                    {
+                      "label": "Straight-six"
+                    },
+                    {
+                      "label": "Flat-four"
+                    }
+                  ]
+                },
+                {
+                  "feature": "Position",
+                  "values": [
+                    {
+                      "label": "Mid"
+                    },
+                    {
+                      "label": "Front"
+                    },
+                    {
+                      "label": "Rear"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "component": "feature-cards-media",
+            "content": {
+              "eyebrow": "Look again",
+              "title": "Where the eye lands",
+              "items": [
+                {
+                  "title": "The Ferrari wing",
+                  "description": "A flat top edge cuts across the glass and the repeating slits in the engine cover.",
+                  "image": null
+                },
+                {
+                  "title": "The Jaguar bonnet",
+                  "description": "The centre rises to clear the top of the engine. Each side rolls away over a wheel.",
+                  "image": null
+                },
+                {
+                  "title": "The Porsche roof",
+                  "description": "With a steel roof in place, the coupé draws one long arc from the windscreen to the rear bumper.",
+                  "image": null
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "component": "content-image-lead",
+            "content": {
+              "eyebrow": "A note on editions",
+              "title": "One name, several shapes",
+              "paragraphs": [
+                {
+                  "text": "The 356 Speedster and closed coupé share a family name. Their roofs, screens and even the shape of the side windows tell different stories."
+                },
+                {
+                  "text": "Read the body row alongside the photographs. It names the version we chose to compare, while the files show a wider range."
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "unresolvedLinks": [],
+        "unresolvedActions": [],
+        "placeholderMedia": [
+          "studies"
+        ]
+      },
+      "label": "Compare",
+      "path": "compare",
+      "title": "Registro — Compare the collection"
+    }
+  ],
+  "revision": 1,
+  "slug": "classic-garage",
+  "summary": "A photographic sports car collection with a live showroom selector, three illustrated model files and a comparison sheet.",
+  "title": "Classic Garage",
+  "version": 1
+}

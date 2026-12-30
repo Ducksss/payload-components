@@ -1,0 +1,594 @@
+[data-template-theme='floral-studio'] {
+  --velours-plum: #24101f;
+  --velours-blush: #f4d9d2;
+  --velours-ivory: #fffbef;
+  --background: var(--velours-ivory);
+  --foreground: var(--velours-plum);
+  --muted-foreground: #5c454c;
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --brand: var(--foreground);
+  --border: #ceb6b7;
+  --radius: 0;
+  --velours-side: max(5vw, calc(50% - 48rem));
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  position: relative;
+  & a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  & a:focus-visible,
+  & input:focus-visible + span {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  & header,
+  & footer > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 2rem;
+    color: var(--velours-ivory);
+    background: var(--velours-plum);
+    padding: 1rem var(--velours-side);
+  }
+  & .velours-mark {
+    justify-self: start;
+    font:
+      400 2.3rem/1 var(--velours-serif),
+      Georgia,
+      serif;
+    letter-spacing: -0.045em;
+    gap: 0.6rem;
+  }
+  & nav {
+    display: flex;
+    gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    font-size: 0.94rem;
+  }
+  & nav a:is([aria-current], :hover),
+  & .velours-visit:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.5em;
+  }
+  & .velours-visit {
+    justify-self: end;
+    gap: 0.45rem;
+    font-size: 0.81rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  & footer {
+    background: var(--velours-plum);
+    color: var(--velours-ivory);
+    padding: 4rem var(--velours-side) 2rem;
+  }
+  & footer > div {
+    padding: 0;
+  }
+  & footer address {
+    font-style: normal;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-align: right;
+  }
+  & footer p {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #684655;
+    font-size: 0.8rem;
+  }
+
+  &[data-velours-page='album'] {
+    & header {
+      position: absolute;
+      inset: 0 0 auto;
+      background: transparent;
+      z-index: 3;
+    }
+    & main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & [data-template-canvas] {
+      display: contents;
+    }
+  }
+  & .velours-album,
+  & [data-template-section='plate'] {
+    grid-area: 1/1;
+  }
+  & .velours-album {
+    isolation: isolate;
+    position: relative;
+    min-height: clamp(46rem, 100svh, 65rem);
+    display: flex;
+    align-items: end;
+    color: var(--velours-ivory);
+    background: #1d0f1c;
+  }
+  & .velours-picture {
+    position: absolute;
+    inset: 0 0 0 20%;
+    z-index: -1;
+    & img {
+      object-fit: cover;
+      object-position: 60% 48%;
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, #1d0f1c, rgba(29, 15, 28, 0.71) 34%, rgba(40, 4, 21, 0.05) 64%),
+        linear-gradient(to top, #120611f2, #150716ba 14%, transparent 30%),
+        linear-gradient(to bottom, #140610d1, #140610a1 9%, transparent 22%);
+    }
+  }
+  & .velours-choice {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 var(--velours-side) 3.5rem;
+    border-top: 1px solid #fffbef66;
+    padding-top: 1.6rem;
+  }
+  & .velours-choice fieldset > div {
+    display: flex;
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+  & .velours-choice legend {
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    letter-spacing: 0.19em;
+    margin-bottom: 1rem;
+  }
+  & .velours-choice label {
+    position: relative;
+    display: flex;
+    cursor: pointer;
+  }
+  & .velours-choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & .velours-choice label > span {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+  & .velours-mini {
+    display: inline-block;
+    width: 3rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: center/cover;
+  }
+  & .velours-choice input:checked + span .velours-mini {
+    outline: 2px solid;
+    outline-offset: 3px;
+  }
+  & .velours-choice input:is(:hover, :checked) + span {
+    text-decoration: underline;
+    text-underline-offset: 0.33em;
+  }
+  & .velours-choice output {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 0.45rem;
+    font-size: 1rem;
+  }
+  & .velours-colours {
+    display: flex;
+    gap: 0.3rem;
+  }
+  & .velours-colours span {
+    height: 0.72rem;
+    width: 1.8rem;
+  }
+  & .velours-flower {
+    font:
+      400 clamp(2.3rem, 3.4vw, 4rem)/1.05 var(--velours-serif),
+      Georgia,
+      serif;
+    letter-spacing: -0.035em;
+  }
+  & [data-template-section] > [aria-hidden] > .rounded-frame {
+    padding: clamp(4rem, 7vw, 8rem) var(--velours-side);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  & [data-template-section='plate'] {
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    --foreground: var(--velours-ivory);
+    --muted-foreground: var(--foreground);
+    color: var(--foreground);
+    & > [aria-hidden] > .rounded-frame {
+      padding-block: 7rem 12.5rem;
+      overflow: visible;
+    }
+    & :is(.max-w-4xl, .max-w-3xl) {
+      max-width: none;
+      margin: 0;
+      gap: 0;
+    }
+    & .tracking-display {
+      font:
+        400 clamp(8rem, 16vw, 20rem)/0.92 var(--velours-serif),
+        Georgia,
+        serif;
+      letter-spacing: -0.056em;
+    }
+    & .tracking-eyebrow {
+      font:
+        400 clamp(3.2rem, 5.75vw, 7rem)/1 var(--velours-script),
+        cursive;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--velours-blush);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      transform: rotate(-7deg);
+      width: max-content;
+    }
+    & p {
+      margin-top: 1.7rem;
+      font-size: clamp(1rem, 1.42vw, 1.5rem);
+      max-width: 19em;
+      text-wrap: balance;
+      line-height: 1.55;
+    }
+  }
+}
+
+[data-template-theme='floral-studio'] {
+  & [data-tone='muted'] {
+    background: var(--velours-blush);
+  }
+  & [data-tone='contrast'] {
+    --background: var(--velours-plum);
+    --foreground: var(--velours-ivory);
+    --muted-foreground: #ead3d5;
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --border: #815863;
+    color: var(--foreground);
+    background: var(--background);
+  }
+  & [data-template-canvas] :is(.max-w-5xl, .max-w-6xl) {
+    max-width: none;
+  }
+  & [data-template-canvas] :is(.rounded-panel, .rounded-inset, .rounded-card) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  & [data-template-section]:not([data-template-section='plate']) {
+    & :is(.tracking-display, .tracking-title, .tracking-heading) {
+      font-family: var(--velours-serif), Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+    & .tracking-display {
+      font-size: clamp(3.4rem, 6.3vw, 7rem);
+    }
+    & .tracking-heading {
+      font-size: clamp(2.6rem, 4.4vw, 5.1rem);
+    }
+    & .tracking-title {
+      font-size: clamp(1.7rem, 2.2vw, 2.5rem);
+      line-height: 1.14;
+    }
+    & .tracking-eyebrow {
+      background: none;
+      border: 0;
+      padding: 0;
+      font:
+        400 clamp(2.5rem, 4.2vw, 4.75rem)/0.92 var(--velours-script),
+        cursive;
+      color: var(--foreground);
+      letter-spacing: 0;
+      text-transform: none;
+      overflow: visible;
+    }
+    & p {
+      font-size: clamp(1rem, 1.21vw, 1.25rem);
+      line-height: 1.7;
+      text-wrap: pretty;
+      max-width: 42em;
+    }
+    & .bg-muted.w-full {
+      background: var(--velours-image) var(--velours-focus, center) / cover no-repeat;
+    }
+    & .max-w-5xl.grid .bg-muted.w-full {
+      aspect-ratio: 4/5;
+    }
+    & .max-w-5xl.grid {
+      column-gap: clamp(3rem, 8vw, 9rem);
+    }
+    & blockquote {
+      padding: 1rem 0 0;
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+    & blockquote p {
+      font:
+        italic clamp(1.25rem, 1.75vw, 1.9rem)/1.42 Georgia,
+        serif;
+    }
+  }
+  & [data-template-section='pace'] {
+    --velours-image: url('/templates/floral-studio/peonies.webp');
+    --velours-focus: center 65%;
+  }
+  & [data-template-section='mirror'] {
+    --velours-image: url('/templates/floral-studio/salon.webp');
+  }
+  & [data-template-section='hand-tied'] {
+    --velours-image: url('/templates/floral-studio/bundle.webp');
+  }
+  & [data-template-section='calendar'] {
+    & .grid:nth-child(1) {
+      --velours-image: url('/templates/floral-studio/spring.webp');
+    }
+    & .grid:nth-child(2) {
+      --velours-image: url('/templates/floral-studio/summer.webp');
+    }
+    & .grid:nth-child(3) {
+      --velours-image: url('/templates/floral-studio/autumn.webp');
+    }
+    & .grid:nth-child(4) {
+      --velours-image: url('/templates/floral-studio/winter.webp');
+    }
+  }
+  & [data-template-section='quiet'] {
+    --velours-image: url('/templates/floral-studio/apricot.webp');
+    --velours-focus: center 74%;
+  }
+  & [data-template-section='supper'] {
+    --velours-image: url('/templates/floral-studio/evening.webp');
+    --velours-focus: center 70%;
+  }
+  & [data-template-section='conversation'] {
+    --velours-image: url('/templates/floral-studio/table.webp');
+    --velours-focus: center 75%;
+  }
+  & [data-template-section='ribbons'] {
+    --velours-image: url('/templates/floral-studio/archive.webp');
+  }
+  & [data-template-section='hands'] {
+    --velours-image: url('/templates/floral-studio/binding.webp');
+  }
+  & [data-template-section='day'] {
+    & .grid:nth-child(1) {
+      --velours-image: url('/templates/floral-studio/workroom.webp');
+    }
+    & .grid:nth-child(2) {
+      --velours-image: url('/templates/floral-studio/foliage.webp');
+    }
+    & .grid:nth-child(3) {
+      --velours-image: url('/templates/floral-studio/shadows.webp');
+      --velours-focus: center 40%;
+    }
+  }
+  & [data-template-section='week'] {
+    --velours-image: url('/templates/floral-studio/glass.webp');
+  }
+  & [data-template-section='courtyard'] {
+    --velours-image: url('/templates/floral-studio/workroom.webp');
+  }
+  & [data-template-section='sample'] {
+    --velours-image: url('/templates/floral-studio/meal.webp');
+  }
+  & :is([data-template-section='calendar'], [data-template-section='day']) {
+    & .max-w-5xl > .flex-col:first-child {
+      max-width: 46rem;
+    }
+    & .grid {
+      gap: clamp(2rem, 5vw, 7rem);
+    }
+    & .grid:nth-child(even) > .rounded-card {
+      order: 2;
+    }
+    & .grid:nth-child(even) > .flex-col {
+      padding-left: 9%;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  [data-template-theme='floral-studio'] {
+    & header,
+    & footer > div {
+      grid-template-columns: auto 1fr;
+    }
+    & nav {
+      justify-self: end;
+    }
+    & .velours-visit {
+      display: none;
+    }
+    & footer address {
+      grid-column: 1/-1;
+      text-align: left;
+    }
+    & .velours-choice label > span {
+      flex-direction: column;
+      font-size: 0.86rem;
+    }
+    & .velours-mini {
+      width: 2.6rem;
+    }
+    & .velours-choice output {
+      align-self: center;
+    }
+    &
+      [data-template-section]:not([data-template-section='plate'])
+      .max-w-5xl.grid
+      .bg-muted.w-full {
+      aspect-ratio: 1/1;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  [data-template-theme='floral-studio'] {
+    --velours-side: 5vw;
+    & header,
+    & footer > div {
+      grid-template-columns: 100%;
+      justify-items: center;
+      padding-block: 0.5rem;
+      gap: 0.25rem;
+    }
+    & .velours-mark {
+      justify-self: center;
+      font-size: 1.8rem;
+      gap: 0.5rem;
+    }
+    & .velours-mark svg {
+      width: 2rem;
+      height: 2rem;
+    }
+    & nav {
+      justify-content: space-between;
+      justify-self: center;
+      max-width: 29rem;
+      width: 100%;
+      gap: 0.2rem;
+      font-size: clamp(0.77rem, 3.5vw, 1rem);
+    }
+    & footer address,
+    & footer p {
+      text-align: center;
+    }
+    & footer {
+      padding-top: 1.5rem;
+    }
+    & .velours-album {
+      min-height: clamp(max(46rem, 38rem + 25vw), 100svh, 58rem);
+    }
+    & .velours-album[data-flower='summer'] img {
+      object-position: 43% center;
+    }
+    & .velours-album[data-flower='autumn'] img {
+      object-position: 46% center;
+    }
+    & .velours-picture {
+      inset: 0;
+      & img {
+        object-position: 60% center;
+      }
+      &::after {
+        background: linear-gradient(
+          to bottom,
+          #150716e8 1%,
+          #1d0f1c99 32%,
+          #1d0f1cb5 46%,
+          #1d0f1c33 55%,
+          #150716df 71%,
+          #1d0f1c
+        );
+      }
+    }
+    & [data-template-section='plate'] {
+      align-self: start;
+      text-align: center;
+      & > [aria-hidden] > .rounded-frame {
+        padding-block: clamp(8.6rem, 18svh, 10rem) 0;
+      }
+      & .tracking-display {
+        font-size: min(26.5vw, 9.5rem);
+      }
+      & .tracking-eyebrow {
+        font-size: 3.8rem;
+        align-self: center;
+      }
+      & p {
+        font-size: 1rem;
+        max-width: 17em;
+        align-self: center;
+        margin-top: 1.2rem;
+      }
+    }
+    & .velours-choice {
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 4.5rem;
+      padding: 0;
+      border-top: none;
+    }
+    & .velours-choice output {
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+    }
+    & .velours-flower {
+      font-size: 2.45rem;
+    }
+    & .velours-colours span {
+      width: 1.65rem;
+      height: 0.45rem;
+    }
+    & .velours-choice fieldset {
+      width: 100%;
+      max-width: 24rem;
+    }
+    & .velours-choice legend {
+      width: 100%;
+      text-align: center;
+      border-top: 1px solid #fffbef70;
+      padding-top: 1rem;
+    }
+    & .velours-choice fieldset > div {
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    & .velours-choice label > span {
+      min-width: 3.7rem;
+      gap: 0.6rem;
+    }
+    &
+      [data-template-section]:not([data-template-section='plate'])
+      > [aria-hidden]
+      > .rounded-frame {
+      padding-block: 3.2rem;
+    }
+    & [data-template-section]:not([data-template-section='plate']) .tracking-display {
+      font-size: clamp(2.65rem, 11vw, 3.8rem);
+    }
+    & [data-template-section]:not([data-template-section='plate']) .bg-muted.w-full {
+      aspect-ratio: 4/3;
+    }
+    & :is([data-template-section='calendar'], [data-template-section='day']) {
+      & .grid:nth-child(even) > .rounded-card {
+        order: initial;
+      }
+      & .grid:nth-child(even) > .flex-col {
+        padding-left: 0;
+      }
+    }
+  }
+}

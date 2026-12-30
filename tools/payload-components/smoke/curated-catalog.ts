@@ -166,7 +166,7 @@ async function verify(cwd: string, data: Snapshot) {
 }
 
 async function smoke() {
-  assert(templateShowcases.flatMap((template) => template.pages).length >= 125)
+  assert(templateShowcases.flatMap((template) => template.pages).length >= 150)
   const root = await mkdtemp(path.join(tmpdir(), 'payload-components-catalog-'))
   const projectName = 'catalog-website'
   const cwd = path.join(root, projectName)

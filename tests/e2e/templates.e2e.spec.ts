@@ -60,6 +60,106 @@ function switcherButton(page: Page, label: string) {
 test.beforeEach(async ({ context }) => grantConsent(context))
 
 test.describe('Template interactions', () => {
+  test('the garage opens the file for the selected car', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(baseURL + templatePreviewHref('classic-garage'))
+    const ferrari = page.getByRole('radio', { name: 'Ferrari F40' })
+    await expect(ferrari).toBeChecked()
+    const porsche = page.getByRole('radio', { name: 'Porsche 356' })
+    await porsche.check()
+    await expect(page.getByRole('link', { name: 'Open Porsche 356 file' })).toHaveAttribute(
+      'href',
+      templatePreviewHref('classic-garage', '356'),
+    )
+    await porsche.press('ArrowLeft')
+    await expect(page.getByRole('radio', { name: 'Jaguar E-Type' })).toBeChecked()
+    await expect(page.getByText('Straight-six', { exact: true })).toBeVisible()
+    const file = page.getByRole('link', { name: 'Open Jaguar E-Type file' })
+    const href = templatePreviewHref('classic-garage', 'e-type')
+    await expect(file).toHaveAttribute('href', href)
+    await file.click()
+    await expect(page).toHaveURL(baseURL + href)
+    await expect(page.locator('h1')).toContainText('E-Type')
+  })
+
+  test('the flower album changes the featured stems and photograph together', async ({ page }) => {
+    await page.goto(baseURL + templatePreviewHref('floral-studio'))
+    const album = page.getByRole('region', { name: 'Seasonal flower album' })
+    const caption = album.getByRole('status')
+    await expect(caption).toContainText('Garden rose')
+    await album.getByRole('radio', { name: 'Summer' }).press('ArrowRight')
+    await expect(album.getByRole('radio', { name: 'Autumn' })).toBeChecked()
+    await expect(caption).toContainText('Apricot dahlia')
+    await expect(caption).toContainText('Copper beech and rose hips')
+    await expect(album.getByRole('img')).toHaveAttribute(
+      'src',
+      '/templates/floral-studio/autumn.webp',
+    )
+  })
+
+  test('type specimens respond to text, size and weight and reset together', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 })
+    await page.goto(baseURL + templatePreviewHref('type-foundry'))
+    const input = page.getByRole('textbox', { name: 'Sample text' })
+    const size = page.getByRole('slider', { name: 'Size' })
+    const weight = page.getByRole('slider', { name: 'Weight' })
+    const sample = page.locator('[data-type-sample]')
+    const line = 'Waterproof & windproof'
+    await input.fill(line)
+    await expect(sample).toHaveText(line)
+    const initial = await sample.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+    await size.press('End')
+    await expect(size).toHaveValue('160')
+    await expect
+      .poll(() => sample.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)))
+      .toBeGreaterThan(initial)
+    await weight.press('Home')
+    await expect(sample).toHaveCSS('font-weight', '200')
+    await expectNoHorizontalOverflow(page, 'type tester at maximum size')
+    await page.getByRole('button', { name: 'Reset' }).click()
+    await expect(input).toHaveValue('Ag&?')
+    await expect(size).toHaveValue('100')
+    await expect(weight).toHaveValue('800')
+    await expect(sample).toHaveText('Ag&?')
+    await expect(sample).toHaveCSS('font-weight', '800')
+  })
+
+  test('recipe quantities scale while checked ingredients stay checked', async ({ page }) => {
+    await page.goto(baseURL + templatePreviewHref('recipe-journal', 'pasta'))
+    await page.getByRole('link', { name: 'Get cooking' }).click()
+    await expect(page.getByRole('region', { name: 'Ingredients' })).toBeInViewport()
+    const ingredient = page.getByRole('checkbox', { name: /spaghetti/i })
+    const less = page.getByRole('button', { name: 'Decrease servings' })
+    const more = page.getByRole('button', { name: 'Increase servings' })
+    await expect(ingredient).toHaveAccessibleName(/spaghetti.*180\s*g/i)
+    await ingredient.press('Space')
+    await more.click()
+    await expect(ingredient).toHaveAccessibleName(/spaghetti.*270\s*g/i)
+    await expect(ingredient).toBeChecked()
+    await less.click()
+    await less.click()
+    await expect(less).toBeDisabled()
+    await expect(ingredient).toHaveAccessibleName(/spaghetti.*90\s*g/i)
+  })
+
+  test('surf experience leads to the corresponding lesson', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const href = (path = '') => templatePreviewHref('surf-school', path)
+    await page.goto(baseURL + href())
+    const finder = page.getByRole('region', { name: 'Lesson finder' })
+    await page.getByRole('link', { name: 'Find my lesson' }).click()
+    await expect(finder).toBeInViewport()
+    const match = finder.getByRole('link')
+    await expect(match).toHaveAttribute('href', href('lessons'))
+    await finder.getByRole('radio', { name: 'First time' }).press('ArrowRight')
+    await expect(match).toHaveText('Next set')
+    await expect(match).toHaveAttribute('href', href('coaching'))
+    await finder.getByRole('radio', { name: 'I can stand up' }).press('ArrowRight')
+    await expect(match).toHaveText('Dawn club')
+    await match.click()
+    await expect(page).toHaveURL(baseURL + href('weekends'))
+  })
+
   test('cinema dates change screening times and the dialog returns focus', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(baseURL + templatePreviewHref('cinema-program'))

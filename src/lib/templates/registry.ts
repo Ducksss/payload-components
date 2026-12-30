@@ -5,6 +5,7 @@ import { architectureOfficeTemplate } from './architecture-office'
 import { ceramicsShopTemplate } from './ceramics-shop'
 import { cinemaProgramTemplate } from './cinema-program'
 import { civicCouncilTemplate } from './civic-council'
+import { classicGarageTemplate } from './classic-garage'
 import { templateBlockSetCommand } from './commands'
 import { commerceBrandTemplate } from './commerce-brand'
 import { developerToolsTemplate } from './developer-tools'
@@ -13,6 +14,7 @@ import { educationCourseTemplate } from './education-course'
 import { eventConferenceTemplate } from './event-conference'
 import { fashionLabelTemplate } from './fashion-label'
 import { fintechTrustTemplate } from './fintech-trust'
+import { floralStudioTemplate } from './floral-studio'
 import { healthcareClinicTemplate } from './healthcare-clinic'
 import { hotelRetreatTemplate } from './hotel-retreat'
 import { marketplaceWholesaleTemplate } from './marketplace-wholesale'
@@ -22,14 +24,22 @@ import { outdoorAdventureTemplate } from './outdoor-adventure'
 import { petCareTemplate } from './pet-care'
 import { portfolioSoloTemplate } from './portfolio-solo'
 import { realEstateListingTemplate } from './real-estate-listing'
+import { recipeJournalTemplate } from './recipe-journal'
 import { restaurantBistroTemplate } from './restaurant-bistro'
 import { runningClubTemplate } from './running-club'
 import { saasLaunchTemplate } from './saas-launch'
+import { surfSchoolTemplate } from './surf-school'
 import { tradeServiceTemplate } from './trade-service'
+import { typeFoundryTemplate } from './type-foundry'
 
 /* Canonical, curated order for /templates. Definitions stay pure data; React
  * lookups (demo twins, shells) live in src/components/site/templates/. */
 export const templateShowcases: readonly TemplateShowcase[] = [
+  classicGarageTemplate,
+  floralStudioTemplate,
+  typeFoundryTemplate,
+  recipeJournalTemplate,
+  surfSchoolTemplate,
   outdoorAdventureTemplate,
   petCareTemplate,
   developerToolsTemplate,

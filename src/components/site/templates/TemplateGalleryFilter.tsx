@@ -60,9 +60,9 @@ const ALL = 'all'
 const categoriesFor = (key: string): readonly string[] =>
   Object.hasOwn(jobs, key) ? jobs[key as keyof typeof jobs] : [key]
 
-/* Quick and confident — this is a catalog, not a splash screen. Six cards at
-   45ms apart on a near-critically-damped spring: the last one starts at 225ms
-   and the whole set is settled inside ~500ms (measured in Chromium). */
+// Stagger just the first two desktop rows. The rest should already be settled
+// when someone scrolls directly to a later template in the growing catalog.
+const STAGGER_LIMIT = 5
 const STAGGER_STEP = 0.045
 const ENTER_SPRING = { damping: 26, mass: 0.6, stiffness: 340, type: 'spring' } as const
 const LAYOUT_SPRING = { damping: 30, mass: 0.9, stiffness: 280, type: 'spring' } as const
@@ -275,7 +275,10 @@ export function TemplateGalleryFilter({
                 transition={
                   reduceMotion
                     ? INSTANT
-                    : { ...ENTER_SPRING, delay: interacted ? 0 : index * STAGGER_STEP }
+                    : {
+                        ...ENTER_SPRING,
+                        delay: interacted ? 0 : Math.min(index, STAGGER_LIMIT) * STAGGER_STEP,
+                      }
                 }
               >
                 {item.card}

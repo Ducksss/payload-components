@@ -4,11 +4,17 @@ import { expect, test } from '@playwright/test'
 import { componentEntries } from '../../src/lib/component-catalog'
 import { parseRecipe } from '../../src/lib/install-recipe'
 import { templatePreviewHref, templateShowcases } from '../../src/lib/templates/registry'
+import { templateCategoryGroups } from '../../src/lib/templates/types'
 import { themeCSS } from '../../tools/payload-components/theme-css'
 import { grantConsent } from './support/consent'
 import { expectNoHorizontalOverflow } from './support/horizontal-overflow'
 
 const base = `http://localhost:${process.env.E2E_PORT ?? '3100'}`
+
+function groupSize(group: keyof typeof templateCategoryGroups) {
+  const categories: readonly string[] = templateCategoryGroups[group]
+  return templateShowcases.filter((template) => categories.includes(template.category)).length
+}
 
 for (const width of [390, 1280]) {
   test(`exported CSS and pinned recipe match catalog choices at ${width}px`, async ({
@@ -86,10 +92,10 @@ for (const width of [390, 1280]) {
         .getByRole('combobox', { name: 'Filter concepts by category' })
         .selectOption('creative')
     }
-    await expect(page.locator('main article')).toHaveCount(5)
+    await expect(page.locator('main article')).toHaveCount(groupSize('creative'))
     await expect(page).toHaveURL(/category=creative/)
     await page.reload()
-    await expect(page.locator('main article')).toHaveCount(5)
+    await expect(page.locator('main article')).toHaveCount(groupSize('creative'))
     await page.goto(`${base}/templates?category=restaurant`)
     await expect(page.locator('main article')).toHaveCount(1)
     await expect(page.locator('main article')).toContainText('Restaurant Bistro')
@@ -103,7 +109,7 @@ test('template search combines brand, industry and category and clears without l
   await page.goto(`${base}/templates?category=business`)
   const search = page.getByRole('searchbox', { name: 'Search templates' })
   const results = page.locator('main article')
-  await expect(results).toHaveCount(7)
+  await expect(results).toHaveCount(groupSize('business'))
   await search.fill('  restaurant   TANSY ')
   await expect(results).toHaveCount(1)
   const card = results.first()
@@ -132,14 +138,18 @@ test('gallery groups and industry filters lead to the expected previews', async 
   const gallery = page.locator('main article')
   const previews = gallery.locator('a[href$="/preview"]')
   const all: string[] = []
-  for (const [group, count, examples] of [
-    ['business', 7, ['hotel-retreat', 'outdoor-adventure', 'pet-care']],
-    ['creative', 5, ['architecture-office', 'editorial-magazine']],
-    ['community', 6, ['running-club', 'cinema-program']],
-    ['products', 7, ['fashion-label', 'developer-tools', 'ceramics-shop']],
+  for (const [group, examples] of [
+    [
+      'business',
+      ['hotel-retreat', 'outdoor-adventure', 'pet-care', 'floral-studio', 'surf-school'],
+    ],
+    ['creative', ['architecture-office', 'editorial-magazine', 'classic-garage']],
+    ['products', ['fashion-label', 'developer-tools', 'ceramics-shop', 'type-foundry']],
+    ['community', ['running-club', 'cinema-program', 'recipe-journal']],
   ] as const) {
     await filter.selectOption(group)
-    await expect(previews).toHaveCount(count)
+    await expect(previews).toHaveCount(groupSize(group))
+    await expect(gallery.locator(`a[href="${templatePreviewHref(examples[0])}"]`)).toBeVisible()
     const shown = await previews.evaluateAll((links) =>
       links.map((link) => link.getAttribute('href')!),
     )
@@ -160,6 +170,10 @@ test('gallery groups and industry filters lead to the expected previews', async 
   }
   await filter.selectOption('all')
   const search = page.getByRole('searchbox', { name: 'Search templates' })
+  // This dish appears in a recipe title, outside the brand and navigation labels.
+  await search.fill('burst tomato spaghetti')
+  await expect(gallery).toHaveCount(1)
+  await expect(previews).toHaveAttribute('href', templatePreviewHref('recipe-journal'))
   await search.fill('grooming')
   await expect(gallery).toHaveCount(1)
   await expect(previews).toHaveAttribute('href', templatePreviewHref('pet-care'))

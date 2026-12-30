@@ -1,0 +1,687 @@
+[data-template-theme='type-foundry'] {
+  --sb-ink: #11110f;
+  --sb-paper: #f8f8f3;
+  --sb-lemon: #edff29;
+  --sb-lilac: #c0b1ff;
+  --sb-orange: #ff5e2d;
+  --sb-edge: clamp(1rem, 3.6vw, 5rem);
+  --sb-letters: var(--font-unbounded), sans-serif;
+  --sb-data: var(--font-geist-mono), monospace;
+  --background: var(--sb-paper);
+  --foreground: var(--sb-ink);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --muted-foreground: #393937;
+  --muted: #ebece6;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --brand: var(--foreground);
+  --border: #a2a29f;
+  --ring: var(--foreground);
+  --radius: 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+
+  :is(a, button, input, .sb-proof):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  .sb-header,
+  .sb-footer {
+    color: var(--sb-paper);
+    background: var(--sb-ink);
+    padding-inline: var(--sb-edge);
+  }
+  .sb-header,
+  .sb-mark,
+  .sb-stamp,
+  nav,
+  nav a {
+    display: flex;
+    align-items: center;
+  }
+  .sb-header {
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.9rem;
+  }
+  .sb-mark,
+  .sb-stamp {
+    gap: 0.4em;
+    font: 700 1.6rem/1.05 var(--sb-letters);
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+  }
+  .sb-mark svg,
+  .sb-stamp svg {
+    width: 1.6em;
+    color: var(--sb-lemon);
+  }
+  nav {
+    gap: clamp(1.2rem, 3vw, 3.5rem);
+  }
+  nav a {
+    min-height: 2.75rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  nav a[aria-current],
+  nav a:hover {
+    color: var(--sb-lemon);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .sb-footer {
+    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+    border-top: 1px solid #5c5c5a;
+  }
+  .sb-stamp {
+    font-size: 8.15vw;
+    color: var(--sb-lemon);
+  }
+  .sb-footer nav {
+    margin-block: 2rem;
+  }
+  .sb-credits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+    border-top: 1px solid #5c5c5a;
+    padding-top: 1.4rem;
+  }
+  .sb-credits a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 775px) {
+    .sb-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+      padding-top: 1rem;
+    }
+    .sb-mark {
+      font-size: 1.3rem;
+      justify-self: start;
+    }
+    nav {
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: clamp(0.82rem, 3.7vw, 1rem);
+    }
+    .sb-footer nav {
+      margin-block: 1rem;
+    }
+    .sb-credits {
+      display: grid;
+    }
+  }
+}
+
+/* A real proof sheet. The cap and baseline registers leave the actual
+   letterforms clear. The paper scrolls independently for long settings. */
+[data-template-theme='type-foundry'] .sb-tester {
+  background: var(--sb-lemon);
+  .sb-key {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    padding: clamp(1.4rem, 2vw, 2.2rem) var(--sb-edge) 0;
+  }
+  h2 {
+    font: 500 clamp(1.5rem, 2.7vw, 3.2rem)/1.1 var(--sb-letters);
+    letter-spacing: -0.05em;
+    margin-right: auto;
+  }
+  .sb-key span {
+    text-transform: uppercase;
+    font: 500 0.86rem/1 var(--sb-data);
+  }
+  .sb-sheet {
+    padding: clamp(2.2rem, 4vw, 5rem) var(--sb-edge);
+  }
+  .sb-ticks {
+    height: 10px;
+    background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 1%);
+    border-right: 1px solid;
+    border-top: 1px solid;
+  }
+  .sb-ticks:last-child {
+    transform: scaleY(-1);
+  }
+  .sb-proof {
+    container-type: inline-size;
+    min-height: 24vw;
+    max-height: max(62svh, 31vw);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .sb-proof:focus-visible {
+    outline-offset: -0.25rem;
+  }
+  [data-type-sample] {
+    margin-block: auto;
+    padding-block: 0.025em 0.145em;
+    text-align: center;
+    font-family: var(--sb-letters);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    white-space: break-spaces;
+    overflow-wrap: anywhere;
+  }
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) auto;
+    border-block: 1px solid;
+    background: var(--sb-paper);
+  }
+  form > div {
+    min-width: 0;
+    padding: 1.4rem var(--sb-edge);
+    border-right: 1px solid;
+  }
+  .sb-slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+  form label {
+    font-weight: 550;
+    letter-spacing: -0.022em;
+    font-size: 1rem;
+  }
+  .sb-slider span {
+    font: 500 1rem/1.45 var(--sb-data);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    height: 2.8rem;
+    border-radius: 0;
+    display: block;
+    color: var(--sb-ink);
+  }
+  input[type='text'] {
+    font: 550 1.3rem/1.2 var(--sb-letters);
+    letter-spacing: -0.035em;
+    border-bottom: 1px solid;
+  }
+  input[type='range'] {
+    appearance: none;
+    grid-column: 1/-1;
+    cursor: ew-resize;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--sb-ink);
+    border-radius: 50%;
+  }
+  input[type='range']::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--sb-ink);
+    border-radius: 50%;
+    border: 0;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--sb-edge);
+    gap: 0.65rem;
+    font-size: 1rem;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--sb-lemon);
+    background: var(--sb-ink);
+  }
+  button:focus-visible {
+    outline-offset: -5px;
+  }
+  @media (max-width: 775px) {
+    .sb-key {
+      gap: 0.5rem;
+    }
+    .sb-key span {
+      font-size: 0.75rem;
+    }
+    .sb-key span:first-of-type {
+      display: none;
+    }
+    .sb-sheet {
+      padding-block: 2.2rem;
+    }
+    .sb-proof {
+      min-height: 44vw;
+    }
+    .sb-ticks {
+      background-size: 200%;
+      height: 7px;
+    }
+    form {
+      grid-template-columns: 50% minmax(0, 1fr) auto;
+    }
+    form > div {
+      padding: 1rem var(--sb-edge);
+    }
+    .sb-text {
+      grid-column: 1/3;
+      border-bottom: 1px solid;
+    }
+    button {
+      grid-column: 3;
+      grid-row: 1;
+      border-bottom: 1px solid;
+    }
+    .sb-slider:nth-child(3) {
+      grid-column: 2/-1;
+      border-right: none;
+    }
+    .sb-slider {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* The section twins supply all the editable words. The proof sheets keep
+   their hard edges and left alignment throughout the inside pages. */
+[data-template-theme='type-foundry'] :where([data-template-canvas]) {
+  --sb-orbit: url('/templates/type-foundry/orbit.svg');
+  --sb-sorts: url('/templates/type-foundry/sorts.svg');
+  --sb-fold: url('/templates/type-foundry/fold.svg');
+  --sb-relay: url('/templates/type-foundry/relay.svg');
+  [data-template-section] {
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --brand: var(--foreground);
+    background: var(--background);
+    color: var(--foreground);
+    border-bottom: 1px solid var(--sb-ink);
+  }
+  [data-template-section] > [aria-hidden] > div {
+    padding: clamp(3rem, 6.4vw, 7rem) var(--sb-edge);
+    background: none;
+    border-radius: 0;
+    border: 0;
+  }
+  [data-tone='muted'] {
+    --background: var(--sb-lemon);
+    --border: #767d30;
+    --muted-foreground: var(--sb-ink);
+  }
+  [data-tone='contrast'] {
+    --foreground: var(--sb-paper);
+    --background: var(--sb-ink);
+    --muted-foreground: #d3d3ce;
+    --border: #767670;
+  }
+  .max-w-5xl,
+  .max-w-6xl {
+    max-width: 92rem;
+  }
+  .tracking-display {
+    font: 500 clamp(2rem, 4.8vw, 5.1rem)/1.03 var(--sb-letters);
+    letter-spacing: -0.061em;
+    overflow-wrap: anywhere;
+  }
+  .rounded-full.tracking-eyebrow {
+    padding: 0;
+    border: none;
+    background: none;
+    font: 500 0.8rem/1.4 var(--sb-data);
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    white-space: normal;
+    color: var(--foreground);
+  }
+  [data-slot='card'] {
+    box-shadow: none;
+    background: none;
+    border: none;
+    padding: 0;
+    gap: 0;
+    border-radius: 0;
+    color: var(--foreground);
+  }
+  [data-slot='card-header'],
+  [data-slot='card-content'] {
+    padding: 1.1rem 0 0;
+  }
+  [data-slot='card-title'],
+  .tracking-heading {
+    font: 520 clamp(1.25rem, 2.1vw, 2.3rem)/1.1 var(--sb-letters);
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+  }
+  [data-slot='card-description'],
+  .text-start + .text-sm {
+    font-size: 1.025rem;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+  .text-start.tracking-title {
+    font-weight: 600;
+    font-size: 1.16rem;
+    letter-spacing: -0.025em;
+  }
+  .rounded-panel,
+  .rounded-card {
+    border: none;
+    border-radius: 0;
+  }
+  .rounded-panel > .bg-muted,
+  .rounded-card > .bg-muted,
+  .aspect-video {
+    background: var(--sb-art) center / cover;
+  }
+  span.h-10.rounded-md {
+    padding-inline: 1.4rem;
+    height: 3.1rem;
+    border-radius: 0;
+    font-weight: 600;
+  }
+  [data-template-section='introduction'] > [aria-hidden] > div {
+    padding-block: clamp(2.5rem, 4.5vw, 5rem);
+  }
+  [data-template-section='studies'] [data-slot='card']:first-child,
+  [data-template-section='fold'],
+  [data-template-section='process'] .grid:nth-child(2) {
+    --sb-art: var(--sb-fold);
+  }
+  [data-template-section='studies'] [data-slot='card']:last-child,
+  [data-template-section='relay'],
+  [data-template-section='process'] .grid:last-child {
+    --sb-art: var(--sb-relay);
+  }
+  [data-template-section='art-credit'],
+  [data-template-section='process'] .grid:first-child {
+    --sb-art: var(--sb-orbit);
+  }
+  [data-template-section='proof-note'],
+  [data-template-section='studio-cover'] {
+    --sb-art: var(--sb-sorts);
+  }
+  [data-template-section='studies'] .aspect-video > div {
+    display: none;
+  }
+  [data-template-section='studies'] .aspect-video {
+    aspect-ratio: 4/3;
+    border: none;
+  }
+  [data-template-section='studies'] .max-w-3xl {
+    max-width: none;
+  }
+  [data-template-section='studies'] [data-slot='card-description'] {
+    max-width: 38rem;
+  }
+  :is([data-template-section='method'], [data-template-section='file-credit']) {
+    [data-slot='card'] {
+      border-top: 1px solid var(--border);
+    }
+    .size-9 {
+      background: none;
+      color: var(--sb-lemon);
+      height: auto;
+      width: auto;
+      justify-content: flex-start;
+      padding-block: 0.5rem 1.5rem;
+      font: 300 clamp(3rem, 6vw, 6.4rem)/1 var(--sb-letters);
+      letter-spacing: -0.065em;
+    }
+    .size-9::before {
+      content: '0';
+    }
+  }
+  blockquote {
+    padding: 1.4rem 0 0;
+    border: none;
+    border-top: 1px solid currentColor;
+  }
+  blockquote p {
+    font: 400 clamp(1.3rem, 2.2vw, 2.3rem)/1.23 var(--sb-letters);
+    letter-spacing: -0.045em;
+  }
+  cite {
+    font: 500 0.8rem/1.35 var(--sb-data);
+    text-transform: uppercase;
+  }
+  @media (max-width: 540px) {
+    .tracking-display {
+      font-size: clamp(1.75rem, 7.9vw, 2.5rem);
+    }
+  }
+}
+
+/* Three title sheets. The displayed strings come from the hero block. */
+[data-template-theme='type-foundry'] :where([data-template-canvas]) {
+  :is(
+    [data-template-section='glyph-cover'],
+    [data-template-section='work-cover'],
+    [data-template-section='credits-cover']
+  ) {
+    .max-w-4xl,
+    .max-w-3xl {
+      max-width: none;
+    }
+    .max-w-3xl {
+      gap: clamp(1.75rem, 4vw, 5rem);
+    }
+    .tracking-display {
+      font-size: 14vw;
+      font-weight: 780;
+      letter-spacing: -0.07em;
+      white-space: nowrap;
+    }
+    p {
+      font-size: clamp(1.05rem, 1.55vw, 1.65rem);
+      line-height: 1.38;
+      letter-spacing: -0.022em;
+      text-wrap: pretty;
+    }
+  }
+  [data-template-section='glyph-cover'] .tracking-display {
+    font-size: 18vw;
+    color: var(--sb-lemon);
+    font-weight: 370;
+    letter-spacing: -0.045em;
+  }
+  [data-template-section='credits-cover'] .tracking-display {
+    font-size: 11.3vw;
+  }
+  [data-template-section='work-cover'] {
+    --background: var(--sb-lilac);
+    .tracking-display {
+      font-size: 16vw;
+    }
+    .max-w-3xl {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    p {
+      max-width: 23em;
+      color: var(--foreground);
+      padding-bottom: 1vw;
+    }
+    @media (max-width: 940px) {
+      .max-w-3xl {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  }
+}
+
+/* A glyph sheet carries its own alphabet, figures, and accented pairs.
+   Allow breaks between letters at any zoom level. */
+[data-template-theme='type-foundry'] :where([data-template-canvas]) {
+  :is(
+    [data-template-section='capitals'],
+    [data-template-section='numbers'],
+    [data-template-section='accents']
+  ) {
+    .max-w-5xl {
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .max-w-5xl > .gap-4 {
+      flex-flow: row wrap;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .tracking-display {
+      font-size: clamp(1.1rem, 2vw, 2.4rem);
+      letter-spacing: -0.04em;
+    }
+    p {
+      border-top: 1px solid currentColor;
+      padding-top: 0.25em;
+      font: 500 clamp(2.25rem, 5.2vw, 8rem)/1.14 var(--sb-letters);
+      letter-spacing: -0.04em;
+      color: var(--foreground);
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    p:nth-child(2) {
+      font-weight: 300;
+    }
+  }
+  [data-template-section='accents'] {
+    --background: var(--sb-lilac);
+  }
+  [data-template-section='numbers'] p:first-child {
+    font-size: 10.5vw;
+    font-weight: 800;
+  }
+  [data-template-section='comparisons'] [data-slot='card-title'] {
+    color: var(--sb-lemon);
+    font-size: clamp(3rem, 4vw, 5rem);
+  }
+  :is([data-template-section='comparisons'], [data-template-section='editors']) [data-slot='card'] {
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* The printing programme, the radio poster and the studio monogram. */
+[data-template-theme='type-foundry'] :where([data-template-canvas]) {
+  :is(
+      [data-template-section='fold'],
+      [data-template-section='relay'],
+      [data-template-section='studies']
+    )
+    :is(.rounded-panel, .aspect-video) {
+    container-type: inline-size;
+    position: relative;
+  }
+  [data-template-section='fold'] .rounded-panel::after,
+  [data-template-section='studies'] [data-slot='card']:first-child .aspect-video::after {
+    content: 'Fold/03';
+    position: absolute;
+    right: 34%;
+    bottom: 35%;
+    transform: rotate(-20deg);
+    transform-origin: right center;
+    font: 540 5.3cqi/1 var(--sb-letters);
+    letter-spacing: -0.045em;
+    color: var(--sb-ink);
+  }
+  [data-template-section='relay'] .rounded-panel::before,
+  [data-template-section='studies'] [data-slot='card']:last-child .aspect-video::before {
+    content: 'Relay FM';
+    position: absolute;
+    top: 8%;
+    right: 5%;
+    font: 900 8.9cqi/1 var(--sb-letters);
+    letter-spacing: -0.065em;
+    color: var(--sb-ink);
+  }
+  [data-template-section='relay'] .rounded-panel::after,
+  [data-template-section='studies'] [data-slot='card']:last-child .aspect-video::after {
+    content: '87.6';
+    position: absolute;
+    bottom: 6%;
+    left: 5%;
+    font: 650 14cqi/1 var(--sb-letters);
+    letter-spacing: -0.065em;
+    color: var(--sb-ink);
+  }
+  @media (min-width: 1024px) {
+    [data-template-section='relay'] .rounded-panel {
+      order: 2;
+    }
+  }
+  [data-template-section='studio-cover'] {
+    --background: var(--sb-lilac);
+    .max-w-5xl {
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3vw;
+    }
+    .max-w-5xl > * {
+      width: 50%;
+    }
+    .max-w-5xl > .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .tracking-display {
+      font-size: clamp(4rem, 8vw, 8rem);
+      font-weight: 740;
+    }
+    .bg-muted {
+      aspect-ratio: 4/3;
+    }
+    p {
+      max-width: 28rem;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+    @media (max-width: 820px) {
+      .max-w-5xl {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .max-w-5xl > * {
+        width: 100%;
+      }
+      .tracking-display {
+        font-size: 12.5vw;
+      }
+    }
+  }
+  [data-template-section='process'] {
+    .max-w-5xl > .gap-12 {
+      gap: 1.7rem;
+    }
+    .grid {
+      grid-template-columns: minmax(6rem, 22%) minmax(0, 1fr);
+      gap: clamp(1.3rem, 3vw, 3rem);
+      align-items: center;
+      border-top: 1px solid;
+      padding-top: 1.7rem;
+    }
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}

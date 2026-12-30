@@ -165,9 +165,9 @@ describe('curated template content', () => {
       }
       expect(selectTemplatePages(manifest, undefined, true)).toBe(manifest)
     }
-    expect(eligible).toBe(125)
+    expect(eligible).toBe(150)
     expect(new Set(placements).size).toBe(41)
-    expect(placements).toHaveLength(678)
+    expect(placements).toHaveLength(789)
   })
 
   it('rejects a future incomplete projection for both a single page and a full template', async () => {

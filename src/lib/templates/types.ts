@@ -34,10 +34,29 @@ import type {
 export type TemplateStatus = 'concept'
 /* Every industry must be reachable from one of the gallery's browsing groups. */
 export const templateCategoryGroups = {
-  products: ['saas', 'commerce', 'fintech', 'marketplace', 'fashion', 'ceramics', 'developer'],
-  business: ['trade', 'real-estate', 'restaurant', 'healthcare', 'hotel', 'pets', 'travel'],
-  community: ['education', 'event', 'civic', 'nonprofit', 'fitness', 'cinema'],
-  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial'],
+  products: [
+    'saas',
+    'commerce',
+    'fintech',
+    'marketplace',
+    'fashion',
+    'ceramics',
+    'developer',
+    'typography',
+  ],
+  business: [
+    'trade',
+    'real-estate',
+    'restaurant',
+    'healthcare',
+    'hotel',
+    'pets',
+    'travel',
+    'florist',
+    'surf',
+  ],
+  community: ['education', 'event', 'civic', 'nonprofit', 'fitness', 'cinema', 'recipes'],
+  creative: ['agency', 'music', 'portfolio', 'architecture', 'editorial', 'automotive'],
 } as const
 export type TemplateCategory =
   (typeof templateCategoryGroups)[keyof typeof templateCategoryGroups][number]
