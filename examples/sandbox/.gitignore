@@ -12,6 +12,7 @@
 /src/samples.json
 /src/assets.json
 /public/samples/
+/public/sandbox-release.txt
 # Payload generators
 /src/payload-types.ts
 /src/app/(payload)/admin/importMap.js

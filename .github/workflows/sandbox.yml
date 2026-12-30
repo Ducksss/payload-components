@@ -1,11 +1,15 @@
 name: Payload sandbox
 
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'examples/sandbox/**'
       - 'payload-components/**'
       - 'tools/payload-components/**'
+      - 'tools/ci/deploy-production.mjs'
+      - 'tests/int/production-deploy.int.spec.ts'
       - 'bin/payload-components.mjs'
       - 'src/lib/templates/**'
       - 'src/lib/demo-content.ts'
@@ -20,8 +24,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: sandbox-${{ github.ref }}
-  cancel-in-progress: true
+  group: sandbox-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   sandbox:
@@ -49,5 +53,34 @@ jobs:
       - name: Build and test the consumer, editor and session boundaries
         working-directory: examples/sandbox
         run: |
-          export PAYLOAD_SECRET="$(openssl rand -hex 32)"
+          PAYLOAD_SECRET="$(openssl rand -hex 32)"
+          export PAYLOAD_SECRET
           pnpm verify
+
+  deploy-sandbox:
+    needs: sandbox
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository_id == '1210063984'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: payload-components-sandbox-production
+      url: https://sandbox.payload-components.xyz
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pinned Vercel CLI
+        run: npm install --global --ignore-scripts --no-audit --no-fund vercel@69.10.0
+      - name: Deploy the verified main commit and check the public sandbox
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+        run: node tools/ci/deploy-production.mjs sandbox
