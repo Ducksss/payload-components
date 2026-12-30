@@ -94,8 +94,22 @@ Set the following variables on the sandbox project only.
 
 The Turso Marketplace integration can supply `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` instead of the two `SANDBOX_DATABASE_*` variables on Vercel. Connect a dedicated production database in the same region as the functions (`iad1`). Set a separate random production `CRON_SECRET` for the daily Vercel job at `/session/cleanup`. Without that secret the endpoint rejects every request. Local commands use the explicit `SANDBOX_DATABASE_*` names so a global Turso login cannot redirect your development database.
 
-In a trusted release environment with the same variables and dependencies, run `pnpm prepare:app && pnpm db:setup` from this directory before directing traffic to a new release. Builds never migrate a remote database. Give previews separate databases and origins or keep them private. Restrict request rates for `POST /session` and write requests at the hosting edge before public use. Set a request size limit that accommodates a 2 MiB upload and multipart headers. The app caps active editors at 100 and limits each layout to 20 blocks.
+Before the first release, run `pnpm prepare:app && pnpm db:setup` from this directory in a trusted release environment with the production database variables and dependencies. Repeat this step for new migrations or gallery assets before merging the code that needs them. Keep migrations compatible with the currently serving version. Neither the build nor the GitHub workflow migrates the live database.
+
+Give previews separate databases and origins or keep them private. Restrict request rates for `POST /session` and write requests at the hosting edge before public use. Set a request size limit that accommodates a 2 MiB upload and multipart headers. The app caps active editors at 100 and limits each layout to 20 blocks.
 
 The hosted sandbox uses the `payload-components-sandbox` Vercel project. Its firewall allows ten requests to `POST /session` per IP per minute. The project runs a daily cleanup at 06:00 UTC. Access expires after 30 minutes even if cleanup has yet to run. Starting a session also cleans up expired data.
 
-For a release, check that the CLI is linked to the sandbox project, stage with `vercel deploy --prod --skip-domain --archive=tgz` from the repository root, then promote the verified deployment ID with `vercel promote <deployment-id>`. Check the frontend and editor in two isolated browsers. Verify that publishing in one leaves the other unchanged, then end both sessions. The docs site has its own release workflow.
+### Automatic releases
+
+Every push to `main` runs [Payload sandbox](../../.github/workflows/sandbox.yml), including merges that change only files outside this example. After `pnpm verify` passes, a separate job stages that commit from the repository root and promotes it to [sandbox.payload-components.xyz](https://sandbox.payload-components.xyz). Pull requests and manual runs only test. Keep the native Vercel Git integration disconnected to avoid duplicate deployments.
+
+The GitHub environment `payload-components-sandbox-production` allows only the `main` branch. Set its `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` variables to the team and sandbox project IDs. The Vercel CLI [OIDC policy](https://vercel.com/docs/cli/oidc) `payload-components-sandbox-main` grants deployment access only to this project. It matches the GitHub audience, repository ID, environment subject, workflow path, branch and push event. Update the policy before renaming the workflow or environment. Database credentials and the Payload secret stay on Vercel.
+
+The job skips superseded commits and respects rollback holds. It checks [sandbox-release.txt](https://sandbox.payload-components.xyz/sandbox-release.txt) for the exact `<commit>.<run-id>.<attempt>` before and after checking the home page, blog and CMS entry. To repeat these checks from the repository root, use the release identifier from the job log.
+
+```bash
+node --input-type=module -e "import { sandbox, verifyRelease } from './tools/ci/deploy-production.mjs'; await verifyRelease(process.argv[1], sandbox)" '<commit>.<run-id>.<attempt>'
+```
+
+For a failed run or rollback, follow the [recovery steps](../../CONTRIBUTING.md#recovery) using the sandbox project and the check above. For an editor smoke test, open two isolated browser sessions, publish a change in one, verify the other is unchanged and end both sessions.

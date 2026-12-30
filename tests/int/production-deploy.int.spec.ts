@@ -3,15 +3,17 @@ import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { parse } from 'yaml'
 
-import { checkRoutes, deploy, verifyRelease } from '../../tools/ci/deploy-production.mjs'
+import { checkRoutes, deploy, sandbox, verifyRelease } from '../../tools/ci/deploy-production.mjs'
 
-const { exec, write, remove } = vi.hoisted(() => ({
+const { exec, mkdir, write, remove } = vi.hoisted(() => ({
   exec: vi.fn(),
+  mkdir: vi.fn(),
   write: vi.fn(),
   remove: vi.fn(),
 }))
 vi.mock('node:fs', async (original) => ({
   ...(await original<typeof import('node:fs')>()),
+  mkdirSync: mkdir,
   writeFileSync: write,
   unlinkSync: remove,
 }))
@@ -40,12 +42,17 @@ const staged = { id: 'dpl_ready1', target: 'production', readyState: 'READY' }
 const mainRef = 'https://api.github.com/repos/Ducksss/payload-components/git/ref/heads/main'
 const projectUrl = 'https://api.vercel.com/v9/projects/prj_test?teamId=team_test&rollbackInfo=true'
 const marker = host + '/site-release.txt'
+const sandboxHost = 'https://sandbox.payload-components.xyz'
+const sandboxMarker = sandboxHost + '/sandbox-release.txt'
 const project = vi.fn<() => Record<string, unknown>>()
 const tip = vi.fn<() => string>()
 const artifact = vi.fn<() => Response>()
 
 function publicResponse(url: string) {
-  if (url === marker) return artifact()
+  if (url === marker || url === sandboxMarker) return artifact()
+  if (url === sandboxHost + '/') return new Response('<form action="/session" method="post">')
+  if (url === sandboxHost + '/posts') return new Response('<a href="/posts/intro">Intro</a>')
+  if (url === sandboxHost + '/admin') return new Response('Explore Payload CMS')
   if (url === 'https://payload-components.xyz/docs') return Response.redirect(host + '/docs', 308)
   if (url === host + '/sitemap.xml') return new Response(`<loc>${host}/docs</loc>`)
   if (url === host + '/r/hero-basic.json')
@@ -113,6 +120,75 @@ describe('production deployment', () => {
     )
     expect(job.steps.at(-1).run).toBe('node tools/ci/deploy-production.mjs')
     expect(JSON.stringify(job)).not.toContain('secrets.')
+  })
+
+  it('tests every main push and isolates sandbox deployment from PRs, manual runs and docs', () => {
+    const workflow = parse(readFileSync('.github/workflows/sandbox.yml', 'utf8'))
+    expect(workflow.on.push).toEqual({ branches: ['main'] })
+    expect(workflow.concurrency.group).toContain('github.event_name')
+    expect(workflow.concurrency['cancel-in-progress']).toBe(
+      "${{ github.event_name == 'pull_request' }}",
+    )
+    expect(workflow.permissions).toEqual({ contents: 'read' })
+    expect(workflow.jobs.sandbox.permissions).toBeUndefined()
+    expect(workflow.jobs.sandbox.steps.at(-1).run).toContain('pnpm verify')
+    const job = workflow.jobs['deploy-sandbox']
+    expect(job.needs).toBe('sandbox')
+    expect(job.if).toBe(
+      "github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository_id == '1210063984'",
+    )
+    expect(job.environment).toEqual({
+      name: 'payload-components-sandbox-production',
+      url: sandboxHost,
+    })
+    expect(job.permissions).toEqual({ contents: 'read', 'id-token': 'write' })
+    expect(job.steps[0].with['persist-credentials']).toBe(false)
+    expect(job.steps.at(-1).run).toBe('node tools/ci/deploy-production.mjs sandbox')
+    expect(JSON.stringify(job)).not.toContain('secrets.')
+  })
+
+  it('stages the sandbox from the repo root and verifies its own release around public checks', async () => {
+    project.mockReturnValue({
+      id: env.VERCEL_PROJECT_ID,
+      accountId: env.VERCEL_ORG_ID,
+      name: 'payload-components-sandbox',
+      rootDirectory: 'examples/sandbox',
+    })
+    await deploy(env, sandbox)
+    const file = 'examples/sandbox/public/sandbox-release.txt'
+    expect(mkdir).toHaveBeenCalledWith('examples/sandbox/public', { recursive: true })
+    expect(write).toHaveBeenCalledWith(file, release + '\n', { flag: 'wx' })
+    expect(remove).toHaveBeenCalledWith(file)
+    expect(exec.mock.calls[1][1]).toContain('--skip-domain')
+    expect(exec.mock.calls[2][1]).toEqual(['promote', staged.id, '--scope', env.VERCEL_ORG_ID])
+    expect(http.mock.calls.slice(-5).map(([url]) => url)).toEqual([
+      sandboxMarker,
+      sandboxHost + '/',
+      sandboxHost + '/posts',
+      sandboxHost + '/admin',
+      sandboxMarker,
+    ])
+  })
+
+  it.each([
+    { name: 'payload-components', rootDirectory: 'examples/sandbox' },
+    { name: 'payload-components-sandbox', rootDirectory: null },
+  ])('leaves the sandbox staged for a misconfigured project (%o)', async (settings) => {
+    project.mockReturnValue({
+      id: env.VERCEL_PROJECT_ID,
+      accountId: env.VERCEL_ORG_ID,
+      ...settings,
+    })
+    await expect(deploy(env, sandbox)).rejects.toThrow()
+    expect(exec).toHaveBeenCalledTimes(2)
+    expect(artifact).not.toHaveBeenCalled()
+  })
+
+  it.each(['/', '/posts', '/admin'])('rejects a 200 error page at sandbox %s', async (path) => {
+    http.mockImplementation(async (url) =>
+      url === sandboxHost + path ? new Response('Unavailable') : publicResponse(String(url)),
+    )
+    await expect(verifyRelease(release, sandbox)).rejects.toThrow('Missing sandbox')
   })
 
   it.each([

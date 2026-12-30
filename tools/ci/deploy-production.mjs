@@ -1,11 +1,18 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { unlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { setTimeout as wait } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
 const host = 'https://www.payload-components.xyz'
 const repository = 'Ducksss/payload-components'
+const site = { host, directory: 'public', marker: 'site-release.txt', checkRoutes }
+export const sandbox = {
+  host: 'https://sandbox.payload-components.xyz',
+  directory: 'examples/sandbox/public',
+  marker: 'sandbox-release.txt',
+  checkRoutes: checkSandboxRoutes,
+}
 
 async function request(url, options = {}) {
   const response = await fetch(url, {
@@ -70,8 +77,19 @@ export async function checkRoutes() {
   )
 }
 
-async function checkMarker(expected) {
-  const marker = await request(host + '/site-release.txt', { cache: 'no-store' })
+async function checkSandboxRoutes() {
+  // Exercise anonymous visitors' entry points without creating an editor or
+  // writing test data to the live database on every merge.
+  const home = await request(sandbox.host + '/')
+  assert.ok((await home.text()).includes('action="/session"'), 'Missing sandbox edit form')
+  const blog = await request(sandbox.host + '/posts')
+  assert.ok((await blog.text()).includes('href="/posts/'), 'Missing sandbox articles')
+  const admin = await request(sandbox.host + '/admin')
+  assert.ok((await admin.text()).includes('Explore Payload CMS'), 'Missing sandbox CMS entry')
+}
+
+async function checkMarker(expected, target) {
+  const marker = await request(`${target.host}/${target.marker}`, { cache: 'no-store' })
   assert.ok(
     (await marker.text()).trim() === expected,
     'The production domain serves a different release',
@@ -80,11 +98,11 @@ async function checkMarker(expected) {
 
 // A healthy previous build can still serve traffic while the domains move.
 // Check this run's artifact on the public host on both sides of the smoke test.
-export async function verifyRelease(expected) {
+export async function verifyRelease(expected, target = site) {
   assert.match(expected, /^[a-f0-9]{40}\.\d+\.\d+$/)
-  await checkMarker(expected)
-  await checkRoutes()
-  await checkMarker(expected)
+  await checkMarker(expected, target)
+  await target.checkRoutes()
+  await checkMarker(expected, target)
 }
 
 async function currentMain(env) {
@@ -97,7 +115,7 @@ async function currentMain(env) {
   return object.sha === env.GITHUB_SHA
 }
 
-async function checkPromotionAllowed(env, token, id) {
+async function checkPromotionAllowed(env, token, id, target) {
   const url = new URL(`https://api.vercel.com/v9/projects/${env.VERCEL_PROJECT_ID}`)
   url.searchParams.set('teamId', env.VERCEL_ORG_ID)
   url.searchParams.set('rollbackInfo', 'true')
@@ -108,6 +126,10 @@ async function checkPromotionAllowed(env, token, id) {
   const project = await response.json()
   assert.equal(project.id, env.VERCEL_PROJECT_ID)
   assert.equal(project.accountId, env.VERCEL_ORG_ID)
+  if (target === sandbox) {
+    assert.equal(project.name, 'payload-components-sandbox')
+    assert.equal(project.rootDirectory, 'examples/sandbox')
+  }
   const last = project.lastAliasRequest
   if (last && ['pending', 'in-progress'].includes(last.jobStatus)) {
     throw new Error(`Vercel is still processing a ${last.type}. Leaving ${id} staged.`)
@@ -122,7 +144,7 @@ async function checkPromotionAllowed(env, token, id) {
   }
 }
 
-export async function deploy(env = process.env) {
+export async function deploy(env = process.env, target = site) {
   assert.equal(env.GITHUB_EVENT_NAME, 'push')
   assert.equal(env.GITHUB_REPOSITORY, repository)
   assert.equal(env.GITHUB_REF, 'refs/heads/main')
@@ -151,9 +173,12 @@ export async function deploy(env = process.env) {
     VERCEL_TOKEN: token,
   }
   const release = `${env.GITHUB_SHA}.${env.GITHUB_RUN_ID}.${env.GITHUB_RUN_ATTEMPT}`
-  const file = 'public/site-release.txt'
+  const file = `${target.directory}/${target.marker}`
   // A remote build can outlive a canceled runner. Only a separate promotion may
   // move the production domains, and it must name this exact staged deployment.
+  // The sandbox generates its public assets at build time. On a fresh checkout
+  // the directory does not exist yet.
+  mkdirSync(target.directory, { recursive: true })
   writeFileSync(file, release + '\n', { flag: 'wx' })
   let staged
   try {
@@ -179,7 +204,7 @@ export async function deploy(env = process.env) {
   assert.equal(staged.target, 'production')
   assert.equal(staged.readyState, 'READY')
   console.log(`Staged ${staged.id} for release ${release}`)
-  await checkPromotionAllowed(env, token, staged.id)
+  await checkPromotionAllowed(env, token, staged.id, target)
   if (!(await currentMain(env))) {
     console.log(`Leaving ${staged.id} staged because main advanced during the build.`)
     return
@@ -192,8 +217,8 @@ export async function deploy(env = process.env) {
   // Retry only read-only checks during propagation. Never repeat the promotion.
   for (let attempt = 1; ; attempt++) {
     try {
-      await verifyRelease(release)
-      console.log(`Verified ${host} for ${release} (${staged.id})`)
+      await verifyRelease(release, target)
+      console.log(`Verified ${target.host} for ${release} (${staged.id})`)
       return
     } catch (error) {
       if (attempt === 4) throw error
@@ -202,4 +227,8 @@ export async function deploy(env = process.env) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await deploy()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const args = process.argv.slice(2)
+  if (args.length) assert.deepEqual(args, ['sandbox'])
+  await deploy(process.env, args.length ? sandbox : site)
+}
