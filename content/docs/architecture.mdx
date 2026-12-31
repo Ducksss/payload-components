@@ -96,6 +96,10 @@ the starter base and preserves existing files; follow its registration guidance 
 
 [`create-site`](/docs/cli#create-a-site-from-a-template) writes a new project with
 its own Payload config, SQLite adapter, admin routes and public Next.js pages.
+The npm package carries the template catalog and a size and SHA-256 checksum
+for each project ZIP. The CLI fetches only the selected archive from its own
+GitHub release and verifies it before extraction. Source checkouts generate the
+same files locally. Block installs and site dry runs never fetch a project ZIP.
 The template supplies a theme and initial block data. Running `pnpm seed` in that
 project publishes the five sample pages. Subsequent requests render published
 Pages from its database. The gallery keeps using its local preview data.

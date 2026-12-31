@@ -31,13 +31,13 @@ export async function createSiteCommand({
   if (lstatSync(target, { throwIfNoEntry: false })) {
     throw new Error(`Destination already exists: ${target}. Choose a new directory.`)
   }
-  const files =
-    typeof __PACKED_SITES__ !== 'undefined' && __PACKED_SITES__
-      ? await unpackSite(manifest)
-      : await (await import('../sites/generate')).generateSite(manifest)
-  validateSite(files)
-
   if (!dryRun) {
+    const files =
+      typeof __PACKED_SITES__ !== 'undefined' && __PACKED_SITES__
+        ? await unpackSite(manifest)
+        : await (await import('../sites/generate')).generateSite(manifest)
+    validateSite(files)
+
     // Non-recursive mkdir is the exclusive claim. Never clean up a destination
     // that another invocation created between the existence check and mkdir.
     await mkdir(target, { mode: 0o700 })

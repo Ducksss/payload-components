@@ -9,6 +9,7 @@ import { randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 import { build } from 'esbuild'
 
@@ -258,9 +259,12 @@ async function smoke() {
   // Every project has the same pinned dependency set. Install it once, but
   // always give each generated site its own database, config and type output.
   let modules = process.env.SITE_SMOKE_MODULES && path.resolve(process.env.SITE_SMOKE_MODULES)
+  const preload = pathToFileURL(
+    path.join(repoRoot, 'tools/payload-components/smoke/site-download.mjs'),
+  ).href
   let expected
   for (const { slug } of templates) {
-    await run(root, [cli, 'create-site', slug], process.execPath)
+    await run(root, ['--import', preload, cli, 'create-site', slug], process.execPath)
     const cwd = path.join(root, slug)
     const { dependencies, devDependencies } = JSON.parse(
       await readFile(path.join(cwd, 'package.json'), 'utf8'),

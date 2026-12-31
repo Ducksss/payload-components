@@ -289,6 +289,10 @@ describe('payload-components package metadata', () => {
       'payload-components': './dist/cli.js',
     })
     expect(Object.keys(packageJson.dependencies ?? {}).sort()).toEqual(['ajv', 'semver'])
-    expect(packageJson.files).toContain('dist/')
+    expect(packageJson.files?.filter((file) => file.startsWith('dist/'))).toEqual([
+      'dist/cli.js',
+      'dist/THIRD-PARTY-LICENSES.txt',
+      'dist/sites/*.json',
+    ])
   })
 })

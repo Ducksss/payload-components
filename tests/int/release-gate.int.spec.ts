@@ -325,6 +325,7 @@ describe('package publish guard', () => {
     const installCandidateIndex = workflow.indexOf('Install validated release dependencies')
     const releaseGateIndex = workflow.indexOf('pnpm test:release')
     const packGateIndex = workflow.indexOf('pnpm test:pack')
+    const siteGateIndex = workflow.indexOf('pnpm sites:verify-release')
     const publishIndex = workflow.indexOf('npm publish --provenance')
 
     expect(fetchCandidateIndex).toBeGreaterThan(-1)
@@ -334,7 +335,8 @@ describe('package publish guard', () => {
     expect(installCandidateIndex).toBeGreaterThan(checkoutCandidateIndex)
     expect(releaseGateIndex).toBeGreaterThan(installCandidateIndex)
     expect(packGateIndex).toBeGreaterThan(releaseGateIndex)
-    expect(publishIndex).toBeGreaterThan(packGateIndex)
+    expect(siteGateIndex).toBeGreaterThan(packGateIndex)
+    expect(publishIndex).toBeGreaterThan(siteGateIndex)
   })
 
   it('pins every remote GitHub Action to an immutable full commit SHA', async () => {

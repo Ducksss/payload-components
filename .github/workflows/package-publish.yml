@@ -75,6 +75,11 @@ jobs:
       - name: Packed artifact gate
         run: pnpm test:pack
 
+      # The release must serve every ZIP pinned by the candidate. Use the
+      # public download URLs, without the job's registry credentials.
+      - name: Verify template downloads for this release
+        run: pnpm sites:verify-release
+
       - id: package
         name: Resolve package metadata
         shell: bash

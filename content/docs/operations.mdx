@@ -37,7 +37,16 @@ Start every release from a clean branch and keep the registry source, manifests,
 
     A site deploy does not publish the CLI. Component manifests and source ship inside the npm package, so new catalog commands require a new package version even when their public registry URLs already work.
 
-    Bump `package.json` in a pull request into `main` and run `pnpm test:pack` before it merges. After that commit reaches `main`, publish a GitHub release whose tag is exactly `v<package.json version>` and points to the reviewed production commit. The Package Publish workflow verifies that relationship and runs the release and packed-artifact gates before publishing to npm.
+    Bump `package.json` in a pull request into `main` and run `pnpm test:pack` before it merges. Start from a clean checkout of the reviewed squash commit with LF line endings to match CI. Use `git clone -c core.autocrlf=false` for a fresh release checkout. The ZIP builder also normalizes CRLF text to LF and preserves binary assets byte for byte.
+
+    ```bash
+    pnpm install --frozen-lockfile
+    pnpm build:cli
+    ```
+
+    Create a **draft** GitHub release on that commit with the exact tag `v<package.json version>`. Attach all `public/sites/*.zip` files using their original names. Check that the release has one ZIP per template and that the asset sizes and SHA-256 digests match `dist/sites/*.json`. Then publish the draft.
+
+    Package Publish verifies the tag against `main`, runs the release and packed-artifact gates and checks every public ZIP with `pnpm sites:verify-release` before publishing to npm. If that check fails, rebuild the tagged commit from a clean LF checkout using the same steps above. Compare the asset sizes and digests, restore missing or damaged files from that build and rerun the failed job. Preserve the original archives for older CLI versions.
 
     npm authenticates the publish through trusted publishing (OIDC). The package's trusted publisher on npmjs.com must name `Ducksss` / `payload-components`, the workflow file `package-publish.yml`, and the environment `npm-production`, all matched exactly. The `NPM_TOKEN` secret is only a fallback. If it is used, it must be a granular token with write access and two-factor bypass, and it expires within 90 days.
 

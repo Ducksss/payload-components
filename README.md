@@ -212,8 +212,12 @@ pnpm seed
 pnpm dev
 ```
 
-`create-site` writes files into a new directory. **`pnpm seed` publishes five
-sample pages** to the app’s local database. Open [Admin](http://localhost:3000/admin)
+The published CLI downloads only your chosen template from the matching GitHub
+release. It verifies the ZIP's size and SHA-256 checksum before creating the
+directory. A dry run uses the local catalog and skips the download.
+
+**`pnpm seed` publishes five sample pages** to the app’s local database.
+Open [Admin](http://localhost:3000/admin)
 on your machine and create the first user before sharing the server. In **Pages**,
 edit a dish on the Menu page, publish, then refresh [the menu](http://localhost:3000/menu).
 

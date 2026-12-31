@@ -256,7 +256,12 @@ pnpm dev
 random `PAYLOAD_SECRET`. Keep that file private. The destination defaults to
 `./<slug>`. To change it, run `npx payload-components create-site restaurant-bistro my-restaurant`
 and then `cd my-restaurant`. The parent must exist and the destination must be new.
-Add `--dry-run` to inspect the plan without writing anything.
+The published CLI downloads only the selected ZIP from the matching
+[GitHub release](https://github.com/Ducksss/payload-components/releases).
+It checks the archive length and SHA-256 checksum before extracting files.
+`--dry-run` checks the destination and lists routes without downloading a template.
+If GitHub is unavailable, use **Download project ZIP** on the template page
+for the current site design and start at the `cd` step.
 
 **Only `pnpm seed` writes the sample pages.** It publishes them in the app's
 local SQLite database and skips existing page slugs on a repeat run. Run it on

@@ -82,6 +82,20 @@ describe('create-site', () => {
     }
   })
 
+  it('builds the same ZIP from LF and CRLF text without changing binary bytes', async () => {
+    const slug = 'gelato-shop'
+    const files = await generateSite(await loadTemplateManifest(slug))
+    const binary = Uint8Array.of(0, 13, 10, 255)
+    files.set('public/test.webp', binary)
+    const lf = siteDownload(slug, files)
+    for (const [name, file] of files) {
+      if (typeof file === 'string') files.set(name, file.replace(/\r?\n/g, '\r\n'))
+    }
+    const crlf = siteDownload(slug, files)
+    expect(Buffer.from(crlf).equals(lf)).toBe(true)
+    expect(unzipSync(crlf)[slug + '/public/test.webp']).toEqual(binary)
+  })
+
   it('downloads source without a shared secret, then bootstraps once on the local machine', async () => {
     const slug = 'gelato-shop'
     const files = await generateSite(await loadTemplateManifest(slug))
@@ -112,6 +126,10 @@ describe('create-site', () => {
       const original = JSON.stringify(manifest)
       const files = await generateSite(manifest)
       validateSite(files)
+      // Text assets, including license files and SVGs, need LF normalization.
+      for (const [name, file] of files) {
+        if (typeof file !== 'string') expect(name).toMatch(/\.(webp|woff2)$/)
+      }
       expect(JSON.stringify(manifest)).toEqual(original)
       const names = [...files.keys()]
       for (const asset of template.assets) {
