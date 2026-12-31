@@ -54,10 +54,23 @@ describe('release ZIP downloads', () => {
   })
 
   it('rejects a failed HTTP response and identifies the pinned asset', async () => {
-    vi.stubGlobal('fetch', async () => new Response('unavailable', { status: 404 }))
-    await expect(fetchSite(manifest, pin, version)).rejects.toThrow(
-      /v3\.3\.0\/ice-cream\.zip.*HTTP 404/,
+    const request = vi.fn(async () => new Response('unavailable', { status: 404 }))
+    vi.stubGlobal('fetch', request)
+    await expect(fetchSite(manifest, pin, version, true)).rejects.toThrow(
+      /v3\.3\.0\/ice-cream\.zip.*HTTP 404[\s\S]*Download project ZIP.*\/templates\/ice-cream/,
     )
+    expect(request).toHaveBeenCalledOnce()
+  })
+
+  it('can retry a temporary failure once during release verification', async () => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('unavailable', { status: 503 }))
+      .mockResolvedValueOnce(new Response(Buffer.from(zip)))
+    vi.stubGlobal('fetch', request)
+    const files = await fetchSite(manifest, pin, version, true)
+    expect(files.get('.gitignore')).toEqual(bytes)
+    expect(request).toHaveBeenCalledTimes(2)
   })
 
   it('never treats a stalled or interrupted download as a valid archive', async () => {

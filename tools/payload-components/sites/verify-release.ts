@@ -7,6 +7,6 @@ import { validateSite } from './validate'
 const templates = await loadAllTemplateManifests()
 if (!templates.length) throw new Error('The template catalog is empty.')
 for (const template of templates) {
-  validateSite(await unpackSite(template))
+  validateSite(await unpackSite(template, { retry: true }))
   console.log('Verified release ZIP:', template.slug)
 }

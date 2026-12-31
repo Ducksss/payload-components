@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import path from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { unzipSync } from 'fflate'
 
 import { readJsonFile, repoRoot } from '../utils'
@@ -17,13 +18,17 @@ export function siteIndex(zip: Uint8Array, revision: number, version: string): S
   return { revision, version, bytes: zip.length, sha256: digest(zip) }
 }
 
+class TransientDownloadError extends Error {}
+
 // The only authority for size and digest is the installed CLI. Cap the stream
 // even if an intermediary removes Content-Length or supplies a different value.
-async function download(url: string, bytes: number) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(60_000) })
+async function download(url: string, bytes: number): Promise<Uint8Array> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(180_000) })
   if (response.status !== 200 || !response.body) {
     await response.body?.cancel()
-    throw new Error(`HTTP ${response.status} while downloading the template.`)
+    const transient = response.status >= 500 || response.status === 408 || response.status === 429
+    const Failure = transient ? TransientDownloadError : Error
+    throw new Failure(`HTTP ${response.status} while downloading the template.`)
   }
   const reader = response.body.getReader()
   const zip = new Uint8Array(bytes)
@@ -47,6 +52,7 @@ export async function fetchSite(
   { slug, revision }: Pick<TemplateInstallManifest, 'slug' | 'revision'>,
   index: SiteIndex,
   version: string,
+  retry = false,
 ): Promise<SiteContext['files']> {
   if (
     index.revision !== revision ||
@@ -63,10 +69,25 @@ export async function fetchSite(
   try {
     zip = await download(url, index.bytes)
   } catch (error) {
+    // Release verification checks the whole catalog. Retry a transient
+    // response, transport failure or deadline once, never a bad archive.
+    if (
+      retry &&
+      (error instanceof TransientDownloadError ||
+        error instanceof TypeError ||
+        (error instanceof Error && error.name === 'TimeoutError'))
+    ) {
+      await delay(2000)
+      return fetchSite({ slug, revision }, index, version)
+    }
     const reason = error instanceof Error ? error.message : String(error)
-    throw new Error(`Could not download ${url}. ${reason} Check your connection and retry.`, {
-      cause: error,
-    })
+    const cause = error instanceof Error ? error.cause : undefined
+    const code = cause instanceof Error && 'code' in cause ? ` (${cause.code})` : ''
+    throw new Error(
+      `Could not download ${url}. ${reason}${code}\n` +
+        `For the current design, choose “Download project ZIP” at https://www.payload-components.xyz/templates/${slug}`,
+      { cause: error },
+    )
   }
 
   // Never give the ZIP decoder unverified input. The generator validated this
@@ -83,10 +104,10 @@ export async function fetchSite(
   return files
 }
 
-export async function unpackSite(manifest: TemplateInstallManifest) {
+export async function unpackSite(manifest: TemplateInstallManifest, { retry = false } = {}) {
   const [index, pkg] = await Promise.all([
     readJsonFile<SiteIndex>(path.join(siteDir, manifest.slug + '.json')),
     readJsonFile<{ version: string }>(path.join(repoRoot, 'package.json')),
   ])
-  return fetchSite(manifest, index, pkg.version)
+  return fetchSite(manifest, index, pkg.version, retry)
 }
