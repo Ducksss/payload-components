@@ -101,7 +101,7 @@ Two bookkeeping rules make the after-the-fact wrap safe. `recordLocalizedInstall
 
 **Templates:** `payload-components/templates/*.json` is **generated** from `src/lib/templates` by `pnpm templates:build` and committed; `tests/int/template-install-manifests.int.spec.ts` is the drift gate. It carries the block plan and verified projections of curated copy. Use `--demo --curated` for all five authored drafts or include `--page home` for one draft. Every template page must map every section without truncation. Run `pnpm test:curated:all` to check the complete catalog in a temporary website. `add-template <slug>` installs the deduplicated union and prints the page plan, preserving repeated sections. With `--demo` it also writes a self-contained operator-run template script and individual page scripts. The template runner creates missing drafts from block samples and skips verified Pages on retry. An individual page script may reset its own verified draft. Keep one private record per page and never open Payload from the CLI.
 
-`pnpm sites:build` generates the project ZIPs under `public/sites/` for dev and production. Both downloads and the packed CLI use the same generator. ZIPs never include credentials. Their first local seed creates the secret.
+`pnpm sites:build` generates the project ZIPs under `public/sites/` for dev and production. `pnpm build:cli` also records the version, revision, size and SHA-256 of each ZIP in `dist/sites/`. Only the indexes ship with the CLI. Attach every generated ZIP to the matching draft GitHub release before publishing. `pnpm sites:verify-release` checks the public downloads before npm publication. ZIPs never include credentials. Their first local seed creates the secret.
 
 `create-site <slug> [directory]` builds an independent Payload project in a new
 directory. The generator lives in `tools/payload-components/sites/`. Keep the
@@ -336,7 +336,7 @@ pnpm build
 
 - **`main`** is the only long-lived branch: production, protected, and gated by the required `pr-gate` check. Branch from `origin/main` → open a PR into `main` → it is squash-merged once `pr-gate` passes and a maintainer approves. Direct pushes to `main` are blocked. There is no `dev` branch: the `dev → main` promote flow was retired in September 2026, so older notes about promoting from `dev` are out of date.
 - **Put closing keywords in the PR that resolves the issue** (`Closes #123` in its description). Every PR merges straight into the default branch, so GitHub closes the issue on merge.
-- **Releases:** bump `package.json` above the version `npm view payload-components version` reports, in a PR into `main`. Once it merges, publish a GitHub release tagged exactly `v<version>` on that commit. The Package Publish workflow verifies the tag against `main`, runs the release and packed-artifact gates, and publishes to npm. The full checklist is in `content/docs/operations.mdx`.
+- **Releases:** bump `package.json` above the version `npm view payload-components version` reports, in a PR into `main`. Once it merges, build the CLI at the merged commit and attach `public/sites/*.zip` to a draft GitHub release tagged exactly `v<version>` on that commit. Publish the draft after verifying its files. Package Publish checks the tag, release, packed CLI and hosted template downloads before publishing to npm. The full checklist is in `content/docs/operations.mdx`.
 
 ## Deeper docs
 

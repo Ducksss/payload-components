@@ -1,34 +1,92 @@
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { unzipSync } from 'fflate'
 
 import { readJsonFile, repoRoot } from '../utils'
-
 import type { TemplateInstallManifest } from '../templates'
 import type { SiteContext } from './types'
 
 export const siteDir = path.join(repoRoot, 'dist', 'sites')
-export const digest = (content: string | Uint8Array) =>
-  createHash('sha256').update(content).digest('hex')
+const maxBytes = 32 * 1024 * 1024
+const digest = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
 
-export type SiteIndex = { revision: number; files: Record<string, string> }
+type SiteIndex = { revision: number; version: string; bytes: number; sha256: string }
 
-// Only the selected site's files are read. Verify all of them before reserving
-// the destination, so a broken or partial package leaves no half-written app.
-export async function unpackSite({
-  slug,
-  revision,
-}: TemplateInstallManifest): Promise<SiteContext['files']> {
-  const index = await readJsonFile<SiteIndex>(path.join(siteDir, `${slug}.json`))
-  if (index.revision !== revision) throw new Error(`Mismatched site revision for "${slug}".`)
-  const entries = await Promise.all(
-    Object.entries(index.files).map(async ([name, hash]) => {
-      if (!/^[a-f0-9]{64}$/.test(hash)) throw new Error(`Invalid digest for "${name}".`)
-      const content = await readFile(path.join(siteDir, 'files', hash))
-      if (digest(content) !== hash)
-        throw new Error(`Damaged site file "${name}". Reinstall the CLI.`)
-      return [name, content] as const
-    }),
-  )
-  return new Map(entries)
+export function siteIndex(zip: Uint8Array, revision: number, version: string): SiteIndex {
+  if (!zip.length || zip.length > maxBytes) throw new Error('Unexpected template ZIP size.')
+  return { revision, version, bytes: zip.length, sha256: digest(zip) }
+}
+
+// The only authority for size and digest is the installed CLI. Cap the stream
+// even if an intermediary removes Content-Length or supplies a different value.
+async function download(url: string, bytes: number) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(60_000) })
+  if (response.status !== 200 || !response.body) {
+    await response.body?.cancel()
+    throw new Error(`HTTP ${response.status} while downloading the template.`)
+  }
+  const reader = response.body.getReader()
+  const zip = new Uint8Array(bytes)
+  let offset = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (offset + value.length > bytes) throw new Error('Template ZIP exceeds its expected size.')
+      zip.set(value, offset)
+      offset += value.length
+    }
+  } finally {
+    await reader.cancel().catch(() => {})
+  }
+  if (offset !== bytes) throw new Error('Incomplete template ZIP.')
+  return zip
+}
+
+export async function fetchSite(
+  { slug, revision }: Pick<TemplateInstallManifest, 'slug' | 'revision'>,
+  index: SiteIndex,
+  version: string,
+): Promise<SiteContext['files']> {
+  if (
+    index.revision !== revision ||
+    index.version !== version ||
+    !Number.isSafeInteger(index.bytes) ||
+    index.bytes < 1 ||
+    index.bytes > maxBytes ||
+    !/^[a-f0-9]{64}$/.test(index.sha256)
+  ) {
+    throw new Error(`Invalid release metadata for "${slug}". Reinstall the CLI.`)
+  }
+  const url = `https://github.com/Ducksss/payload-components/releases/download/v${version}/${slug}.zip`
+  let zip: Uint8Array
+  try {
+    zip = await download(url, index.bytes)
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    throw new Error(`Could not download ${url}. ${reason} Check your connection and retry.`, {
+      cause: error,
+    })
+  }
+
+  // Never give the ZIP decoder unverified input. The generator validated this
+  // exact archive's project paths before the release index was written.
+  if (digest(zip) !== index.sha256) {
+    throw new Error(`SHA-256 mismatch for ${url}. No project files were written.`)
+  }
+  const files: SiteContext['files'] = new Map()
+  const prefix = slug + '/'
+  for (const [name, data] of Object.entries(unzipSync(zip))) {
+    if (!name.startsWith(prefix)) throw new Error(`Unexpected ZIP entry "${name}".`)
+    files.set(name.slice(prefix.length), data)
+  }
+  return files
+}
+
+export async function unpackSite(manifest: TemplateInstallManifest) {
+  const [index, pkg] = await Promise.all([
+    readJsonFile<SiteIndex>(path.join(siteDir, manifest.slug + '.json')),
+    readJsonFile<{ version: string }>(path.join(repoRoot, 'package.json')),
+  ])
+  return fetchSite(manifest, index, pkg.version)
 }

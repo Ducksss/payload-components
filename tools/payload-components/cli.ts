@@ -50,7 +50,7 @@ Usage:
 
 Commands:
   add     Install one or more components through the payload-components wrapper and shadcn-compatible registry flow.
-  create-site  Create a new Payload + Next.js project with the template design, assets and editable pages.
+  create-site  Download one verified template and create a new Payload + Next.js project. --dry-run works offline.
   add-template  Install a template’s blocks or those of one page. Run the generated script yourself to create drafts.
   theme   Add missing Tailwind v4 defaults and optionally export a scoped palette and radius.
   recipe  Export or apply a versioned selection of blocks and optional theme settings.

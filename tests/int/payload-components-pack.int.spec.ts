@@ -1,6 +1,8 @@
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 import { afterAll, describe, expect, it } from 'vitest'
 
@@ -67,6 +69,9 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
     expect(tarball, 'pnpm pack should produce a .tgz').toBeTruthy()
 
     const tarballPath = path.join(packDir, tarball as string)
+    expect((await stat(tarballPath)).size, 'Keep the CLI tarball under 2 MiB').toBeLessThan(
+      2 * 1024 * 1024,
+    )
 
     // Install the tarball into an isolated harness so only the package's real
     // runtime deps (ajv + semver) are pulled — never the Next.js site deps.
@@ -89,12 +94,41 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
     const filesBefore = await listFilesRecursive(installedPackageDir)
     const installedPackageJson = JSON.parse(
       await readFile(path.join(installedPackageDir, 'package.json'), 'utf8'),
-    ) as { dependencies?: Record<string, string> }
+    ) as { dependencies?: Record<string, string>; version: string }
     const bundledCli = await readFile(cliEntry, 'utf8')
 
     expect(Object.keys(installedPackageJson.dependencies ?? {}).sort()).toEqual(['ajv', 'semver'])
     expect(bundledCli).not.toContain('@playwright/test')
     expect(bundledCli).not.toContain('playwright')
+    // Ship exactly one small verification record per template, without the
+    // project ZIPs or the previous dist/sites/files directory of asset blobs.
+    const catalog = (await readdir(path.join(repoRoot, 'payload-components/templates')))
+      .filter((name) => name.endsWith('.json'))
+      .sort()
+    expect(filesBefore.filter((file) => file.startsWith('dist/sites/'))).toEqual(
+      catalog.map((name) => 'dist/sites/' + name),
+    )
+    expect(filesBefore.filter((file) => file.endsWith('.zip'))).toEqual([])
+    for (const name of catalog) {
+      const { revision } = JSON.parse(
+        await readFile(
+          path.join(installedPackageDir, 'payload-components/templates', name),
+          'utf8',
+        ),
+      )
+      const index = JSON.parse(
+        await readFile(path.join(installedPackageDir, 'dist/sites', name), 'utf8'),
+      )
+      const zip = await readFile(
+        path.join(repoRoot, 'public/sites', path.basename(name, '.json') + '.zip'),
+      )
+      expect(index, name).toEqual({
+        revision,
+        version: installedPackageJson.version,
+        bytes: zip.length,
+        sha256: createHash('sha256').update(zip).digest('hex'),
+      })
+    }
 
     /* Every data asset the CLI reads at runtime has to be in the files
        allowlist, or a command silently stops working once published. */
@@ -118,6 +152,7 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
     )
     for (const library of [
       'cross-spawn',
+      'fflate',
       'isexe',
       'path-key',
       'shebang-command',
@@ -129,17 +164,39 @@ const listFilesRecursive = async (dir: string, root = dir): Promise<string[]> =>
       )
     }
 
-    // This command must work from a pristine install without the catalog,
-    // repository build tools, a database, or a network request for design files.
+    // Intercept fetch only in these child processes. The candidate release
+    // doesn't exist yet, so serve the exact ZIP produced by prepack.
     const newSite = path.join(toolDir, 'my new site')
-    await runCommand({
-      command: process.execPath,
-      args: [cliEntry, 'create-site', 'gelato-shop', newSite],
-      captureOutput: true,
-      cwd: toolDir,
-      env: process.env,
-      timeoutMs: packCommandTimeoutMs,
+    const preload = pathToFileURL(
+      path.join(repoRoot, 'tools/payload-components/smoke/site-download.mjs'),
+    ).href
+    const createSite = (mode: 'plan' | 'tampered' | 'install') =>
+      runCommand({
+        command: process.execPath,
+        args: [
+          '--import',
+          preload,
+          cliEntry,
+          'create-site',
+          'gelato-shop',
+          newSite,
+          ...(mode === 'plan' ? ['--dry-run'] : []),
+        ],
+        captureOutput: true,
+        cwd: toolDir,
+        env: { ...process.env, SITE_SMOKE_CORRUPT: mode === 'tampered' ? '1' : '0' },
+        timeoutMs: packCommandTimeoutMs,
+      })
+    await createSite('plan')
+    await expect(stat(newSite)).rejects.toMatchObject({ code: 'ENOENT' })
+
+    // A same-size ZIP with a modified timestamp must fail before any writes.
+    await expect(createSite('tampered')).rejects.toMatchObject({
+      stderr: expect.stringMatching(/SHA-256/i),
     })
+    await expect(stat(newSite)).rejects.toMatchObject({ code: 'ENOENT' })
+
+    await createSite('install')
     const site = await listFilesRecursive(newSite)
     expect(site).toEqual(
       expect.arrayContaining([
