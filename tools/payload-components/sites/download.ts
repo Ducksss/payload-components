@@ -12,7 +12,8 @@ export function siteDownload(slug: string, files: SiteContext['files']) {
   const entries: Zippable = {}
   for (const name of [...files.keys()].sort()) {
     const file = files.get(name)!
-    const data = typeof file === 'string' ? Buffer.from(file) : file
+    // A Git checkout with core.autocrlf must produce the same release pins as CI.
+    const data = typeof file === 'string' ? Buffer.from(file.replaceAll('\r\n', '\n')) : file
     const compressed = /\.(woff2|webp)$/.test(name)
     entries[slug + '/' + name] = compressed ? [data, { level: 0 }] : data
   }

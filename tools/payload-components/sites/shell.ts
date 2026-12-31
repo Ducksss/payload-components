@@ -88,7 +88,8 @@ export async function addShell({ files, root, template }: SiteContext) {
       else if (folder === design && /\.tsx?$/.test(name)) {
         const text = asSiteSource(await source(name))
         files.set(name, file.name === 'Shell.tsx' ? accessibleShell(slug, text) : text)
-      } else await binary(name)
+      } else if (/\.(?:webp|woff2)$/.test(name)) await binary(name)
+      else files.set(name, await source(name))
     }
   }
 
@@ -102,7 +103,7 @@ export async function addShell({ files, root, template }: SiteContext) {
   if (shell.includes('../shared/anton')) {
     files.set(shared + 'anton.ts', await source(shared + 'anton.ts'))
     await binary(shared + 'anton-latin.woff2')
-    await binary(shared + 'Anton-OFL.txt')
+    files.set(shared + 'Anton-OFL.txt', await source(shared + 'Anton-OFL.txt'))
   }
   if (
     [...files].some(
